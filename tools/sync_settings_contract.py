@@ -43,7 +43,7 @@ SCHEMA = "eh3d.settings.contract/1"
 LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"]
 TYPES = {"boolean", "integer", "string", "enum", "list"}
 APPLY = {"now", "restart"}
-VIA = {"policy", "file"}
+VIA = {"policy", "api", "file"}
 RISKS = {"none", "security", "exposure", "capacity", "machine", "data"}
 HOLE = re.compile(r"\{[a-z_]+\}")
 
@@ -139,8 +139,8 @@ def schema_problems(doc: object) -> list[str]:
             problems.append(f"{key}: no default")
         write = s.get("write")
         if not isinstance(write, dict) or write.get("via") not in VIA:
-            problems.append(f"{key}: write.via is not policy or file")
-        elif write["via"] == "policy" and not (write.get("method") and str(write.get("path", "")).startswith("/api/v1/")):
+            problems.append(f"{key}: write.via is not policy, api or file")
+        elif write["via"] in ("policy", "api") and not (write.get("method") and str(write.get("path", "")).startswith("/api/v1/")):
             problems.append(f"{key}: a key written by the policy has no method and path")
         if s.get("type") == "integer":
             low, high = s.get("min"), s.get("max")

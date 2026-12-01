@@ -817,7 +817,7 @@ final class AppModel: ObservableObject {
         if e.code == "outside_course" { return tr("Los pasos exactos del plan sacan un eje de su recorrido. Mueva el trabajo en la mesa, o ponga dry_run = warn en el ajuste de la máquina si sabe lo que hace.") }
         if e.code == "spindle_limit" { return tr("El trabajo pide más de lo que da el husillo de la máquina.") }
         if e.code == "bad_spindle" { return tr("Husillo o límites no válidos.") }
-        if e.code == "not_pausable" { return tr("Solo se puede pausar un trabajo de G-code.") }
+        if e.code == "not_pausable" { return tr("Este trabajo no se puede pausar. Deténgalo con Cancelar.") }
         if e.code == "not_in_state" { return tr("El trabajo ya no está en un estado que permita eso.") }
         if e.code == "not_stopped" { return tr("Solo se puede seguir desde un trabajo cancelado o fallido.") }
         if e.code == "no_work" { return tr("No queda nada por hacer: todas las herramientas están desactivadas o el trabajo ya está hecho.") }

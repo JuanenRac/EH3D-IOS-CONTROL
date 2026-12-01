@@ -21,6 +21,7 @@ extension AppModel {
         case "far": return trf("El trabajo empieza a %s mm de la esquina de la mesa: revise el desplazamiento y la unidad", a[0])
         case "scale": return trf("El archivo de la máquina estira el trabajo (escala %s x %s, no 1)", a[0], a[1])
         case "out_of_course": return trf("El plan lleva el eje %s %s mm más allá de su recorrido", a[0], a[1])
+        case "cutter_paths_as_sent": return tr("Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.")
         case "units_supposed": return tr("El archivo no declara cómo están escritos sus números; se leyeron con el formato elegido")
         default: return trf("Aviso del servidor: %s", a[0])
         }
@@ -108,6 +109,7 @@ private struct SummaryFacts: View {
                     .foregroundColor(s.outOfCourse ? Forge.danger : Forge.green)
                 Text(model.tr("Alcance de los ejes (mm desde los finales)") + ": " + reachLine(reach)).font(.caption).foregroundColor(Forge.dim)
             }
+            if view.cutterApplied { Text(model.tr("Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.")).font(.caption).foregroundColor(Forge.dim) }
             ForEach(Array(s.warnings.enumerated()), id: \.offset) { _, w in Text(model.warningText(w)).foregroundColor(Forge.orange) }
         }
     }

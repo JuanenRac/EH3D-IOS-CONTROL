@@ -258,7 +258,6 @@
  "Herramienta no válida: %s": "Ferramenta inválida: %s",
  "Un agujero o un punto queda fuera del recorrido de la máquina.": "Um furo ou um ponto fica fora do curso da máquina.",
  "Esta máquina no admite esa clase de trabajo.": "Esta máquina não aceita esse tipo de trabalho.",
- "Solo se puede pausar un trabajo de G-code.": "Só se pode pausar um trabalho de G-code.",
  "El trabajo ya no está en un estado que permita eso.": "O trabalho já não está num estado que o permita.",
  "G-code": "G-code",
  "Trabajo en pausa: pulse Reanudar para que siga.": "Trabalho em pausa: prima Retomar para que continue.",
@@ -506,5 +505,12 @@
  "Copia guardada.": "Cópia guardada.",
  "Leyendo…": "A ler…",
  "Adjuntos": "Anexos",
- "En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.": "Em Mais, Anexos de um ficheiro .eh3d: escolha um projeto guardado no telemóvel e verá as suas folhas de dados, manuais e outros ficheiros. Os textos e as imagens vêem-se dentro da aplicação; do resto guarda-se uma cópia, e a aplicação pergunta antes se puder ser perigoso. Nada é executado e o servidor não é usado."
+ "En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.": "Em Mais, Anexos de um ficheiro .eh3d: escolha um projeto guardado no telemóvel e verá as suas folhas de dados, manuais e outros ficheiros. Os textos e as imagens vêem-se dentro da aplicação; do resto guarda-se uma cópia, e a aplicação pergunta antes se puder ser perigoso. Nada é executado e o servidor não é usado.",
+ "En pausa al final de un agujero o trayectoria, con el cabezal apartado de la pieza. Pulse Reanudar cuando esté listo.": "Em pausa no fim de um furo ou percurso, com a cabeça afastada da peça. Prima Retomar quando estiver pronto.",
+ "El husillo está parado y el cabezal espera apartado de la pieza. Mire la máquina y apártese. Reanudar arranca el husillo; el trabajo vuelve a preguntar antes de que el cabezal regrese.": "O fuso está parado e a cabeça espera afastada da peça. Olhe para a máquina e afaste-se. Retomar arranca o fuso; o trabalho volta a perguntar antes de a cabeça regressar.",
+ "El husillo vuelve a girar y el cabezal espera apartado. Compruebe que gira, mire la pieza y apártese. Reanudar mueve el cabezal y baja la herramienta a la pieza.": "O fuso volta a rodar e a cabeça espera afastada. Verifique que roda, olhe para a peça e afaste-se. Retomar move a cabeça e faz descer a ferramenta para a peça.",
+ "Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.": "Os percursos mostrados estão deslocados pelo raio da fresa: este é o caminho que é cortado.",
+ "Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.": "Os percursos são usados tal como foram enviados: não foram deslocados pelo raio da fresa da máquina.",
+ "Al pausar, el trabajo se para al terminar el agujero o la trayectoria en curso.": "Ao pausar, o trabalho para no fim do furo ou percurso em curso.",
+ "Este trabajo no se puede pausar. Deténgalo con Cancelar.": "Este trabalho não pode ser pausado. Pare-o com Cancelar."
 }

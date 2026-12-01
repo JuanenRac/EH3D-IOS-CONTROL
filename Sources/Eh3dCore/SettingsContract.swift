@@ -12,7 +12,7 @@ public let contractSchema = "eh3d.settings.contract/1"
 /// The languages of the texts of the contract; every other language of the app reads the English text (a variant reads its main language).
 public let contractLanguages = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"]
 
-/// How a setting is written: `policy` (a route and a method) or `file` (set in server.cfg, no route).
+/// How a setting is written: `policy` (the security page, a route and a method), `api` (written in server.cfg by `PUT /settings/values`, in force after a restart) or `file` (only in server.cfg, no route).
 public struct SettingWrite: Equatable, Sendable {
     public let via: String
     public let method: String?
@@ -91,12 +91,15 @@ public struct LoadedContract: Equatable, Sendable {
     public let hiddenKeys: [String]
     public let truncatedKeys: [String]
     public let overriddenKeys: [String]
+    /// Saved in server.cfg and waiting for a restart (`pending_restart` of the full contract): the key and the value in the file; `values` keeps the running ones.
+    public let pending: [String: SettingValue]
 
     public init(contract: SettingsContract, live: Bool, values: [String: SettingValue], serverVersion: String?, why: String?, light: Bool = false, hash: HashState? = nil,
-                secretKeys: [String] = [], hiddenKeys: [String] = [], truncatedKeys: [String] = [], overriddenKeys: [String] = []) {
+                secretKeys: [String] = [], hiddenKeys: [String] = [], truncatedKeys: [String] = [], overriddenKeys: [String] = [], pending: [String: SettingValue] = [:]) {
         self.contract = contract; self.live = live; self.values = values; self.serverVersion = serverVersion; self.why = why
         self.light = light; self.hash = hash
         self.secretKeys = secretKeys; self.hiddenKeys = hiddenKeys; self.truncatedKeys = truncatedKeys; self.overriddenKeys = overriddenKeys
+        self.pending = pending
     }
 }
 
@@ -188,7 +191,9 @@ public func parseLiveContract(_ text: String) -> LoadedContract? {
     guard let contract = parseContract(text), let root = rootOf(text) else { return nil }
     var values: [String: SettingValue] = [:]
     for (key, value) in (root["values"] as? [String: Any]) ?? [:] { if let plain = plainValue(value) { values[key] = plain } }
-    return LoadedContract(contract: contract, live: true, values: values, serverVersion: word(root, "server_version"), why: nil)
+    var pending: [String: SettingValue] = [:]
+    for (key, value) in (root["pending_restart"] as? [String: Any]) ?? [:] { if let plain = plainValue(value) { pending[key] = plain } }
+    return LoadedContract(contract: contract, live: true, values: values, serverVersion: word(root, "server_version"), why: nil, pending: pending)
 }
 
 /// The contract the page uses: the live one when the server gives it and the app understands it; otherwise the copy kept in the app (read-only, without values) and the reason.
@@ -268,8 +273,10 @@ private let roleRank = ["viewer": 0, "operator": 1, "admin": 2]
 public func roleAtLeast(_ have: String, _ need: String) -> Bool { (roleRank[have] ?? -1) >= (roleRank[need] ?? Int.max) }
 
 /// Whether this role may change the setting through the API: the contract names a route for it, it is no secret and the role is enough. The scope of a token is the server's to check.
-public func canWriteSetting(role: String, _ s: Setting) -> Bool {
-    if s.secret || s.write.via != "policy" || (s.write.method ?? "").isEmpty || (s.write.path ?? "").isEmpty { return false }
+public func canWriteSetting(role: String, _ s: Setting, values: [String: SettingValue] = [:]) -> Bool {
+    if s.secret || (s.write.via != "policy" && s.write.via != "api") || (s.write.method ?? "").isEmpty || (s.write.path ?? "").isEmpty { return false }
+    // the server says it takes no change of server.cfg from a client
+    if s.write.via == "api" && values["settings_write"] == SettingValue.bool(false) { return false }
     if let needed = s.role, !roleAtLeast(role, needed) { return false }
     return controlKind(s) != .generic
 }
@@ -332,17 +339,20 @@ public func parseTyped(_ s: Setting, _ input: String) -> Typed {
     }
 }
 
-/// The body of the write of a setting (`PUT /auth/policy`); a value looser than recommended is sent with `confirm_weak`. The members are in alphabetical order.
+/// The body of the write of a setting; a value of the security page that is looser than recommended is sent with `confirm_weak`. The members are in alphabetical order.
 public func writeBody(_ s: Setting, _ value: SettingValue, confirmWeak: Bool) -> String {
     var body: [String: Any] = ["key": s.key, "value": value.json]
-    if confirmWeak { body["confirm_weak"] = true }
+    if confirmWeak && s.write.via == "policy" { body["confirm_weak"] = true }
     let data = (try? JSONSerialization.data(withJSONObject: body, options: [.sortedKeys, .withoutEscapingSlashes])) ?? Data("{}".utf8)
     return String(decoding: data, as: UTF8.self)
 }
 
 /// Whether the answer of a write says the key is read when the server starts; without a `changed` the contract's own `apply` decides.
 public func restartRequired(_ answer: String, _ s: Setting) -> Bool {
-    if let changed = rootOf(answer)?["changed"] as? [String: Any], let flag = changed["restart_required"] as? NSNumber { return flag.boolValue }
+    // the security page answers what it did in `changed`; the route of server.cfg answers flat
+    let root = rootOf(answer)
+    let said = (root?["changed"] as? [String: Any]) ?? root
+    if let flag = said?["restart_required"] as? NSNumber { return flag.boolValue }
     return s.apply == "restart"
 }
 
