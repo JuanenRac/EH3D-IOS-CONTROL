@@ -586,8 +586,8 @@
 "Der für die Maschine angegebene Fräser passt nicht in einen der Wege: Der ganze Auftrag wird abgelehnt. Zeichnung und Fräserdurchmesser prüfen.",
 "La fraise indiquée pour la machine n'entre pas dans l'un des parcours : tout le travail est refusé. Vérifiez le dessin et le diamètre de la fraise.",
 "A fresa indicada para a máquina não cabe num dos percursos: o trabalho inteiro é recusado. Verifique o desenho e o diâmetro da fresa.",
-"为机床设定的铣刀放不进其中一条路径，整个作业被拒绝。请检查图纸和铣刀直径。",
-"マシンに指定されたカッターが経路の一つに入らないため、ジョブ全体が拒否されます。図面とカッター径を確認してください。"
+"为机床设定的铣刀放不进其中一条路径，整个作业被拒绝。请检查文件和铣刀直径。",
+"マシンに指定されたカッターが経路の一つに入らないため、ジョブ全体が拒否されます。データとカッター径を確認してください。"
 ],
 "design_run_unavailable":[
 "This server is not set up to run the design program.",
@@ -1266,7 +1266,7 @@
 "Diese Einstellung lässt sich hier nicht ändern: Sie wird in server.cfg oder auf der Sicherheitsseite gesetzt.",
 "Ce réglage ne se modifie pas d'ici : il se règle dans server.cfg ou sur la page de sécurité.",
 "Esta definição não pode ser alterada a partir daqui: define-se em server.cfg ou na página de segurança.",
-"此设置无法在这里更改：请在 server.cfg 或安全页面中设置。",
+"此设置无法在此处更改：请在 server.cfg 或安全页面中设置。",
 "この設定はここからは変更できません。server.cfg かセキュリティページで設定します。"
 ],
 "settings_file":[
