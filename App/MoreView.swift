@@ -126,6 +126,7 @@ struct MoreView: View {
                     Text(model.tr("Apagado por defecto. Lo que se encuentra solo se propone: nunca se conecta solo, y cualquier aparato de la red puede responder.")).font(.caption).foregroundColor(Forge.dim)
                 }
                 Card {
+                    Button { model.open(.attachments) } label: { Text(model.tr("Adjuntos de un archivo .eh3d")).foregroundColor(Forge.text) }
                     Button { model.open(.help) } label: { Text(model.tr("Ayuda")).foregroundColor(Forge.text) }
                     Button { model.open(.about) } label: { Text(model.tr("Acerca de")).foregroundColor(Forge.text) }
                 }
@@ -173,6 +174,7 @@ struct HelpView: View {
             (model.tr("Trabajos"), model.tr("La pestaña Trabajos lista los trabajos del servidor. Un trabajo nunca arranca solo: ábralo y pulse Empezar con la máquina preparada. Cuando la máquina pide cambiar de herramienta, confirme desde aquí.")),
             (model.tr("Preparar un trabajo"), model.tr("En una máquina libre pulse Preparar trabajo. Elija qué se hace (taladrado, fresado, ambos o un programa de G-code) y el archivo del teléfono; el servidor lo planea y la app muestra las herramientas con su recuento. Apague las que no quiera hacer, o pulse Empezar aquí en una herramienta para omitir las anteriores en el orden del trabajo. Con Ambos se crean dos trabajos: el primero arranca y el segundo queda listo. Un programa de G-code se puede pausar, reanudar, cancelar y continuar desde la línea donde falló; al continuar, tras su confirmación la máquina vuelve sola al punto donde se paró y arranca el husillo si el programa lo tenía encendido; el refrigerante solo vuelve si activa esa opción.")),
             (model.tr("Impresoras 3D"), model.tr("La página de inicio muestra, solo para leer, las impresoras 3D que vigila el servidor: estado, temperaturas, progreso, tiempo restante, capa y alertas. Lo que una impresora no dice aparece como desconocido. Desde el teléfono no se les puede enviar nada. Si el servidor tiene la lista apagada, no aparece nada.")),
+            (model.tr("Adjuntos"), model.tr("En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.")),
         ]
         return VStack(alignment: .leading, spacing: 10) {
             Button("‹ " + model.tr("Volver")) { model.back() }

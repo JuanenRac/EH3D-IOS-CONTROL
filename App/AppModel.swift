@@ -7,6 +7,8 @@ import Eh3dCore
 
 enum Page: Hashable {
     case home, jobs, more, help, about, languages
+    /// The attachments of an `.eh3d` file of the phone.
+    case attachments
     /// Every setting and switch of the server, drawn from its contract.
     case serverSettings
     case machine(String)

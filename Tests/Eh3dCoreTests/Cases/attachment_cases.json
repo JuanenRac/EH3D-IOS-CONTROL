@@ -1,0 +1,364 @@
+{
+ "containers": [
+  {
+   "name": "a text in two parts",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uRY7BDoIwEER/pdkzMQu0tuXu1Zsnw2FZtsEoxUA1RsK/m+rB47x5mcwKCw8yEjSqLBRQSsTDKDEt0KjzCstAldlDo4DZhrortXPacvB2H9Aa7wM5ZHa9rz324kPQKNa7krHSHVoi3VdOAnZQKIg0St6KU5JdeqXMlss7sxIdFgqul9hnI8mv5Wm8T/H/Z5Ygs0T+zpzqrDzp9vjG48EYA1u7tdsHUEsDBBQAAAAIAAAAIQD0EOVwJAAAABwCAABYAAAAYXR0YWNobWVudHMvYmxvYnMvY2M3ZjNiMTQ4ODQ3Y2Y5NzZmMDc1OTlmYTgwY2M4ZDkzOTBkZTlmZjQwZTc5ODFjMDI0YjA3YWE0ZDI4ZWYwYi8wMDAwMEtUyMsvSVVITMovLVEINbZSOLxS4fBGhSc71nIljkopjGgpAFBLAwQUAAAACAAAACEA9BDlcCQAAAAcAgAAWAAAAGF0dGFjaG1lbnRzL2Jsb2JzL2NjN2YzYjE0ODg0N2NmOTc2ZjA3NTk5ZmE4MGNjOGQ5MzkwZGU5ZmY0MGU3OTgxYzAyNGIwN2FhNGQyOGVmMGIvMDAwMDFLVMjLL0lVSEzKLy1RCDW2Uji8UuHwRoUnO9ZyJY5KKYxoKQBQSwECFAAUAAAAAAAAACEAQ7+mowIAAAACAAAADAAAAAAAAAAAAAAAgAEAAAAAcHJvamVjdC5qc29uUEsBAhQAFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAAAAAAAAAAAAAIABLAAAAGF0dGFjaG1lbnRzL2luZGV4Lmpzb25QSwECFAAUAAAACAAAACEA9BDlcCQAAAAcAgAAWAAAAAAAAAAAAAAAgAEFAQAAYXR0YWNobWVudHMvYmxvYnMvY2M3ZjNiMTQ4ODQ3Y2Y5NzZmMDc1OTlmYTgwY2M4ZDkzOTBkZTlmZjQwZTc5ODFjMDI0YjA3YWE0ZDI4ZWYwYi8wMDAwMFBLAQIUABQAAAAIAAAAIQD0EOVwJAAAABwCAABYAAAAAAAAAAAAAACAAZ8BAABhdHRhY2htZW50cy9ibG9icy9jYzdmM2IxNDg4NDdjZjk3NmYwNzU5OWZhODBjYzhkOTM5MGRlOWZmNDBlNzk4MWMwMjRiMDdhYTRkMjhlZjBiLzAwMDAxUEsFBgAAAAAEAAQAigEAADkCAAAAAA==",
+   "problem": null,
+   "count": 1,
+   "read": "ok",
+   "text": "a note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\na note about U3: \u00e9 \u00f1 \u4e2d\n"
+  },
+  {
+   "name": "other bytes than the hash",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uRY7BDoIwEER/pdkzMQu0tuXu1Zsnw2FZtsEoxUA1RsK/m+rB47x5mcwKCw8yEjSqLBRQSsTDKDEt0KjzCstAldlDo4DZhrortXPacvB2H9Aa7wM5ZHa9rz324kPQKNa7krHSHVoi3VdOAnZQKIg0St6KU5JdeqXMlss7sxIdFgqul9hnI8mv5Wm8T/H/Z5Ygs0T+zpzqrDzp9vjG48EYA1u7tdsHUEsDBBQAAAAIAAAAIQCMIV92DQAAADgEAABYAAAAYXR0YWNobWVudHMvYmxvYnMvY2M3ZjNiMTQ4ODQ3Y2Y5NzZmMDc1OTlmYTgwY2M4ZDkzOTBkZTlmZjQwZTc5ODFjMDI0YjA3YWE0ZDI4ZWYwYi8wMDAwMKuoGAWjYBSMggqSAABQSwECFAAUAAAAAAAAACEAQ7+mowIAAAACAAAADAAAAAAAAAAAAAAAgAEAAAAAcHJvamVjdC5qc29uUEsBAhQAFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAAAAAAAAAAAAAIABLAAAAGF0dGFjaG1lbnRzL2luZGV4Lmpzb25QSwECFAAUAAAACAAAACEAjCFfdg0AAAA4BAAAWAAAAAAAAAAAAAAAgAEFAQAAYXR0YWNobWVudHMvYmxvYnMvY2M3ZjNiMTQ4ODQ3Y2Y5NzZmMDc1OTlmYTgwY2M4ZDkzOTBkZTlmZjQwZTc5ODFjMDI0YjA3YWE0ZDI4ZWYwYi8wMDAwMFBLBQYAAAAAAwADAAQBAACIAQAAAAA=",
+   "problem": null,
+   "count": 1,
+   "read": "damaged"
+  },
+  {
+   "name": "a part is missing",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uRY7BDoIwEER/pdkzMQu0tuXu1Zsnw2FZtsEoxUA1RsK/m+rB47x5mcwKCw8yEjSqLBRQSsTDKDEt0KjzCstAldlDo4DZhrortXPacvB2H9Aa7wM5ZHa9rz324kPQKNa7krHSHVoi3VdOAnZQKIg0St6KU5JdeqXMlss7sxIdFgqul9hnI8mv5Wm8T/H/Z5Ygs0T+zpzqrDzp9vjG48EYA1u7tdsHUEsDBBQAAAAIAAAAIQD0EOVwJAAAABwCAABYAAAAYXR0YWNobWVudHMvYmxvYnMvY2M3ZjNiMTQ4ODQ3Y2Y5NzZmMDc1OTlmYTgwY2M4ZDkzOTBkZTlmZjQwZTc5ODFjMDI0YjA3YWE0ZDI4ZWYwYi8wMDAwMEtUyMsvSVVITMovLVEINbZSOLxS4fBGhSc71nIljkopjGgpAFBLAQIUABQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAAAAAAAAAAACAAQAAAABwcm9qZWN0Lmpzb25QSwECFAAUAAAACAAAACEAjYjpkaUAAADXAAAAFgAAAAAAAAAAAAAAgAEsAAAAYXR0YWNobWVudHMvaW5kZXguanNvblBLAQIUABQAAAAIAAAAIQD0EOVwJAAAABwCAABYAAAAAAAAAAAAAACAAQUBAABhdHRhY2htZW50cy9ibG9icy9jYzdmM2IxNDg4NDdjZjk3NmYwNzU5OWZhODBjYzhkOTM5MGRlOWZmNDBlNzk4MWMwMjRiMDdhYTRkMjhlZjBiLzAwMDAwUEsFBgAAAAADAAMABAEAAJ8BAAAAAA==",
+   "problem": null,
+   "count": 1,
+   "read": "damaged"
+  },
+  {
+   "name": "no part at all",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uRY7BDoIwEER/pdkzMQu0tuXu1Zsnw2FZtsEoxUA1RsK/m+rB47x5mcwKCw8yEjSqLBRQSsTDKDEt0KjzCstAldlDo4DZhrortXPacvB2H9Aa7wM5ZHa9rz324kPQKNa7krHSHVoi3VdOAnZQKIg0St6KU5JdeqXMlss7sxIdFgqul9hnI8mv5Wm8T/H/Z5Ygs0T+zpzqrDzp9vjG48EYA1u7tdsHUEsBAhQAFAAAAAAAAAAhAEO/pqMCAAAAAgAAAAwAAAAAAAAAAAAAAIABAAAAAHByb2plY3QuanNvblBLAQIUABQAAAAIAAAAIQCNiOmRpQAAANcAAAAWAAAAAAAAAAAAAACAASwAAABhdHRhY2htZW50cy9pbmRleC5qc29uUEsFBgAAAAACAAIAfgAAAAUBAAAAAA==",
+   "problem": null,
+   "count": 1,
+   "read": "damaged"
+  },
+  {
+   "name": "a project without attachments",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwECFAAUAAAAAAAAACEAQ7+mowIAAAACAAAADAAAAAAAAAAAAAAAgAEAAAAAcHJvamVjdC5qc29uUEsFBgAAAAABAAEAOgAAACwAAAAAAA==",
+   "problem": null,
+   "count": 0
+  },
+  {
+   "name": "a ZIP that is not a project",
+   "b64": "UEsDBBQAAAAIAAAAIQBDvrfoAwAAAAEAAAAFAAAAYS50eHRLBABQSwECFAAUAAAACAAAACEAQ7636AMAAAABAAAABQAAAAAAAAAAAAAAgAEAAAAAYS50eHRQSwUGAAAAAAEAAQAzAAAAJgAAAAAA",
+   "problem": "not_zip"
+  },
+  {
+   "name": "not a ZIP",
+   "b64": "bm90IGEgemlwIGF0IGFsbCwgb25seSBzb21lIHdvcmRz",
+   "problem": "not_zip"
+  },
+  {
+   "name": "an index of a newer schema",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAMh5SzUiAAAAIAAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uq1YqTs5IzU1UslIw0lFQSiwpSUzOyE3NKylWslKIjq0FAFBLAQIUABQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAAAAAAAAAAACAAQAAAABwcm9qZWN0Lmpzb25QSwECFAAUAAAACAAAACEAyHlLNSIAAAAgAAAAFgAAAAAAAAAAAAAAgAEsAAAAYXR0YWNobWVudHMvaW5kZXguanNvblBLBQYAAAAAAgACAH4AAACCAAAAAAA=",
+   "problem": "unsupported"
+  },
+  {
+   "name": "an index that is not a list",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAGmZnOMiAAAAIAAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uq1YqTs5IzU1UslIw1FFQSiwpSUzOyE3NKylWslKorq0FAFBLAQIUABQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAAAAAAAAAAACAAQAAAABwcm9qZWN0Lmpzb25QSwECFAAUAAAACAAAACEAaZmc4yIAAAAgAAAAFgAAAAAAAAAAAAAAgAEsAAAAYXR0YWNobWVudHMvaW5kZXguanNvblBLBQYAAAAAAgACAH4AAACCAAAAAAA=",
+   "problem": "damaged"
+  },
+  {
+   "name": "an entry that climbs out of its folder",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uRY7BDoIwEER/pdkzMQu0tuXu1Zsnw2FZtsEoxUA1RsK/m+rB47x5mcwKCw8yEjSqLBRQSsTDKDEt0KjzCstAldlDo4DZhrortXPacvB2H9Aa7wM5ZHa9rz324kPQKNa7krHSHVoi3VdOAnZQKIg0St6KU5JdeqXMlss7sxIdFgqul9hnI8mv5Wm8T/H/Z5Ygs0T+zpzqrDzp9vjG48EYA1u7tdsHUEsDBBQAAAAIAAAAIQCDFtyMAwAAAAEAAAAZAAAAYXR0YWNobWVudHMvLi4vLi4vZXZpbC5zaKsAAFBLAQIUABQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAAAAAAAAAAACAAQAAAABwcm9qZWN0Lmpzb25QSwECFAAUAAAACAAAACEAjYjpkaUAAADXAAAAFgAAAAAAAAAAAAAAgAEsAAAAYXR0YWNobWVudHMvaW5kZXguanNvblBLAQIUABQAAAAIAAAAIQCDFtyMAwAAAAEAAAAZAAAAAAAAAAAAAACAAQUBAABhdHRhY2htZW50cy8uLi8uLi9ldmlsLnNoUEsFBgAAAAADAAMAxQAAAD8BAAAAAA==",
+   "problem": "damaged"
+  },
+  {
+   "name": "an entry with an absolute path",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uRY7BDoIwEER/pdkzMQu0tuXu1Zsnw2FZtsEoxUA1RsK/m+rB47x5mcwKCw8yEjSqLBRQSsTDKDEt0KjzCstAldlDo4DZhrortXPacvB2H9Aa7wM5ZHa9rz324kPQKNa7krHSHVoi3VdOAnZQKIg0St6KU5JdeqXMlss7sxIdFgqul9hnI8mv5Wm8T/H/Z5Ygs0T+zpzqrDzp9vjG48EYA1u7tdsHUEsDBBQAAAAIAAAAIQCDFtyMAwAAAAEAAAALAAAAL2V0Yy9wYXNzd2SrAABQSwECFAAUAAAAAAAAACEAQ7+mowIAAAACAAAADAAAAAAAAAAAAAAAgAEAAAAAcHJvamVjdC5qc29uUEsBAhQAFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAAAAAAAAAAAAAIABLAAAAGF0dGFjaG1lbnRzL2luZGV4Lmpzb25QSwECFAAUAAAACAAAACEAgxbcjAMAAAABAAAACwAAAAAAAAAAAAAAgAEFAQAAL2V0Yy9wYXNzd2RQSwUGAAAAAAMAAwC3AAAAMQEAAAAA",
+   "problem": "damaged"
+  },
+  {
+   "name": "an entry with a backslash",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uRY7BDoIwEER/pdkzMQu0tuXu1Zsnw2FZtsEoxUA1RsK/m+rB47x5mcwKCw8yEjSqLBRQSsTDKDEt0KjzCstAldlDo4DZhrortXPacvB2H9Aa7wM5ZHa9rz324kPQKNa7krHSHVoi3VdOAnZQKIg0St6KU5JdeqXMlss7sxIdFgqul9hnI8mv5Wm8T/H/Z5Ygs0T+zpzqrDzp9vjG48EYA1u7tdsHUEsDBBQAAAAIAAAAIQCDFtyMAwAAAAEAAAAQAAAAYXR0YWNobWVudHNcZXZpbKsAAFBLAQIUABQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAAAAAAAAAAACAAQAAAABwcm9qZWN0Lmpzb25QSwECFAAUAAAACAAAACEAjYjpkaUAAADXAAAAFgAAAAAAAAAAAAAAgAEsAAAAYXR0YWNobWVudHMvaW5kZXguanNvblBLAQIUABQAAAAIAAAAIQCDFtyMAwAAAAEAAAAQAAAAAAAAAAAAAACAAQUBAABhdHRhY2htZW50c1xldmlsUEsFBgAAAAADAAMAvAAAADYBAAAAAA==",
+   "problem": "damaged"
+  },
+  {
+   "name": "an entry with a drive letter",
+   "b64": "UEsDBBQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAcHJvamVjdC5qc29ue31QSwMEFAAAAAgAAAAhAI2I6ZGlAAAA1wAAABYAAABhdHRhY2htZW50cy9pbmRleC5qc29uRY7BDoIwEER/pdkzMQu0tuXu1Zsnw2FZtsEoxUA1RsK/m+rB47x5mcwKCw8yEjSqLBRQSsTDKDEt0KjzCstAldlDo4DZhrortXPacvB2H9Aa7wM5ZHa9rz324kPQKNa7krHSHVoi3VdOAnZQKIg0St6KU5JdeqXMlss7sxIdFgqul9hnI8mv5Wm8T/H/Z5Ygs0T+zpzqrDzp9vjG48EYA1u7tdsHUEsDBBQAAAAIAAAAIQCDFtyMAwAAAAEAAAAHAAAAQzovZXZpbKsAAFBLAQIUABQAAAAAAAAAIQBDv6ajAgAAAAIAAAAMAAAAAAAAAAAAAACAAQAAAABwcm9qZWN0Lmpzb25QSwECFAAUAAAACAAAACEAjYjpkaUAAADXAAAAFgAAAAAAAAAAAAAAgAEsAAAAYXR0YWNobWVudHMvaW5kZXguanNvblBLAQIUABQAAAAIAAAAIQCDFtyMAwAAAAEAAAAHAAAAAAAAAAAAAACAAQUBAABDOi9ldmlsUEsFBgAAAAADAAMAswAAAC0BAAAAAA==",
+   "problem": "damaged"
+  }
+ ],
+ "records": [
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "page.html",
+    "size": 3,
+    "kind": "other"
+   },
+   "expect": {
+    "name": "page.html",
+    "kind": "other",
+    "asks": true,
+    "view": "none"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "notes.html",
+    "size": 3,
+    "kind": "text"
+   },
+   "expect": {
+    "name": "notes.html",
+    "kind": "text",
+    "asks": true,
+    "view": "text"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "draw.svg",
+    "size": 3,
+    "kind": "image"
+   },
+   "expect": {
+    "name": "draw.svg",
+    "kind": "image",
+    "asks": true,
+    "view": "none"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "tool.exe",
+    "size": 3,
+    "kind": "text"
+   },
+   "expect": {
+    "name": "tool.exe",
+    "kind": "text",
+    "asks": true,
+    "view": "text"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "manual.pdf",
+    "size": 3,
+    "kind": "pdf"
+   },
+   "expect": {
+    "name": "manual.pdf",
+    "kind": "pdf",
+    "asks": false,
+    "view": "none"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "photo.png",
+    "size": 3,
+    "kind": "image"
+   },
+   "expect": {
+    "name": "photo.png",
+    "kind": "image",
+    "asks": false,
+    "view": "image"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "log.md",
+    "size": 3,
+    "kind": "markdown"
+   },
+   "expect": {
+    "name": "log.md",
+    "kind": "markdown",
+    "asks": false,
+    "view": "text"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "check.txt",
+    "size": 3,
+    "kind": "report"
+   },
+   "expect": {
+    "name": "check.txt",
+    "kind": "report",
+    "asks": false,
+    "view": "text"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "parts.7z",
+    "size": 3,
+    "kind": "archive"
+   },
+   "expect": {
+    "name": "parts.7z",
+    "kind": "archive",
+    "asks": true,
+    "view": "none"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "sheet.xlsm",
+    "size": 3,
+    "kind": "office"
+   },
+   "expect": {
+    "name": "sheet.xlsm",
+    "kind": "office",
+    "asks": true,
+    "view": "none"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "board.step",
+    "size": 3,
+    "kind": "cad"
+   },
+   "expect": {
+    "name": "board.step",
+    "kind": "cad",
+    "asks": false,
+    "view": "none"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "marked.pdf",
+    "size": 3,
+    "kind": "pdf",
+    "danger": "program"
+   },
+   "expect": {
+    "name": "marked.pdf",
+    "kind": "pdf",
+    "asks": true,
+    "view": "none"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "new.xyz",
+    "size": 3,
+    "kind": "hologram"
+   },
+   "expect": {
+    "name": "new.xyz",
+    "kind": "other",
+    "asks": true,
+    "view": "none"
+   }
+  },
+  {
+   "record": {
+    "sha256": "cc7f3b148847cf976f07599fa80cc8d9390de9ff40e7981c024b07aa4d28ef0b",
+    "name": "far.png",
+    "kind": "image",
+    "storage": "link",
+    "url": "https://example.invalid/far.png"
+   },
+   "expect": {
+    "name": "far.png",
+    "kind": "image",
+    "asks": false,
+    "view": "none",
+    "url": "https://example.invalid/far.png"
+   }
+  }
+ ],
+ "names": [
+  [
+   "../..\\etc/passwd",
+   "_.._etc_passwd"
+  ],
+  [
+   "-rf",
+   "rf"
+  ],
+  [
+   "CON.txt",
+   "attachment"
+  ],
+  [
+   "lpt1",
+   "attachment"
+  ],
+  [
+   "a\u202egpj.exe",
+   "a_gpj.exe"
+  ],
+  [
+   "...",
+   "attachment"
+  ],
+  [
+   "",
+   "attachment"
+  ],
+  [
+   "  data sheet.pdf. ",
+   "data sheet.pdf"
+  ],
+  [
+   "a:b*c?.txt",
+   "a_b_c_.txt"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+   "hoja t\u00e9cnica \u4e2d.pdf",
+   "hoja t\u00e9cnica \u4e2d.pdf"
+  ]
+ ],
+ "pictures": [
+  [
+   "89504e470d0a1a0a0000000d4948445200000001000000010806000000",
+   "image/png"
+  ],
+  [
+   "ffd8ffe000104a464946",
+   "image/jpeg"
+  ],
+  [
+   "47494638396101000100",
+   "image/gif"
+  ],
+  [
+   "424d3a00000000000000",
+   "image/bmp"
+  ],
+  [
+   "524946461a000000574542505650",
+   "image/webp"
+  ],
+  [
+   "524946461a00000057415645",
+   null
+  ],
+  [
+   "3c737667206f6e6c6f61643d616c6572742831293e3c2f7376673e",
+   null
+  ],
+  [
+   "255044462d312e37",
+   null
+  ],
+  [
+   "",
+   null
+  ]
+ ]
+}
