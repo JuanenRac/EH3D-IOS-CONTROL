@@ -258,7 +258,6 @@
  "Herramienta no válida: %s": "無効な工具：%s",
  "Un agujero o un punto queda fuera del recorrido de la máquina.": "穴または点がマシンの移動範囲の外にあります。",
  "Esta máquina no admite esa clase de trabajo.": "このマシンはその種類のジョブに対応していません。",
- "Solo se puede pausar un trabajo de G-code.": "一時停止できるのはGコードのジョブだけです。",
  "El trabajo ya no está en un estado que permita eso.": "ジョブはもうその操作ができる状態ではありません。",
  "G-code": "Gコード",
  "Trabajo en pausa: pulse Reanudar para que siga.": "ジョブは一時停止中です。続けるには「再開」を押してください。",
@@ -506,5 +505,12 @@
  "Copia guardada.": "コピーを保存しました。",
  "Leyendo…": "読み込み中…",
  "Adjuntos": "添付",
- "En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.": "「その他」の「.eh3d ファイルの添付」で、スマートフォンに保存したプロジェクトを選ぶと、データシート、説明書などのファイルが表示されます。テキストと画像はアプリ内で表示し、その他はコピーを保存します。危険な可能性があるときは先に確認します。何も実行せず、サーバーも使いません。"
+ "En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.": "「その他」の「.eh3d ファイルの添付」で、スマートフォンに保存したプロジェクトを選ぶと、データシート、説明書などのファイルが表示されます。テキストと画像はアプリ内で表示し、その他はコピーを保存します。危険な可能性があるときは先に確認します。何も実行せず、サーバーも使いません。",
+ "En pausa al final de un agujero o trayectoria, con el cabezal apartado de la pieza. Pulse Reanudar cuando esté listo.": "穴または経路の終わりで一時停止し、ヘッドはワークから離れています。準備ができたら再開を押してください。",
+ "El husillo está parado y el cabezal espera apartado de la pieza. Mire la máquina y apártese. Reanudar arranca el husillo; el trabajo vuelve a preguntar antes de que el cabezal regrese.": "スピンドルは停止し、ヘッドはワークから離れて待っています。マシンを確認し、離れてください。再開でスピンドルが始動し、ヘッドが戻る前にもう一度確認があります。",
+ "El husillo vuelve a girar y el cabezal espera apartado. Compruebe que gira, mire la pieza y apártese. Reanudar mueve el cabezal y baja la herramienta a la pieza.": "スピンドルが再び回り、ヘッドは離れて待っています。回転とワークを確認し、離れてください。再開でヘッドが移動し、工具がワークに下ります。",
+ "Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.": "表示されている経路はカッター半径分だけ補正済みで、このとおりに切削します。",
+ "Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.": "経路は送られたまま使われます。マシンのカッター半径分の補正はされていません。",
+ "Al pausar, el trabajo se para al terminar el agujero o la trayectoria en curso.": "一時停止すると、現在の穴または経路の終わりでジョブが止まります。",
+ "Este trabajo no se puede pausar. Deténgalo con Cancelar.": "このジョブは一時停止できません。キャンセルで停止してください。"
 }

@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A drilling or routing job can be held (not tried on a phone or a machine):** Pause is offered on any running job. A held job is let go with Resume, a tool change keeps Confirm; with the spindle stopped the job asks twice (before the spindle starts and before the head goes back down), each with its own question and its own text, and one tap never answers both. The refusal `not_pausable` now reads "This job cannot be held."
+- **Settings of `server.cfg` can be changed by an administrator** where the server writes them (`PUT /settings/values`): the page says that a restart is needed and what is waiting, offers nothing while `settings_write` is off, and explains `409 settings_file`.
+- **The radius of the cutter is shown:** a routing job says when its paths are moved by it and warns when they are used as sent.
+- The contract of the settings is the current one of the server (111 settings), and the codes `cutter_does_not_fit`, `paths_changed`, `bad_setting`, `setting_not_writable`, `settings_file` and `settings_write_off` have their sentence in the eight languages. 3 tests; checked against a simulated server only.
+
 ## [0.2.1] - The files attached to a project and the current settings contract
 
 - **The contract of the settings of the server is the current one:** it has `grbl_laser_pause_confirm` (a paused job on a laser asks apart before the beam is switched on again; on by default, set in `server.cfg`, shown here read only; not tried on a machine). No other change.

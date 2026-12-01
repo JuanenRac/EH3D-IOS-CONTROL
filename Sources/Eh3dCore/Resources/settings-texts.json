@@ -229,6 +229,16 @@
   "zh": "服务器报告的其他设置",
   "pt": "Outras definições indicadas pelo servidor"
  },
+ "ssc_pending": {
+  "en": "Saved in server.cfg and not running yet: {value}",
+  "es": "Guardado en server.cfg y aún sin aplicar: {value}",
+  "de": "In server.cfg gespeichert, noch nicht aktiv: {value}",
+  "fr": "Enregistré dans server.cfg, pas encore appliqué : {value}",
+  "it": "Salvato in server.cfg, non ancora attivo: {value}",
+  "ja": "server.cfg に保存済みで、まだ反映されていません: {value}",
+  "zh": "已保存到 server.cfg，尚未生效：{value}",
+  "pt": "Guardado em server.cfg e ainda não aplicado: {value}"
+ },
  "ssc_readonly_role": {
   "en": "Only an administrator can change the settings.",
   "es": "Solo un administrador puede cambiar los ajustes.",
@@ -258,6 +268,16 @@
   "ja": "更新",
   "zh": "刷新",
   "pt": "Atualizar"
+ },
+ "ssc_restart_needed": {
+  "en": "Restart the server to apply: {keys}",
+  "es": "Reinicie el servidor para aplicar: {keys}",
+  "de": "Server neu starten, damit Folgendes wirkt: {keys}",
+  "fr": "Redémarrez le serveur pour appliquer : {keys}",
+  "it": "Riavvia il server per applicare: {keys}",
+  "ja": "次の設定を反映するにはサーバーを再起動してください: {keys}",
+  "zh": "请重启服务器以应用：{keys}",
+  "pt": "Reinicie o servidor para aplicar: {keys}"
  },
  "ssc_restore": {
   "en": "Restore the default",
@@ -348,5 +368,15 @@
   "ja": "サーバーが推奨より緩くなります。それでも適用しますか？",
   "zh": "这会使服务器比推荐的更宽松。仍要应用吗？",
   "pt": "Isto torna o servidor menos rigoroso do que o recomendado. Aplicar na mesma?"
+ },
+ "ssc_write_off": {
+  "en": "Changing settings from a client is off on this server (settings_write); set it in server.cfg.",
+  "es": "En este servidor está apagado cambiar ajustes desde un cliente (settings_write); cámbielo en server.cfg.",
+  "de": "Das Ändern von Einstellungen durch einen Client ist auf diesem Server abgeschaltet (settings_write); in server.cfg setzen.",
+  "fr": "La modification des réglages depuis un client est désactivée sur ce serveur (settings_write) ; réglez-le dans server.cfg.",
+  "it": "Su questo server la modifica delle impostazioni da un client è disattivata (settings_write); impostala in server.cfg.",
+  "ja": "このサーバーではクライアントからの設定変更がオフです（settings_write）。server.cfg で設定してください。",
+  "zh": "此服务器已关闭从客户端更改设置（settings_write）；请在 server.cfg 中设置。",
+  "pt": "Neste servidor está desligada a alteração de definições a partir de um cliente (settings_write); defina em server.cfg."
  }
 }

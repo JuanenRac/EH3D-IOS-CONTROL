@@ -258,7 +258,6 @@
  "Herramienta no válida: %s": "Outil non valide : %s",
  "Un agujero o un punto queda fuera del recorrido de la máquina.": "Un trou ou un point est hors de la course de la machine.",
  "Esta máquina no admite esa clase de trabajo.": "Cette machine n'accepte pas ce type de travail.",
- "Solo se puede pausar un trabajo de G-code.": "Seul un travail G-code peut être mis en pause.",
  "El trabajo ya no está en un estado que permita eso.": "Le travail n'est plus dans un état qui le permet.",
  "G-code": "G-code",
  "Trabajo en pausa: pulse Reanudar para que siga.": "Travail en pause : appuyez sur Reprendre pour qu'il continue.",
@@ -506,5 +505,12 @@
  "Copia guardada.": "Copie enregistrée.",
  "Leyendo…": "Lecture…",
  "Adjuntos": "Pièces jointes",
- "En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.": "Dans Plus, Pièces jointes d'un fichier .eh3d : choisissez un projet enregistré sur le téléphone et vous voyez ses fiches techniques, manuels et autres fichiers. Les textes et les images s'affichent dans l'application ; du reste on enregistre une copie, et l'application demande d'abord s'il peut être dangereux. Rien n'est exécuté et le serveur n'est pas utilisé."
+ "En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.": "Dans Plus, Pièces jointes d'un fichier .eh3d : choisissez un projet enregistré sur le téléphone et vous voyez ses fiches techniques, manuels et autres fichiers. Les textes et les images s'affichent dans l'application ; du reste on enregistre une copie, et l'application demande d'abord s'il peut être dangereux. Rien n'est exécuté et le serveur n'est pas utilisé.",
+ "En pausa al final de un agujero o trayectoria, con el cabezal apartado de la pieza. Pulse Reanudar cuando esté listo.": "En pause à la fin d'un trou ou d'un parcours, la tête dégagée de la pièce. Appuyez sur Reprendre quand vous êtes prêt.",
+ "El husillo está parado y el cabezal espera apartado de la pieza. Mire la máquina y apártese. Reanudar arranca el husillo; el trabajo vuelve a preguntar antes de que el cabezal regrese.": "La broche est arrêtée et la tête attend dégagée de la pièce. Regardez la machine et restez à distance. Reprendre démarre la broche ; le travail redemande avant que la tête ne revienne.",
+ "El husillo vuelve a girar y el cabezal espera apartado. Compruebe que gira, mire la pieza y apártese. Reanudar mueve el cabezal y baja la herramienta a la pieza.": "La broche tourne de nouveau et la tête attend dégagée. Vérifiez qu'elle tourne, regardez la pièce et restez à distance. Reprendre déplace la tête et fait descendre l'outil dans la pièce.",
+ "Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.": "Les parcours affichés sont décalés du rayon de la fraise : c'est le chemin qui est découpé.",
+ "Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.": "Les parcours sont utilisés tels qu'envoyés : ils n'ont pas été décalés du rayon de la fraise de la machine.",
+ "Al pausar, el trabajo se para al terminar el agujero o la trayectoria en curso.": "La pause arrête le travail à la fin du trou ou du parcours en cours.",
+ "Este trabajo no se puede pausar. Deténgalo con Cancelar.": "Ce travail ne peut pas être mis en pause. Arrêtez-le avec Annuler."
 }

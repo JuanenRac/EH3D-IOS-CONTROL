@@ -1,6 +1,6 @@
 // EH3D-IOS-CONTROL - the page of the settings of the server, drawn from its contract: the groups in the order of the contract and, for each setting, its label, help and warning in the language of the
 // app, the value in force, the default with a button to restore it, whether a change applies at once or needs a restart, and the control of its type (a switch, a number with its range and unit, a text,
-// a list, a choice). An administrator changes the ones the server changes while it runs (`PUT /auth/policy`); the ones set in server.cfg are shown with their value and say so; a secret never shows its
+// a list, a choice). An administrator changes the ones the server changes while it runs (`PUT /auth/policy`) and the ones it writes in server.cfg (`PUT /settings/values`, in force after a restart, and the page says which are waiting); the ones only set in server.cfg are shown with their value and say so; a secret never shows its
 // value; a risky change is asked a second time. When the live contract cannot be read the copy kept in the app is shown, read-only, with the reason. The rules are in Sources/Eh3dCore/SettingsContract.swift;
 // this is the same page as the one of the Android app (SettingsScreens.kt).
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
@@ -112,6 +112,7 @@ struct ServerSettingsView: View {
                 Text(st(role == "admin" ? "ssc_embedded" : "ssc_embedded_values", ["why": view.why ?? ""])).font(.caption).foregroundColor(Forge.orange)
             }
             if !view.live || role != "admin" { Text(st("ssc_readonly_role")).font(.caption).foregroundColor(Forge.dim) }
+            if !view.pending.isEmpty { Text(st("ssc_restart_needed", ["keys": view.pending.keys.sorted().joined(separator: ", ")])).font(.caption).foregroundColor(Forge.orange) }
         } else {
             Text(st("ssc_loading")).foregroundColor(Forge.dim)
         }
@@ -121,7 +122,9 @@ struct ServerSettingsView: View {
     @ViewBuilder private func card(_ view: LoadedContract, _ s: Setting, notInCopy: Bool) -> some View {
         let current = valueOf(s, view.values)
         let kind = controlKind(s)
-        let editable = view.live && canWriteSetting(role: role, s)
+        let editable = view.live && canWriteSetting(role: role, s, values: view.values)
+        // what server.cfg already holds and the server does not run yet is what a change starts from
+        let held = view.pending[s.key] ?? current
         let busy = model.settingsBusy == s.key
         let serverSecret = view.secretKeys.contains(s.key)
         let keptBack = view.hiddenKeys.contains(s.key)
@@ -160,13 +163,15 @@ struct ServerSettingsView: View {
                 if let fallback = s.defaultValue { Text(st("ssc_default") + ": " + said(fallback)).font(.caption).foregroundColor(Forge.dim) }
                 if !editable {
                     if s.write.via == "file" { Text(st("ssc_in_file")).font(.caption).foregroundColor(Forge.dim) }
+                    if view.live && s.write.via == "api" && view.values["settings_write"] == SettingValue.bool(false) { Text(st("ssc_write_off")).font(.caption).foregroundColor(Forge.dim) }
                 } else {
-                    control(s, kind: kind, current: current, draft: draft, typed: typed, busy: busy)
-                    if let fallback = s.defaultValue, canRestore(editable: true, s, current: current) {
+                    control(s, kind: kind, current: held, draft: draft, typed: typed, busy: busy)
+                    if let fallback = s.defaultValue, canRestore(editable: true, s, current: held) {
                         Button(st("ssc_restore")) { ask(s, fallback) }.buttonStyle(.bordered).disabled(busy)
                     }
                 }
             }
+            if let waiting = view.pending[s.key] { Text(st("ssc_pending", ["value": said(waiting)])).font(.caption).foregroundColor(Forge.orange) }
             if case .bad(let problem)? = typed { Text(problemText(problem, s)).font(.caption).foregroundColor(Forge.danger) }
             if let note { Text(note.text).font(.caption).foregroundColor(note.ok ? Forge.green : Forge.danger) }
         }

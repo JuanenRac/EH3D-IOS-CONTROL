@@ -258,7 +258,6 @@
  "Herramienta no válida: %s": "Invalid tool: %s",
  "Un agujero o un punto queda fuera del recorrido de la máquina.": "A hole or a point is outside the travel of the machine.",
  "Esta máquina no admite esa clase de trabajo.": "This machine does not take that kind of job.",
- "Solo se puede pausar un trabajo de G-code.": "Only a G-code job can be paused.",
  "El trabajo ya no está en un estado que permita eso.": "The job is no longer in a state that allows that.",
  "G-code": "G-code",
  "Trabajo en pausa: pulse Reanudar para que siga.": "Job paused: press Resume to let it go on.",
@@ -506,5 +505,12 @@
  "Copia guardada.": "Copy saved.",
  "Leyendo…": "Reading…",
  "Adjuntos": "Attachments",
- "En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.": "In More, Attachments of an .eh3d file: choose a project kept on the phone and you see its data sheets, manuals and other files. Text and pictures are shown inside the app; of anything else a copy is saved, and the app asks first when it can be dangerous. Nothing is run and the server is not used."
+ "En Más, Adjuntos de un archivo .eh3d: elija un proyecto guardado en el teléfono y verá sus hojas de datos, manuales y demás archivos. Los textos y las imágenes se ven dentro de la app; de lo demás se guarda una copia, y la app pregunta antes si puede ser peligroso. No se ejecuta nada y no se usa el servidor.": "In More, Attachments of an .eh3d file: choose a project kept on the phone and you see its data sheets, manuals and other files. Text and pictures are shown inside the app; of anything else a copy is saved, and the app asks first when it can be dangerous. Nothing is run and the server is not used.",
+ "En pausa al final de un agujero o trayectoria, con el cabezal apartado de la pieza. Pulse Reanudar cuando esté listo.": "Held at the end of a hole or path, with the head clear of the work. Press Resume when you are ready.",
+ "El husillo está parado y el cabezal espera apartado de la pieza. Mire la máquina y apártese. Reanudar arranca el husillo; el trabajo vuelve a preguntar antes de que el cabezal regrese.": "The spindle is stopped and the head waits clear of the work. Look at the machine and keep clear. Resume starts the spindle; the job asks once more before the head goes back.",
+ "El husillo vuelve a girar y el cabezal espera apartado. Compruebe que gira, mire la pieza y apártese. Reanudar mueve el cabezal y baja la herramienta a la pieza.": "The spindle turns again and the head waits clear. Check that it turns, look at the work and keep clear. Resume moves the head and takes the tool down into the work.",
+ "Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.": "The paths shown are moved by the radius of the cutter: this is the way that is cut.",
+ "Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.": "The paths are used as sent: they were not moved by the radius of the cutter of the machine.",
+ "Al pausar, el trabajo se para al terminar el agujero o la trayectoria en curso.": "Pausing holds the job at the end of the hole or path it is on.",
+ "Este trabajo no se puede pausar. Deténgalo con Cancelar.": "This job cannot be held. Stop it with Cancel."
 }

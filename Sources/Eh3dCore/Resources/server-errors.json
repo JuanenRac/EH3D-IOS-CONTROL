@@ -419,6 +419,16 @@
 "令牌的某个权限范围不被服务器识别。",
 "トークンのスコープの一つをサーバーが認識できません。"
 ],
+"bad_setting":[
+"That value does not fit this setting.",
+"Ese valor no vale para este ajuste.",
+"Questo valore non è adatto a questa impostazione.",
+"Dieser Wert passt nicht zu dieser Einstellung.",
+"Cette valeur ne convient pas à ce réglage.",
+"Esse valor não serve para esta definição.",
+"该值不适用于此设置。",
+"その値はこの設定には使えません。"
+],
 "bad_setup":[
 "The setup code is not right.",
 "El código de alta no es correcto.",
@@ -568,6 +578,16 @@
 "As rotas de escrita do Moonraker e do OctoPrint estão desligadas: ative compat_write na página de segurança.",
 "Moonraker 和 OctoPrint 的写入路由已关闭：请在安全页面开启 compat_write。",
 "Moonraker と OctoPrint の書き込みルートはオフです。セキュリティページで compat_write をオンにしてください。"
+],
+"cutter_does_not_fit":[
+"The cutter set for the machine does not fit in one of the paths, so the whole job is refused. Check the drawing and the cutter diameter.",
+"La fresa indicada en la máquina no cabe en una de las trayectorias: se rechaza el trabajo entero. Revise el dibujo y el diámetro de la fresa.",
+"La fresa indicata per la macchina non entra in uno dei percorsi: l'intero lavoro viene rifiutato. Controlla il disegno e il diametro della fresa.",
+"Der für die Maschine angegebene Fräser passt nicht in einen der Wege: Der ganze Auftrag wird abgelehnt. Zeichnung und Fräserdurchmesser prüfen.",
+"La fraise indiquée pour la machine n'entre pas dans l'un des parcours : tout le travail est refusé. Vérifiez le dessin et le diamètre de la fraise.",
+"A fresa indicada para a máquina não cabe num dos percursos: o trabalho inteiro é recusado. Verifique o desenho e o diâmetro da fresa.",
+"为机床设定的铣刀放不进其中一条路径，整个作业被拒绝。请检查文件和铣刀直径。",
+"マシンに指定されたカッターが経路の一つに入らないため、ジョブ全体が拒否されます。データとカッター径を確認してください。"
 ],
 "design_run_unavailable":[
 "This server is not set up to run the design program.",
@@ -930,14 +950,14 @@
 "解除するロックがプロジェクトにありません。"
 ],
 "not_pausable":[
-"Only a G-code job can be held; a drilling or routing job is stopped, not held.",
-"Solo un trabajo G-code se puede pausar; un trabajo de taladrado o fresado se detiene, no se pausa.",
-"Solo un lavoro G-code può essere messo in pausa; un lavoro di foratura o fresatura si ferma, non si mette in pausa.",
-"Nur ein G-Code-Auftrag kann angehalten werden; ein Bohr- oder Fräsauftrag wird gestoppt, nicht angehalten.",
-"Seul un travail G-code peut être mis en pause ; un travail de perçage ou de défonçage s'arrête, il ne se met pas en pause.",
-"Só um trabalho G-code pode ser pausado; um trabalho de furação ou fresagem é parado, não pausado.",
-"只有 G 代码作业可以暂停；钻孔或铣切作业只能停止，不能暂停。",
-"一時停止できるのは G コードのジョブだけです。穴あけやルーティングのジョブは停止のみです。"
+"This job cannot be held. Stop it with Cancel.",
+"Este trabajo no se puede pausar. Deténgalo con Cancelar.",
+"Questo lavoro non si può mettere in pausa. Fermalo con Annulla.",
+"Dieser Auftrag lässt sich nicht anhalten. Mit Abbrechen stoppen.",
+"Ce travail ne peut pas être mis en pause. Arrêtez-le avec Annuler.",
+"Este trabalho não pode ser pausado. Pare-o com Cancelar.",
+"此作业无法暂停。请用“取消”将其停止。",
+"このジョブは一時停止できません。キャンセルで停止してください。"
 ],
 "not_ready":[
 "The job is not ready to start (it may have been cancelled or already started).",
@@ -1008,6 +1028,16 @@
 "Os passos exatos do plano levam um eixo além do seu curso. Mova o trabalho na mesa, ou ponha dry_run = warn no ajuste da máquina se souber o que faz.",
 "计划的精确步数会使某个轴超出行程。请移动台面上的作业；如果您清楚后果，也可在机器调校中设置 dry_run = warn。",
 "計画の正確なステップが軸を可動範囲外へ動かします。テーブル上で作業を移動するか、理解した上で機械の調整に dry_run = warn を設定してください。"
+],
+"paths_changed":[
+"The paths of this job changed since it was made. Look at the job again and start it once more if they are right.",
+"Las trayectorias de este trabajo han cambiado desde que se creó. Vuelva a mirar el trabajo y, si son correctas, inícielo otra vez.",
+"I percorsi di questo lavoro sono cambiati da quando è stato creato. Ricontrolla il lavoro e, se sono giusti, avvialo di nuovo.",
+"Die Wege dieses Auftrags haben sich seit seiner Erstellung geändert. Auftrag erneut ansehen und, wenn sie stimmen, nochmals starten.",
+"Les parcours de ce travail ont changé depuis sa création. Regardez à nouveau le travail et, s'ils sont justes, démarrez-le encore.",
+"Os percursos deste trabalho mudaram desde que foi criado. Veja novamente o trabalho e, se estiverem certos, inicie-o outra vez.",
+"此作业的路径自创建后已改变。请重新查看作业，确认无误后再次启动。",
+"このジョブの経路は作成後に変わりました。ジョブをもう一度確認し、正しければ改めて開始してください。"
 ],
 "plugin_failed":[
 "The plugin or the machine behind it failed.",
@@ -1228,6 +1258,36 @@
 "Um aquecedor indica menos do que a temperatura mínima, sinal de um sensor avariado: a impressora foi parada e bloqueada.",
 "加热器读数低于最低温度，说明传感器已损坏：打印机已停止并被锁定。",
 "ヒーターの読みが最低温度を下回っており、センサーの故障を示します。プリンターを停止し、ラッチしました。"
+],
+"setting_not_writable":[
+"This setting cannot be changed from here: it is set in server.cfg or on the security page.",
+"Este ajuste no se puede cambiar desde aquí: se fija en server.cfg o en la página de seguridad.",
+"Questa impostazione non si cambia da qui: si imposta in server.cfg o nella pagina di sicurezza.",
+"Diese Einstellung lässt sich hier nicht ändern: Sie wird in server.cfg oder auf der Sicherheitsseite gesetzt.",
+"Ce réglage ne se modifie pas d'ici : il se règle dans server.cfg ou sur la page de sécurité.",
+"Esta definição não pode ser alterada a partir daqui: define-se em server.cfg ou na página de segurança.",
+"此设置无法在此处更改：请在 server.cfg 或安全页面中设置。",
+"この設定はここからは変更できません。server.cfg かセキュリティページで設定します。"
+],
+"settings_file":[
+"The server could not read or write its server.cfg, so nothing was changed. Check the file and its permissions on the server (docs/DEPLOY.md of EH3D-SERVER).",
+"El servidor no pudo leer o escribir su server.cfg: no se ha cambiado nada. Revise en el servidor el fichero y sus permisos (docs/DEPLOY.md de EH3D-SERVER).",
+"Il server non è riuscito a leggere o scrivere il suo server.cfg: non è stato cambiato nulla. Controlla sul server il file e i permessi (docs/DEPLOY.md di EH3D-SERVER).",
+"Der Server konnte seine server.cfg nicht lesen oder schreiben: Es wurde nichts geändert. Datei und Rechte auf dem Server prüfen (docs/DEPLOY.md von EH3D-SERVER).",
+"Le serveur n'a pas pu lire ou écrire son server.cfg : rien n'a été modifié. Vérifiez le fichier et ses droits sur le serveur (docs/DEPLOY.md d'EH3D-SERVER).",
+"O servidor não conseguiu ler ou gravar o seu server.cfg: nada foi alterado. Verifique no servidor o ficheiro e as permissões (docs/DEPLOY.md do EH3D-SERVER).",
+"服务器无法读取或写入其 server.cfg，因此未做任何更改。请在服务器上检查该文件及其权限（见 EH3D-SERVER 的 docs/DEPLOY.md）。",
+"サーバーが server.cfg を読み書きできなかったため、何も変更されていません。サーバーでファイルと権限を確認してください（EH3D-SERVER の docs/DEPLOY.md）。"
+],
+"settings_write_off":[
+"Changing settings from a client is off on this server (settings_write in server.cfg).",
+"En este servidor está apagado cambiar ajustes desde un cliente (settings_write en server.cfg).",
+"Su questo server la modifica delle impostazioni da un client è disattivata (settings_write in server.cfg).",
+"Auf diesem Server ist das Ändern von Einstellungen durch einen Client abgeschaltet (settings_write in server.cfg).",
+"La modification des réglages depuis un client est désactivée sur ce serveur (settings_write dans server.cfg).",
+"Neste servidor está desligada a alteração de definições a partir de um cliente (settings_write em server.cfg).",
+"此服务器已关闭从客户端更改设置的功能（server.cfg 中的 settings_write）。",
+"このサーバーではクライアントからの設定変更がオフです（server.cfg の settings_write）。"
 ],
 "shares_off":[
 "Sharing is switched off on this server.",

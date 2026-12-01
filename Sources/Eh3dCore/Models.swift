@@ -2,6 +2,14 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import Foundation
 
+/// Whether a job that waits is let go with Resume: a held job and the further questions of one that goes on (and every wait of a G-code job); a tool change and the start of the spindle are confirmed.
+public func answersWithResume(jobKind: String, pause: Pause?) -> Bool { jobKind == "gcode" || pause?.kind == "hold" || pause?.kind == "resume" }
+
+/// Whether a wait is one of a held drilling or routing job, with the head clear of the work: it is told apart from the waits of a G-code job.
+public func heldWithHeadClear(jobKind: String, _ pause: Pause) -> Bool {
+    (jobKind == "drill" || jobKind == "route") && (pause.kind == "hold" || (pause.kind == "resume" && (pause.powerOn || pause.plunge)))
+}
+
 /// What a job waits for: put the tool of this number in (`tool_change`), confirm that the spindle runs (`spindle_start`), or, for a G-code job, `hold` (the operator paused it) and `resume` (it goes on after a stop and waits before its first move).
 public struct Pause: Equatable, Sendable {
     public let kind: String
@@ -157,6 +165,8 @@ public struct JobView: Equatable, Sendable {
     /// The exact steps of the plan followed on paper (nil for a G-code job and for an older server), and what looks wrong in the work (empty when nothing does).
     public var dryRun: DryRun? = nil
     public var warnings: [WorkWarning] = []
+    /// The paths of a routing job are moved by the radius of the cutter (false when the server says nothing of it).
+    public var cutterApplied: Bool = false
     public static let empty = JobView(kind: "", name: "", tools: [], holes: [], paths: [], bounds: nil, items: 0, holeEnds: [], estimateS: 0, travelMm: 0)
 }
 
@@ -210,7 +220,7 @@ func viewOf(_ v: JSON) -> JobView {
     }
     let workWarnings = ((v["warnings"] as? [JSON]) ?? []).map { WorkWarning(code: str($0, "code"), axis: str($0, "axis"), values: doubles($0["values"])) }
     let view = JobView(kind: str(v, "kind"), name: str(v, "name"), tools: tools, holes: holes, paths: paths, bounds: (b?.count ?? 0) >= 4 ? Array(b!.prefix(4)) : nil, items: int(v, "items"), holeEnds: ends,
-                       estimateS: dbl(v, "estimate_s") ?? 0, travelMm: dbl(v, "travel_mm") ?? 0, skippedTools: skippedTools, skipped: int(v, "skipped"), spindleWarnings: warnings, dryRun: dry, warnings: workWarnings)
+                       estimateS: dbl(v, "estimate_s") ?? 0, travelMm: dbl(v, "travel_mm") ?? 0, skippedTools: skippedTools, skipped: int(v, "skipped"), spindleWarnings: warnings, dryRun: dry, warnings: workWarnings, cutterApplied: (v["cutter_applied"] as? Bool) ?? false)
     return view
 }
 
