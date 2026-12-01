@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The contract of the settings of the server is the current one:** it has `grbl_laser_pause_confirm` (a paused job on a laser asks apart before the beam is switched on again; on by default, set in `server.cfg`, shown here read only; not tried on a machine). No other change.
 - **See the attachments of an `.eh3d` project (not tried on an iPhone):** More has a page that opens an `.eh3d` file kept on the phone and lists what it carries; text and pictures are shown inside the app and anything else can be saved as a copy. HTML and SVG are never drawn, nothing is run, a link is only written out, a program, script, page, archive or unknown file asks before it is saved, a content that does not match its SHA-256 is refused, names with `..` or absolute paths refuse the file, and entries and sizes are limited. The server is not used. 12 new tests, with cases shared with the Android app.
 
 - **The orders of the jobs of the plugins rest without a connection:** Authorise, Start and releasing the latch of a machine can only be touched while the server answers, like the other orders. The emergency stop and Cancel stay available.
