@@ -60,6 +60,15 @@ final class ServerErrorsContractTests: XCTestCase {
         XCTAssertEqual(table, Set(kept))
     }
 
+    func testPathsChangedTellsInTheEightLanguagesThatTheWayTheToolsCutCounts() {
+        let marks = [
+            "en": "spindle speed", "es": "velocidad del husillo", "it": "velocità del mandrino", "de": "Spindeldrehzahl", "fr": "vitesse de la broche",
+            "pt": "velocidade do fuso", "zh": "主轴转速", "ja": "スピンドル回転数",
+        ]
+        XCTAssertEqual(Set(ServerErrors.languages), Set(marks.keys))
+        for (language, mark) in marks { XCTAssertTrue(ServerErrors.text("paths_changed", language: language)?.contains(mark) ?? false, "paths_changed in \(language)") }
+    }
+
     func testTheNewCodesAreToldInEachLanguageAndNotInEnglishAlone() {
         for code in ["laser_estop_latched", "printer_latched", "thermal_runaway", "slice_off"] {
             let english = ServerErrors.text(code, language: "en")

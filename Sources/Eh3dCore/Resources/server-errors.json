@@ -1030,14 +1030,14 @@
 "計画の正確なステップが軸を可動範囲外へ動かします。テーブル上で作業を移動するか、理解した上で機械の調整に dry_run = warn を設定してください。"
 ],
 "paths_changed":[
-"The paths of this job changed since it was made. Look at the job again and start it once more if they are right.",
-"Las trayectorias de este trabajo han cambiado desde que se creó. Vuelva a mirar el trabajo y, si son correctas, inícielo otra vez.",
-"I percorsi di questo lavoro sono cambiati da quando è stato creato. Ricontrolla il lavoro e, se sono giusti, avvialo di nuovo.",
-"Die Wege dieses Auftrags haben sich seit seiner Erstellung geändert. Auftrag erneut ansehen und, wenn sie stimmen, nochmals starten.",
-"Les parcours de ce travail ont changé depuis sa création. Regardez à nouveau le travail et, s'ils sont justes, démarrez-le encore.",
-"Os percursos deste trabalho mudaram desde que foi criado. Veja novamente o trabalho e, se estiverem certos, inicie-o outra vez.",
-"此作业的路径自创建后已改变。请重新查看作业，确认无误后再次启动。",
-"このジョブの経路は作成後に変わりました。ジョブをもう一度確認し、正しければ改めて開始してください。"
+"The paths of this job, or the way its tools cut them (feed, depth, passes, spindle speed), changed since it was made. Look at the job again and start it once more if they are right.",
+"Las trayectorias de este trabajo, o la forma de cortar de sus herramientas (avance, profundidad, pasadas, velocidad del husillo), han cambiado desde que se creó. Vuelva a mirar el trabajo y, si son correctas, inícielo otra vez.",
+"I percorsi di questo lavoro, o il modo di tagliare dei suoi utensili (avanzamento, profondità, passate, velocità del mandrino), sono cambiati da quando è stato creato. Ricontrolla il lavoro e, se vanno bene, avvialo di nuovo.",
+"Die Wege dieses Auftrags oder die Schnittweise seiner Werkzeuge (Vorschub, Tiefe, Durchgänge, Spindeldrehzahl) haben sich seit seiner Erstellung geändert. Sehen Sie sich den Auftrag erneut an und starten Sie ihn nochmals, wenn alles stimmt.",
+"Les parcours de ce travail, ou la façon de couper de ses outils (avance, profondeur, passes, vitesse de la broche), ont changé depuis sa création. Regardez à nouveau le travail et, si tout est juste, démarrez-le encore.",
+"Os percursos deste trabalho, ou a forma como as suas ferramentas cortam (avanço, profundidade, passagens, velocidade do fuso), mudaram desde que foi criado. Veja novamente o trabalho e, se estiver tudo certo, inicie-o outra vez.",
+"此作业的路径，或其刀具的切削方式（进给、深度、道数、主轴转速），自创建后已改变。请重新查看作业，确认无误后再次启动。",
+"このジョブの経路、または工具の切削方法（送り、深さ、パス数、スピンドル回転数）は作成後に変わりました。ジョブをもう一度確認し、問題なければ改めて開始してください。"
 ],
 "plugin_failed":[
 "The plugin or the machine behind it failed.",
