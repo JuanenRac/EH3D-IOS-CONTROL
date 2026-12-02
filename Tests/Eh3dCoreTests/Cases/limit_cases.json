@@ -1,0 +1,136 @@
+{
+ "settings": {
+  "limit": {
+   "key": "max_body_mb",
+   "group": "storage",
+   "type": "integer",
+   "min": 1,
+   "max": 256,
+   "default": 8,
+   "unit": "megabytes",
+   "apply": "restart",
+   "write": {
+    "via": "api",
+    "method": "PUT",
+    "path": "/api/v1/settings/values",
+    "file": "server.cfg",
+    "mode": "tighten_only",
+    "stricter": "lower"
+   },
+   "role": "admin",
+   "scope": "admin:policy",
+   "confirm_when_looser": false,
+   "secret": false,
+   "risk": "capacity",
+   "label": { "en": "Largest request" },
+   "help": { "en": "Largest request, in megabytes." },
+   "warning": { "en": "Takes effect after a restart." }
+  },
+  "free": {
+   "key": "keep_jobs",
+   "group": "storage",
+   "type": "integer",
+   "min": 1,
+   "max": 100,
+   "default": 50,
+   "apply": "restart",
+   "write": {
+    "via": "api",
+    "method": "PUT",
+    "path": "/api/v1/settings/values",
+    "file": "server.cfg",
+    "mode": "any"
+   },
+   "role": "admin",
+   "scope": "admin:policy",
+   "confirm_when_looser": false,
+   "secret": false,
+   "risk": "none",
+   "label": { "en": "Jobs kept" },
+   "help": { "en": "Jobs kept." },
+   "warning": { "en": "Takes effect after a restart." }
+  }
+ },
+ "cases": [
+  {
+   "name": "the value that runs is the ceiling: up to it and down to the minimum are accepted, above it is not",
+   "setting": "limit",
+   "values": { "max_body_mb": 8 },
+   "pending": {},
+   "ceiling": 8,
+   "restore_default_offered": true,
+   "inputs": [
+    { "text": "8", "value": 8 },
+    { "text": "1", "value": 1 },
+    { "text": " 4 ", "value": 4 },
+    { "text": "9", "problem": "stricter" },
+    { "text": "256", "problem": "stricter" },
+    { "text": "0", "problem": "number" },
+    { "text": "257", "problem": "number" },
+    { "text": "x", "problem": "number" }
+   ]
+  },
+  {
+   "name": "the value waiting in server.cfg is the ceiling when it is lower: a limit is not raised in two steps",
+   "setting": "limit",
+   "values": { "max_body_mb": 8 },
+   "pending": { "max_body_mb": 4 },
+   "ceiling": 4,
+   "restore_default_offered": false,
+   "inputs": [
+    { "text": "4", "value": 4 },
+    { "text": "5", "problem": "stricter" },
+    { "text": "8", "problem": "stricter" }
+   ]
+  },
+  {
+   "name": "the value that runs is the ceiling when the file holds a higher one that waits for a restart",
+   "setting": "limit",
+   "values": { "max_body_mb": 4 },
+   "pending": { "max_body_mb": 16 },
+   "ceiling": 4,
+   "restore_default_offered": false,
+   "inputs": [
+    { "text": "4", "value": 4 },
+    { "text": "16", "problem": "stricter" }
+   ]
+  },
+  {
+   "name": "a value above the top of the range never raises the ceiling over the range",
+   "setting": "limit",
+   "values": { "max_body_mb": 900 },
+   "pending": {},
+   "ceiling": 256,
+   "restore_default_offered": true,
+   "inputs": [
+    { "text": "256", "value": 256 },
+    { "text": "257", "problem": "number" }
+   ]
+  },
+  {
+   "name": "with no value known the top of the range is the ceiling",
+   "setting": "limit",
+   "values": {},
+   "pending": {},
+   "ceiling": 256,
+   "restore_default_offered": true,
+   "inputs": [
+    { "text": "256", "value": 256 },
+    { "text": "100", "value": 100 }
+   ]
+  },
+  {
+   "name": "a setting that any value may change has no ceiling",
+   "setting": "free",
+   "values": { "keep_jobs": 5 },
+   "pending": {},
+   "ceiling": null,
+   "restore_default_offered": true,
+   "inputs": [
+    { "text": "50", "value": 50 },
+    { "text": "100", "value": 100 },
+    { "text": "101", "problem": "number" }
+   ]
+  }
+ ]
+}

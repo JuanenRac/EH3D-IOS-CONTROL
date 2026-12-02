@@ -1259,6 +1259,16 @@
 "加热器读数低于最低温度，说明传感器已损坏：打印机已停止并被锁定。",
 "ヒーターの読みが最低温度を下回っており、センサーの故障を示します。プリンターを停止し、ラッチしました。"
 ],
+"setting_not_stricter":[
+"This limit can only be made stricter from a client, that is lower than the value in force. To raise it, edit server.cfg on the server.",
+"Un límite solo se puede hacer más estricto desde un cliente, es decir, más bajo que el valor en vigor. Para subirlo, edite server.cfg en el servidor.",
+"Da un client un limite si può solo rendere più restrittivo, cioè più basso del valore in vigore. Per alzarlo, modifica server.cfg sul server.",
+"Eine Grenze lässt sich aus einem Programm nur strenger, also niedriger als der geltende Wert, setzen. Zum Erhöhen server.cfg auf dem Server bearbeiten.",
+"Un client ne peut que durcir une limite, c'est-à-dire la mettre plus bas que la valeur en vigueur. Pour l'augmenter, modifiez server.cfg sur le serveur.",
+"Um limite só pode ser tornado mais restritivo a partir de um cliente, isto é, mais baixo do que o valor em vigor. Para o aumentar, edite o server.cfg no servidor.",
+"客户端只能把限制调得更严格，即低于当前生效的值。如需调高，请在服务器上编辑 server.cfg。",
+"クライアントから変更できるのは、現在の値よりも厳しい（低い）上限にする場合のみです。上げるにはサーバーの server.cfg を編集してください。"
+],
 "setting_not_writable":[
 "This setting cannot be changed from here: it is set in server.cfg or on the security page.",
 "Este ajuste no se puede cambiar desde aquí: se fija en server.cfg o en la página de seguridad.",

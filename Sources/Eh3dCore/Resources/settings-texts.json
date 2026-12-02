@@ -49,6 +49,26 @@
   "zh": "文本超过 {n} 个字符。",
   "pt": "O texto excede {n} carateres."
  },
+ "ssc_bad_stricter": {
+  "en": "A limit can only be lowered here: enter a whole number from {min} to {max}. To raise it, edit server.cfg on the server.",
+  "es": "Aquí un límite solo se puede bajar: escribe un número entero de {min} a {max}. Para subirlo, edita server.cfg en el servidor.",
+  "de": "Eine Grenze lässt sich hier nur senken: Geben Sie eine ganze Zahl von {min} bis {max} ein. Zum Erhöhen server.cfg auf dem Server bearbeiten.",
+  "fr": "Ici, une limite ne peut qu'être abaissée : saisissez un entier de {min} à {max}. Pour l'augmenter, modifiez server.cfg sur le serveur.",
+  "it": "Qui un limite si può solo abbassare: inserisci un numero intero da {min} a {max}. Per alzarlo, modifica server.cfg sul server.",
+  "ja": "ここでは上限を下げることしかできません。{min} から {max} の整数を入力してください。上げるにはサーバーの server.cfg を編集してください。",
+  "zh": "此处只能调低限制：请输入 {min} 到 {max} 的整数。如需调高，请在服务器上编辑 server.cfg。",
+  "pt": "Aqui um limite só pode ser baixado: introduza um número inteiro de {min} a {max}. Para o aumentar, edite o server.cfg no servidor."
+ },
+ "ssc_tighten_hint": {
+  "en": "A limit: from here it can only be lowered, down to {min} (now up to {max}). To raise it, edit server.cfg on the server.",
+  "es": "Un límite: desde aquí solo se puede bajar, hasta {min} (ahora hasta {max}). Para subirlo, edita server.cfg en el servidor.",
+  "de": "Eine Grenze: von hier aus nur senkbar, bis {min} (jetzt bis {max}). Zum Erhöhen server.cfg auf dem Server bearbeiten.",
+  "fr": "Une limite : d'ici, elle ne peut qu'être abaissée, jusqu'à {min} (maintenant jusqu'à {max}). Pour l'augmenter, modifiez server.cfg sur le serveur.",
+  "it": "Un limite: da qui si può solo abbassare, fino a {min} (ora fino a {max}). Per alzarlo, modifica server.cfg sul server.",
+  "ja": "上限：ここでは下げることしかできません。{min} まで（現在は {max} まで）。上げるにはサーバーの server.cfg を編集してください。",
+  "zh": "限制：在此只能调低，最低为 {min}（当前最高为 {max}）。如需调高，请在服务器上编辑 server.cfg。",
+  "pt": "Um limite: a partir daqui só pode ser baixado, até {min} (agora até {max}). Para o aumentar, edite o server.cfg no servidor."
+ },
  "ssc_cancel": {
   "en": "Cancel",
   "es": "Cancelar",

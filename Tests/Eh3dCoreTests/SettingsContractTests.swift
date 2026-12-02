@@ -150,8 +150,9 @@ final class SettingsContractTests: XCTestCase {
         let policy = contract.settings.filter { $0.write.via == "policy" }
         let file = contract.settings.filter { $0.write.via == "file" }
         XCTAssertEqual(policy.count, 20)
-        XCTAssertEqual(file.count, 84)
-        XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 7)
+        XCTAssertEqual(file.count, 57)
+        XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 34)
+        XCTAssertEqual(contract.settings.filter { $0.write.via == "api" && $0.write.mode == "any" }.count, 7)
         XCTAssertTrue(policy.allSatisfy { $0.write.method == "PUT" && writePath($0) == "/auth/policy" && $0.role == "admin" })
         XCTAssertTrue(file.allSatisfy { $0.write.path == nil && $0.write.file == "server.cfg" })
     }
@@ -281,6 +282,65 @@ final class SettingsContractTests: XCTestCase {
         XCTAssertEqual(parseTyped(s, "1"), .ok(.int(1)))
         XCTAssertEqual(parseTyped(s, "9"), .ok(.int(9)))
         for bad in ["0", "10", "-3", "x", "", "-", "1.5", "99999999999999999"] { XCTAssertEqual(parseTyped(s, bad), .bad(.number), bad) }
+    }
+
+    private func limit() throws -> Setting {
+        try one(entry("max_body_mb", extra: "\"min\":1,\"max\":256", type: "integer", defaultValue: "8", apply: "restart",
+                      write: #"{"via":"api","method":"PUT","path":"/api/v1/settings/values","file":"server.cfg","mode":"tighten_only","stricter":"lower"}"#))
+    }
+
+    func testTwentySevenLimitsOfTheCopyCanOnlyBeMadeStricter() throws {
+        let contract = try contractCopy()
+        let limits = contract.settings.filter { isTightenOnly($0) }
+        XCTAssertEqual(limits.count, 27)
+        XCTAssertEqual(limits, contract.settings.filter { $0.write.mode == "tighten_only" })
+        XCTAssertTrue(limits.allSatisfy { $0.write.via == "api" && $0.write.stricter == "lower" && $0.min != nil && $0.max != nil && controlKind($0) == .number })
+        XCTAssertTrue(contract.settings.allSatisfy { $0.write.mode == nil || $0.write.mode == "tighten_only" || $0.write.mode == "any" })
+        XCTAssertTrue(limits.allSatisfy { canWriteSetting(role: "admin", $0) })
+    }
+
+    func testTheSentenceOfTheRefusalIsInTheCopyInEightLanguagesWithItsThreeHoles() throws {
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(try copyText().utf8)) as? [String: Any])
+        let tighten = try XCTUnwrap(((root["write"] as? [String: Any])?["api"] as? [String: Any])?["tighten"] as? [String: Any])
+        XCTAssertEqual(tighten["code"] as? String, "setting_not_stricter")
+        let message = try XCTUnwrap(tighten["message"] as? [String: String])
+        for lang in contractLanguages { for hole in ["{key}", "{current}", "{wanted}"] { XCTAssertTrue((message[lang] ?? "").contains(hole), "\(lang) \(hole)") } }
+    }
+
+    func testALimitIsOfferedUpToTheLowerOfTheValueThatRunsAndTheOneInTheFileAndNeverAboveItsRange() throws {
+        let s = try limit()
+        XCTAssertEqual(tightenCeiling(s, values: ["max_body_mb": .int(8)]), 8)
+        XCTAssertEqual(tightenCeiling(s, values: ["max_body_mb": .int(8)], pending: ["max_body_mb": .int(4)]), 4)
+        XCTAssertEqual(tightenCeiling(s, values: ["max_body_mb": .int(4)], pending: ["max_body_mb": .int(8)]), 4)
+        XCTAssertEqual(tightenCeiling(s, values: ["max_body_mb": .int(900)]), 256)
+        XCTAssertEqual(tightenCeiling(s), 256)
+        XCTAssertEqual(tightenCeiling(s, values: ["max_body_mb": .text("x")]), 256)
+        XCTAssertNil(tightenCeiling(try number(), values: ["n": .int(5)]))
+        XCTAssertFalse(isTightenOnly(try number()))
+    }
+
+    func testANumberAboveTheCeilingIsRefusedBeforeItIsSentAndTheCeilingAndTheMinimumAreAccepted() throws {
+        let s = try limit()
+        XCTAssertEqual(parseTyped(s, "9", ceiling: 8), .bad(.stricter))
+        XCTAssertEqual(parseTyped(s, "8", ceiling: 8), .ok(.int(8)))
+        XCTAssertEqual(parseTyped(s, "1", ceiling: 8), .ok(.int(1)))
+        XCTAssertEqual(parseTyped(s, "0", ceiling: 8), .bad(.number))
+        XCTAssertEqual(parseTyped(s, "300", ceiling: 8), .bad(.number))
+        XCTAssertEqual(parseTyped(s, "200"), .ok(.int(200)))
+        XCTAssertEqual(parseTyped(try number(), "5", ceiling: 3), .ok(.int(5)))
+    }
+
+    func testTheDefaultOfALimitIsNotOfferedWhenItIsAboveTheValueInForce() throws {
+        let s = try limit()
+        XCTAssertTrue(defaultAllowed(s, ceiling: nil))
+        XCTAssertTrue(defaultAllowed(s, ceiling: 8))
+        XCTAssertTrue(defaultAllowed(s, ceiling: 100))
+        XCTAssertFalse(defaultAllowed(s, ceiling: 4))
+    }
+
+    func testTheRefusalOfALimitComesBackWithItsCode() async throws {
+        let result = try await saveSetting(send: { _, _, _ in throw ApiError(status: 422, code: "setting_not_stricter", detail: "max_body_mb is 8") }, try limit(), value: .int(9), confirmWeak: false)
+        XCTAssertEqual(result, .refused(ApiError(status: 422, code: "setting_not_stricter", detail: "max_body_mb is 8")))
     }
 
     func testAnIntegerWithNoRangeIsStillAWholeNumber() throws {

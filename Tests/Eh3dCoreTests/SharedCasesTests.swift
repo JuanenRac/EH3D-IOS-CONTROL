@@ -154,4 +154,34 @@ final class SharedCasesTests: XCTestCase {
             for field in read { XCTAssertTrue(code.contains("\"\(field)\""), "the code never reads \"\(field)\"") }
         }
     }
+
+    // ---- the limits a client may only lower
+    private func plainMap(_ o: Obj) -> [String: SettingValue] { o.compactMapValues { ($0 as? NSNumber).map { SettingValue.int($0.intValue) } } }
+
+    func testALimitOffersOnlyValuesDownFromTheLowerOfTheValueInForceAndTheOneInTheFile() throws {
+        let root = try object("limit_cases")
+        var parsed: [String: Setting] = [:]
+        for (name, entry) in try XCTUnwrap(root["settings"] as? Obj) {
+            let doc: Obj = ["schema": "eh3d.settings.contract/1", "languages": [String](), "groups": [Any](), "settings": [entry]]
+            parsed[name] = try XCTUnwrap(parseContract(try jsonText(doc))?.settings.first)
+        }
+        let cases = try XCTUnwrap(root["cases"] as? [Obj])
+        XCTAssertGreaterThanOrEqual(cases.count, 6)
+        for c in cases {
+            let name = c["name"] as? String ?? ""
+            let s = try XCTUnwrap(parsed[try XCTUnwrap(c["setting"] as? String)], name)
+            let ceiling = tightenCeiling(s, values: plainMap(try XCTUnwrap(c["values"] as? Obj)), pending: plainMap(try XCTUnwrap(c["pending"] as? Obj)))
+            XCTAssertEqual(ceiling, (c["ceiling"] as? NSNumber)?.intValue, name)
+            XCTAssertEqual(defaultAllowed(s, ceiling: ceiling), c["restore_default_offered"] as? Bool, name)
+            for input in try XCTUnwrap(c["inputs"] as? [Obj]) {
+                let where_ = name + " / " + (input["text"] as? String ?? "")
+                let typed = parseTyped(s, input["text"] as? String ?? "", ceiling: ceiling)
+                if let value = (input["value"] as? NSNumber)?.intValue { XCTAssertEqual(typed, .ok(.int(value)), where_) }
+                else {
+                    let problem: SettingProblem = (input["problem"] as? String) == "stricter" ? .stricter : .number
+                    XCTAssertEqual(typed, .bad(problem), where_)
+                }
+            }
+        }
+    }
 }
