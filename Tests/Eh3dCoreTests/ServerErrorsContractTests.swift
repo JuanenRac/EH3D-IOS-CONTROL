@@ -48,7 +48,7 @@ final class ServerErrorsContractTests: XCTestCase {
     func testTheCodesAddedAfterTheCopyOfTheCatalogHaveTheirEightTexts() {
         let without = addedLater.filter { code in ServerErrors.languages.contains { ServerErrors.text(code, language: $0) == nil } }
         XCTAssertEqual(without, [])
-        XCTAssertEqual(addedLater.count, 59)
+        XCTAssertEqual(addedLater.count, 60)
         XCTAssertEqual(addedLater.count, Set(addedLater).count)
     }
 
