@@ -23,7 +23,7 @@ extension AppModel {
         case "out_of_course": return trf("El plan lleva el eje %s %s mm más allá de su recorrido", a[0], a[1])
         case "cutter_paths_as_sent": return tr("Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.")
         case "units_supposed": return tr("El archivo no declara cómo están escritos sus números; se leyeron con el formato elegido")
-        default: return trf("Aviso del servidor: %s", a[0])
+        default: return ServerWarnings.line(w.code, language: language, detail: w.detail) ?? trf("Aviso del servidor: %s", a[0])
         }
     }
 

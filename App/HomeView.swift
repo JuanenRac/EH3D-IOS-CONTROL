@@ -361,7 +361,7 @@ struct JobDetailView: View {
                     if let p = s.pause { Text(pauseText(p, model, jobKind: s.kind)).foregroundColor(Forge.orange) }
                     if s.state == "running" && s.kind != "gcode" { Text(model.tr("Al pausar, el trabajo se para al terminar el agujero o la trayectoria en curso.")).font(.caption).foregroundColor(Forge.dim) }
                     if job.view.cutterApplied { Text(model.tr("Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.")).font(.caption).foregroundColor(Forge.dim) }
-                    if job.view.warnings.contains(where: { $0.code == "cutter_paths_as_sent" }) { Text(model.tr("Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.")).font(.caption).foregroundColor(Forge.orange) }
+                    ForEach(Array(job.view.warnings.enumerated()), id: \.offset) { _, w in Text(model.warningText(w)).font(.caption).foregroundColor(Forge.orange) }
                     if let refused = model.resumeRefused, refused.id == s.id { Text(model.trf("El servidor no continúa este trabajo por sí solo: %s. Deje la máquina en condiciones, prepare de nuevo el trabajo e indique por dónde empezar.", refused.reason)).foregroundColor(Forge.danger) }
                     if JobStates.canGoOn(s.state) { Text(model.tr("El servidor guardó lo que se pidió: se crea un trabajo nuevo que deja fuera lo ya hecho, sin elegir el archivo otra vez. Espera a que lo empiece y nada se mueve solo.")).font(.caption).foregroundColor(Forge.dim) }
                     if !s.resumedFrom.isEmpty { Text(model.trf("Continúa el trabajo %s", s.resumedFrom)).font(.caption).foregroundColor(Forge.dim) }

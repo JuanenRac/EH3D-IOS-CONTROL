@@ -184,4 +184,17 @@ final class SharedCasesTests: XCTestCase {
             }
         }
     }
+
+    // ---- the sentence of a warning of the work
+    func testAWarningIsWrittenWithTheSentenceOfTheCatalogInTheLanguageOfTheCase() throws {
+        let table = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Sources/Eh3dCore/Resources/warning-codes.json")
+        try ServerWarnings.install(String(contentsOf: table, encoding: .utf8))
+        let cases = try XCTUnwrap(try object("warning_cases")["cases"] as? [Obj])
+        XCTAssertGreaterThanOrEqual(cases.count, 20)
+        for c in cases {
+            let name = c["name"] as? String ?? ""
+            let line = ServerWarnings.line(c["code"] as? String ?? "", language: c["language"] as? String ?? "", detail: c["detail"] as? String ?? "")
+            XCTAssertEqual(line, string(c, "expect"), name)
+        }
+    }
 }

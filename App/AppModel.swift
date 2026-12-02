@@ -141,6 +141,7 @@ final class AppModel: ObservableObject {
         let loadedConnection = ConnectionSettings.read(int: { key, fallback in store.get(key).flatMap { Int($0) } ?? fallback }, bool: { key, fallback in store.get(key).map { $0 == "1" } ?? fallback })
         connection = loadedConnection
         ServerErrors.ensureBundled()
+        ServerWarnings.ensureBundled()
         SettingsTexts.ensureBundled()
         EmbeddedContract.ensureBundled()
         vault = SessionVault(secrets: KeychainSecrets(), prefs: prefs)

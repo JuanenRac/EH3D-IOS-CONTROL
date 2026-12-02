@@ -173,8 +173,8 @@ public struct JobView: Equatable, Sendable {
 /// The dry run of a plan: how far each axis goes (X, Y, Z in mm from the switches), the steps, the seconds they take and whether every axis stays inside its course.
 public struct DryRun: Equatable, Sendable { public let minMm: [Double]; public let maxMm: [Double]; public let endMm: [Double]; public let steps: Int; public let seconds: Double; public let withinCourse: Bool }
 
-/// What looks wrong in the work: `tiny`, `too_big`, `far`, `scale`, `out_of_course` or `units_supposed` (no numbers), the numbers it is about in `values` (mm) and, for the last, the `axis`.
-public struct WorkWarning: Equatable, Sendable { public let code: String; public let axis: String; public let values: [Double] }
+/// What looks wrong in the work (the codes of docs/warning-codes.json of the server): the numbers it is about in `values` (mm), the `axis` for `out_of_course` and the `detail` for the ones that name something (`rack_unknown_field`).
+public struct WorkWarning: Equatable, Sendable { public let code: String; public let axis: String; public let values: [Double]; public var detail: String = "" }
 
 /// One excess of a tool over the spindle: `rpm_above_max`, `rpm_below_min`, `feed_xy_above_max` or `feed_z_above_max`, the tool, the value asked for and the limit.
 public struct SpindleWarning: Equatable, Sendable { public let code: String; public let tool: Int; public let value: Int; public let limit: Int }
@@ -218,7 +218,7 @@ func viewOf(_ v: JSON) -> JobView {
     let dry = (v["dry_run"] as? JSON).map { d in
         DryRun(minMm: doubles(d["min_mm"]), maxMm: doubles(d["max_mm"]), endMm: doubles(d["end_mm"]), steps: (d["steps"] as? NSNumber)?.intValue ?? 0, seconds: dbl(d, "seconds") ?? 0, withinCourse: (d["within_course"] as? Bool) ?? true)
     }
-    let workWarnings = ((v["warnings"] as? [JSON]) ?? []).map { WorkWarning(code: str($0, "code"), axis: str($0, "axis"), values: doubles($0["values"])) }
+    let workWarnings = ((v["warnings"] as? [JSON]) ?? []).map { WorkWarning(code: str($0, "code"), axis: str($0, "axis"), values: doubles($0["values"]), detail: str($0, "detail")) }
     let view = JobView(kind: str(v, "kind"), name: str(v, "name"), tools: tools, holes: holes, paths: paths, bounds: (b?.count ?? 0) >= 4 ? Array(b!.prefix(4)) : nil, items: int(v, "items"), holeEnds: ends,
                        estimateS: dbl(v, "estimate_s") ?? 0, travelMm: dbl(v, "travel_mm") ?? 0, skippedTools: skippedTools, skipped: int(v, "skipped"), spindleWarnings: warnings, dryRun: dry, warnings: workWarnings, cutterApplied: (v["cutter_applied"] as? Bool) ?? false)
     return view
