@@ -168,7 +168,7 @@ class TheTwoApps(unittest.TestCase):
         sides = {side_key: mine, other_key: other}
         self.assertEqual(P.compare_all(sides["android"], sides["ios"]), [])
 
-    def test_both_apps_carry_the_two_files_of_the_settings_page(self):
+    def test_both_apps_carry_the_files_of_the_settings_page_and_the_warnings(self):
         found = P.read_side(HERE.parent, P.which_side(HERE.parent))["assets"]
         self.assertEqual(sorted(found), sorted(P.ASSET_FILES))
 

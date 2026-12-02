@@ -1,0 +1,200 @@
+{
+ "cases": [
+  {
+   "name": "compensate_without_cutter in en",
+   "code": "compensate_without_cutter",
+   "language": "en",
+   "detail": "",
+   "expect": "The request asked to move the paths by the radius of the cutter, but the machine declares no cutter for them: nothing was moved and the paths are cut as sent."
+  },
+  {
+   "name": "compensate_without_cutter in de",
+   "code": "compensate_without_cutter",
+   "language": "de",
+   "detail": "",
+   "expect": "Die Anfrage verlangte, die Bahnen um den Fräserradius zu versetzen, aber die Maschine gibt dafür keinen Fräser an: Nichts wurde versetzt, die Bahnen werden wie gesendet gefräst."
+  },
+  {
+   "name": "cutter_paths_as_sent in es",
+   "code": "cutter_paths_as_sent",
+   "language": "es",
+   "detail": "",
+   "expect": "La máquina declara una fresa, pero las trayectorias de la petición se tomaron como se enviaron y no se movieron por su radio."
+  },
+  {
+   "name": "cutter_paths_as_sent in fr",
+   "code": "cutter_paths_as_sent",
+   "language": "fr",
+   "detail": "",
+   "expect": "La machine déclare une fraise, mais les trajectoires de la requête ont été prises telles qu'envoyées et n'ont pas été décalées de son rayon."
+  },
+  {
+   "name": "far in it",
+   "code": "far",
+   "language": "it",
+   "detail": "",
+   "expect": "Il lavoro si trova lontano dall'angolo del piano."
+  },
+  {
+   "name": "far in pt",
+   "code": "far",
+   "language": "pt",
+   "detail": "",
+   "expect": "O trabalho está longe do canto da mesa."
+  },
+  {
+   "name": "out_of_course in de",
+   "code": "out_of_course",
+   "language": "de",
+   "detail": "",
+   "expect": "Die Arbeit überschreitet den Verfahrweg einer Achse."
+  },
+  {
+   "name": "out_of_course in zh",
+   "code": "out_of_course",
+   "language": "zh",
+   "detail": "",
+   "expect": "工件超出了某个轴的行程。"
+  },
+  {
+   "name": "rack_needs_v2 in fr",
+   "code": "rack_needs_v2",
+   "language": "fr",
+   "detail": "",
+   "expect": "Un magasin d'outils a été envoyé sans request_version 2 ; il a été ignoré."
+  },
+  {
+   "name": "rack_needs_v2 in ja",
+   "code": "rack_needs_v2",
+   "language": "ja",
+   "detail": "",
+   "expect": "request_version 2 なしでラックが送信されたため、無視されました。"
+  },
+  {
+   "name": "rack_no_changer in pt",
+   "code": "rack_no_changer",
+   "language": "pt",
+   "detail": "",
+   "expect": "A máquina não tem trocador automático de ferramentas, por isso o armazém foi ignorado."
+  },
+  {
+   "name": "rack_no_changer in en",
+   "code": "rack_no_changer",
+   "language": "en",
+   "detail": "",
+   "expect": "The machine has no automatic tool changer, so the rack was left out."
+  },
+  {
+   "name": "rack_unknown_field in zh",
+   "code": "rack_unknown_field",
+   "language": "zh",
+   "detail": "",
+   "expect": "刀库含有本服务器不认识的字段，因此已忽略(名称见 detail)。"
+  },
+  {
+   "name": "rack_unknown_field in es",
+   "code": "rack_unknown_field",
+   "language": "es",
+   "detail": "",
+   "expect": "El almacén tiene un campo que este servidor no conoce, así que se omitió (el nombre está en detail)."
+  },
+  {
+   "name": "request_version_newer in ja",
+   "code": "request_version_newer",
+   "language": "ja",
+   "detail": "",
+   "expect": "リクエストはこのサーバーが知っているより新しいバージョンです。未対応の部分は無視されました。"
+  },
+  {
+   "name": "request_version_newer in it",
+   "code": "request_version_newer",
+   "language": "it",
+   "detail": "",
+   "expect": "La richiesta è di una versione più recente di quella che questo server conosce: ciò che non conosce è stato omesso."
+  },
+  {
+   "name": "scale in en",
+   "code": "scale",
+   "language": "en",
+   "detail": "",
+   "expect": "The work looks scaled by an unusual factor."
+  },
+  {
+   "name": "scale in de",
+   "code": "scale",
+   "language": "de",
+   "detail": "",
+   "expect": "Die Arbeit scheint mit einem ungewöhnlichen Faktor skaliert zu sein."
+  },
+  {
+   "name": "tiny in es",
+   "code": "tiny",
+   "language": "es",
+   "detail": "",
+   "expect": "El trabajo es muy pequeño: revisa la unidad y la escala."
+  },
+  {
+   "name": "tiny in fr",
+   "code": "tiny",
+   "language": "fr",
+   "detail": "",
+   "expect": "Le travail est très petit : vérifiez l'unité et l'échelle."
+  },
+  {
+   "name": "too_big in it",
+   "code": "too_big",
+   "language": "it",
+   "detail": "",
+   "expect": "Il lavoro è più grande del piano della macchina."
+  },
+  {
+   "name": "too_big in pt",
+   "code": "too_big",
+   "language": "pt",
+   "detail": "",
+   "expect": "O trabalho é maior do que a mesa da máquina."
+  },
+  {
+   "name": "units_supposed in de",
+   "code": "units_supposed",
+   "language": "de",
+   "detail": "",
+   "expect": "Die Bohrdatei nennt ihre Einheit nicht: Ihre Zahlen wurden als Mil gelesen."
+  },
+  {
+   "name": "units_supposed in zh",
+   "code": "units_supposed",
+   "language": "zh",
+   "detail": "",
+   "expect": "钻孔文件未注明单位：其数值按密耳读取。"
+  },
+  {
+   "name": "a rack field the server does not know is named",
+   "code": "rack_unknown_field",
+   "language": "de",
+   "detail": "shelf",
+   "expect": "Das Magazin hat ein Feld, das dieser Server nicht kennt, und wurde weggelassen (der Name steht in detail). (shelf)"
+  },
+  {
+   "name": "a variant of a language reads its main language",
+   "code": "far",
+   "language": "pt-br",
+   "detail": "",
+   "expect": "O trabalho está longe do canto da mesa."
+  },
+  {
+   "name": "a language of the app that is not one of the eight reads English",
+   "code": "tiny",
+   "language": "sv",
+   "detail": "",
+   "expect": "The work is very small: check the unit and the scale."
+  },
+  {
+   "name": "a code of a newer server has no sentence yet",
+   "code": "from_the_future",
+   "language": "en",
+   "detail": "",
+   "expect": null
+  }
+ ]
+}

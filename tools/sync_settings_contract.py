@@ -4,7 +4,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-"""Keeps the copy of the settings contract of the server that the app draws its page of settings from, and the table of texts of that page.
+"""Keeps the copy of the settings contract of the server that the app draws its page of settings from, the table of texts of that page and the copy of the catalog of warnings (`warning-codes.json`, the sentence of every warning of a job in eight languages).
 
     python tools/sync_settings_contract.py --check     # exit 1 when the copy is not the file of the server (next to this repository), is not a valid contract or its hash file is stale
     python tools/sync_settings_contract.py --write     # copies docs/settings-contract.json of the sibling EH3D-SERVER into the app and writes the hash of the copy
@@ -38,6 +38,9 @@ ANDROID_HASH = ROOT / "app" / "src" / "main" / "java" / "es" / "electrohobby3d" 
 IOS_HASH = ROOT / "Sources" / "Eh3dCore" / "ContractHash.swift"
 HASH_FILE = ANDROID_HASH if FOLDER == FOLDERS[0] else IOS_HASH
 SIBLING = ROOT.parent / "EH3D-SERVER" / "docs" / "settings-contract.json"
+WARNINGS_COPY = FOLDER / "warning-codes.json"
+WARNINGS_SIBLING = ROOT.parent / "EH3D-SERVER" / "docs" / "warning-codes.json"
+WARNING_LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt-PT"]
 
 SCHEMA = "eh3d.settings.contract/1"
 LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"]
@@ -176,6 +179,25 @@ def texts_problems(doc: object) -> list[str]:
     return problems
 
 
+def warnings_problems(doc: object) -> list[str]:
+    """What is wrong with the catalog of warnings: a list of codes, each with its sentence in the eight languages of the server (`pt-PT` for European Portuguese)."""
+    if not isinstance(doc, list) or not doc:
+        return ["warning-codes.json is not a list of warnings"]
+    problems: list[str] = []
+    seen: set[str] = set()
+    for entry in doc:
+        code = entry.get("code") if isinstance(entry, dict) else None
+        if not isinstance(code, str) or not code:
+            problems.append(f"a warning has no code: {entry!r}")
+            continue
+        if code in seen:
+            problems.append(f"{code}: the code is repeated")
+        seen.add(code)
+        message = entry.get("message")
+        problems += [f"{code}: no sentence in {lang}" for lang in WARNING_LANGUAGES if not isinstance(message, dict) or not str(message.get(lang, "")).strip()]
+    return problems
+
+
 def check() -> int:
     """0 when the copy is a valid contract, the table of texts is valid and, with the sibling next to this repository, the copy is the same file as the server's."""
     problems: list[str] = []
@@ -205,6 +227,15 @@ def check() -> int:
             problems += texts_problems(read_json(TEXTS))
         except (OSError, ValueError) as e:
             problems.append(f"settings-texts.json is not valid JSON: {e}")
+    if not WARNINGS_COPY.is_file():
+        problems.append(f"{WARNINGS_COPY.relative_to(ROOT).as_posix()} is missing (python tools/sync_settings_contract.py --write)")
+    else:
+        try:
+            problems += warnings_problems(read_json(WARNINGS_COPY))
+            if not problems and WARNINGS_SIBLING.is_file() and normalised(WARNINGS_COPY) != normalised(WARNINGS_SIBLING):
+                problems.append("warning-codes.json differs from docs/warning-codes.json of EH3D-SERVER (python tools/sync_settings_contract.py --write)")
+        except (OSError, ValueError) as e:
+            problems.append(f"warning-codes.json is not valid JSON: {e}")
     for p in problems:
         print(f"  {p}")
     if problems:
@@ -230,6 +261,15 @@ def write() -> int:
     COPY.write_bytes(normalised(SIBLING).encode("utf-8"))
     HASH_FILE.parent.mkdir(parents=True, exist_ok=True)
     HASH_FILE.write_bytes(hash_file_text(contract_hash(COPY)).encode("utf-8"))
+    if WARNINGS_SIBLING.is_file():
+        warning_problems = warnings_problems(read_json(WARNINGS_SIBLING))
+        if warning_problems:
+            for p in warning_problems:
+                print(f"  {p}")
+            print("SETTINGS_CONTRACT=FAIL: the catalog of warnings of the server is not one the app understands")
+            return 1
+        WARNINGS_COPY.write_bytes(normalised(WARNINGS_SIBLING).encode("utf-8"))
+        print(f"copied {WARNINGS_SIBLING.name} to {WARNINGS_COPY.relative_to(ROOT).as_posix()}")
     print(f"copied {SIBLING.name} to {COPY.relative_to(ROOT).as_posix()} and wrote {HASH_FILE.relative_to(ROOT).as_posix()}")
     return check()
 
