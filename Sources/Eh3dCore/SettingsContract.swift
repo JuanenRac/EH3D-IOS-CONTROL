@@ -13,11 +13,14 @@ public let contractSchema = "eh3d.settings.contract/1"
 public let contractLanguages = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"]
 
 /// How a setting is written: `policy` (the security page, a route and a method), `api` (written in server.cfg by `PUT /settings/values`, in force after a restart) or `file` (only in server.cfg, no route).
+/// `mode` is `any` (any value in the range) or `tighten_only` (a limit a client may only make stricter: with `stricter` `lower`, a value higher than the one in force is refused with `setting_not_stricter`).
 public struct SettingWrite: Equatable, Sendable {
     public let via: String
     public let method: String?
     public let path: String?
     public let file: String?
+    public var mode: String? = nil
+    public var stricter: String? = nil
 }
 
 /// A value of a setting as plain data: a boolean, a whole number, a number, a text or a list of them.
@@ -114,7 +117,7 @@ public struct SettingsGroup: Equatable, Sendable {
 public enum ControlKind: Equatable, Sendable { case toggle, number, text, select, list, generic }
 
 /// What is wrong with what a person typed, before anything is sent.
-public enum SettingProblem: Equatable, Sendable { case number, text, choice }
+public enum SettingProblem: Equatable, Sendable { case number, text, choice, stricter }
 
 /// What a person typed for a setting: the value to send, or what the app found wrong.
 public enum Typed: Equatable, Sendable {
@@ -160,7 +163,7 @@ private func parseSetting(_ o: [String: Any]) -> Setting? {
     let choices = ((o["values"] as? [Any]) ?? []).map { String(describing: $0) }
     return Setting(
         key: key, group: word(o, "group") ?? "", type: word(o, "type") ?? "", defaultValue: plainValue(o["default"]), apply: word(o, "apply") ?? "restart",
-        write: SettingWrite(via: word(write, "via") ?? "", method: word(write, "method"), path: word(write, "path"), file: word(write, "file")),
+        write: SettingWrite(via: word(write, "via") ?? "", method: word(write, "method"), path: word(write, "path"), file: word(write, "file"), mode: word(write, "mode"), stricter: word(write, "stricter")),
         role: word(o, "role"), scope: word(o, "scope"), confirmWhenLooser: (o["confirm_when_looser"] as? Bool) ?? false, secret: (o["secret"] as? Bool) ?? false,
         risk: word(o, "risk") ?? "none", min: whole(o, "min"), max: whole(o, "max"), unit: word(o, "unit"), maxLength: whole(o, "max_length"), format: word(o, "format"), choices: choices,
         label: texts(o["label"]), help: texts(o["help"]), warning: texts(o["warning"]))
@@ -281,6 +284,26 @@ public func canWriteSetting(role: String, _ s: Setting, values: [String: Setting
     return controlKind(s) != .generic
 }
 
+/// Whether a client may only make this setting stricter, that is lower (`write.mode = tighten_only`, `write.stricter = lower`). Raising such a limit is done in server.cfg.
+public func isTightenOnly(_ s: Setting) -> Bool { s.write.mode == "tighten_only" && s.write.stricter == "lower" }
+
+/// The highest value a client may send for a limit that can only be made stricter: the lower of the value the server runs with and the one waiting in server.cfg (a limit cannot be raised in two steps
+/// either), and never more than the top of its range. Nil for a setting that is not such a limit. With no value known (the copy alone) it is the top of the range.
+public func tightenCeiling(_ s: Setting, values: [String: SettingValue] = [:], pending: [String: SettingValue] = [:]) -> Int? {
+    guard isTightenOnly(s) else { return nil }
+    var tops: [Int] = []
+    if let top = s.max { tops.append(top) }
+    if case .int(let running)? = valueOf(s, values) { tops.append(running) }
+    if case .int(let waiting)? = pending[s.key] { tops.append(waiting) }
+    return tops.min()
+}
+
+/// Whether the default of a setting may be offered as a restore: a limit that can only be lowered does not offer a default that is above the value in force (`ceiling`); raising it is done in server.cfg.
+public func defaultAllowed(_ s: Setting, ceiling: Int?) -> Bool {
+    guard let ceiling, case .int(let fallback)? = s.defaultValue else { return true }
+    return fallback <= ceiling
+}
+
 /// The route of the contract without the `/api/v1` that the client adds.
 public func writePath(_ s: Setting) -> String {
     let path = s.write.path ?? ""
@@ -315,11 +338,13 @@ private func wholeNumber(_ input: String) -> Int? {
     return Int(trimmed)
 }
 
-/// Checks what was typed against the contract before anything is sent: the type, the range of a number, the length of a text and the choices of an enum.
-public func parseTyped(_ s: Setting, _ input: String) -> Typed {
+/// Checks what was typed against the contract before anything is sent: the type, the range of a number, the length of a text and the choices of an enum. For a limit that can only be made stricter,
+/// `ceiling` (see `tightenCeiling`) is the highest value accepted: a number in the range but above it is `.stricter`.
+public func parseTyped(_ s: Setting, _ input: String, ceiling: Int? = nil) -> Typed {
     switch controlKind(s) {
     case .number:
         guard let n = wholeNumber(input), n >= (s.min ?? Int.min), n <= (s.max ?? Int.max) else { return .bad(.number) }
+        if let ceiling, isTightenOnly(s), n > ceiling { return .bad(.stricter) }
         return .ok(.int(n))
     case .text:
         if s.type == "integer" {

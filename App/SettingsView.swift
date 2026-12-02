@@ -57,11 +57,12 @@ struct ServerSettingsView: View {
         return nil
     }
 
-    private func problemText(_ problem: SettingProblem, _ s: Setting) -> String {
+    private func problemText(_ problem: SettingProblem, _ s: Setting, ceiling: Int?) -> String {
         switch problem {
         case .number: return st("ssc_bad_number", ["min": s.min.map { String($0) } ?? "", "max": s.max.map { String($0) } ?? ""])
         case .text: return st("ssc_bad_text", ["n": s.maxLength ?? 0])
         case .choice: return st("ssc_bad_choice")
+        case .stricter: return st("ssc_bad_stricter", ["min": s.min.map { String($0) } ?? "", "max": ceiling.map { String($0) } ?? ""])
         }
     }
 
@@ -130,7 +131,9 @@ struct ServerSettingsView: View {
         let keptBack = view.hiddenKeys.contains(s.key)
         let cut = view.truncatedKeys.contains(s.key)
         let draft = drafts[s.key]
-        let typed = draft.map { parseTyped(s, $0) }
+        // a limit that a client may only lower: nothing above the lower of the value that runs and the one waiting in the file is accepted
+        let ceiling = tightenCeiling(s, values: view.values, pending: view.pending)
+        let typed = draft.map { parseTyped(s, $0, ceiling: ceiling) }
         let note = model.settingsNotes[s.key]
         let warning = contractText(s.warning, model.language)
         let help = contractText(s.help, model.language)
@@ -154,6 +157,9 @@ struct ServerSettingsView: View {
                 Text("\(low)–\(high)" + (unitText(s.unit).isEmpty ? "" : " " + unitText(s.unit))).font(.caption).foregroundColor(Forge.dim)
             }
             if kind == .list { Text(st("ssc_list_hint")).font(.caption).foregroundColor(Forge.dim) }
+            if view.live || view.light, isTightenOnly(s), let ceiling {
+                Text(st("ssc_tighten_hint", ["min": s.min.map { String($0) } ?? "", "max": String(ceiling)])).font(.caption).foregroundColor(Forge.dim)
+            }
             if s.secret || serverSecret {
                 Text("●●●  " + st("ssc_secret")).font(.caption).foregroundColor(Forge.dim)
             } else if keptBack {
@@ -166,13 +172,14 @@ struct ServerSettingsView: View {
                     if view.live && s.write.via == "api" && view.values["settings_write"] == SettingValue.bool(false) { Text(st("ssc_write_off")).font(.caption).foregroundColor(Forge.dim) }
                 } else {
                     control(s, kind: kind, current: held, draft: draft, typed: typed, busy: busy)
-                    if let fallback = s.defaultValue, canRestore(editable: true, s, current: held) {
+                    // the default of such a limit is offered only when it is not above the one in force: raising it is done in server.cfg
+                    if let fallback = s.defaultValue, canRestore(editable: true, s, current: held), defaultAllowed(s, ceiling: ceiling) {
                         Button(st("ssc_restore")) { ask(s, fallback) }.buttonStyle(.bordered).disabled(busy)
                     }
                 }
             }
             if let waiting = view.pending[s.key] { Text(st("ssc_pending", ["value": said(waiting)])).font(.caption).foregroundColor(Forge.orange) }
-            if case .bad(let problem)? = typed { Text(problemText(problem, s)).font(.caption).foregroundColor(Forge.danger) }
+            if case .bad(let problem)? = typed { Text(problemText(problem, s, ceiling: ceiling)).font(.caption).foregroundColor(Forge.danger) }
             if let note { Text(note.text).font(.caption).foregroundColor(note.ok ? Forge.green : Forge.danger) }
         }
         .onChange(of: note) { changed in if let changed, changed.ok { drafts[s.key] = nil } }
