@@ -136,6 +136,10 @@ struct WorkMachineCard: View {
             } else if !w.interlocks.isEmpty && !model.canAdmin {
                 Text(model.tr("Solo un administrador puede soltar el enclavamiento de una máquina.")).font(.caption).foregroundColor(Forge.dim)
             }
+            // the settings of single objects of a laser job: an operator only; the server only checks the changes
+            if w.plugin == "laser" && model.canOperate {
+                Button { model.openLaserObjects(w.id) } label: { Text(model.lo("lo_title")).frame(maxWidth: .infinity) }.buttonStyle(.bordered)
+            }
             if !queue.isEmpty {
                 Title(model.tr("Trabajos en la cola"))
                 if MachineSafety.needsManualStart(w.plugin) {

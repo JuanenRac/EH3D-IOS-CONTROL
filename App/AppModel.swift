@@ -15,6 +15,8 @@ enum Page: Hashable {
     case job(String)
     /// The page that prepares a job on a machine: what to do, the file, its tools and where to start.
     case prepare(String)
+    /// The settings of single objects of a laser job: the objects of a vector job, the changes to each one and the check of the server.
+    case laserObjects(String)
 }
 
 /// What the page that prepares a job holds: the work chosen, the file of each side with what the server planned from it, and the free G-code program.
@@ -77,6 +79,9 @@ final class AppModel: ObservableObject {
     @Published var dollarAllowed: Bool?
     /// The job being prepared, and the text of the G-code programs started from here (to go on from the line where one stopped without choosing the file again).
     @Published var prepare = PrepareUi()
+    /// The page of the settings of single objects of a laser job, and the count that tells one list of the server from another.
+    @Published var laserObjects = LaserObjectsState()
+    private var objectsLoads = 0
     /// The number format a person chose for the drilling files that declare none; empty while none is chosen. Kept on the phone.
     @Published private(set) var drillFormat = ""
     private var gcodeSources: [String: (name: String, text: String)] = [:]
@@ -143,6 +148,7 @@ final class AppModel: ObservableObject {
         ServerErrors.ensureBundled()
         ServerWarnings.ensureBundled()
         SettingsTexts.ensureBundled()
+        LaserObjectsTexts.ensureBundled()
         EmbeddedContract.ensureBundled()
         vault = SessionVault(secrets: KeychainSecrets(), prefs: prefs)
         let delegate = TrustDelegate(pins: PinStore(prefs))
@@ -231,6 +237,7 @@ final class AppModel: ObservableObject {
         api.token = ""
         login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
         sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; switches = []; printers = .hidden
+        laserObjects = LaserObjectsState()
         phase = .signedOut
     }
 
@@ -594,6 +601,101 @@ final class AppModel: ObservableObject {
         open(.prepare(summary.machine))
         prepare = PrepareUi(work: .gcode, gcodeName: source?.name ?? "", gcode: text, skip: Prepare.resumeSkip(line: summary.line, total: text.isEmpty ? summary.line : Prepare.lineCount(text)))
         if !text.isEmpty { previewGcode(summary.machine) }
+    }
+
+    // ---- the settings of single objects of a laser job (an operator; the server only checks the changes: nothing is applied to a job or sent to a machine)
+    /// A text of the page of the objects in the language of the app, with its `{holes}` filled.
+    func lo(_ key: String, _ vars: [String: Any] = [:]) -> String { LaserObjectsTexts.text(key, language: language, vars: vars) }
+
+    /// The sentence of a rule of the contract of the objects in the language of the app.
+    func loWhy(_ code: String) -> String { LaserObjectsTexts.codeText(code, language: language) }
+
+    /// The line that says what the rules refuse: the sentence of the rule and the object.
+    func loBad(_ refusal: Refusal) -> String { lo("lo_preview_bad", ["why": loWhy(refusal.code), "id": refusal.objectId]) }
+
+    /// Opens the page of the objects of a laser machine with the example job and nothing chosen.
+    func openLaserObjects(_ machineId: String) {
+        if !canOperate { return }
+        open(.laserObjects(machineId))
+        laserObjects = LaserObjectsState(machine: machineId)
+    }
+
+    /// The job as the person types or pastes it: what was listed and checked before is not of this text any more.
+    func setObjectsDrawing(_ text: String) {
+        laserObjects.drawingText = text; laserObjects.loaded = nil; laserObjects.edits = [:]; laserObjects.checked = nil; laserObjects.problem = ""
+    }
+
+    func useObjectsExample() { setObjectsDrawing(LaserObjects.exampleDrawing) }
+
+    /// Asks the server for the objects of the job that is typed. A text that is not a job is said at once and nothing is sent.
+    func listLaserObjects() {
+        let ui = laserObjects
+        if ui.busy || !canOperate { return }
+        let parsed = LaserObjects.parseDrawing(ui.drawingText)
+        guard let drawing = parsed.value else {
+            laserObjects.loaded = nil; laserObjects.checked = nil; laserObjects.problem = lo(parsed.reason == "syntax" ? "lo_bad_json" : "lo_bad_shape")
+            return
+        }
+        laserObjects.busy = true; laserObjects.checked = nil; laserObjects.problem = ""
+        let body = LaserObjects.listBody(drawing)
+        Task {
+            do {
+                let list = try await api.laserObjects(ui.machine, body: body)
+                // a list that comes back after the text was changed (or the page was left) is of another job: thrown away
+                if laserObjects.drawingText == ui.drawingText && laserObjects.machine == ui.machine {
+                    objectsLoads += 1
+                    laserObjects.loaded = LoadedObjects(drawing: drawing, list: list, token: objectsLoads)
+                    laserObjects.edits = [:]; laserObjects.excess = "reject"; laserObjects.maxText = ""
+                    laserObjects.problem = list.objects.isEmpty ? lo("lo_no_objects") : ""
+                }
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else { laserObjects.loaded = nil; laserObjects.problem = objectsProblem(e) }
+            } catch { laserObjects.loaded = nil; laserObjects.problem = error.localizedDescription }
+            laserObjects.busy = false
+        }
+    }
+
+    /// What a person typed for one key of one object; the answer of an earlier check is not of this any more.
+    func editObject(_ id: String, _ key: String, _ value: String) {
+        var e = laserObjects.edits[id] ?? ObjectEdit()
+        switch key {
+        case "power": e.power = value
+        case "speed": e.speed = value
+        case "passes": e.passes = value
+        case "mode": e.mode = value
+        case "layer": e.layer = value
+        default: return
+        }
+        laserObjects.edits[id] = e; laserObjects.checked = nil
+    }
+
+    func setObjectsExcess(_ word: String) { laserObjects.excess = word; laserObjects.checked = nil }
+    func setObjectsMax(_ text: String) { laserObjects.maxText = String(text.filter { $0.isASCII && $0.isNumber }.prefix(5)); laserObjects.checked = nil }
+
+    /// Sends the changes to the server to be checked, only when the rules here find nothing wrong. A POST that got an answer is never sent again.
+    func checkLaserObjects() {
+        let ui = laserObjects
+        guard let loaded = ui.loaded, let preview = ui.preview, ui.canCheck, canOrder else { return }
+        let onExcess = LaserObjects.allowedExcess(loaded.list.limits, ui.excess)
+        let body = LaserObjects.checkBody(loaded.drawing, loaded.list, preview, onExcess, ui.maxText)
+        laserObjects.busy = true; laserObjects.problem = ""
+        Task {
+            do {
+                let checked = try await api.checkLaserObjects(ui.machine, body: body)
+                // an answer for changes that were edited meanwhile is not shown
+                let now = laserObjects
+                if now.loaded?.token == loaded.token && now.edits == ui.edits && now.excess == ui.excess && now.maxText == ui.maxText { laserObjects.checked = checked }
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else { laserObjects.checked = nil; laserObjects.problem = objectsProblem(e) }
+            } catch { laserObjects.checked = nil; laserObjects.problem = error.localizedDescription }
+            laserObjects.busy = false
+        }
+    }
+
+    /// The sentence of a refusal of the routes of the objects: the rule that failed and the object when the server says them, else the usual sentence of the error.
+    private func objectsProblem(_ e: ApiError) -> String {
+        if let refusal = LaserObjects.refusalOf(code: e.code, detail: e.detail) { return loBad(refusal) }
+        return text(e)
     }
 
     func setWork(_ work: Work) { prepare.work = work }

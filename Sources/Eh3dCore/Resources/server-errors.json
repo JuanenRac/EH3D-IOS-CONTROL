@@ -269,6 +269,16 @@
 "无法读取钻孔文件。",
 "穴あけファイルを読み取れません。"
 ],
+"bad_objects":[
+"The changes to the objects break a rule of the laser job.",
+"Los cambios a los objetos incumplen una regla del trabajo láser.",
+"Le modifiche agli oggetti violano una regola del lavoro laser.",
+"Die Änderungen an den Objekten verstoßen gegen eine Regel des Laserauftrags.",
+"Les modifications des objets enfreignent une règle du travail laser.",
+"As alterações aos objetos infringem uma regra do trabalho laser.",
+"对象的修改违反了激光作业的一条规则。",
+"オブジェクトの変更がレーザージョブの規則に違反しています。"
+],
 "bad_operation":[
 "An operation of the laser job is not valid: its layer, mode (cut or engrave), power, speed or passes.",
 "Una operación del trabajo láser no es válida: su capa, modo (corte o grabado), potencia, velocidad o pasadas.",
