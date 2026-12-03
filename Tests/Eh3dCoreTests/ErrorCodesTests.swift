@@ -47,6 +47,7 @@ final class ErrorCodesTests: XCTestCase {
         "pnp_node_exists", "pnp_node_not_ready", "pnp_nodes_full", "pnp_nodes_off", "stale_authorization", "unknown_pnp_node",
         "bad_printer", "printer_exists", "printers_full", "printers_off", "unknown_printer",
         "cutter_does_not_fit", "paths_changed", "bad_setting", "setting_not_writable", "settings_file", "settings_write_off", "setting_not_stricter",
+        "bad_objects",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {

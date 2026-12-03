@@ -1,0 +1,532 @@
+{
+ "lo_accepted": {
+  "de": "Der Server akzeptiert diese Änderungen ({n}).",
+  "en": "The server accepts these changes ({n}).",
+  "es": "El servidor acepta estos cambios ({n}).",
+  "fr": "Le serveur accepte ces modifications ({n}).",
+  "it": "Il server accetta queste modifiche ({n}).",
+  "ja": "サーバーはこれらの変更を受け付けました（{n}）。",
+  "pt": "O servidor aceita estas alterações ({n}).",
+  "zh": "服务器接受这些修改（{n}）。"
+ },
+ "lo_bad_json": {
+  "de": "Der Auftrag ist kein lesbares JSON.",
+  "en": "The job is not JSON that can be read.",
+  "es": "El trabajo no es un JSON que se pueda leer.",
+  "fr": "Le travail n'est pas un JSON lisible.",
+  "it": "Il lavoro non è un JSON leggibile.",
+  "ja": "ジョブは読み取れる JSON ではありません。",
+  "pt": "O trabalho não é um JSON legível.",
+  "zh": "该作业不是可读取的 JSON。"
+ },
+ "lo_bad_shape": {
+  "de": "Der Auftrag braucht eine Liste von Pfaden und eine von Operationen.",
+  "en": "The job needs a list of paths and a list of operations.",
+  "es": "El trabajo necesita una lista de trayectos y una de operaciones.",
+  "fr": "Le travail demande une liste de tracés et une liste d'opérations.",
+  "it": "Il lavoro richiede un elenco di percorsi e uno di operazioni.",
+  "ja": "ジョブにはパスの一覧と操作の一覧が必要です。",
+  "pt": "O trabalho precisa de uma lista de trajetos e de uma de operações.",
+  "zh": "作业需要一个路径列表和一个操作列表。"
+ },
+ "lo_check": {
+  "de": "Mit dem Server prüfen",
+  "en": "Check with the server",
+  "es": "Comprobar con el servidor",
+  "fr": "Vérifier avec le serveur",
+  "it": "Controlla con il server",
+  "ja": "サーバーで確認",
+  "pt": "Verificar com o servidor",
+  "zh": "向服务器检查"
+ },
+ "lo_clamp": {
+  "de": "Auf die Grenze zurücksetzen",
+  "en": "Bring it back to the limit",
+  "es": "Devolverlo al límite",
+  "fr": "Le ramener à la limite",
+  "it": "Riportarlo al limite",
+  "ja": "上限に戻す",
+  "pt": "Devolvê-lo ao limite",
+  "zh": "拉回限制值"
+ },
+ "lo_code_bad_id": {
+  "de": "Die Identität eines Objekts ist ungültig.",
+  "en": "The identity of an object is not valid.",
+  "es": "La identidad de un objeto no es válida.",
+  "fr": "L'identité d'un objet n'est pas valide.",
+  "it": "L'identità di un oggetto non è valida.",
+  "ja": "オブジェクトの識別子が正しくありません。",
+  "pt": "A identidade de um objeto não é válida.",
+  "zh": "对象的标识无效。"
+ },
+ "lo_code_bad_key": {
+  "de": "Eine Änderung hat einen Schlüssel, den Objekte nicht haben.",
+  "en": "A change has a key that objects do not have.",
+  "es": "Un cambio tiene una clave que los objetos no tienen.",
+  "fr": "Une modification a une clé que les objets n'ont pas.",
+  "it": "Una modifica ha una chiave che gli oggetti non hanno.",
+  "ja": "変更に、オブジェクトにないキーが含まれています。",
+  "pt": "Uma alteração tem uma chave que os objetos não têm.",
+  "zh": "某项修改含有对象没有的键。"
+ },
+ "lo_code_bad_value": {
+  "de": "Ein Wert ist ungültig oder außerhalb seines Bereichs.",
+  "en": "A value is not valid or is out of its range.",
+  "es": "Un valor no es válido o está fuera de su rango.",
+  "fr": "Une valeur n'est pas valide ou est hors de sa plage.",
+  "it": "Un valore non è valido o è fuori dal suo intervallo.",
+  "ja": "値が正しくないか、範囲外です。",
+  "pt": "Um valor não é válido ou está fora do seu intervalo.",
+  "zh": "某个值无效或超出范围。"
+ },
+ "lo_code_duplicate": {
+  "de": "Dasselbe Objekt hat zwei Änderungssätze.",
+  "en": "The same object has two sets of changes.",
+  "es": "El mismo objeto tiene dos juegos de cambios.",
+  "fr": "Le même objet a deux séries de modifications.",
+  "it": "Lo stesso oggetto ha due serie di modifiche.",
+  "ja": "同じオブジェクトに変更が 2 組あります。",
+  "pt": "O mesmo objeto tem dois conjuntos de alterações.",
+  "zh": "同一个对象有两组修改。"
+ },
+ "lo_code_empty": {
+  "de": "Ein Objekt hat eine Änderung, die nichts ändert.",
+  "en": "An object has a change that changes nothing.",
+  "es": "Un objeto tiene un cambio que no cambia nada.",
+  "fr": "Un objet a une modification qui ne change rien.",
+  "it": "Un oggetto ha una modifica che non cambia nulla.",
+  "ja": "変更が何も変えないオブジェクトがあります。",
+  "pt": "Um objeto tem uma alteração que não altera nada.",
+  "zh": "某个对象的修改没有改变任何内容。"
+ },
+ "lo_code_over_limit": {
+  "de": "Das Ergebnis liegt über einer Grenze der Maschine und lässt sich nicht zurücksetzen.",
+  "en": "The result is over a limit of the machine and cannot be brought back.",
+  "es": "El resultado supera un límite de la máquina y no se puede devolver al límite.",
+  "fr": "Le résultat dépasse une limite de la machine et ne peut pas être ramené à la limite.",
+  "it": "Il risultato supera un limite della macchina e non si può riportare al limite.",
+  "ja": "結果がマシンの上限を超えており、上限に戻せません。",
+  "pt": "O resultado excede um limite da máquina e não pode ser devolvido ao limite.",
+  "zh": "结果超过了机器的限制，无法拉回。"
+ },
+ "lo_code_passes_over_limit": {
+  "de": "Es sind mehr Durchgänge, als die Maschine erlaubt.",
+  "en": "There are more passes than the machine allows.",
+  "es": "Hay más pasadas de las que permite la máquina.",
+  "fr": "Il y a plus de passes que la machine n'en permet.",
+  "it": "Ci sono più passate di quante ne consenta la macchina.",
+  "ja": "パス数がマシンの許容数を超えています。",
+  "pt": "Há mais passagens do que a máquina permite.",
+  "zh": "遍数超过了机器允许的上限。"
+ },
+ "lo_code_power_above_layer": {
+  "de": "Die Leistung liegt über der ihrer Ebene oder der Maschine.",
+  "en": "The power is over the one of its layer or of the machine.",
+  "es": "La potencia supera la de su capa o la de la máquina.",
+  "fr": "La puissance dépasse celle de sa couche ou de la machine.",
+  "it": "La potenza supera quella del suo livello o della macchina.",
+  "ja": "出力がレイヤーまたはマシンの出力を超えています。",
+  "pt": "A potência excede a da sua camada ou a da máquina.",
+  "zh": "功率超过了其图层或机器的功率。"
+ },
+ "lo_code_speed_below_layer": {
+  "de": "Die Geschwindigkeit liegt unter der ihrer Ebene.",
+  "en": "The speed is under the one of its layer.",
+  "es": "La velocidad es menor que la de su capa.",
+  "fr": "La vitesse est inférieure à celle de sa couche.",
+  "it": "La velocità è inferiore a quella del suo livello.",
+  "ja": "速度がレイヤーの速度を下回っています。",
+  "pt": "A velocidade é inferior à da sua camada.",
+  "zh": "速度低于其图层的速度。"
+ },
+ "lo_code_speed_over_limit": {
+  "de": "Die Geschwindigkeit liegt über der Grenze der Maschine.",
+  "en": "The speed is over the limit of the machine.",
+  "es": "La velocidad supera el límite de la máquina.",
+  "fr": "La vitesse dépasse la limite de la machine.",
+  "it": "La velocità supera il limite della macchina.",
+  "ja": "速度がマシンの上限を超えています。",
+  "pt": "A velocidade excede o limite da máquina.",
+  "zh": "速度超过了机器的上限。"
+ },
+ "lo_code_syntax": {
+  "de": "Die Änderungen sind nicht wie erwartet geschrieben.",
+  "en": "The changes are not written as expected.",
+  "es": "Los cambios no están escritos como se espera.",
+  "fr": "Les modifications ne sont pas écrites comme attendu.",
+  "it": "Le modifiche non sono scritte come previsto.",
+  "ja": "変更の書き方が想定と異なります。",
+  "pt": "As alterações não estão escritas como esperado.",
+  "zh": "修改的写法不符合要求。"
+ },
+ "lo_code_too_large": {
+  "de": "Die Datei mit den Änderungen ist zu groß.",
+  "en": "The file of changes is too large.",
+  "es": "El archivo de cambios es demasiado grande.",
+  "fr": "Le fichier des modifications est trop volumineux.",
+  "it": "Il file delle modifiche è troppo grande.",
+  "ja": "変更ファイルが大きすぎます。",
+  "pt": "O ficheiro de alterações é demasiado grande.",
+  "zh": "修改文件太大。"
+ },
+ "lo_code_too_many": {
+  "de": "Es gibt mehr Änderungen, als der Auftrag erlaubt.",
+  "en": "There are more changes than the job allows.",
+  "es": "Hay más cambios de los que admite el trabajo.",
+  "fr": "Il y a plus de modifications que le travail n'en admet.",
+  "it": "Ci sono più modifiche di quante ne ammetta il lavoro.",
+  "ja": "変更の数がジョブの許容数を超えています。",
+  "pt": "Há mais alterações do que o trabalho admite.",
+  "zh": "修改的数量超过了作业允许的上限。"
+ },
+ "lo_code_unknown_id": {
+  "de": "Die Zeichnung hat kein Objekt mit dieser Identität.",
+  "en": "The drawing has no object with that identity.",
+  "es": "El dibujo no tiene ningún objeto con esa identidad.",
+  "fr": "Le dessin n'a aucun objet avec cette identité.",
+  "it": "Il disegno non ha nessun oggetto con quell'identità.",
+  "ja": "その識別子のオブジェクトは図面にありません。",
+  "pt": "O desenho não tem nenhum objeto com essa identidade.",
+  "zh": "图形中没有该标识的对象。"
+ },
+ "lo_code_unknown_layer": {
+  "de": "Diese Ebene gehört nicht zum Auftrag.",
+  "en": "That layer is not one of the job.",
+  "es": "Esa capa no es una del trabajo.",
+  "fr": "Cette couche n'est pas une couche du travail.",
+  "it": "Quel livello non è del lavoro.",
+  "ja": "そのレイヤーはジョブにありません。",
+  "pt": "Essa camada não é uma do trabalho.",
+  "zh": "该图层不属于此作业。"
+ },
+ "lo_col_id": {
+  "de": "Identität",
+  "en": "Identity",
+  "es": "Identidad",
+  "fr": "Identité",
+  "it": "Identità",
+  "ja": "識別子",
+  "pt": "Identidade",
+  "zh": "标识"
+ },
+ "lo_col_layer": {
+  "de": "Ebene",
+  "en": "Layer",
+  "es": "Capa",
+  "fr": "Couche",
+  "it": "Livello",
+  "ja": "レイヤー",
+  "pt": "Camada",
+  "zh": "图层"
+ },
+ "lo_col_length": {
+  "de": "Länge (mm)",
+  "en": "Length (mm)",
+  "es": "Longitud (mm)",
+  "fr": "Longueur (mm)",
+  "it": "Lunghezza (mm)",
+  "ja": "長さ (mm)",
+  "pt": "Comprimento (mm)",
+  "zh": "长度 (mm)"
+ },
+ "lo_col_mode": {
+  "de": "Modus",
+  "en": "Mode",
+  "es": "Modo",
+  "fr": "Mode",
+  "it": "Modalità",
+  "ja": "モード",
+  "pt": "Modo",
+  "zh": "模式"
+ },
+ "lo_col_move": {
+  "de": "In Ebene verschieben",
+  "en": "Move to layer",
+  "es": "Pasar a la capa",
+  "fr": "Déplacer vers la couche",
+  "it": "Sposta nel livello",
+  "ja": "レイヤーへ移動",
+  "pt": "Mover para a camada",
+  "zh": "移到图层"
+ },
+ "lo_col_name": {
+  "de": "Name",
+  "en": "Name",
+  "es": "Nombre",
+  "fr": "Nom",
+  "it": "Nome",
+  "ja": "名前",
+  "pt": "Nome",
+  "zh": "名称"
+ },
+ "lo_col_passes": {
+  "de": "Durchgänge",
+  "en": "Passes",
+  "es": "Pasadas",
+  "fr": "Passes",
+  "it": "Passate",
+  "ja": "パス数",
+  "pt": "Passagens",
+  "zh": "遍数"
+ },
+ "lo_col_power": {
+  "de": "Leistung (%)",
+  "en": "Power (%)",
+  "es": "Potencia (%)",
+  "fr": "Puissance (%)",
+  "it": "Potenza (%)",
+  "ja": "出力 (%)",
+  "pt": "Potência (%)",
+  "zh": "功率 (%)"
+ },
+ "lo_col_speed": {
+  "de": "Geschwindigkeit (mm/min)",
+  "en": "Speed (mm/min)",
+  "es": "Velocidad (mm/min)",
+  "fr": "Vitesse (mm/min)",
+  "it": "Velocità (mm/min)",
+  "ja": "速度 (mm/min)",
+  "pt": "Velocidade (mm/min)",
+  "zh": "速度 (mm/min)"
+ },
+ "lo_col_strokes": {
+  "de": "Striche",
+  "en": "Strokes",
+  "es": "Trazos",
+  "fr": "Tracés",
+  "it": "Tratti",
+  "ja": "ストローク",
+  "pt": "Traços",
+  "zh": "笔画数"
+ },
+ "lo_drawing": {
+  "de": "Vektorauftrag des Lasers (Pfade und Operationen, JSON)",
+  "en": "Vector job of the laser (paths and operations, JSON)",
+  "es": "Trabajo vectorial del láser (trayectos y operaciones, JSON)",
+  "fr": "Travail vectoriel du laser (tracés et opérations, JSON)",
+  "it": "Lavoro vettoriale del laser (percorsi e operazioni, JSON)",
+  "ja": "レーザーのベクトルジョブ（パスと操作、JSON）",
+  "pt": "Trabalho vetorial do laser (trajetos e operações, JSON)",
+  "zh": "激光矢量作业（路径与操作，JSON）"
+ },
+ "lo_drawing_hint": {
+  "de": "Ein Pfad kann id, name und part tragen. Ohne id erhält er s und seine Stelle; eine wiederholte id erhält ~2, ~3.",
+  "en": "A path may carry id, name and part. A path without id gets s and its place; a repeated id gets ~2, ~3.",
+  "es": "Un trayecto puede llevar id, name y part. Uno sin id recibe s y su posición; un id repetido recibe ~2, ~3.",
+  "fr": "Un tracé peut porter id, name et part. Sans id il reçoit s et sa position ; un id répété reçoit ~2, ~3.",
+  "it": "Un percorso può avere id, name e part. Senza id riceve s e la sua posizione; un id ripetuto riceve ~2, ~3.",
+  "ja": "パスには id、name、part を付けられます。id がないパスには s と位置が付き、重複した id には ~2、~3 が付きます。",
+  "pt": "Um trajeto pode levar id, name e part. Sem id recebe s e a sua posição; um id repetido recebe ~2, ~3.",
+  "zh": "路径可以带有 id、name 和 part。没有 id 的路径得到 s 加其位置；重复的 id 会加上 ~2、~3。"
+ },
+ "lo_example": {
+  "de": "Beispiel verwenden",
+  "en": "Use the example",
+  "es": "Usar el ejemplo",
+  "fr": "Utiliser l'exemple",
+  "it": "Usa l'esempio",
+  "ja": "例を使う",
+  "pt": "Usar o exemplo",
+  "zh": "使用示例"
+ },
+ "lo_intro": {
+  "de": "Wählen Sie ein Objekt eines Vektorauftrags einer Lasermaschine und ändern Sie Leistung, Geschwindigkeit, Durchgänge, Modus oder Ebene. Nur Änderungen innerhalb der Regeln gehen an den Server, und der Server prüft sie nur: Es wird noch nichts auf den Auftrag angewendet oder an die Maschine gesendet.",
+  "en": "Pick an object of a vector job of a laser machine and change its power, speed, passes, mode or layer. Only the changes that are inside the rules go to the server, and the server only checks them: nothing is applied to the job or sent to the machine yet.",
+  "es": "Elige un objeto de un trabajo vectorial de una máquina láser y cambia su potencia, velocidad, pasadas, modo o capa. Solo los cambios que cumplen las reglas van al servidor, y el servidor solo los comprueba: todavía no se aplica nada al trabajo ni se envía a la máquina.",
+  "fr": "Choisissez un objet d'un travail vectoriel d'une machine laser et modifiez sa puissance, sa vitesse, ses passes, son mode ou sa couche. Seules les modifications qui respectent les règles partent vers le serveur, et le serveur ne fait que les vérifier : rien n'est encore appliqué au travail ni envoyé à la machine.",
+  "it": "Scegli un oggetto di un lavoro vettoriale di una macchina laser e cambia potenza, velocità, passate, modalità o livello. Al server vanno solo le modifiche che rispettano le regole, e il server si limita a controllarle: per ora non viene applicato nulla al lavoro né inviato alla macchina.",
+  "ja": "レーザーマシンのベクトルジョブからオブジェクトを選び、出力・速度・パス数・モード・レイヤーを変更します。規則の範囲内の変更だけがサーバーに送られ、サーバーは確認するだけです。ジョブへの適用やマシンへの送信はまだ行われません。",
+  "pt": "Escolha um objeto de um trabalho vetorial de uma máquina laser e altere a potência, a velocidade, as passagens, o modo ou a camada. Só as alterações que cumprem as regras seguem para o servidor, e o servidor limita-se a verificá-las: ainda não é aplicado nada ao trabalho nem enviado à máquina.",
+  "zh": "选择激光机矢量作业中的一个对象，修改它的功率、速度、加工遍数、模式或图层。只有符合规则的修改才会发送到服务器，而服务器目前只做检查：尚未对作业应用任何内容，也不会发送到机器。"
+ },
+ "lo_layers": {
+  "de": "Ebenen des Auftrags: {list}. Leistung und Geschwindigkeit sind an die Ebene gebunden, mit der das Objekt bearbeitet wird.",
+  "en": "Layers of the job: {list}. A power or a speed is held to the layer the object is worked with.",
+  "es": "Capas del trabajo: {list}. La potencia y la velocidad quedan sujetas a la capa con la que se trabaja el objeto.",
+  "fr": "Couches du travail : {list}. La puissance et la vitesse restent liées à la couche avec laquelle l'objet est travaillé.",
+  "it": "Livelli del lavoro: {list}. Potenza e velocità sono vincolate al livello con cui si lavora l'oggetto.",
+  "ja": "ジョブのレイヤー：{list}。出力と速度は、オブジェクトを加工するレイヤーの値に制限されます。",
+  "pt": "Camadas do trabalho: {list}. A potência e a velocidade ficam sujeitas à camada com que o objeto é trabalhado.",
+  "zh": "作业的图层：{list}。功率和速度受加工该对象所用图层的限制。"
+ },
+ "lo_limits": {
+  "de": "Grenzen der Maschine: Leistung bis {power} %, Geschwindigkeit bis {speed} mm/min, bis zu {passes} Durchgänge, höchstens {count} Objekte mit Änderungen.",
+  "en": "Limits of the machine: power up to {power} %, speed up to {speed} mm/min, up to {passes} passes, at most {count} objects with changes.",
+  "es": "Límites de la máquina: potencia hasta {power} %, velocidad hasta {speed} mm/min, hasta {passes} pasadas, como máximo {count} objetos con cambios.",
+  "fr": "Limites de la machine : puissance jusqu'à {power} %, vitesse jusqu'à {speed} mm/min, jusqu'à {passes} passes, au plus {count} objets modifiés.",
+  "it": "Limiti della macchina: potenza fino a {power} %, velocità fino a {speed} mm/min, fino a {passes} passate, al massimo {count} oggetti con modifiche.",
+  "ja": "マシンの上限：出力は {power} % まで、速度は {speed} mm/min まで、パスは {passes} 回まで、変更できるオブジェクトは最大 {count} 個です。",
+  "pt": "Limites da máquina: potência até {power} %, velocidade até {speed} mm/min, até {passes} passagens, no máximo {count} objetos com alterações.",
+  "zh": "机器限制：功率最高 {power} %，速度最高 {speed} mm/min，最多 {passes} 遍，最多 {count} 个对象可以有修改。"
+ },
+ "lo_load": {
+  "de": "Objekte auflisten",
+  "en": "List the objects",
+  "es": "Listar los objetos",
+  "fr": "Lister les objets",
+  "it": "Elenca gli oggetti",
+  "ja": "オブジェクトを一覧表示",
+  "pt": "Listar os objetos",
+  "zh": "列出对象"
+ },
+ "lo_max": {
+  "de": "Höchstzahl der Objekte mit Änderungen",
+  "en": "Most objects with changes",
+  "es": "Máximo de objetos con cambios",
+  "fr": "Nombre maximal d'objets modifiés",
+  "it": "Massimo di oggetti con modifiche",
+  "ja": "変更できるオブジェクトの最大数",
+  "pt": "Máximo de objetos com alterações",
+  "zh": "有修改的对象数量上限"
+ },
+ "lo_max_hint": {
+  "de": "Er darf nur unter dem liegen, was die Maschine erlaubt.",
+  "en": "It can only be lowered from what the machine allows.",
+  "es": "Solo se puede bajar respecto a lo que permite la máquina.",
+  "fr": "Il ne peut qu'être abaissé par rapport à ce que la machine permet.",
+  "it": "Si può solo abbassare rispetto a quanto consente la macchina.",
+  "ja": "マシンが許す値より下げることだけができます。",
+  "pt": "Só se pode baixar em relação ao que a máquina permite.",
+  "zh": "只能比机器允许的数值更低。"
+ },
+ "lo_mode_cut": {
+  "de": "Schneiden",
+  "en": "Cut",
+  "es": "Cortar",
+  "fr": "Découper",
+  "it": "Taglia",
+  "ja": "切断",
+  "pt": "Cortar",
+  "zh": "切割"
+ },
+ "lo_mode_engrave": {
+  "de": "Gravieren",
+  "en": "Engrave",
+  "es": "Grabar",
+  "fr": "Graver",
+  "it": "Incidi",
+  "ja": "彫刻",
+  "pt": "Gravar",
+  "zh": "雕刻"
+ },
+ "lo_mode_skip": {
+  "de": "Auslassen",
+  "en": "Leave out",
+  "es": "Omitir",
+  "fr": "Ignorer",
+  "it": "Salta",
+  "ja": "スキップ",
+  "pt": "Saltar",
+  "zh": "跳过"
+ },
+ "lo_no_objects": {
+  "de": "Der Auftrag hat keine Objekte.",
+  "en": "The job has no objects.",
+  "es": "El trabajo no tiene objetos.",
+  "fr": "Le travail n'a pas d'objets.",
+  "it": "Il lavoro non ha oggetti.",
+  "ja": "ジョブにオブジェクトがありません。",
+  "pt": "O trabalho não tem objetos.",
+  "zh": "作业中没有对象。"
+ },
+ "lo_not_applied": {
+  "de": "Es wurde nichts auf den Auftrag angewendet und nichts an die Maschine gesendet: Der Server prüft die Änderungen vorerst nur.",
+  "en": "Nothing was applied to the job and nothing was sent to the machine: the server only checks the changes for now.",
+  "es": "No se aplicó nada al trabajo ni se envió nada a la máquina: por ahora el servidor solo comprueba los cambios.",
+  "fr": "Rien n'a été appliqué au travail ni envoyé à la machine : pour l'instant le serveur ne fait que vérifier les modifications.",
+  "it": "Non è stato applicato nulla al lavoro né inviato alla macchina: per ora il server si limita a controllare le modifiche.",
+  "ja": "ジョブには何も適用されず、マシンにも何も送られていません。現時点でサーバーは変更を確認するだけです。",
+  "pt": "Não foi aplicado nada ao trabalho nem enviado à máquina: por agora o servidor limita-se a verificar as alterações.",
+  "zh": "没有对作业应用任何内容，也没有发送到机器：目前服务器只检查这些修改。"
+ },
+ "lo_notes": {
+  "de": "Auf die Grenze zurückgesetzt",
+  "en": "Brought back to the limit",
+  "es": "Devueltos al límite",
+  "fr": "Ramenés à la limite",
+  "it": "Riportati al limite",
+  "ja": "上限に戻された値",
+  "pt": "Devolvidos ao limite",
+  "zh": "已拉回限制值"
+ },
+ "lo_on_excess": {
+  "de": "Wenn ein Wert über einer Grenze liegt",
+  "en": "When a value is over a limit",
+  "es": "Cuando un valor pasa un límite",
+  "fr": "Quand une valeur dépasse une limite",
+  "it": "Quando un valore supera un limite",
+  "ja": "値が上限を超えたとき",
+  "pt": "Quando um valor passa um limite",
+  "zh": "当数值超过限制时"
+ },
+ "lo_preview_bad": {
+  "de": "Diese Änderungen würden abgelehnt: {why} (Objekt {id}).",
+  "en": "These changes would be refused: {why} (object {id}).",
+  "es": "Estos cambios se rechazarían: {why} (objeto {id}).",
+  "fr": "Ces modifications seraient refusées : {why} (objet {id}).",
+  "it": "Queste modifiche verrebbero rifiutate: {why} (oggetto {id}).",
+  "ja": "これらの変更は拒否されます：{why}（オブジェクト {id}）。",
+  "pt": "Estas alterações seriam recusadas: {why} (objeto {id}).",
+  "zh": "这些修改会被拒绝：{why}（对象 {id}）。"
+ },
+ "lo_preview_none": {
+  "de": "Noch kein Objekt hat Änderungen.",
+  "en": "No object has changes yet.",
+  "es": "Ningún objeto tiene cambios todavía.",
+  "fr": "Aucun objet n'a encore de modifications.",
+  "it": "Nessun oggetto ha ancora modifiche.",
+  "ja": "まだ変更されたオブジェクトはありません。",
+  "pt": "Nenhum objeto tem alterações ainda.",
+  "zh": "还没有对象被修改。"
+ },
+ "lo_preview_ok": {
+  "de": "Diese Änderungen liegen innerhalb der Regeln.",
+  "en": "These changes are inside the rules.",
+  "es": "Estos cambios cumplen las reglas.",
+  "fr": "Ces modifications respectent les règles.",
+  "it": "Queste modifiche rispettano le regole.",
+  "ja": "これらの変更は規則の範囲内です。",
+  "pt": "Estas alterações cumprem as regras.",
+  "zh": "这些修改符合规则。"
+ },
+ "lo_reject": {
+  "de": "Ablehnen",
+  "en": "Refuse it",
+  "es": "Rechazarlo",
+  "fr": "Le refuser",
+  "it": "Rifiutarlo",
+  "ja": "拒否する",
+  "pt": "Recusá-lo",
+  "zh": "拒绝"
+ },
+ "lo_same": {
+  "de": "wie die Ebene",
+  "en": "as the layer",
+  "es": "como la capa",
+  "fr": "comme la couche",
+  "it": "come il livello",
+  "ja": "レイヤーと同じ",
+  "pt": "como a camada",
+  "zh": "与图层相同"
+ },
+ "lo_stale": {
+  "de": "Die Objektliste ist nicht die, gegen die diese Änderungen geprüft wurden: Objekte erneut auflisten.",
+  "en": "The list of objects is not the one these changes were checked against: list the objects again.",
+  "es": "La lista de objetos no es la que se usó para comprobar estos cambios: vuelve a listar los objetos.",
+  "fr": "La liste des objets n'est pas celle sur laquelle ces modifications ont été vérifiées : listez à nouveau les objets.",
+  "it": "L'elenco degli oggetti non è quello usato per controllare queste modifiche: elenca di nuovo gli oggetti.",
+  "ja": "オブジェクトの一覧が、これらの変更を確認したときの一覧と異なります。もう一度一覧を取得してください。",
+  "pt": "A lista de objetos não é aquela com que estas alterações foram verificadas: volte a listar os objetos.",
+  "zh": "对象列表与检查这些修改时使用的列表不同：请重新列出对象。"
+ },
+ "lo_title": {
+  "de": "Einstellungen einzelner Objekte",
+  "en": "Settings of single objects",
+  "es": "Ajustes por objeto",
+  "fr": "Réglages par objet",
+  "it": "Impostazioni per oggetto",
+  "ja": "オブジェクトごとの設定",
+  "pt": "Definições por objeto",
+  "zh": "单个对象的设置"
+ }
+}

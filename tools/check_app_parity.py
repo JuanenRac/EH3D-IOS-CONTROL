@@ -20,8 +20,8 @@ APPS = {
     "ios": {"repo": "EH3D-IOS-CONTROL", "examples": "Tests/Eh3dCoreTests/Examples", "catalog": "Tests/Eh3dCoreTests/Catalog", "i18n": "Sources/Eh3dCore/Resources/i18n", "assets": "Sources/Eh3dCore/Resources"},
 }
 CATALOG_FILE = "error-codes.json"
-# the files that both apps carry byte for byte as data: the copy of the contract of the server, the sentences of the settings page in eight languages and the catalog of warnings of the server
-ASSET_FILES = ("settings-contract.json", "settings-texts.json", "warning-codes.json")
+# the files that both apps carry byte for byte as data: the copy of the contract of the server, the sentences of the settings page in eight languages, the catalog of warnings of the server and the texts of the page of the objects of a laser job
+ASSET_FILES = ("settings-contract.json", "settings-texts.json", "warning-codes.json", "laser-objects-texts.json")
 # the phrases that only the iPhone app has, with the reason (the system makes the difference)
 IOS_ONLY = {"El certificado del servidor no es el que se guardó la primera vez: no se conecta.": "the certificate of a secure server is pinned on the iPhone only"}
 

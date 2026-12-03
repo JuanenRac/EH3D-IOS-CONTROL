@@ -220,6 +220,24 @@ public final class Eh3dApi: @unchecked Sendable {
     /// The machines of the plugins of the server (laser, pick-and-place, printer...) with what each says of itself in `detail`; the ones of the drilling and routing machines are in the fleet.
     public func workMachines() async throws -> [WorkMachine] { try parseWorkMachines(try await call("/work/machines")) }
 
+    /// The objects of a vector job of a laser machine with the layers its operations give and the limits of the machine (`POST .../laser/objects`, scope `jobs:prepare`); `body` is the job (`LaserObjects.listBody`).
+    /// Nothing is created. An answer that is not the contract is `bad_json`, never an empty list. The POST is never sent twice once the server has answered.
+    public func laserObjects(_ machine: String, body: String) async throws -> ObjectList {
+        guard let list = LaserObjects.parseList(try await call("/work/machines/\(q(machine))/laser/objects", method: "POST", body: body)) else {
+            throw ApiError(status: 200, code: "bad_json", detail: "the answer is not a list of objects")
+        }
+        return list
+    }
+
+    /// Asks the server to check the changes of the objects against the job and the machine (`POST .../laser/objects/check`). A broken rule is `422 bad_objects` (see `LaserObjects.refusalOf`). Nothing is applied
+    /// to a job and nothing is sent to a machine.
+    public func checkLaserObjects(_ machine: String, body: String) async throws -> Checked {
+        guard let checked = LaserObjects.parseChecked(try await call("/work/machines/\(q(machine))/laser/objects/check", method: "POST", body: body)) else {
+            throw ApiError(status: 200, code: "bad_json", detail: "the answer is not a check of the changes")
+        }
+        return checked
+    }
+
     /// The feeder and head nodes of the pick-and-place machines, with their health as the server last saw it (read only; a server where the nodes are switched off answers 501).
     public func pnpNodes() async throws -> [PnpNode] { try parsePnpNodes(try await call("/pnp/nodes")) }
 
