@@ -6,13 +6,13 @@ import SwiftUI
 import Eh3dCore
 
 /// The limits of the machine, as the line that goes over the list.
-func loLimitsLine(_ model: AppModel, _ list: ObjectList) -> String {
+@MainActor func loLimitsLine(_ model: AppModel, _ list: ObjectList) -> String {
     let lim = list.limits
     return model.lo("lo_limits", ["power": LaserObjects.plain(lim.maxPowerPct), "speed": LaserObjects.plain(lim.maxSpeed), "passes": lim.maxPasses, "count": lim.maxOverrides])
 }
 
 /// The layers of the job with the power and the speed each gives, as the line that goes over the list.
-func loLayersLine(_ model: AppModel, _ list: ObjectList) -> String {
+@MainActor func loLayersLine(_ model: AppModel, _ list: ObjectList) -> String {
     let all = list.layers.map { "\($0.layer) (\(LaserObjects.plain($0.powerPct)) %, \(LaserObjects.plain($0.speed)) mm/min)" }.joined(separator: ", ")
     return model.lo("lo_layers", ["list": all.isEmpty ? "-" : all])
 }
