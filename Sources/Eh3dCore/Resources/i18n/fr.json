@@ -529,5 +529,9 @@
  "Pausar la impresión": "Mettre en pause",
  "Detener la impresión": "Arrêter l'impression",
  "ENVIAR": "ENVOYER",
- "No enviar": "Ne pas envoyer"
+ "No enviar": "Ne pas envoyer",
+ "Enviar un archivo G-code": "Envoyer un fichier G-code",
+ "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "Le serveur vérifie le fichier et le met dans la file. Il ne démarre pas tout seul : il faut le lancer.",
+ "El archivo está en la cola. No arranca solo.": "Le fichier est dans la file. Il ne démarre pas tout seul.",
+ "El archivo no es un programa de texto (G-code).": "Le fichier n'est pas un programme texte (G-code)."
 }

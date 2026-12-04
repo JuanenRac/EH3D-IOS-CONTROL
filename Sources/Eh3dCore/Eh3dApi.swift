@@ -260,6 +260,9 @@ public final class Eh3dApi: @unchecked Sendable {
     /// Authorizes the hash of a job that waits (scope `jobs:authorize`): the server records who authorised which hash. Only ever called from the second touch of a button.
     public func authorizeWorkJob(_ id: String, hash: String) async throws { _ = try await call("/work/jobs/\(q(id))/authorize", method: "POST", body: json(["toolpath_sha256": hash])) }
 
+    /// Creates a print from a file of the phone: the server checks it and keeps it in the queue, held. Nothing is started.
+    public func createHeldPrint(machine: String, name: String, text: String) async throws { _ = try await call("/work/jobs", method: "POST", body: heldPrintBody(machine: machine, name: name, text: text)) }
+
     /// Cancels a job of the queue that waits or is held.
     public func cancelWorkJob(_ id: String) async throws { _ = try await call("/work/jobs/\(q(id))/cancel", method: "POST", body: "{}") }
 

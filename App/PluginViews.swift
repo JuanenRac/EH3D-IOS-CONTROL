@@ -3,6 +3,7 @@
 // (a job is started by a person, asked twice, and never by itself) and the limits of temperature of a printer. The rules are in Sources/Eh3dCore/WorkSafety.swift; the Android app and EH3D-STUDIO show the same.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import SwiftUI
+import UniformTypeIdentifiers
 import Eh3dCore
 
 /// The word of an interlock that holds a machine.
@@ -95,6 +96,7 @@ struct WorkMachineCard: View {
     @ObservedObject var model: AppModel
     let w: WorkMachine
     @State private var pending: Pending?
+    @State private var pickingFile = false
 
     var body: some View {
         let busy = w.state == "busy"
@@ -140,6 +142,15 @@ struct WorkMachineCard: View {
             // the settings of single objects of a laser job: an operator only; the server only checks the changes
             if w.plugin == "laser" && model.canOperate {
                 Button { model.openLaserObjects(w.id) } label: { Text(model.lo("lo_title")).frame(maxWidth: .infinity) }.buttonStyle(.bordered)
+            }
+            // a file of the phone for a 3D printer; not for a machine that starts its queue by itself
+            if w.plugin == "printer3d" && model.canOperate && !w.autoStart {
+                Button { pickingFile = true } label: { Text(model.tr("Enviar un archivo G-code")).frame(maxWidth: .infinity) }
+                    .buttonStyle(.bordered).disabled(!model.canOrder)
+                    .fileImporter(isPresented: $pickingFile, allowedContentTypes: [.item], allowsMultipleSelection: false) { result in
+                        if case .success(let urls) = result, let url = urls.first { model.sendPrintFile(w.id, url) }
+                    }
+                Text(model.tr("El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.")).font(.caption).foregroundColor(Forge.dim)
             }
             if !queue.isEmpty {
                 Title(model.tr("Trabajos en la cola"))

@@ -529,5 +529,9 @@
  "Pausar la impresión": "印刷を一時停止",
  "Detener la impresión": "印刷を停止",
  "ENVIAR": "送信する",
- "No enviar": "送信しない"
+ "No enviar": "送信しない",
+ "Enviar un archivo G-code": "G-code ファイルを送る",
+ "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "サーバーがファイルを確認してキューに入れます。自動では開始しません。手動で開始してください。",
+ "El archivo está en la cola. No arranca solo.": "ファイルはキューに入りました。自動では開始しません。",
+ "El archivo no es un programa de texto (G-code).": "このファイルはテキストのプログラム (G-code) ではありません。"
 }
