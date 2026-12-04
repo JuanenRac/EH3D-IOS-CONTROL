@@ -280,6 +280,11 @@ public final class Eh3dApi: @unchecked Sendable {
         return true
     }
 
+    /// One order to a machine of the plugin `bambu` (`light`, `fan`, `temperature` or `print`); the bodies are those of `BambuOrders`. The POST is never sent twice once the server has answered.
+    public func bambuOrder(_ machine: String, order: String, body: String) async throws {
+        _ = try await call("/work/machines/\(q(machine))/bambu/\(order)", method: "POST", body: body)
+    }
+
     /// Releases the latch of an emergency stop or of a fault (an administrator); a plugin that does not latch has no such route and nothing is asked. Answers false when there was nothing to send.
     @discardableResult
     public func releaseWork(_ machine: WorkMachine) async throws -> Bool {

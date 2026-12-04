@@ -512,5 +512,22 @@
  "Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.": "Os percursos mostrados estão deslocados pelo raio da fresa: este é o caminho que é cortado.",
  "Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.": "Os percursos são usados tal como foram enviados: não foram deslocados pelo raio da fresa da máquina.",
  "Al pausar, el trabajo se para al terminar el agujero o la trayectoria en curso.": "Ao pausar, o trabalho para no fim do furo ou percurso em curso.",
- "Este trabajo no se puede pausar. Deténgalo con Cancelar.": "Este trabalho não pode ser pausado. Pare-o com Cancelar."
+ "Este trabajo no se puede pausar. Deténgalo con Cancelar.": "Este trabalho não pode ser pausado. Pare-o com Cancelar.",
+ "Orden enviada.": "Ordem enviada.",
+ "Las órdenes a esta impresora están apagadas en el servidor.": "As ordens a esta impressora estão desligadas no servidor.",
+ "Órdenes Bambu Lab": "Ordens Bambu Lab",
+ "Encender la luz": "Ligar a luz",
+ "Apagar la luz": "Desligar a luz",
+ "Ventilador de pieza (0 a 100 %)": "Ventoinha da peça (0 a 100 %)",
+ "Fijar el ventilador": "Definir a ventoinha",
+ "Temperatura en °C (0 apaga, hasta %d)": "Temperatura em °C (0 desliga, até %d)",
+ "Segundos encendido (hasta %d)": "Segundos ligado (até %d)",
+ "¿Enviar esta temperatura a la impresora?": "Enviar esta temperatura para a impressora?",
+ "Enviar la temperatura": "Enviar a temperatura",
+ "¿Pausar la impresión?": "Colocar a impressão em pausa?",
+ "¿Detener la impresión? No se puede reanudar.": "Parar a impressão? Não pode ser retomada.",
+ "Pausar la impresión": "Colocar em pausa",
+ "Detener la impresión": "Parar a impressão",
+ "ENVIAR": "ENVIAR",
+ "No enviar": "Não enviar"
 }

@@ -330,14 +330,14 @@
   "zh": "使用示例"
  },
  "lo_intro": {
-  "de": "Wählen Sie ein Objekt eines Vektorauftrags einer Lasermaschine und ändern Sie Leistung, Geschwindigkeit, Durchgänge, Modus oder Ebene. Nur Änderungen innerhalb der Regeln gehen an den Server, und der Server prüft sie nur: Es wird noch nichts auf den Auftrag angewendet oder an die Maschine gesendet.",
-  "en": "Pick an object of a vector job of a laser machine and change its power, speed, passes, mode or layer. Only the changes that are inside the rules go to the server, and the server only checks them: nothing is applied to the job or sent to the machine yet.",
-  "es": "Elige un objeto de un trabajo vectorial de una máquina láser y cambia su potencia, velocidad, pasadas, modo o capa. Solo los cambios que cumplen las reglas van al servidor, y el servidor solo los comprueba: todavía no se aplica nada al trabajo ni se envía a la máquina.",
-  "fr": "Choisissez un objet d'un travail vectoriel d'une machine laser et modifiez sa puissance, sa vitesse, ses passes, son mode ou sa couche. Seules les modifications qui respectent les règles partent vers le serveur, et le serveur ne fait que les vérifier : rien n'est encore appliqué au travail ni envoyé à la machine.",
-  "it": "Scegli un oggetto di un lavoro vettoriale di una macchina laser e cambia potenza, velocità, passate, modalità o livello. Al server vanno solo le modifiche che rispettano le regole, e il server si limita a controllarle: per ora non viene applicato nulla al lavoro né inviato alla macchina.",
-  "ja": "レーザーマシンのベクトルジョブからオブジェクトを選び、出力・速度・パス数・モード・レイヤーを変更します。規則の範囲内の変更だけがサーバーに送られ、サーバーは確認するだけです。ジョブへの適用やマシンへの送信はまだ行われません。",
-  "pt": "Escolha um objeto de um trabalho vetorial de uma máquina laser e altere a potência, a velocidade, as passagens, o modo ou a camada. Só as alterações que cumprem as regras seguem para o servidor, e o servidor limita-se a verificá-las: ainda não é aplicado nada ao trabalho nem enviado à máquina.",
-  "zh": "选择激光机矢量作业中的一个对象，修改它的功率、速度、加工遍数、模式或图层。只有符合规则的修改才会发送到服务器，而服务器目前只做检查：尚未对作业应用任何内容，也不会发送到机器。"
+  "de": "Wählen Sie ein Objekt eines Vektorauftrags einer Lasermaschine und ändern Sie Leistung, Geschwindigkeit, Durchgänge, Modus oder Ebene. Nur Änderungen innerhalb der Regeln gehen an den Server. Diese Prüfung wendet nichts an und sendet nichts an die Maschine: Ein Vektorauftrag mit denselben Änderungen wendet sie an, wenn der Server ihn vorbereitet.",
+  "en": "Pick an object of a vector job of a laser machine and change its power, speed, passes, mode or layer. Only the changes that are inside the rules go to the server. This check applies nothing and sends nothing to the machine: a vector job that carries the same changes applies them when the server prepares it.",
+  "es": "Elige un objeto de un trabajo vectorial de una máquina láser y cambia su potencia, velocidad, pasadas, modo o capa. Solo los cambios que cumplen las reglas van al servidor. Esta comprobación no aplica nada ni envía nada a la máquina: un trabajo vectorial que lleve los mismos cambios los aplica cuando el servidor lo prepara.",
+  "fr": "Choisissez un objet d'un travail vectoriel d'une machine laser et modifiez sa puissance, sa vitesse, ses passes, son mode ou sa couche. Seules les modifications qui respectent les règles partent vers le serveur. Cette vérification n'applique rien et n'envoie rien à la machine : un travail vectoriel portant les mêmes modifications les applique quand le serveur le prépare.",
+  "it": "Scegli un oggetto di un lavoro vettoriale di una macchina laser e cambia potenza, velocità, passate, modalità o livello. Al server vanno solo le modifiche che rispettano le regole. Questo controllo non applica nulla e non invia nulla alla macchina: un lavoro vettoriale con le stesse modifiche le applica quando il server lo prepara.",
+  "ja": "レーザーマシンのベクトルジョブからオブジェクトを選び、出力・速度・パス数・モード・レイヤーを変更します。規則の範囲内の変更だけがサーバーに送られます。この確認では何も適用せず、マシンにも何も送りません。同じ変更を持つベクトルジョブは、サーバーが準備するときに変更を適用します。",
+  "pt": "Escolha um objeto de um trabalho vetorial de uma máquina laser e altere a potência, a velocidade, as passagens, o modo ou a camada. Só as alterações que cumprem as regras seguem para o servidor. Esta verificação não aplica nada nem envia nada à máquina: um trabalho vetorial com as mesmas alterações aplica-as quando o servidor o prepara.",
+  "zh": "选择激光机矢量作业中的一个对象，修改它的功率、速度、加工遍数、模式或图层。只有符合规则的修改才会发送到服务器。此检查不应用任何内容，也不向机器发送任何内容：带有相同修改的矢量作业会在服务器准备它时应用这些修改。"
  },
  "lo_layers": {
   "de": "Ebenen des Auftrags: {list}. Leistung und Geschwindigkeit sind an die Ebene gebunden, mit der das Objekt bearbeitet wird.",
@@ -430,14 +430,14 @@
   "zh": "作业中没有对象。"
  },
  "lo_not_applied": {
-  "de": "Es wurde nichts auf den Auftrag angewendet und nichts an die Maschine gesendet: Der Server prüft die Änderungen vorerst nur.",
-  "en": "Nothing was applied to the job and nothing was sent to the machine: the server only checks the changes for now.",
-  "es": "No se aplicó nada al trabajo ni se envió nada a la máquina: por ahora el servidor solo comprueba los cambios.",
-  "fr": "Rien n'a été appliqué au travail ni envoyé à la machine : pour l'instant le serveur ne fait que vérifier les modifications.",
-  "it": "Non è stato applicato nulla al lavoro né inviato alla macchina: per ora il server si limita a controllare le modifiche.",
-  "ja": "ジョブには何も適用されず、マシンにも何も送られていません。現時点でサーバーは変更を確認するだけです。",
-  "pt": "Não foi aplicado nada ao trabalho nem enviado à máquina: por agora o servidor limita-se a verificar as alterações.",
-  "zh": "没有对作业应用任何内容，也没有发送到机器：目前服务器只检查这些修改。"
+  "de": "Diese Prüfung hat nichts auf einen Auftrag angewendet und nichts an die Maschine gesendet.",
+  "en": "This check applied nothing to a job and sent nothing to the machine.",
+  "es": "Esta comprobación no aplicó nada a ningún trabajo ni envió nada a la máquina.",
+  "fr": "Cette vérification n'a rien appliqué à un travail et n'a rien envoyé à la machine.",
+  "it": "Questo controllo non ha applicato nulla a un lavoro né inviato nulla alla macchina.",
+  "ja": "この確認ではジョブに何も適用せず、マシンにも何も送っていません。",
+  "pt": "Esta verificação não aplicou nada a nenhum trabalho nem enviou nada à máquina.",
+  "zh": "此检查未对任何作业应用内容，也未向机器发送任何内容。"
  },
  "lo_notes": {
   "de": "Auf die Grenze zurückgesetzt",
