@@ -319,6 +319,11 @@ final class AppModel: ObservableObject {
     /// Releases the latch of a machine of a plugin (an administrator; the screen has asked twice).
     func releaseWork(_ machine: WorkMachine) { act { if try await self.api.releaseWork(machine) { self.message = self.tr("Se ha soltado el enclavamiento.") } } }
 
+    /// One order to a Bambu printer, sent once; the screen has asked twice for the ones that heat, pause or stop.
+    func bambuOrder(_ machine: WorkMachine, _ name: String, _ body: String) {
+        order("bambu \(machine.id) \(name)") { try await self.api.bambuOrder(machine.id, order: name, body: body); self.message = self.tr("Orden enviada.") }
+    }
+
     /// Starts a job of the queue naming the hash that was shown. Only a person's second touch calls this: nothing in the app starts a job by itself.
     func startWorkJob(_ job: WorkJob) { review { try await self.api.startWorkJob(job.id, hash: job.toolpathSha256) } }
 

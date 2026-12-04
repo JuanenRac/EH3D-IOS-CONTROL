@@ -113,10 +113,11 @@ public struct WorkMachine: Equatable, Sendable {
     public let autoStart: Bool
     public let limits: TempLimits?
     public let heaters: [Heater]
+    public let bambu: BambuOrders
     public init(id: String, name: String, plugin: String, state: String, latched: Bool, detail: [DetailLine], job: String = "", simulatorOnly: Bool = false,
-                interlocks: [Interlock] = [], autoStart: Bool = false, limits: TempLimits? = nil, heaters: [Heater] = []) {
+                interlocks: [Interlock] = [], autoStart: Bool = false, limits: TempLimits? = nil, heaters: [Heater] = [], bambu: BambuOrders = BambuOrders()) {
         self.id = id; self.name = name; self.plugin = plugin; self.state = state; self.latched = latched; self.detail = detail
-        self.job = job; self.simulatorOnly = simulatorOnly; self.interlocks = interlocks; self.autoStart = autoStart; self.limits = limits; self.heaters = heaters
+        self.job = job; self.simulatorOnly = simulatorOnly; self.interlocks = interlocks; self.autoStart = autoStart; self.limits = limits; self.heaters = heaters; self.bambu = bambu
     }
 }
 
@@ -140,7 +141,7 @@ public func parseWorkMachines(_ body: String) throws -> [WorkMachine] {
         let held = MachineSafety.interlocks(detail: detail)
         return WorkMachine(id: text(m, "id"), name: text(m, "name", text(m, "id")), plugin: text(m, "plugin"), state: text(m, "state", "idle"), latched: !held.isEmpty, detail: lines,
                            job: text(m, "job"), simulatorOnly: MachineSafety.simulatorOnly(detail: detail, capabilities: m["capabilities"] as? Json), interlocks: held,
-                           autoStart: MachineSafety.startsByItself(detail: detail), limits: MachineSafety.limits(detail: detail), heaters: MachineSafety.heaters(detail: detail))
+                           autoStart: MachineSafety.startsByItself(detail: detail), limits: MachineSafety.limits(detail: detail), heaters: MachineSafety.heaters(detail: detail), bambu: BambuOrders.from(detail: detail))
     }
 }
 

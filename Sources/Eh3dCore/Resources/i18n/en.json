@@ -512,5 +512,22 @@
  "Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.": "The paths shown are moved by the radius of the cutter: this is the way that is cut.",
  "Las trayectorias se usan tal como se enviaron: no se han desplazado el radio de la fresa de la máquina.": "The paths are used as sent: they were not moved by the radius of the cutter of the machine.",
  "Al pausar, el trabajo se para al terminar el agujero o la trayectoria en curso.": "Pausing holds the job at the end of the hole or path it is on.",
- "Este trabajo no se puede pausar. Deténgalo con Cancelar.": "This job cannot be held. Stop it with Cancel."
+ "Este trabajo no se puede pausar. Deténgalo con Cancelar.": "This job cannot be held. Stop it with Cancel.",
+ "Orden enviada.": "Order sent.",
+ "Las órdenes a esta impresora están apagadas en el servidor.": "Orders to this printer are off on the server.",
+ "Órdenes Bambu Lab": "Bambu Lab orders",
+ "Encender la luz": "Light on",
+ "Apagar la luz": "Light off",
+ "Ventilador de pieza (0 a 100 %)": "Part fan (0 to 100 %)",
+ "Fijar el ventilador": "Set fan",
+ "Temperatura en °C (0 apaga, hasta %d)": "Temperature in °C (0 switches off, up to %d)",
+ "Segundos encendido (hasta %d)": "Seconds it stays on (up to %d)",
+ "¿Enviar esta temperatura a la impresora?": "Send this temperature to the printer?",
+ "Enviar la temperatura": "Send temperature",
+ "¿Pausar la impresión?": "Pause the print?",
+ "¿Detener la impresión? No se puede reanudar.": "Stop the print? It cannot be resumed.",
+ "Pausar la impresión": "Pause the print",
+ "Detener la impresión": "Stop the print",
+ "ENVIAR": "SEND",
+ "No enviar": "Do not send"
 }

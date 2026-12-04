@@ -3778,6 +3778,543 @@
       }
     },
     {
+      "key": "bambu_read_enabled",
+      "group": "printer_status",
+      "type": "boolean",
+      "default": false,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "bambu_read_enabled",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "exposure",
+      "label": {
+        "en": "Read Bambu printers",
+        "es": "Leer impresoras Bambu",
+        "de": "Bambu-Drucker lesen",
+        "fr": "Lire les imprimantes Bambu",
+        "it": "Leggere le stampanti Bambu",
+        "ja": "Bambu プリンターの読み取り",
+        "zh": "读取 Bambu 打印机",
+        "pt": "Ler impressoras Bambu"
+      },
+      "help": {
+        "en": "Let the machines of the plugin bambu read the state of a Bambu Lab printer, never write to it; off: the route of the state answers 409 and nothing is read.",
+        "es": "Permite que las máquinas del plugin bambu lean el estado de una impresora Bambu Lab, sin escribirle nunca; apagado: la ruta del estado responde 409 y no se lee nada.",
+        "de": "Erlaubt den Maschinen des Plugins bambu, den Zustand eines Bambu-Lab-Druckers zu lesen, ohne je etwas zu schreiben; aus: die Zustandsroute antwortet mit 409 und es wird nichts gelesen.",
+        "fr": "Permet aux machines du plugin bambu de lire l'état d'une imprimante Bambu Lab, sans jamais lui écrire ; désactivé : la route de l'état répond 409 et rien n'est lu.",
+        "it": "Permette alle macchine del plugin bambu di leggere lo stato di una stampante Bambu Lab, senza mai scriverle; spento: la route dello stato risponde 409 e non si legge nulla.",
+        "ja": "bambu プラグインのマシンが Bambu Lab プリンターの状態を読み取ることを許可します。書き込みは一切しません。オフなら状態のルートは 409 を返し、何も読み取りません。",
+        "zh": "允许 bambu 插件的机床读取 Bambu Lab 打印机的状态，从不向其写入；关闭则状态路由返回 409，且不读取任何内容。",
+        "pt": "Permite que as máquinas do plugin bambu leiam o estado de uma impressora Bambu Lab, sem nunca lhe escrever; desligado: a rota do estado responde 409 e não se lê nada."
+      },
+      "warning": {
+        "en": "Takes effect at once. Turning it on makes the server, or a feature of it, reachable from outside or lets it run a program.",
+        "es": "Se aplica al instante. Activarlo hace accesible el servidor, o una función suya, desde fuera o le permite ejecutar un programa.",
+        "de": "Wirkt sofort. Aktiviert, ist der Server oder eine Funktion von außen erreichbar oder führt ein Programm aus.",
+        "fr": "Prend effet immédiatement. Activé, il rend le serveur, ou une fonction, joignable de l'extérieur ou lui fait exécuter un programme.",
+        "it": "Ha effetto subito. Attivandolo il server, o una sua funzione, diventa raggiungibile dall'esterno o può eseguire un programma.",
+        "ja": "すぐに反映されます。有効にすると、サーバーまたはその機能が外部から到達可能になるか、プログラムを実行します。",
+        "zh": "立即生效。开启后，服务器或其某项功能可从外部访问，或会运行外部程序。",
+        "pt": "Aplica-se de imediato. Ativado, torna o servidor, ou uma função dele, acessível a partir do exterior ou deixa-o executar um programa."
+      }
+    },
+    {
+      "key": "bambu_read_min_interval_s",
+      "group": "printer_status",
+      "type": "integer",
+      "min": 1,
+      "max": 3600,
+      "default": 5,
+      "unit": "seconds",
+      "apply": "restart",
+      "write": {
+        "via": "file",
+        "method": null,
+        "path": null,
+        "file": "server.cfg"
+      },
+      "role": null,
+      "scope": null,
+      "confirm_when_looser": false,
+      "secret": false,
+      "risk": "none",
+      "label": {
+        "en": "Seconds between Bambu readings",
+        "es": "Segundos entre lecturas de Bambu",
+        "de": "Sekunden zwischen Bambu-Abfragen",
+        "fr": "Secondes entre deux lectures Bambu",
+        "it": "Secondi tra una lettura Bambu e l'altra",
+        "ja": "Bambu の読み取り間隔 (秒)",
+        "zh": "Bambu 读取间隔秒数",
+        "pt": "Segundos entre leituras da Bambu"
+      },
+      "help": {
+        "en": "The least seconds between two readings of the source of a Bambu machine (1 to 3600); a machine can ask for more, never for less.",
+        "es": "Los segundos mínimos entre dos lecturas de la fuente de una máquina Bambu (1 a 3600); una máquina puede pedir más, nunca menos.",
+        "de": "Die wenigsten Sekunden zwischen zwei Abfragen der Quelle einer Bambu-Maschine (1 bis 3600); eine Maschine darf mehr verlangen, nie weniger.",
+        "fr": "Le nombre minimal de secondes entre deux lectures de la source d'une machine Bambu (1 à 3600) ; une machine peut demander plus, jamais moins.",
+        "it": "I secondi minimi tra due letture della fonte di una macchina Bambu (da 1 a 3600); una macchina può chiederne di più, mai di meno.",
+        "ja": "Bambu マシンのソースを 2 回読み取る間の最小秒数です (1〜3600)。マシン側でより長くすることはできますが、短くはできません。",
+        "zh": "两次读取 Bambu 机床数据源之间的最少秒数（1 至 3600）；机床可以要求更长，不能更短。",
+        "pt": "Os segundos mínimos entre duas leituras da fonte de uma máquina Bambu (1 a 3600); uma máquina pode pedir mais, nunca menos."
+      },
+      "warning": {
+        "en": "Set in server.cfg; it takes effect after the server restarts.",
+        "es": "Se fija en server.cfg; se aplica tras reiniciar el servidor.",
+        "de": "Wird in server.cfg gesetzt und wirkt nach einem Neustart des Servers.",
+        "fr": "Défini dans server.cfg ; effectif après le redémarrage du serveur.",
+        "it": "Si imposta in server.cfg; ha effetto dopo il riavvio del server.",
+        "ja": "server.cfg で設定し、サーバーの再起動後に反映されます。",
+        "zh": "在 server.cfg 中设置；服务器重启后生效。",
+        "pt": "Define-se em server.cfg; aplica-se após reiniciar o servidor."
+      }
+    },
+    {
+      "key": "bambu_read_max_message_kb",
+      "group": "printer_status",
+      "type": "integer",
+      "min": 1,
+      "max": 1024,
+      "default": 256,
+      "unit": "kilobytes",
+      "apply": "restart",
+      "write": {
+        "via": "api",
+        "method": "PUT",
+        "path": "/api/v1/settings/values",
+        "body": {
+          "key": "bambu_read_max_message_kb",
+          "value": "<value>"
+        },
+        "file": "server.cfg",
+        "mode": "tighten_only",
+        "stricter": "lower"
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": false,
+      "secret": false,
+      "risk": "capacity",
+      "label": {
+        "en": "Largest Bambu message (KB)",
+        "es": "Mensaje de Bambu más grande (KB)",
+        "de": "Größte Bambu-Nachricht (KB)",
+        "fr": "Plus grand message Bambu (Ko)",
+        "it": "Messaggio Bambu più grande (KB)",
+        "ja": "Bambu の最大メッセージ (KB)",
+        "zh": "Bambu 消息大小上限 (KB)",
+        "pt": "Maior mensagem da Bambu (KB)"
+      },
+      "help": {
+        "en": "The largest message of the report of a printer that is read, in kilobytes (1 to 1024); a machine can ask for less, never for more, and a client can only lower it.",
+        "es": "El mensaje más grande del informe de una impresora que se lee, en kilobytes (1 a 1024); una máquina puede pedir menos, nunca más, y un cliente solo puede bajarlo.",
+        "de": "Die größte Nachricht des Berichts eines Druckers, die gelesen wird, in Kilobyte (1 bis 1024); eine Maschine darf weniger verlangen, nie mehr, und ein Client darf den Wert nur senken.",
+        "fr": "Le plus grand message du rapport d'une imprimante qui est lu, en kilo-octets (1 à 1024) ; une machine peut demander moins, jamais plus, et un client ne peut que l'abaisser.",
+        "it": "Il messaggio più grande del rapporto di una stampante che viene letto, in kilobyte (da 1 a 1024); una macchina può chiedere meno, mai di più, e un client può solo abbassarlo.",
+        "ja": "読み取るプリンターのレポートの最大メッセージサイズ (KB、1〜1024) です。マシン側でより小さくすることはできますが、大きくはできません。クライアントからは下げることだけができます。",
+        "zh": "读取的打印机报告中单条消息的最大大小（KB，1 至 1024）；机床可以要求更小，不能更大，客户端只能调低。",
+        "pt": "A maior mensagem do relatório de uma impressora que se lê, em kilobytes (1 a 1024); uma máquina pode pedir menos, nunca mais, e um cliente só o pode baixar."
+      },
+      "warning": {
+        "en": "Changed from a client only to a stricter (lower) value, or in server.cfg to any value; it takes effect after the server restarts. A value too low refuses honest work; one too high spends memory or disk.",
+        "es": "Se cambia desde un cliente solo a un valor más estricto (más bajo), o en server.cfg a cualquiera; se aplica tras reiniciar el servidor. Un valor demasiado bajo rechaza trabajo legítimo; uno demasiado alto consume memoria o disco.",
+        "de": "Wird aus einem Programm nur auf einen strengeren (niedrigeren) Wert geändert, in server.cfg auf jeden; wirkt nach einem Neustart des Servers. Ein zu niedriger Wert weist rechtmäßige Arbeit ab, ein zu hoher verbraucht Speicher oder Platte.",
+        "fr": "Modifié depuis un client seulement vers une valeur plus stricte (plus basse), ou dans server.cfg vers n'importe laquelle ; effectif après le redémarrage du serveur. Une valeur trop basse refuse du travail légitime ; trop haute, elle consomme mémoire ou disque.",
+        "it": "Si cambia da un client solo verso un valore più restrittivo (più basso), o in server.cfg verso uno qualsiasi; ha effetto dopo il riavvio del server. Un valore troppo basso rifiuta lavoro legittimo; troppo alto consuma memoria o disco.",
+        "ja": "クライアントからはより厳しい（低い）値にのみ変更でき、server.cfg では任意の値に変更できます。サーバーの再起動後に反映されます。低すぎると正当な作業が拒否され、高すぎるとメモリやディスクを消費します。",
+        "zh": "客户端只能改为更严格（更低）的值，在 server.cfg 中可改为任意值；服务器重启后生效。过低会拒绝正常工作，过高会占用内存或磁盘。",
+        "pt": "Altera-se num cliente apenas para um valor mais restritivo (mais baixo), ou em server.cfg para qualquer um; aplica-se após reiniciar o servidor. Um valor demasiado baixo recusa trabalho legítimo; demasiado alto gasta memória ou disco."
+      }
+    },
+    {
+      "key": "bambu_write_enabled",
+      "group": "printer_status",
+      "type": "boolean",
+      "default": false,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "bambu_write_enabled",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "exposure",
+      "label": {
+        "en": "Orders to Bambu printers",
+        "es": "Órdenes a impresoras Bambu",
+        "de": "Befehle an Bambu-Drucker",
+        "fr": "Ordres aux imprimantes Bambu",
+        "it": "Ordini alle stampanti Bambu",
+        "ja": "Bambu プリンターへの命令",
+        "zh": "向 Bambu 打印机下达指令",
+        "pt": "Ordens às impressoras Bambu"
+      },
+      "help": {
+        "en": "General switch of the orders to a Bambu printer; each group has its own switch too. Off: nothing is sent.",
+        "es": "Interruptor general de las órdenes a una impresora Bambu; cada grupo tiene además el suyo. Apagado: no se envía nada.",
+        "de": "Hauptschalter der Befehle an einen Bambu-Drucker; jede Gruppe hat auch ihren eigenen. Aus: nichts wird gesendet.",
+        "fr": "Interrupteur général des ordres à une imprimante Bambu ; chaque groupe a aussi le sien. Désactivé : rien n'est envoyé.",
+        "it": "Interruttore generale degli ordini a una stampante Bambu; ogni gruppo ha anche il suo. Spento: non si invia nulla.",
+        "ja": "Bambu プリンターへの命令の全体スイッチです。各グループにもスイッチがあります。オフなら何も送りません。",
+        "zh": "向 Bambu 打印机下达指令的总开关；每组另有开关。关闭则不发送任何内容。",
+        "pt": "Interruptor geral das ordens a uma impressora Bambu; cada grupo tem também o seu. Desligado: não se envia nada."
+      },
+      "warning": {
+        "en": "Takes effect at once. Turning it on makes the server, or a feature of it, reachable from outside or lets it run a program.",
+        "es": "Se aplica al instante. Activarlo hace accesible el servidor, o una función suya, desde fuera o le permite ejecutar un programa.",
+        "de": "Wirkt sofort. Aktiviert, ist der Server oder eine Funktion von außen erreichbar oder führt ein Programm aus.",
+        "fr": "Prend effet immédiatement. Activé, il rend le serveur, ou une fonction, joignable de l'extérieur ou lui fait exécuter un programme.",
+        "it": "Ha effetto subito. Attivandolo il server, o una sua funzione, diventa raggiungibile dall'esterno o può eseguire un programma.",
+        "ja": "すぐに反映されます。有効にすると、サーバーまたはその機能が外部から到達可能になるか、プログラムを実行します。",
+        "zh": "立即生效。开启后，服务器或其某项功能可从外部访问，或会运行外部程序。",
+        "pt": "Aplica-se de imediato. Ativado, torna o servidor, ou uma função dele, acessível a partir do exterior ou deixa-o executar um programa."
+      }
+    },
+    {
+      "key": "bambu_write_light_fan_enabled",
+      "group": "printer_status",
+      "type": "boolean",
+      "default": false,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "bambu_write_light_fan_enabled",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "exposure",
+      "label": {
+        "en": "Bambu light and fan",
+        "es": "Luz y ventilador Bambu",
+        "de": "Bambu-Licht und Lüfter",
+        "fr": "Lumière et ventilateur Bambu",
+        "it": "Luce e ventola Bambu",
+        "ja": "Bambu の照明とファン",
+        "zh": "Bambu 灯光和风扇",
+        "pt": "Luz e ventoinha Bambu"
+      },
+      "help": {
+        "en": "Allow switching the chamber light and setting the part cooling fan.",
+        "es": "Permite encender la luz de la cámara y ajustar el ventilador de pieza.",
+        "de": "Erlaubt, das Kammerlicht zu schalten und den Bauteillüfter einzustellen.",
+        "fr": "Permet de commander l'éclairage de l'enceinte et le ventilateur de pièce.",
+        "it": "Consente di accendere la luce della camera e regolare la ventola del pezzo.",
+        "ja": "庫内照明の切り替えと造形物冷却ファンの設定を許可します。",
+        "zh": "允许开关腔体灯并设置零件冷却风扇。",
+        "pt": "Permite ligar a luz da câmara e ajustar a ventoinha da peça."
+      },
+      "warning": {
+        "en": "Takes effect at once. Turning it on makes the server, or a feature of it, reachable from outside or lets it run a program.",
+        "es": "Se aplica al instante. Activarlo hace accesible el servidor, o una función suya, desde fuera o le permite ejecutar un programa.",
+        "de": "Wirkt sofort. Aktiviert, ist der Server oder eine Funktion von außen erreichbar oder führt ein Programm aus.",
+        "fr": "Prend effet immédiatement. Activé, il rend le serveur, ou une fonction, joignable de l'extérieur ou lui fait exécuter un programme.",
+        "it": "Ha effetto subito. Attivandolo il server, o una sua funzione, diventa raggiungibile dall'esterno o può eseguire un programma.",
+        "ja": "すぐに反映されます。有効にすると、サーバーまたはその機能が外部から到達可能になるか、プログラムを実行します。",
+        "zh": "立即生效。开启后，服务器或其某项功能可从外部访问，或会运行外部程序。",
+        "pt": "Aplica-se de imediato. Ativado, torna o servidor, ou uma função dele, acessível a partir do exterior ou deixa-o executar um programa."
+      }
+    },
+    {
+      "key": "bambu_write_temperature_enabled",
+      "group": "printer_status",
+      "type": "boolean",
+      "default": false,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "bambu_write_temperature_enabled",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "exposure",
+      "label": {
+        "en": "Bambu temperatures",
+        "es": "Temperaturas Bambu",
+        "de": "Bambu-Temperaturen",
+        "fr": "Températures Bambu",
+        "it": "Temperature Bambu",
+        "ja": "Bambu の温度",
+        "zh": "Bambu 温度",
+        "pt": "Temperaturas Bambu"
+      },
+      "help": {
+        "en": "Allow setting the nozzle and bed targets, under their ceilings and switched off after a time.",
+        "es": "Permite fijar la temperatura de boquilla y cama, con tope y apagado automático.",
+        "de": "Erlaubt Düsen- und Betttemperatur, mit Obergrenze und automatischem Abschalten.",
+        "fr": "Permet de régler la buse et le plateau, avec plafond et arrêt automatique.",
+        "it": "Consente di impostare ugello e piano, con tetto e spegnimento automatico.",
+        "ja": "ノズルとベッドの目標温度設定を許可します。上限があり、一定時間後に自動で切ります。",
+        "zh": "允许设置喷嘴和热床温度，有上限并定时自动关闭。",
+        "pt": "Permite definir a temperatura do bico e da base, com limite e desligamento automático."
+      },
+      "warning": {
+        "en": "Takes effect at once. Turning it on makes the server, or a feature of it, reachable from outside or lets it run a program.",
+        "es": "Se aplica al instante. Activarlo hace accesible el servidor, o una función suya, desde fuera o le permite ejecutar un programa.",
+        "de": "Wirkt sofort. Aktiviert, ist der Server oder eine Funktion von außen erreichbar oder führt ein Programm aus.",
+        "fr": "Prend effet immédiatement. Activé, il rend le serveur, ou une fonction, joignable de l'extérieur ou lui fait exécuter un programme.",
+        "it": "Ha effetto subito. Attivandolo il server, o una sua funzione, diventa raggiungibile dall'esterno o può eseguire un programma.",
+        "ja": "すぐに反映されます。有効にすると、サーバーまたはその機能が外部から到達可能になるか、プログラムを実行します。",
+        "zh": "立即生效。开启后，服务器或其某项功能可从外部访问，或会运行外部程序。",
+        "pt": "Aplica-se de imediato. Ativado, torna o servidor, ou uma função dele, acessível a partir do exterior ou deixa-o executar um programa."
+      }
+    },
+    {
+      "key": "bambu_write_print_enabled",
+      "group": "printer_status",
+      "type": "boolean",
+      "default": false,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "bambu_write_print_enabled",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "exposure",
+      "label": {
+        "en": "Bambu hold and stop",
+        "es": "Pausar y parar Bambu",
+        "de": "Bambu anhalten und stoppen",
+        "fr": "Pause et arrêt Bambu",
+        "it": "Pausa e arresto Bambu",
+        "ja": "Bambu の一時停止と停止",
+        "zh": "Bambu 暂停和停止",
+        "pt": "Pausar e parar Bambu"
+      },
+      "help": {
+        "en": "Allow holding and stopping a print. There is no way to start one.",
+        "es": "Permite pausar y parar una impresión. No hay forma de iniciarla.",
+        "de": "Erlaubt, einen Druck anzuhalten und abzubrechen. Starten ist nicht möglich.",
+        "fr": "Permet de mettre en pause et d'arrêter une impression. Impossible d'en lancer une.",
+        "it": "Consente di mettere in pausa e fermare una stampa. Non è possibile avviarne una.",
+        "ja": "印刷の一時停止と停止を許可します。開始はできません。",
+        "zh": "允许暂停和停止打印。无法启动打印。",
+        "pt": "Permite pausar e parar uma impressão. Não há forma de a iniciar."
+      },
+      "warning": {
+        "en": "Takes effect at once. Turning it on makes the server, or a feature of it, reachable from outside or lets it run a program.",
+        "es": "Se aplica al instante. Activarlo hace accesible el servidor, o una función suya, desde fuera o le permite ejecutar un programa.",
+        "de": "Wirkt sofort. Aktiviert, ist der Server oder eine Funktion von außen erreichbar oder führt ein Programm aus.",
+        "fr": "Prend effet immédiatement. Activé, il rend le serveur, ou une fonction, joignable de l'extérieur ou lui fait exécuter un programme.",
+        "it": "Ha effetto subito. Attivandolo il server, o una sua funzione, diventa raggiungibile dall'esterno o può eseguire un programma.",
+        "ja": "すぐに反映されます。有効にすると、サーバーまたはその機能が外部から到達可能になるか、プログラムを実行します。",
+        "zh": "立即生效。开启后，服务器或其某项功能可从外部访问，或会运行外部程序。",
+        "pt": "Aplica-se de imediato. Ativado, torna o servidor, ou uma função dele, acessível a partir do exterior ou deixa-o executar um programa."
+      }
+    },
+    {
+      "key": "bambu_write_nozzle_max_c",
+      "group": "printer_status",
+      "type": "integer",
+      "min": 1,
+      "max": 300,
+      "default": 300,
+      "apply": "restart",
+      "write": {
+        "via": "api",
+        "method": "PUT",
+        "path": "/api/v1/settings/values",
+        "body": {
+          "key": "bambu_write_nozzle_max_c",
+          "value": "<value>"
+        },
+        "file": "server.cfg",
+        "mode": "tighten_only",
+        "stricter": "lower"
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": false,
+      "secret": false,
+      "risk": "capacity",
+      "label": {
+        "en": "Hottest Bambu nozzle",
+        "es": "Máximo de boquilla Bambu",
+        "de": "Höchste Bambu-Düsentemperatur",
+        "fr": "Maximum de buse Bambu",
+        "it": "Massimo ugello Bambu",
+        "ja": "Bambu ノズルの上限",
+        "zh": "Bambu 喷嘴上限",
+        "pt": "Máximo do bico Bambu"
+      },
+      "help": {
+        "en": "The hottest the nozzle may be asked, in degrees (1 to 300); a client can only lower it.",
+        "es": "La temperatura máxima que se puede pedir a la boquilla, en grados (1 a 300); un cliente solo puede bajarla.",
+        "de": "Höchste anforderbare Düsentemperatur in Grad (1 bis 300); ein Client kann sie nur senken.",
+        "fr": "Température maximale demandée à la buse, en degrés (1 à 300) ; un client ne peut que la baisser.",
+        "it": "Temperatura massima richiesta all'ugello, in gradi (da 1 a 300); un client può solo abbassarla.",
+        "ja": "ノズルに指定できる最高温度 (1〜300 度) です。クライアントは下げることだけできます。",
+        "zh": "喷嘴可请求的最高温度（1 至 300 度）；客户端只能调低。",
+        "pt": "A temperatura máxima que se pode pedir ao bico, em graus (1 a 300); um cliente só a pode baixar."
+      },
+      "warning": {
+        "en": "Changed from a client only to a stricter (lower) value, or in server.cfg to any value; it takes effect after the server restarts. A value too low refuses honest work; one too high spends memory or disk.",
+        "es": "Se cambia desde un cliente solo a un valor más estricto (más bajo), o en server.cfg a cualquiera; se aplica tras reiniciar el servidor. Un valor demasiado bajo rechaza trabajo legítimo; uno demasiado alto consume memoria o disco.",
+        "de": "Wird aus einem Programm nur auf einen strengeren (niedrigeren) Wert geändert, in server.cfg auf jeden; wirkt nach einem Neustart des Servers. Ein zu niedriger Wert weist rechtmäßige Arbeit ab, ein zu hoher verbraucht Speicher oder Platte.",
+        "fr": "Modifié depuis un client seulement vers une valeur plus stricte (plus basse), ou dans server.cfg vers n'importe laquelle ; effectif après le redémarrage du serveur. Une valeur trop basse refuse du travail légitime ; trop haute, elle consomme mémoire ou disque.",
+        "it": "Si cambia da un client solo verso un valore più restrittivo (più basso), o in server.cfg verso uno qualsiasi; ha effetto dopo il riavvio del server. Un valore troppo basso rifiuta lavoro legittimo; troppo alto consuma memoria o disco.",
+        "ja": "クライアントからはより厳しい（低い）値にのみ変更でき、server.cfg では任意の値に変更できます。サーバーの再起動後に反映されます。低すぎると正当な作業が拒否され、高すぎるとメモリやディスクを消費します。",
+        "zh": "客户端只能改为更严格（更低）的值，在 server.cfg 中可改为任意值；服务器重启后生效。过低会拒绝正常工作，过高会占用内存或磁盘。",
+        "pt": "Altera-se num cliente apenas para um valor mais restritivo (mais baixo), ou em server.cfg para qualquer um; aplica-se após reiniciar o servidor. Um valor demasiado baixo recusa trabalho legítimo; demasiado alto gasta memória ou disco."
+      }
+    },
+    {
+      "key": "bambu_write_bed_max_c",
+      "group": "printer_status",
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "default": 100,
+      "apply": "restart",
+      "write": {
+        "via": "api",
+        "method": "PUT",
+        "path": "/api/v1/settings/values",
+        "body": {
+          "key": "bambu_write_bed_max_c",
+          "value": "<value>"
+        },
+        "file": "server.cfg",
+        "mode": "tighten_only",
+        "stricter": "lower"
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": false,
+      "secret": false,
+      "risk": "capacity",
+      "label": {
+        "en": "Hottest Bambu bed",
+        "es": "Máximo de cama Bambu",
+        "de": "Höchste Bambu-Betttemperatur",
+        "fr": "Maximum de plateau Bambu",
+        "it": "Massimo piano Bambu",
+        "ja": "Bambu ベッドの上限",
+        "zh": "Bambu 热床上限",
+        "pt": "Máximo da base Bambu"
+      },
+      "help": {
+        "en": "The hottest the bed may be asked, in degrees (1 to 100); a client can only lower it.",
+        "es": "La temperatura máxima que se puede pedir a la cama, en grados (1 a 100); un cliente solo puede bajarla.",
+        "de": "Höchste anforderbare Betttemperatur in Grad (1 bis 100); ein Client kann sie nur senken.",
+        "fr": "Température maximale demandée au plateau, en degrés (1 à 100) ; un client ne peut que la baisser.",
+        "it": "Temperatura massima richiesta al piano, in gradi (da 1 a 100); un client può solo abbassarla.",
+        "ja": "ベッドに指定できる最高温度 (1〜100 度) です。クライアントは下げることだけできます。",
+        "zh": "热床可请求的最高温度（1 至 100 度）；客户端只能调低。",
+        "pt": "A temperatura máxima que se pode pedir à base, em graus (1 a 100); um cliente só a pode baixar."
+      },
+      "warning": {
+        "en": "Changed from a client only to a stricter (lower) value, or in server.cfg to any value; it takes effect after the server restarts. A value too low refuses honest work; one too high spends memory or disk.",
+        "es": "Se cambia desde un cliente solo a un valor más estricto (más bajo), o en server.cfg a cualquiera; se aplica tras reiniciar el servidor. Un valor demasiado bajo rechaza trabajo legítimo; uno demasiado alto consume memoria o disco.",
+        "de": "Wird aus einem Programm nur auf einen strengeren (niedrigeren) Wert geändert, in server.cfg auf jeden; wirkt nach einem Neustart des Servers. Ein zu niedriger Wert weist rechtmäßige Arbeit ab, ein zu hoher verbraucht Speicher oder Platte.",
+        "fr": "Modifié depuis un client seulement vers une valeur plus stricte (plus basse), ou dans server.cfg vers n'importe laquelle ; effectif après le redémarrage du serveur. Une valeur trop basse refuse du travail légitime ; trop haute, elle consomme mémoire ou disque.",
+        "it": "Si cambia da un client solo verso un valore più restrittivo (più basso), o in server.cfg verso uno qualsiasi; ha effetto dopo il riavvio del server. Un valore troppo basso rifiuta lavoro legittimo; troppo alto consuma memoria o disco.",
+        "ja": "クライアントからはより厳しい（低い）値にのみ変更でき、server.cfg では任意の値に変更できます。サーバーの再起動後に反映されます。低すぎると正当な作業が拒否され、高すぎるとメモリやディスクを消費します。",
+        "zh": "客户端只能改为更严格（更低）的值，在 server.cfg 中可改为任意值；服务器重启后生效。过低会拒绝正常工作，过高会占用内存或磁盘。",
+        "pt": "Altera-se num cliente apenas para um valor mais restritivo (mais baixo), ou em server.cfg para qualquer um; aplica-se após reiniciar o servidor. Um valor demasiado baixo recusa trabalho legítimo; demasiado alto gasta memória ou disco."
+      }
+    },
+    {
+      "key": "bambu_write_heat_max_s",
+      "group": "printer_status",
+      "type": "integer",
+      "min": 1,
+      "max": 3600,
+      "default": 1800,
+      "unit": "seconds",
+      "apply": "restart",
+      "write": {
+        "via": "api",
+        "method": "PUT",
+        "path": "/api/v1/settings/values",
+        "body": {
+          "key": "bambu_write_heat_max_s",
+          "value": "<value>"
+        },
+        "file": "server.cfg",
+        "mode": "tighten_only",
+        "stricter": "lower"
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": false,
+      "secret": false,
+      "risk": "capacity",
+      "label": {
+        "en": "Longest Bambu heating",
+        "es": "Calentamiento máximo Bambu",
+        "de": "Längstes Bambu-Heizen",
+        "fr": "Durée maximale de chauffe Bambu",
+        "it": "Riscaldamento massimo Bambu",
+        "ja": "Bambu の最長加熱時間",
+        "zh": "Bambu 最长加热时间",
+        "pt": "Aquecimento máximo Bambu"
+      },
+      "help": {
+        "en": "Seconds after which the server sets a heater back to 0 (1 to 3600); a client can only lower it.",
+        "es": "Segundos tras los que el servidor vuelve a poner a 0 un calentador (1 a 3600); un cliente solo puede bajarlos.",
+        "de": "Sekunden, nach denen der Server eine Heizung auf 0 setzt (1 bis 3600); ein Client kann sie nur senken.",
+        "fr": "Secondes après lesquelles le serveur remet un chauffage à 0 (1 à 3600) ; un client ne peut que les réduire.",
+        "it": "Secondi dopo i quali il server riporta a 0 un riscaldatore (da 1 a 3600); un client può solo ridurli.",
+        "ja": "サーバーがヒーターを 0 に戻すまでの秒数 (1〜3600) です。クライアントは短くすることだけできます。",
+        "zh": "服务器将加热器归零前的秒数（1 至 3600）；客户端只能调短。",
+        "pt": "Segundos após os quais o servidor volta a pôr um aquecedor a 0 (1 a 3600); um cliente só os pode reduzir."
+      },
+      "warning": {
+        "en": "Changed from a client only to a stricter (lower) value, or in server.cfg to any value; it takes effect after the server restarts. A value too low refuses honest work; one too high spends memory or disk.",
+        "es": "Se cambia desde un cliente solo a un valor más estricto (más bajo), o en server.cfg a cualquiera; se aplica tras reiniciar el servidor. Un valor demasiado bajo rechaza trabajo legítimo; uno demasiado alto consume memoria o disco.",
+        "de": "Wird aus einem Programm nur auf einen strengeren (niedrigeren) Wert geändert, in server.cfg auf jeden; wirkt nach einem Neustart des Servers. Ein zu niedriger Wert weist rechtmäßige Arbeit ab, ein zu hoher verbraucht Speicher oder Platte.",
+        "fr": "Modifié depuis un client seulement vers une valeur plus stricte (plus basse), ou dans server.cfg vers n'importe laquelle ; effectif après le redémarrage du serveur. Une valeur trop basse refuse du travail légitime ; trop haute, elle consomme mémoire ou disque.",
+        "it": "Si cambia da un client solo verso un valore più restrittivo (più basso), o in server.cfg verso uno qualsiasi; ha effetto dopo il riavvio del server. Un valore troppo basso rifiuta lavoro legittimo; troppo alto consuma memoria o disco.",
+        "ja": "クライアントからはより厳しい（低い）値にのみ変更でき、server.cfg では任意の値に変更できます。サーバーの再起動後に反映されます。低すぎると正当な作業が拒否され、高すぎるとメモリやディスクを消費します。",
+        "zh": "客户端只能改为更严格（更低）的值，在 server.cfg 中可改为任意值；服务器重启后生效。过低会拒绝正常工作，过高会占用内存或磁盘。",
+        "pt": "Altera-se num cliente apenas para um valor mais restritivo (mais baixo), ou em server.cfg para qualquer um; aplica-se após reiniciar o servidor. Um valor demasiado baixo recusa trabalho legítimo; demasiado alto gasta memória ou disco."
+      }
+    },
+    {
       "key": "pnp_nodes_enabled",
       "group": "pnp_nodes",
       "type": "boolean",
@@ -6471,6 +7008,188 @@
       "line_chars": 512,
       "overrides": 1000
     },
-    "applies": "The server checks the overrides against the drawing, the layers of the job and the limits of the machine and says what is wrong; it does not apply them to a job and sends nothing to a machine yet (applied and forwarded are false). A vector request that carries overrides is refused (bad_operation)."
+    "applies": "The server checks the overrides against the drawing, the layers of the job and the limits of the machine and says what is wrong; the route only checks (applied and forwarded are false). A vector job that carries overrides applies them when it is prepared, never with more power or less speed than the operation that works the object."
+  },
+  "bambu_write": {
+    "plugin": "bambu",
+    "default": "off",
+    "orders": [
+      {
+        "method": "POST",
+        "path": "/api/v1/work/machines/{id}/bambu/light",
+        "role": "operator",
+        "scope": "jobs:start",
+        "switches": [
+          "bambu_write_enabled",
+          "bambu_write_light_fan_enabled"
+        ],
+        "machine_settings": [
+          "enabled",
+          "write"
+        ],
+        "body": {
+          "mode": "on | off",
+          "confirm": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/work/machines/{id}/bambu/fan",
+        "role": "operator",
+        "scope": "jobs:start",
+        "switches": [
+          "bambu_write_enabled",
+          "bambu_write_light_fan_enabled"
+        ],
+        "machine_settings": [
+          "enabled",
+          "write"
+        ],
+        "body": {
+          "percent": "whole, 0 to 100",
+          "confirm": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/work/machines/{id}/bambu/temperature",
+        "role": "operator",
+        "scope": "jobs:start",
+        "switches": [
+          "bambu_write_enabled",
+          "bambu_write_temperature_enabled"
+        ],
+        "machine_settings": [
+          "enabled",
+          "write"
+        ],
+        "body": {
+          "heater": "nozzle | bed",
+          "target_c": "whole, 0 to the ceiling",
+          "seconds": "whole, 1 to the limit; optional",
+          "confirm": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/work/machines/{id}/bambu/print",
+        "role": "operator",
+        "scope": "jobs:cancel",
+        "switches": [
+          "bambu_write_enabled",
+          "bambu_write_print_enabled"
+        ],
+        "machine_settings": [
+          "enabled",
+          "write"
+        ],
+        "body": {
+          "action": "pause | stop",
+          "confirm": "true"
+        }
+      }
+    ],
+    "limits": {
+      "nozzle_max_c": "bambu_write_nozzle_max_c",
+      "bed_max_c": "bambu_write_bed_max_c",
+      "heat_max_s": "bambu_write_heat_max_s",
+      "machine_settings": [
+        "nozzle_max_c",
+        "bed_max_c",
+        "heat_max_s"
+      ],
+      "rule": "the lowest wins; a client can only tighten"
+    },
+    "never": [
+      "start a job",
+      "resume",
+      "move an axis",
+      "extrude",
+      "upload, read or delete a file",
+      "a line of G-code of the client"
+    ],
+    "codes": {
+      "bambu_write_off": {
+        "en": "Orders to this printer are off.",
+        "es": "Las órdenes a esta impresora están apagadas.",
+        "de": "Befehle an diesen Drucker sind ausgeschaltet.",
+        "fr": "Les ordres à cette imprimante sont désactivés.",
+        "it": "Gli ordini a questa stampante sono disattivati.",
+        "ja": "このプリンターへの命令はオフです。",
+        "zh": "向此打印机下达指令已关闭。",
+        "pt": "As ordens a esta impressora estão desligadas."
+      },
+      "bambu_confirm_required": {
+        "en": "Confirm the order to send it.",
+        "es": "Confirma la orden para enviarla.",
+        "de": "Bestätigen Sie den Befehl, um ihn zu senden.",
+        "fr": "Confirmez l'ordre pour l'envoyer.",
+        "it": "Conferma l'ordine per inviarlo.",
+        "ja": "送信するには命令を確認してください。",
+        "zh": "请确认指令后再发送。",
+        "pt": "Confirme a ordem para a enviar."
+      },
+      "temperature_over_limit": {
+        "en": "The temperature is over the ceiling.",
+        "es": "La temperatura supera el tope.",
+        "de": "Die Temperatur liegt über der Obergrenze.",
+        "fr": "La température dépasse le plafond.",
+        "it": "La temperatura supera il tetto.",
+        "ja": "温度が上限を超えています。",
+        "zh": "温度超过上限。",
+        "pt": "A temperatura ultrapassa o limite."
+      },
+      "bambu_heat_too_long": {
+        "en": "The heating time is over the limit.",
+        "es": "El tiempo de calentamiento supera el límite.",
+        "de": "Die Heizdauer liegt über der Grenze.",
+        "fr": "La durée de chauffe dépasse la limite.",
+        "it": "Il tempo di riscaldamento supera il limite.",
+        "ja": "加熱時間が上限を超えています。",
+        "zh": "加热时间超过限制。",
+        "pt": "O tempo de aquecimento ultrapassa o limite."
+      },
+      "bambu_write_no_link": {
+        "en": "A capture is only read: there is no printer to give an order to.",
+        "es": "Una captura solo se lee: no hay impresora a la que enviar órdenes.",
+        "de": "Eine Aufzeichnung wird nur gelesen: es gibt keinen Drucker für Befehle.",
+        "fr": "Une capture est seulement lue : aucune imprimante à qui donner un ordre.",
+        "it": "Una cattura si legge soltanto: non c'è una stampante a cui dare ordini.",
+        "ja": "キャプチャは読み取り専用で、命令を送るプリンターがありません。",
+        "zh": "抓取记录只能读取：没有可下达指令的打印机。",
+        "pt": "Uma captura é apenas lida: não há impressora a quem dar ordens."
+      },
+      "bambu_network_pending": {
+        "en": "The link to a real printer only reads: no order is sent to it.",
+        "es": "El enlace con una impresora real solo lee: no se le envía ninguna orden.",
+        "de": "Die Verbindung zu einem echten Drucker liest nur: Es wird kein Befehl gesendet.",
+        "fr": "La liaison avec une vraie imprimante ne fait que lire : aucun ordre ne lui est envoyé.",
+        "it": "Il collegamento a una stampante reale legge soltanto: non le viene inviato alcun ordine.",
+        "ja": "実機との接続は読み取り専用です。命令は送られません。",
+        "zh": "与真实打印机的连接只读：不会向其发送任何指令。",
+        "pt": "A ligação a uma impressora real só lê: não lhe é enviada nenhuma ordem."
+      },
+      "bambu_write_failed": {
+        "en": "The order could not be given to the printer.",
+        "es": "No se pudo entregar la orden a la impresora.",
+        "de": "Der Befehl konnte dem Drucker nicht übergeben werden.",
+        "fr": "L'ordre n'a pas pu être transmis à l'imprimante.",
+        "it": "Non è stato possibile dare l'ordine alla stampante.",
+        "ja": "命令をプリンターに渡せませんでした。",
+        "zh": "无法将指令发送给打印机。",
+        "pt": "Não foi possível entregar a ordem à impressora."
+      },
+      "bad_plugin_request": {
+        "en": "The order does not fit: check its values.",
+        "es": "La orden no encaja: revisa sus valores.",
+        "de": "Der Befehl passt nicht: prüfen Sie die Werte.",
+        "fr": "L'ordre ne convient pas : vérifiez ses valeurs.",
+        "it": "L'ordine non è valido: controlla i valori.",
+        "ja": "命令の形式が正しくありません。値を確認してください。",
+        "zh": "指令格式不符：请检查数值。",
+        "pt": "A ordem não é válida: verifique os valores."
+      }
+    },
+    "evidence": "simulator"
   }
 }
