@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Send a G-code file from the phone to a 3D printer:** the file chosen on the phone makes a job that the server checks first and keeps in the queue, held; only a person starts it. A file that is not text is not sent, and a machine that starts its queue by itself does not offer it.
+
+- **The least time between two readings of a Bambu printer can be set from here:** `bambu_read_min_interval_s` is now one of the settings an administrator writes, from 5 seconds up; it takes effect after the server restarts.
+
 - **Orders of the Bambu Lab printers on a machine of the list, for an operator (not tried on a phone or a printer: the server gives orders only to its simulated one):** light, part fan, a nozzle or bed temperature held for a time, pause and stop. A control is shown only for a group the server names as open, the values stay inside the ceilings the server says, and the temperature, pause and stop are asked twice. The refusals of these orders have their sentence in the eight languages (translations not reviewed by a native speaker), the settings contract and the catalog of refusal codes are the current ones of the server, and the texts of the settings of single objects of a laser job say that a vector job carrying the changes applies them. 3 new tests.
 
 ## [0.2.2] - Settings of each object of a laser job, checked before anything is sent, and the new server permissions

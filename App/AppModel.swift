@@ -796,6 +796,20 @@ final class AppModel: ObservableObject {
     }
 
     /// The G-code program: its text is read and planned from the line `prepare.skip`.
+    func sendPrintFile(_ machineId: String, _ url: URL) {
+        Task {
+            do {
+                let picked = try read(url)
+                if !isTextProgram(picked.text) { message = tr("El archivo no es un programa de texto (G-code)."); return }
+                try await api.createHeldPrint(machine: machineId, name: picked.name, text: picked.text)
+                message = tr("El archivo está en la cola. No arranca solo.")
+                await refresh()
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else { message = prepareError(e) }
+            } catch { message = tr("No se pudo leer el archivo.") }
+        }
+    }
+
     func pickProgram(_ machineId: String, _ url: URL) {
         Task {
             prepare.loading = true; defer { prepare.loading = false }

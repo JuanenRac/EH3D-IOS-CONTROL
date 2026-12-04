@@ -529,5 +529,9 @@
  "Pausar la impresión": "Pause the print",
  "Detener la impresión": "Stop the print",
  "ENVIAR": "SEND",
- "No enviar": "Do not send"
+ "No enviar": "Do not send",
+ "Enviar un archivo G-code": "Send a G-code file",
+ "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "The server checks the file and puts it in the queue. It does not start by itself: you have to start it.",
+ "El archivo está en la cola. No arranca solo.": "The file is in the queue. It does not start by itself.",
+ "El archivo no es un programa de texto (G-code).": "The file is not a text program (G-code)."
 }

@@ -227,3 +227,14 @@ public func parsePolicySwitches(_ body: String) throws -> [PolicySwitch] {
     }
     return MachineSafety.switchKeys.compactMap { found[$0] }
 }
+
+/// A file of the phone that can be sent as a print: text, with something in it (a project or a binary file is not).
+public func isTextProgram(_ text: String) -> Bool {
+    !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !text.unicodeScalars.contains { $0.value == 0 || $0.value == 0xFFFD }
+}
+
+/// The body of the job made from a file of the phone: `hold` says that nothing may start it but a person.
+public func heldPrintBody(machine: String, name: String, text: String) -> String {
+    let body: [String: Any] = ["machine": machine, "name": String(name.prefix(80)), "hold": true, "request": ["kind": "print", "text": text]]
+    return (try? JSONSerialization.data(withJSONObject: body)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+}

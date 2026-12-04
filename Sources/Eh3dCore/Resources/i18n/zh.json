@@ -529,5 +529,9 @@
  "Pausar la impresión": "暂停打印",
  "Detener la impresión": "停止打印",
  "ENVIAR": "发送",
- "No enviar": "不发送"
+ "No enviar": "不发送",
+ "Enviar un archivo G-code": "发送 G-code 文件",
+ "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "服务器检查文件后放入队列。它不会自行开始，需要您手动开始。",
+ "El archivo está en la cola. No arranca solo.": "文件已在队列中。它不会自行开始。",
+ "El archivo no es un programa de texto (G-code).": "该文件不是文本程序（G-code）。"
 }
