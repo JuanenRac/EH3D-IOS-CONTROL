@@ -7,8 +7,8 @@ import Foundation
 public let printersSchema = "eh3d.printers.status/1"
 
 /// The most printers and alerts that are read, and the longest text kept (in characters).
-// the list holds up to 64 printers and the machines of the plugins come after them
-public let maxPrinters = 128
+// the most printers of each origin: of the list and of the machines of the plugins, which come after them
+public let maxPrinters = 64
 public let maxPrinterAlerts = 32
 public let maxPrinterText = 128
 
@@ -169,7 +169,13 @@ public func parsePrinters(_ body: String) -> [Printer]? {
     guard let data = body.data(using: .utf8), let root = (try? JSONSerialization.jsonObject(with: data)) as? PrinterJson,
           root["schema"] as? String == printersSchema, let list = root["printers"] as? [Any] else { return nil }
     var seen = Set<String>()
-    return objects(list, maxPrinters).compactMap { printer($0) }.filter { seen.insert($0.key).inserted }
+    var taken: [Bool: Int] = [:]
+    let entries = objects(list, 2 * maxPrinters).filter { entry in
+        let machine = entry["origin"] as? String == "machine"
+        taken[machine, default: 0] += 1
+        return taken[machine, default: 0] <= maxPrinters
+    }
+    return entries.compactMap { printer($0) }.filter { seen.insert($0.key).inserted }
 }
 
 // ---- how it is written: what is unknown is said as unknown, never as zero
