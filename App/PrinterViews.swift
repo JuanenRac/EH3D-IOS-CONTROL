@@ -28,7 +28,7 @@ struct PrintersSection: View {
                 Text(model.tr("La lista de abajo es la última que se pudo leer.")).font(.caption).foregroundColor(Forge.orange)
             }
             if listing.view == .listed && listing.printers.isEmpty { Text(model.tr("No hay ninguna impresora registrada en el servidor.")).foregroundColor(Forge.dim) }
-            ForEach(listing.printers, id: \.id) { p in PrinterCard(model: model, p: p) }
+            ForEach(listing.printers, id: \.key) { p in PrinterCard(model: model, p: p) }
         }
     }
 }
@@ -116,6 +116,7 @@ struct PrinterCard: View {
             }
             if p.simulated { Pill(text: model.tr("SOLO SIMULADOR"), color: Forge.orange) }
             else { Pill(text: model.tr("Sin validar en hardware"), color: Forge.dim) }
+            if p.origin == "machine" { Pill(text: model.tr("Máquina del servidor"), color: Forge.dim) }
             if p.health == "stale", let age = p.ageS { Text(model.trf("dicho hace %d s", age)).font(.caption).foregroundColor(Forge.orange) }
             Text(model.trf("Estado: %s", stateWord)).foregroundColor(Forge.text)
             if !p.jobName.isEmpty { Text(p.jobName).foregroundColor(Forge.text) }

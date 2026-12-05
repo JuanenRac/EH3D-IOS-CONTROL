@@ -107,10 +107,10 @@ final class SettingsContractTests: XCTestCase {
 
     // ---- the copy of the app
 
-    func testTheCopyIsTheContractOfTheServerWith121SettingsInSeventeenGroups() throws {
+    func testTheCopyIsTheContractOfTheServerWith122SettingsInSeventeenGroups() throws {
         let contract = try contractCopy()
         XCTAssertEqual(contract.schema, "eh3d.settings.contract/1")
-        XCTAssertEqual(contract.settings.count, 121)
+        XCTAssertEqual(contract.settings.count, 122)
         XCTAssertEqual(contract.groups.count, 17)
         XCTAssertEqual(contract.languages, contractLanguages)
         XCTAssertEqual(Set(contract.settings.map { $0.key }).count, contract.settings.count)
@@ -149,7 +149,7 @@ final class SettingsContractTests: XCTestCase {
         let contract = try contractCopy()
         let policy = contract.settings.filter { $0.write.via == "policy" }
         let file = contract.settings.filter { $0.write.via == "file" }
-        XCTAssertEqual(policy.count, 25)
+        XCTAssertEqual(policy.count, 26)
         XCTAssertEqual(file.count, 57)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 39)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" && $0.write.mode == "any" }.count, 8)
@@ -176,7 +176,7 @@ final class SettingsContractTests: XCTestCase {
         SettingsTexts.ensureBundled()
         XCTAssertTrue(EmbeddedContract.loaded)
         XCTAssertTrue(SettingsTexts.loaded)
-        XCTAssertEqual(EmbeddedContract.get().settings.count, 121)
+        XCTAssertEqual(EmbeddedContract.get().settings.count, 122)
     }
 
     // ---- the groups

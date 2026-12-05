@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The printers of the home page include the machines of the server (simulator only):** with the new switch `printers_machines_view` of the server (off by default, on the security page), a machine of the `bambu` plugin appears marked as a machine of the server, read only, apart from a printer of the list with the same id.
+
 - **Send a G-code file from the phone to a 3D printer:** the file chosen on the phone makes a job that the server checks first and keeps in the queue, held; only a person starts it. A file that is not text is not sent, and a machine that starts its queue by itself does not offer it.
 
 - **The least time between two readings of a Bambu printer can be set from here:** `bambu_read_min_interval_s` is now one of the settings an administrator writes, from 5 seconds up; it takes effect after the server restarts.
