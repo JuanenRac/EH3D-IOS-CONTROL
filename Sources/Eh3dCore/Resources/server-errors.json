@@ -1249,6 +1249,16 @@
 "已登记了使用此 ID、地址或序列号的打印机。",
 "このID、アドレス、またはシリアル番号のプリンターはすでに登録されています。"
 ],
+"printer_is_machine":[
+"This printer is a machine of the server: change or remove it with the machines.",
+"Esta impresora es una máquina del servidor: se cambia y se quita desde las máquinas.",
+"Questa stampante è una macchina del server: si modifica e si rimuove dalle macchine.",
+"Dieser Drucker ist eine Maschine des Servers: Er wird bei den Maschinen geändert und entfernt.",
+"Cette imprimante est une machine du serveur : elle se modifie et se retire avec les machines.",
+"Esta impressora é uma máquina do servidor: altera-se e remove-se nas máquinas.",
+"此打印机是服务器的机床：请在机床中修改或删除。",
+"このプリンターはサーバーのマシンです。変更と削除はマシン側で行います。"
+],
 "printer_latched":[
 "An emergency stop or a heater fault latched the printer: nothing starts or heats until an administrator releases it.",
 "Una parada de emergencia o un fallo de un calentador bloqueó la impresora: nada arranca ni se calienta hasta que un administrador la libere.",

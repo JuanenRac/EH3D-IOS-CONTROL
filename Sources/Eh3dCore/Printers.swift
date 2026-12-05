@@ -7,6 +7,7 @@ import Foundation
 public let printersSchema = "eh3d.printers.status/1"
 
 /// The most printers and alerts that are read, and the longest text kept (in characters).
+// the most printers of each origin: of the list and of the machines of the plugins, which come after them
 public let maxPrinters = 64
 public let maxPrinterAlerts = 32
 public let maxPrinterText = 128
@@ -53,6 +54,10 @@ public struct Printer: Equatable, Sendable {
     public let alerts: [PrinterAlert]?
     public let ageS: Int?
     public let simulated: Bool
+    /// `machine` for a machine of a plugin that the server shows in the list; `list` otherwise.
+    public let origin: String
+    /// What tells one printer from another: the same id may be in the list and in the machines.
+    public var key: String { "\(origin):\(id)" }
 }
 
 /// What the page shows of the printers: nothing, the list, or that the answer cannot be read.
@@ -155,7 +160,8 @@ private func printer(_ p: PrinterJson) -> Printer? {
         jobName: s.map { words($0, "job_name") } ?? "",
         alerts: alerts(s?["alerts"]),
         ageS: count(p, "age_s", 0, maxAgeS),
-        simulated: yes(p, "simulator_only"))
+        simulated: yes(p, "simulator_only"),
+        origin: words(p, "origin") == "machine" ? "machine" : "list")
 }
 
 /// The printers of an answer, or nil when the answer is not the contract: an empty list must not be taken for "no printers". A printer without an id, or with the id of one before, is left out.
@@ -163,7 +169,13 @@ public func parsePrinters(_ body: String) -> [Printer]? {
     guard let data = body.data(using: .utf8), let root = (try? JSONSerialization.jsonObject(with: data)) as? PrinterJson,
           root["schema"] as? String == printersSchema, let list = root["printers"] as? [Any] else { return nil }
     var seen = Set<String>()
-    return objects(list, maxPrinters).compactMap { printer($0) }.filter { seen.insert($0.id).inserted }
+    var taken: [Bool: Int] = [:]
+    let entries = objects(list, 2 * maxPrinters).filter { entry in
+        let machine = entry["origin"] as? String == "machine"
+        taken[machine, default: 0] += 1
+        return taken[machine, default: 0] <= maxPrinters
+    }
+    return entries.compactMap { printer($0) }.filter { seen.insert($0.key).inserted }
 }
 
 // ---- how it is written: what is unknown is said as unknown, never as zero
