@@ -534,5 +534,8 @@
  "Enviar un archivo G-code": "Invia un file G-code",
  "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "Il server controlla il file e lo mette in coda. Non si avvia da solo: bisogna avviarlo.",
  "El archivo está en la cola. No arranca solo.": "Il file è in coda. Non si avvia da solo.",
- "El archivo no es un programa de texto (G-code).": "Il file non è un programma di testo (G-code)."
+ "El archivo no es un programa de texto (G-code).": "Il file non è un programma di testo (G-code).",
+ "El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.": "Il file è trattenuto in coda. Si può avviare solo in Studio o dal pannello della macchina.",
+ "El servidor comprueba el archivo y lo deja retenido. Desde el móvil no se puede iniciar.": "Il server controlla il file e lo tiene trattenuto. Dal telefono non si può avviare.",
+ "Enviado desde un móvil: solo se inicia en Studio o en el panel de la máquina.": "Inviato da un telefono: si avvia solo in Studio o dal pannello della macchina."
 }

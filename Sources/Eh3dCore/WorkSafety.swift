@@ -41,9 +41,11 @@ public struct WorkJob: Equatable, Sendable {
     public let toolpathSha256: String
     public let authorizedHash: String
     public let authorizedBy: String
-    public init(id: String, machine: String, plugin: String, name: String, owner: String, state: String, percent: Int, position: Int, toolpathSha256: String = "", authorizedHash: String = "", authorizedBy: String = "") {
+    /// Made from a program file of a phone: no phone may authorize or start it.
+    public let fromPhone: Bool
+    public init(id: String, machine: String, plugin: String, name: String, owner: String, state: String, percent: Int, position: Int, toolpathSha256: String = "", authorizedHash: String = "", authorizedBy: String = "", fromPhone: Bool = false) {
         self.id = id; self.machine = machine; self.plugin = plugin; self.name = name; self.owner = owner; self.state = state; self.percent = percent; self.position = position
-        self.toolpathSha256 = toolpathSha256; self.authorizedHash = authorizedHash; self.authorizedBy = authorizedBy
+        self.toolpathSha256 = toolpathSha256; self.authorizedHash = authorizedHash; self.authorizedBy = authorizedBy; self.fromPhone = fromPhone
     }
 }
 
@@ -169,8 +171,11 @@ public enum MachineSafety {
         }.map { $0.element }
     }
 
-    /// Whether a person may start this job from the phone: an operator, and only a job that waits in the queue.
-    public static func canStartJob(isOperator: Bool, _ job: WorkJob) -> Bool { isOperator && job.state == "queued" }
+    /// Whether a person may start this job from the phone: an operator, only a job that waits in the queue, and never one that came from a phone.
+    public static func canStartJob(isOperator: Bool, _ job: WorkJob) -> Bool { isOperator && job.state == "queued" && !job.fromPhone }
+
+    /// Whether a program file of the phone is offered for this machine: an operator, a CNC or laser machine the server says takes one, and whose queue does not start by itself.
+    public static func canSendFile(isOperator: Bool, _ machine: WorkMachine) -> Bool { isOperator && machine.phoneFile && !machine.autoStart && ["cnc", "laser"].contains(machine.plugin) }
 
     /// Where the authorization of the job stands (the server decides in the end; this only tells the badge).
     public static func authOf(_ job: WorkJob) -> JobAuth {
@@ -183,7 +188,7 @@ public enum MachineSafety {
     public static func shortHash(_ hash: String) -> String { hash.isEmpty ? "-" : String(hash.prefix(12)) }
 
     /// Whether the button to authorize is offered: an operator, a job that waits, that has a hash and whose present hash is not authorized yet. The scope `jobs:authorize` is the server's to check.
-    public static func canAuthorize(isOperator: Bool, _ job: WorkJob) -> Bool { isOperator && job.state == "queued" && !job.toolpathSha256.isEmpty && authOf(job) != .authorized }
+    public static func canAuthorize(isOperator: Bool, _ job: WorkJob) -> Bool { isOperator && job.state == "queued" && !job.fromPhone && !job.toolpathSha256.isEmpty && authOf(job) != .authorized }
 
     /// The refusals that say the hash the person saw is not the one the server has (or that none was authorised): the job is read again and shown with its present hash.
     public static func needsReview(_ code: String) -> Bool { code == "stale_authorization" || code == "authorization_required" }
@@ -212,7 +217,8 @@ public func parseWorkJobs(_ body: String) throws -> [WorkJob] {
         let authorization = item["authorization"] as? SafetyJson
         return WorkJob(id: wordValue(item, "id"), machine: wordValue(item, "machine"), plugin: wordValue(item, "plugin"), name: wordValue(item, "name"), owner: wordValue(item, "owner"),
                        state: wordValue(item, "state", "queued"), percent: wholeValue(item["percent"]), position: wholeValue(item["position"]),
-                       toolpathSha256: wordValue(item, "toolpath_sha256"), authorizedHash: authorization.map { wordValue($0, "toolpath_sha256") } ?? "", authorizedBy: authorization.map { wordValue($0, "by") } ?? "")
+                       toolpathSha256: wordValue(item, "toolpath_sha256"), authorizedHash: authorization.map { wordValue($0, "toolpath_sha256") } ?? "", authorizedBy: authorization.map { wordValue($0, "by") } ?? "",
+                       fromPhone: trueValue(item["from_phone"]))
     }
 }
 
@@ -231,6 +237,12 @@ public func parsePolicySwitches(_ body: String) throws -> [PolicySwitch] {
 /// A file of the phone that can be sent as a print: text, with something in it (a project or a binary file is not).
 public func isTextProgram(_ text: String) -> Bool {
     !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !text.unicodeScalars.contains { $0.value == 0 || $0.value == 0xFFFD }
+}
+
+/// The body of a program file for a CNC or laser machine: a name and a text, nothing else. The server keeps the job held.
+public func phoneFileBody(name: String, text: String) -> String {
+    let body: [String: Any] = ["name": String(name.prefix(80)), "text": text]
+    return (try? JSONSerialization.data(withJSONObject: body)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
 }
 
 /// The body of the job made from a file of the phone: `hold` says that nothing may start it but a person.

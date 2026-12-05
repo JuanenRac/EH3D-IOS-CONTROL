@@ -534,5 +534,8 @@
  "Enviar un archivo G-code": "Send a G-code file",
  "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "The server checks the file and puts it in the queue. It does not start by itself: you have to start it.",
  "El archivo está en la cola. No arranca solo.": "The file is in the queue. It does not start by itself.",
- "El archivo no es un programa de texto (G-code).": "The file is not a text program (G-code)."
+ "El archivo no es un programa de texto (G-code).": "The file is not a text program (G-code).",
+ "El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.": "The file is held in the queue. It can only be started at Studio or at the panel of the machine.",
+ "El servidor comprueba el archivo y lo deja retenido. Desde el móvil no se puede iniciar.": "The server checks the file and keeps it held. It cannot be started from the phone.",
+ "Enviado desde un móvil: solo se inicia en Studio o en el panel de la máquina.": "Sent from a phone: it is only started at Studio or at the panel of the machine."
 }
