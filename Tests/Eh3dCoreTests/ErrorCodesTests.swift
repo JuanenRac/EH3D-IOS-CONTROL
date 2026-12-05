@@ -48,6 +48,7 @@ final class ErrorCodesTests: XCTestCase {
         "bad_printer", "printer_exists", "printer_is_machine", "printers_full", "printers_off", "unknown_printer",
         "cutter_does_not_fit", "paths_changed", "bad_setting", "setting_not_writable", "settings_file", "settings_write_off", "setting_not_stricter",
         "bad_objects",
+        "phone_file_off", "phone_file_refused", "phone_start_refused",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {

@@ -534,5 +534,8 @@
  "Enviar un archivo G-code": "G-Code-Datei senden",
  "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "Der Server prüft die Datei und stellt sie in die Warteschlange. Sie startet nicht von selbst: Sie müssen sie starten.",
  "El archivo está en la cola. No arranca solo.": "Die Datei ist in der Warteschlange. Sie startet nicht von selbst.",
- "El archivo no es un programa de texto (G-code).": "Die Datei ist kein Textprogramm (G-Code)."
+ "El archivo no es un programa de texto (G-code).": "Die Datei ist kein Textprogramm (G-Code).",
+ "El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.": "Die Datei wird in der Warteschlange zurückgehalten. Sie kann nur in Studio oder am Bedienfeld der Maschine gestartet werden.",
+ "El servidor comprueba el archivo y lo deja retenido. Desde el móvil no se puede iniciar.": "Der Server prüft die Datei und hält sie zurück. Vom Telefon aus kann sie nicht gestartet werden.",
+ "Enviado desde un móvil: solo se inicia en Studio o en el panel de la máquina.": "Von einem Telefon gesendet: Start nur in Studio oder am Bedienfeld der Maschine."
 }

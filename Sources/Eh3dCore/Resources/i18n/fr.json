@@ -534,5 +534,8 @@
  "Enviar un archivo G-code": "Envoyer un fichier G-code",
  "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "Le serveur vérifie le fichier et le met dans la file. Il ne démarre pas tout seul : il faut le lancer.",
  "El archivo está en la cola. No arranca solo.": "Le fichier est dans la file. Il ne démarre pas tout seul.",
- "El archivo no es un programa de texto (G-code).": "Le fichier n'est pas un programme texte (G-code)."
+ "El archivo no es un programa de texto (G-code).": "Le fichier n'est pas un programme texte (G-code).",
+ "El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.": "Le fichier est retenu dans la file. Il ne peut être lancé que dans Studio ou sur le pupitre de la machine.",
+ "El servidor comprueba el archivo y lo deja retenido. Desde el móvil no se puede iniciar.": "Le serveur vérifie le fichier et le retient. Il ne peut pas être lancé depuis le téléphone.",
+ "Enviado desde un móvil: solo se inicia en Studio o en el panel de la máquina.": "Envoyé depuis un téléphone : il ne se lance que dans Studio ou sur le pupitre de la machine."
 }

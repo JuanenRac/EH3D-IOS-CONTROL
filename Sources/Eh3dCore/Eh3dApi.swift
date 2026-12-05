@@ -264,6 +264,9 @@ public final class Eh3dApi: @unchecked Sendable {
     public func createHeldPrint(machine: String, name: String, text: String) async throws { _ = try await call("/work/jobs", method: "POST", body: heldPrintBody(machine: machine, name: name, text: text)) }
 
     /// Cancels a job of the queue that waits or is held.
+    /// Sends a program file to a CNC or laser machine: the server checks it and keeps it held. Nothing is started, and no phone can start it.
+    public func sendPhoneFile(machine: String, name: String, text: String) async throws { _ = try await call("/work/machines/\(q(machine))/phone-file", method: "POST", body: phoneFileBody(name: name, text: text)) }
+
     public func cancelWorkJob(_ id: String) async throws { _ = try await call("/work/jobs/\(q(id))/cancel", method: "POST", body: "{}") }
 
     /// The emergency stop of a machine of a plugin, at once and with no question: the route of its plugin when it has one (CNC and 3D printer: heaters off, motors released, machine latched), else the

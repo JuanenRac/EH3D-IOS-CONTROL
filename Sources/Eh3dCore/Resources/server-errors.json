@@ -1139,6 +1139,36 @@
 "此作业的路径，或其刀具的切削方式（进给、深度、道数、主轴转速），自创建后已改变。请重新查看作业，确认无误后再次启动。",
 "このジョブの経路、または工具の切削方法（送り、深さ、パス数、スピンドル回転数）は作成後に変わりました。ジョブをもう一度確認し、問題なければ改めて開始してください。"
 ],
+"phone_file_off":[
+"This machine does not take files from a phone now.",
+"Esta máquina no admite ahora archivos desde el móvil.",
+"Questa macchina non accetta ora file dal telefono.",
+"Diese Maschine nimmt derzeit keine Dateien vom Telefon an.",
+"Cette machine n’accepte pas de fichiers du téléphone pour le moment.",
+"Esta máquina não aceita agora ficheiros do telemóvel.",
+"此机床目前不接收来自手机的文件。",
+"このマシンは現在スマートフォンからのファイルを受け付けません。"
+],
+"phone_file_refused":[
+"The file is refused: its name, its size or something it contains is not accepted from a phone.",
+"El archivo se rechaza: su nombre, su tamaño o algo que contiene no se admite desde el móvil.",
+"Il file è rifiutato: il nome, la dimensione o qualcosa che contiene non è ammesso dal telefono.",
+"Die Datei wird abgelehnt: Name, Größe oder Inhalt ist vom Telefon nicht erlaubt.",
+"Le fichier est refusé : son nom, sa taille ou une partie de son contenu n’est pas accepté depuis le téléphone.",
+"O ficheiro é recusado: o nome, o tamanho ou algo que contém não é aceite a partir do telemóvel.",
+"文件被拒绝：其名称、大小或其中某些内容不允许从手机发送。",
+"ファイルは拒否されました。名前、サイズ、または内容の一部がスマートフォンからは受け付けられません。"
+],
+"phone_start_refused":[
+"This cannot be done from a phone: the job is started at Studio or at a panel.",
+"Esto no se puede hacer desde el móvil: el trabajo se arranca en Studio o en un panel.",
+"Non si può fare dal telefono: il lavoro si avvia in Studio o da un pannello.",
+"Das geht nicht vom Telefon: Der Auftrag wird in Studio oder an einem Bedienfeld gestartet.",
+"Impossible depuis le téléphone : le travail se lance dans Studio ou sur un pupitre.",
+"Não é possível fazê-lo no telemóvel: o trabalho arranca-se no Studio ou num painel.",
+"无法从手机执行：该作业需在 Studio 或面板上启动。",
+"スマートフォンからはできません。ジョブは Studio かパネルで開始します。"
+],
 "plugin_failed":[
 "The plugin or the machine behind it failed.",
 "Falló el complemento o la máquina que hay detrás.",

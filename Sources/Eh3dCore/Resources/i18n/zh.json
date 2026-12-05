@@ -534,5 +534,8 @@
  "Enviar un archivo G-code": "发送 G-code 文件",
  "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "服务器检查文件后放入队列。它不会自行开始，需要您手动开始。",
  "El archivo está en la cola. No arranca solo.": "文件已在队列中。它不会自行开始。",
- "El archivo no es un programa de texto (G-code).": "该文件不是文本程序（G-code）。"
+ "El archivo no es un programa de texto (G-code).": "该文件不是文本程序（G-code）。",
+ "El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.": "文件保留在队列中。只能在 Studio 或机床面板上启动。",
+ "El servidor comprueba el archivo y lo deja retenido. Desde el móvil no se puede iniciar.": "服务器检查文件后将其保留。无法从手机启动。",
+ "Enviado desde un móvil: solo se inicia en Studio o en el panel de la máquina.": "从手机发送：只能在 Studio 或机床面板上启动。"
 }

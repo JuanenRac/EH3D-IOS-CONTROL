@@ -152,6 +152,15 @@ struct WorkMachineCard: View {
                     }
                 Text(model.tr("El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.")).font(.caption).foregroundColor(Forge.dim)
             }
+            // a program file for a CNC or laser machine, only while the server offers it: it stays held and no phone starts it
+            if MachineSafety.canSendFile(isOperator: model.canOperate, w) {
+                Button { pickingFile = true } label: { Text(model.tr("Enviar un archivo G-code")).frame(maxWidth: .infinity) }
+                    .buttonStyle(.bordered).disabled(!model.canOrder)
+                    .fileImporter(isPresented: $pickingFile, allowedContentTypes: [.item], allowsMultipleSelection: false) { result in
+                        if case .success(let urls) = result, let url = urls.first { model.sendMachineFile(w.id, url) }
+                    }
+                Text(model.tr("El servidor comprueba el archivo y lo deja retenido. Desde el móvil no se puede iniciar.")).font(.caption).foregroundColor(Forge.dim)
+            }
             if !queue.isEmpty {
                 Title(model.tr("Trabajos en la cola"))
                 if MachineSafety.needsManualStart(w.plugin) {
@@ -162,6 +171,7 @@ struct WorkMachineCard: View {
                         VStack(alignment: .leading) {
                             Text(job.name.isEmpty ? job.id : job.name).foregroundColor(Forge.text)
                             Text(workJobWord(job, model.tr)).font(.caption).foregroundColor(Forge.dim)
+                            if job.fromPhone { Text(model.tr("Enviado desde un móvil: solo se inicia en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.orange) }
                             if !job.toolpathSha256.isEmpty {
                                 Text(model.trf("Código del trabajo: %s", MachineSafety.shortHash(job.toolpathSha256))).font(.caption).foregroundColor(Forge.dim)
                                 authBadge(MachineSafety.authOf(job), model.tr)

@@ -534,5 +534,8 @@
  "Enviar un archivo G-code": "G-code ファイルを送る",
  "El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.": "サーバーがファイルを確認してキューに入れます。自動では開始しません。手動で開始してください。",
  "El archivo está en la cola. No arranca solo.": "ファイルはキューに入りました。自動では開始しません。",
- "El archivo no es un programa de texto (G-code).": "このファイルはテキストのプログラム (G-code) ではありません。"
+ "El archivo no es un programa de texto (G-code).": "このファイルはテキストのプログラム (G-code) ではありません。",
+ "El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.": "ファイルはキューに保留されています。開始できるのは Studio かマシンのパネルだけです。",
+ "El servidor comprueba el archivo y lo deja retenido. Desde el móvil no se puede iniciar.": "サーバーがファイルを検査して保留します。スマートフォンからは開始できません。",
+ "Enviado desde un móvil: solo se inicia en Studio o en el panel de la máquina.": "スマートフォンから送信されました。開始は Studio かマシンのパネルでのみ行えます。"
 }

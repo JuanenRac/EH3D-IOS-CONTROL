@@ -795,6 +795,21 @@ final class AppModel: ObservableObject {
         } catch { var now = prepare.side(side); if !Prepare.samePlanInput(st, now) { return }; now.view = nil; now.error = error.localizedDescription; prepare.set(side, now) }
     }
 
+    /// A program file of the phone for a CNC or laser machine: the server checks it and keeps it held. Nothing here or on any phone starts it.
+    func sendMachineFile(_ machineId: String, _ url: URL) {
+        Task {
+            do {
+                let picked = try read(url)
+                if !isTextProgram(picked.text) { message = tr("El archivo no es un programa de texto (G-code)."); return }
+                try await api.sendPhoneFile(machine: machineId, name: picked.name, text: picked.text)
+                message = tr("El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.")
+                await refresh()
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else { message = prepareError(e) }
+            } catch { message = tr("No se pudo leer el archivo.") }
+        }
+    }
+
     /// The G-code program: its text is read and planned from the line `prepare.skip`.
     func sendPrintFile(_ machineId: String, _ url: URL) {
         Task {
