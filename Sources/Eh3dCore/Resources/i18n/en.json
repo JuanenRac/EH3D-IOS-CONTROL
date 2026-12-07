@@ -13,7 +13,7 @@
  "El servidor respondió: %s": "The server answered: %s",
  "Control de máquinas": "Machine control",
  "Servidor": "Server",
- "Dirección (192.168.0.180 o https://…)": "Address (192.168.0.180 or https://…)",
+ "Dirección (192.0.2.10 o https://…)": "Address (192.0.2.10 or https://…)",
  "Puerto": "Port",
  "Conectando…": "Connecting…",
  "Conectar": "Connect",

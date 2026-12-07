@@ -98,14 +98,28 @@ public final class Eh3dApi: @unchecked Sendable {
         }
     }
 
+    /// The longest answer of the server that is read: a server or a proxy on the network that sends more cannot fill the memory of the phone (the answer ends as `download_too_big`).
+    public static let apiMaxBytes = 16 * 1024 * 1024
+
     /// One try.
     private func once(_ path: String, method: String, body: String?) async throws -> String {
-        let (data, response): (Data, URLResponse)
-        do { (data, response) = try await urlSession.data(for: request(path, method: method, body: body)) }
+        let (bytes, response): (URLSession.AsyncBytes, URLResponse)
+        do { (bytes, response) = try await urlSession.bytes(for: request(path, method: method, body: body)) }
         catch let error as ApiError { throw error }
         catch let error as URLError { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription, neverSent: Eh3dApi.neverSent(error.code)) }
         catch { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription) }
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        let limit = Eh3dApi.apiMaxBytes
+        if response.expectedContentLength > Int64(limit) { throw ApiError(status: status, code: "download_too_big", detail: "the answer is longer than \(limit) bytes") }
+        var data = Data()
+        do {
+            for try await byte in bytes {
+                data.append(byte)
+                if data.count > limit { throw ApiError(status: status, code: "download_too_big", detail: "the answer is longer than \(limit) bytes") }
+            }
+        }
+        catch let error as ApiError { throw error }
+        catch { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription) }
         let text = String(data: data, encoding: .utf8) ?? ""
         if !(200...299).contains(status) {
             let e = describeError(status: status, body: text)

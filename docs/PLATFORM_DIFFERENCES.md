@@ -36,7 +36,10 @@ This app is a port of the Android app (EH3D-ANDROID-CONTROL): whatever one app l
 | The control of a number or a text in the page of the settings | A text field with the numeric keyboard and a Save button | The same, with the number keyboard of Android |
 | The choice of an enumerated setting | Buttons in a row that scrolls | Chips in a row that scrolls |
 | Updates | Tells that a version exists and links to it | Downloads the APK and hands it to the installer |
-| Certificate of a secure server | Pinned the first time it is seen; one extra phrase in the 7 tables says so | Not pinned; the phrase is not in its tables |
+| Certificate of a secure server | The key is pinned the first time (the issuer of the leaf for a public chain, the installation's own authority once paired) (`Trust.swift`, `TrustDelegate.swift`) | The same rules, with the system's authorities only (`network/CertificatePins.kt`); the same phrase when the certificate changes |
+| A touch through an overlay of another app | Not needed: no app can draw over another | Dropped while a switch is on (on by default), except on the stop buttons |
+| The phone's lock before Resume, Confirm and the Bambu orders | Not there yet: the system's own question always offers Face ID or Touch ID first, so the passcode alone cannot be asked | The PIN, pattern or password of the phone, on by default |
+| What a notice shows on the locked screen | Chosen in the settings of the system | The machine and what happened by default; a switch shows only that a machine needs attention |
 | The stream of the head camera | The camera is read with `URLSession` and stops with its screen | Also stops while the app is out of sight and can decode at a smaller size for the grid |
 | Notices through the push service of the system | Not there: it needs a key of a paid Apple developer account | Firebase, off by default, in a build with the owner's project; five phrases only that app has |
 | Listening while a job runs (off by default) | Not there: the system does not let an app go on asking in the background | A foreground service asks the server every few seconds and stops by itself |

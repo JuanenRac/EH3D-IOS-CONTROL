@@ -1,7 +1,7 @@
 # EH3D phone apps - tools/check_app_parity.py: what the Android app and the iPhone app must hold the same, besides the case files (tools/check_shared_cases.py):
 # the examples of the answers of the server, the catalog of the refusal codes, the tables of the 8 languages and the files of the settings page (the copy of the settings contract of the server and the
 # table of its sentences in eight languages). The only phrase that may be in the iPhone tables and not in the Android ones is the
-# one of the certificate that is pinned (docs/PLATFORM_DIFFERENCES.md says why).
+# phrases of IOS_ONLY, none today (docs/PLATFORM_DIFFERENCES.md says why a phrase may be on one side only).
 #   python -I tools/check_app_parity.py [--other FOLDER_OF_THE_OTHER_REPOSITORY]
 # Without --other it looks for the sibling folder of the other app and, when there is none, asks GitHub (the public repository, main branch; or the branch named by EH3D_PARITY_REF when the other app has it,
 # so that the two pull requests of a change that touches both apps are compared with each other).
@@ -22,8 +22,8 @@ APPS = {
 CATALOG_FILE = "error-codes.json"
 # the files that both apps carry byte for byte as data: the copy of the contract of the server, the sentences of the settings page in eight languages, the catalog of warnings of the server and the texts of the page of the objects of a laser job
 ASSET_FILES = ("settings-contract.json", "settings-texts.json", "warning-codes.json", "laser-objects-texts.json")
-# the phrases that only the iPhone app has, with the reason (the system makes the difference)
-IOS_ONLY = {"El certificado del servidor no es el que se guardó la primera vez: no se conecta.": "the certificate of a secure server is pinned on the iPhone only"}
+# the phrases that only the iPhone app has, with the reason (the system makes the difference); none at the moment
+IOS_ONLY: dict = {}
 
 # the phrases that only the Android app has: the iPhone app has no notices through Apple yet (it needs a key of a paid developer account)
 _PUSH = "notices with the app closed are on Android only until there is a key of Apple"
@@ -36,6 +36,31 @@ _LISTEN = "the listening while a job runs is a foreground service of Android; th
 ANDROID_ONLY.update({phrase: _LISTEN for phrase in (
     "Escucha del trabajo", "Escuchando mientras hay un trabajo en marcha.", "Avisar al instante mientras hay un trabajo (sin Google)",
     "Apagado por defecto. Mientras haya un trabajo, la app pregunta a su servidor cada pocos segundos aunque no esté a la vista; se apaga sola al terminar.",
+)})
+
+_UPDATE = "the iPhone app does not download its own updates (it only links to the release): the checks of the downloaded APK are Android's"
+ANDROID_ONLY.update({phrase: _UPDATE for phrase in (
+    "Los datos del lanzamiento son demasiado grandes.", "La descarga del APK supera el tamaño máximo permitido.",
+    "El lanzamiento no publica la huella SHA-256 del APK: no se puede comprobar y no se instala.", "No se pudo leer quién firmó el APK descargado: no se instala.",
+)})
+
+_OVERLAY = "only Android lets another app draw over this one; the iPhone has no overlays to guard against"
+ANDROID_ONLY.update({phrase: _OVERLAY for phrase in (
+    "Ignorar los toques cuando otra app se dibuja encima",
+    "Activado por defecto. Otra app no puede pulsar por usted Reanudar, Confirmar ni las órdenes Bambu tapando la pantalla; los botones de parada funcionan siempre.",
+)})
+
+_LOCK = "the iPhone cannot ask for the passcode alone (its own question always offers Face ID or Touch ID first); the lock before an order is on Android only for now"
+ANDROID_ONLY.update({phrase: _LOCK for phrase in (
+    "Confirmar la orden", "Desbloquee con el PIN, el patrón o la contraseña del móvil.",
+    "Pedir el bloqueo del móvil (PIN, patrón o contraseña) antes de Reanudar, Confirmar y las órdenes Bambu",
+    "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.",
+)})
+
+_LOCKED_SCREEN = "on the iPhone what a notice shows on the locked screen is chosen in the settings of the system, not by the app"
+ANDROID_ONLY.update({phrase: _LOCKED_SCREEN for phrase in (
+    "Mostrar los avisos en la pantalla bloqueada",
+    "Activado por defecto. Apagado, en la pantalla bloqueada solo se ve que una máquina necesita atención.", "Una máquina necesita atención.",
 )})
 
 

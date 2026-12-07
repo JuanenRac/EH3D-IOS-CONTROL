@@ -2,7 +2,7 @@ import XCTest
 @testable import Eh3dCore
 
 final class SessionVaultTests: XCTestCase {
-    private let origin = "http://192.168.0.180:18200"
+    private let origin = "http://10.20.30.40:18200"
 
     private func make() -> (SessionVault, MemorySecrets) {
         let secrets = MemorySecrets()

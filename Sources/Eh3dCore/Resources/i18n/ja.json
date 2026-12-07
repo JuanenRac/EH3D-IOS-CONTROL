@@ -13,7 +13,7 @@
  "El servidor respondió: %s": "サーバーの応答：%s",
  "Control de máquinas": "機械コントロール",
  "Servidor": "サーバー",
- "Dirección (192.168.0.180 o https://…)": "アドレス（192.168.0.180 または https://…）",
+ "Dirección (192.0.2.10 o https://…)": "アドレス（192.0.2.10 または https://…）",
  "Puerto": "ポート",
  "Conectando…": "接続中…",
  "Conectar": "接続",

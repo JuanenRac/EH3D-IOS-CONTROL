@@ -28,7 +28,7 @@ final class ServerEndpointTests: XCTestCase {
     }
 
     func testRecognisesEveryPrivateRangeAndNothingElse() {
-        for host in ["10.0.0.1", "10.255.255.255", "172.16.0.1", "172.31.255.255", "192.168.0.180", "127.0.0.1", "127.1.2.3", "localhost"] {
+        for host in ["10.0.0.1", "10.255.255.255", "172.16.0.1", "172.31.255.255", "10.20.30.40", "192.168.77.10", "127.0.0.1", "127.1.2.3", "localhost"] {
             XCTAssertTrue(ServerEndpoint.isPrivateLanHost(host), host)
         }
         for host in ["172.15.0.1", "172.32.0.1", "192.169.0.1", "11.0.0.1", "8.8.8.8", "256.1.1.1", "1.2.3", "1.2.3.4.5", "", "eh3d.local", "1.2.3.4x"] {
@@ -46,7 +46,7 @@ final class ServerEndpointTests: XCTestCase {
     }
 
     func testTheFourNumbersOfAnAddressMustBeWholeNumbersFromZeroTo255() {
-        XCTAssertEqual(ServerEndpoint.octets("192.168.0.180") ?? [], [192, 168, 0, 180])
+        XCTAssertEqual(ServerEndpoint.octets("10.20.30.40") ?? [], [10, 20, 30, 40])
         XCTAssertEqual(ServerEndpoint.octets("255.255.255.255") ?? [], [255, 255, 255, 255])
         for bad in ["256.0.0.1", "1.2.3", "1.2.3.4.5", "1..3.4", "a.b.c.d", "1.2.3.-4", "1.2.3.1000", " 1.2.3.4", "1.2.3.4 ", ""] {
             XCTAssertNil(ServerEndpoint.octets(bad), bad)
@@ -65,7 +65,7 @@ final class ServerEndpointTests: XCTestCase {
     func testAPublicIpAddressIsToldFromANameAndFromTheHouse() {
         XCTAssertTrue(ServerEndpoint.usesPublicIpAddress("203.0.113.9"))
         XCTAssertTrue(ServerEndpoint.usesPublicIpAddress("https://203.0.113.9:8443/"))
-        XCTAssertFalse(ServerEndpoint.usesPublicIpAddress("192.168.0.180"))
+        XCTAssertFalse(ServerEndpoint.usesPublicIpAddress("10.20.30.40"))
         XCTAssertFalse(ServerEndpoint.usesPublicIpAddress("http://10.0.0.5"))
         XCTAssertFalse(ServerEndpoint.usesPublicIpAddress("casa.duckdns.org"))
         XCTAssertFalse(ServerEndpoint.usesPublicIpAddress("https://casa.duckdns.org"))

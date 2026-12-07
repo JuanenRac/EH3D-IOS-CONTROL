@@ -13,7 +13,7 @@
  "El servidor respondió: %s": "服务器回复：%s",
  "Control de máquinas": "机器控制",
  "Servidor": "服务器",
- "Dirección (192.168.0.180 o https://…)": "地址（192.168.0.180 或 https://…）",
+ "Dirección (192.0.2.10 o https://…)": "地址（192.0.2.10 或 https://…）",
  "Puerto": "端口",
  "Conectando…": "正在连接…",
  "Conectar": "连接",

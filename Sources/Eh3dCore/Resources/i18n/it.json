@@ -13,7 +13,7 @@
  "El servidor respondió: %s": "Il server ha risposto: %s",
  "Control de máquinas": "Controllo delle macchine",
  "Servidor": "Server",
- "Dirección (192.168.0.180 o https://…)": "Indirizzo (192.168.0.180 o https://…)",
+ "Dirección (192.0.2.10 o https://…)": "Indirizzo (192.0.2.10 o https://…)",
  "Puerto": "Porta",
  "Conectando…": "Connessione…",
  "Conectar": "Connetti",

@@ -13,7 +13,7 @@ SPEC = importlib.util.spec_from_file_location("check_app_parity", HERE / "check_
 P = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(P)
 
-PIN = next(iter(P.IOS_ONLY))
+PIN = "Una frase que solo tiene el iPhone"
 
 
 def side(examples=None, catalog=None, i18n=None, assets=None):
@@ -71,7 +71,7 @@ class Tables(unittest.TestCase):
     def test_a_phrase_only_the_iphone_has_is_a_problem_unless_it_is_allowed(self):
         found = P.compare_tables({"en.json": {"Hola": "Hello"}}, {"en.json": {"Hola": "Hello", "Extra": "Extra"}})
         self.assertEqual(found, ["i18n: en.json: a phrase only the iPhone app has and is not allowed: Extra"])
-        self.assertEqual(P.compare_tables({"en.json": {"Hola": "Hello"}}, {"en.json": {"Hola": "Hello", PIN: "pinned"}}), [])
+        self.assertEqual(P.compare_tables({"en.json": {"Hola": "Hello"}}, {"en.json": {"Hola": "Hello", PIN: "pinned"}}, ios_only={PIN: "a reason"}), [])
 
     def test_a_translation_that_differs_is_a_problem(self):
         found = P.compare_tables({"fr.json": {"Hola": "Bonjour"}}, {"fr.json": {"Hola": "Salut"}})
@@ -81,8 +81,8 @@ class Tables(unittest.TestCase):
         self.assertEqual(P.compare_tables({"en.json": ["a"]}, {"en.json": {"a": "b"}}), ["i18n: en.json is not a table of phrases"])
 
     def test_the_allowed_extra_phrases_have_a_reason(self):
-        self.assertTrue(P.IOS_ONLY)
         self.assertTrue(all(reason for reason in P.IOS_ONLY.values()))
+        self.assertTrue(all(reason for reason in P.ANDROID_ONLY.values()))
 
     def test_one_problem_per_phrase_and_language(self):
         found = P.compare_tables({"en.json": {"A": "1", "B": "2"}, "fr.json": {"A": "1", "B": "2"}}, {"en.json": {}, "fr.json": {}})

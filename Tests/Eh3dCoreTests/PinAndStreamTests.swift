@@ -39,13 +39,13 @@ final class PinAndStreamTests: XCTestCase {
 
     func testNothingIsKeptForAServerThatWasNeverPinned() {
         let (pins, _) = store()
-        XCTAssertEqual(pins.pins(for: "192.168.0.180"), [])
+        XCTAssertEqual(pins.pins(for: "10.20.30.40"), [])
     }
 
     func testAPinIsKeptAndGivenBack() {
         let (pins, _) = store()
-        pins.add(pinA, for: "192.168.0.180")
-        XCTAssertEqual(pins.pins(for: "192.168.0.180"), [pinA])
+        pins.add(pinA, for: "10.20.30.40")
+        XCTAssertEqual(pins.pins(for: "10.20.30.40"), [pinA])
     }
 
     func testThePinsOfEachServerAreKeptApart() {
@@ -124,9 +124,10 @@ final class PinAndStreamTests: XCTestCase {
         XCTAssertEqual(pins.decide(host: "h", chainPins: [pinB, pinC], systemTrusts: true), .mismatch)
     }
 
-    func testTheFirstTimeTheSystemTrustsTheChainItsAuthorityIsPinned() {
+    func testTheFirstTimeTheSystemTrustsTheChainTheIssuerOfTheLeafIsPinned() {
         let (pins, _) = store()
-        XCTAssertEqual(pins.decide(host: "h", chainPins: [pinA, pinB, pinC], systemTrusts: true), .firstUse(pin: pinC))
+        XCTAssertEqual(pins.decide(host: "h", chainPins: [pinA, pinB, pinC], systemTrusts: true), .firstUse(pin: pinB))
+        XCTAssertEqual(pins.decide(host: "h", chainPins: [pinA, pinB], systemTrusts: true), .firstUse(pin: pinB))
     }
 
     func testTheFirstTimeALoneServerPinsItsOwnKey() {
@@ -162,8 +163,8 @@ final class PinAndStreamTests: XCTestCase {
     }
 
     func testAHostWithAPortKeepsEverythingBeforeTheLastColon() throws {
-        let parsed = try XCTUnwrap(PinStore.parseQr("eh3d-pin:192.168.0.180:18200:\(pinC)"))
-        XCTAssertEqual(parsed.host, "192.168.0.180:18200")
+        let parsed = try XCTUnwrap(PinStore.parseQr("eh3d-pin:10.20.30.40:18200:\(pinC)"))
+        XCTAssertEqual(parsed.host, "10.20.30.40:18200")
         XCTAssertEqual(parsed.pin, pinC)
     }
 

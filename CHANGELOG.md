@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copy of the settings contract is the server's current one:** the settings page knows the new switch of the server that lets only a registered station start a machine, and that a program token now lasts 90 days by default.
+- **The answers of the server are read up to a limit (security):** an answer longer than 16 MB ends as `download_too_big` instead of filling the memory of the phone, as the Android app does.
+- **A public certificate pins the issuer of the server's certificate (security):** the first time a secure server is reached through a public authority, the key kept is the one of the authority that signed the server's certificate, no longer the root, which signs for everybody; an authority of the installation and a server that stands alone are pinned as before.
+- **The examples of addresses use documentation addresses:** the hint of the address field and the tests no longer name an address of a real network.
+- **The launchers wait before they close without python:** `build.sh` and `test.sh` wait for Enter when they run in a terminal; `NOPAUSE=1` skips the wait. A `.gitattributes` keeps the line ends of the scripts.
+
 ## [0.2.3] - Program files from a phone for CNC and laser machines, held until a person releases them, and one list of printers
 
 - **Send a program file from the phone to a CNC or laser machine (not tried on a phone or a machine):** offered only while the server has its switch on (off by default). The job stays held and the app offers no way to authorize or start it; only holding back by cancelling it. The two switches are in the page of settings, and the three new refusals have their sentence in the eight languages (translations not reviewed by a native speaker). 3 new tests.

@@ -46,9 +46,9 @@ public final class PinStore {
         let kept = pins(for: host)
         if !kept.isEmpty { return PinStore.usable(chainPins, systemTrusts: systemTrusts, verified: verifiedPins).contains { kept.contains($0) } ? .trusted : .mismatch }
         guard let first = chainPins.first else { return .mismatch }
-        // the key worth pinning is the one of the authority when there is one above the leaf, and the leaf's own when the server stands alone
-        let candidate = chainPins.count > 1 ? chainPins[chainPins.count - 1] : first
-        return systemTrusts ? .firstUse(pin: candidate) : .unknownAuthority(pin: candidate)
+        // a public chain pins the issuer of the leaf (not the public root, which signs for everybody); a private one pins the installation's own authority, the top of the chain;
+        // a server that stands alone pins its own key
+        return systemTrusts ? .firstUse(pin: chainPins.count > 1 ? chainPins[1] : first) : .unknownAuthority(pin: chainPins[chainPins.count - 1])
     }
 
     /// The pins of a chain that may count: all of them when the system trusts the chain; otherwise only those the app proved by evaluating the chain with that certificate as the only anchor (a signed

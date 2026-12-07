@@ -140,7 +140,7 @@ private struct EntryView: View {
                     Panel {
                         HStack(spacing: 10) {
                             Image(systemName: "server.rack").foregroundColor(Forge.amber)
-                            TextField(model.tr("Dirección (192.168.0.180 o https://…)"), text: $host).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true).keyboardType(.URL)
+                            TextField(model.tr("Dirección (192.0.2.10 o https://…)"), text: $host).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true).keyboardType(.URL)
                         }
                         HStack(spacing: 10) {
                             TextField(model.tr("Puerto"), text: $port).textFieldStyle(.roundedBorder).keyboardType(.numberPad).frame(width: 110)
