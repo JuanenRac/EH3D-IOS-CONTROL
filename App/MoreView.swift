@@ -106,8 +106,11 @@ struct MoreView: View {
                     HStack { Text(model.tr("Tema")).foregroundColor(Forge.text); Spacer(); Text("Forge").foregroundColor(Forge.amber) }
                     Toggle(model.tr("Mostrar el resumen antes de empezar un trabajo"), isOn: Binding(get: { model.confirmStart }, set: { model.setConfirmStart($0) })).foregroundColor(Forge.text)
                     Text(model.tr("Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para empezar. Desactivado: Empezar solo pide una confirmación.")).font(.caption).foregroundColor(Forge.dim)
+                    Toggle(model.tr("Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu"), isOn: Binding(get: { model.askPhoneLock }, set: { model.setAskPhoneLock($0) })).foregroundColor(Forge.text)
+                    Text(model.tr("Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.")).font(.caption).foregroundColor(Forge.dim)
                     Button(model.tr("Avisos")) { model.requestNotices() }.buttonStyle(.bordered)
                 }
+                PairingCard(model: model)
                 Card {
                     Title(model.tr("Conexión con el servidor"))
                     HStack {

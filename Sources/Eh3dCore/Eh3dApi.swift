@@ -305,6 +305,22 @@ public final class Eh3dApi: @unchecked Sendable {
         _ = try await call("/work/machines/\(q(machine))/bambu/\(order)", method: "POST", body: body)
     }
 
+    /// Asks for a hold-to-run of a machine after the person confirmed apart: a phone jogs or test-fires only while it beats the hold.
+    public func holdArm(_ machine: String) async throws -> HoldTicket {
+        let text = try await call("/work/machines/\(q(machine))/hold", method: "POST", body: HoldToRun.askBody())
+        guard let ticket = HoldToRun.parseTicket(text) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not a hold") }
+        return ticket
+    }
+
+    /// One beat of the hold while the finger is on the button.
+    public func holdBeat(_ machine: String, hold: String) async throws { _ = try await call("/work/machines/\(q(machine))/hold/\(q(hold))/beat", method: "POST", body: "{}") }
+
+    /// The finger left the button: the hold ends (and the server stops a move it allowed that may still be going).
+    public func holdRelease(_ machine: String, hold: String) async throws { _ = try await call("/work/machines/\(q(machine))/hold/\(q(hold))", method: "DELETE") }
+
+    /// A jog or a test fire that names the hold. Never sent twice once the server has answered.
+    public func heldOrder(_ machine: String, route: String, body: String) async throws { _ = try await call("/work/machines/\(q(machine))/\(route)", method: "POST", body: body) }
+
     /// Releases the latch of an emergency stop or of a fault (an administrator); a plugin that does not latch has no such route and nothing is asked. Answers false when there was nothing to send.
     @discardableResult
     public func releaseWork(_ machine: WorkMachine) async throws -> Bool {

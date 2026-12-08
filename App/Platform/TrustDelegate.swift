@@ -7,7 +7,11 @@ import Security
 import Eh3dCore
 
 final class TrustDelegate: NSObject, URLSessionDelegate {
+    /// The key of the switch of the pinning in the preferences (on by default).
+    static let pinSwitch = "pin_server_key"
     private let pins: PinStore
+    /// Off: a secure connection is judged by the system's authorities alone and no key of a server is kept.
+    var pinning = true
     private let lock = NSLock()
     private var mismatchHost: String?
     /// Set when a first-use pin is kept, so the screen can say "paired with this server".
@@ -22,6 +26,7 @@ final class TrustDelegate: NSObject, URLSessionDelegate {
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust, let trust = challenge.protectionSpace.serverTrust else {
             completionHandler(.performDefaultHandling, nil); return
         }
+        if !pinning { completionHandler(.performDefaultHandling, nil); return }
         let host = challenge.protectionSpace.host
         // plain HTTP to the house never gets here; for https the system decides first
         var error: CFError?

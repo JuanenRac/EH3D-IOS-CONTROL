@@ -50,11 +50,10 @@ ANDROID_ONLY.update({phrase: _OVERLAY for phrase in (
     "Activado por defecto. Otra app no puede pulsar por usted Reanudar, Confirmar ni las órdenes Bambu tapando la pantalla; los botones de parada funcionan siempre.",
 )})
 
-_LOCK = "the iPhone cannot ask for the passcode alone (its own question always offers Face ID or Touch ID first); the lock before an order is on Android only for now"
+_LOCK = "the lock before an order: Android asks for the PIN, pattern or password alone; the iPhone asks for its unlock (the passcode, or Face ID / Touch ID when the person uses them) with phrases of its own"
 ANDROID_ONLY.update({phrase: _LOCK for phrase in (
     "Confirmar la orden", "Desbloquee con el PIN, el patrón o la contraseña del móvil.",
     "Pedir el bloqueo del móvil (PIN, patrón o contraseña) antes de Reanudar, Confirmar y las órdenes Bambu",
-    "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.",
 )})
 
 _LOCKED_SCREEN = "on the iPhone what a notice shows on the locked screen is chosen in the settings of the system, not by the app"

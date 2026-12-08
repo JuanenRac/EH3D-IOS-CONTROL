@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Moving a CNC machine by hand and the test fire of a laser, with a hold-to-run button (safety):** the same as the Android app: confirmed apart, then each jog or pulse goes only while a finger stays on its button, with a hold the app beats twice in each window of the server and lets go when the finger leaves. 4 new tests; not tried on a machine.
+- **The unlock of the iPhone before Resume, Confirm and the Bambu orders (safety):** the passcode of the iPhone, or Face ID / Touch ID when the person uses them; on by default with a switch in More, nothing is asked on a phone with no passcode, and the stop of a print is never held back.
+- **Pairing with the server by the QR code of Studio (security):** the More page takes the text of the QR code (`eh3d-pin:...`) and keeps the key of the certificate of the server; the keys can be forgotten and the pinning has a switch (on by default).
 - **The copy of the settings contract is the server's current one:** the settings page knows the new switch of the server that lets only a registered station start a machine, and that a program token now lasts 90 days by default.
 - **The answers of the server are read up to a limit (security):** an answer longer than 16 MB ends as `download_too_big` instead of filling the memory of the phone, as the Android app does.
 - **A public certificate pins the issuer of the server's certificate (security):** the first time a secure server is reached through a public authority, the key kept is the one of the authority that signed the server's certificate, no longer the root, which signs for everybody; an authority of the installation and a server that stands alone are pinned as before.

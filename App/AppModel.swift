@@ -59,6 +59,13 @@ final class AppModel: ObservableObject {
     private var pendingStops: [PendingStop] = []
     /// Whether the summary of a job is shown before it starts (on by default; the person can turn it off in the settings).
     @Published var confirmStart = true
+    /// Whether the unlock of the iPhone (passcode, or Face ID / Touch ID when the person uses them) is asked before Resume, Confirm and the orders to a Bambu printer (on by default).
+    @Published var askPhoneLock = PhoneLock.askByDefault
+    /// Whether the key of the certificate of the server is pinned (on by default); off, the system's authorities alone judge a secure connection.
+    @Published var pinServerKey = true
+    /// The machine whose hold-to-run button is held now, or nil.
+    @Published var holding: String?
+    private var holdTask: Task<Void, Never>?
     @Published var message: String?
     /// The job the server did not go on with by itself, and its reason: the page of that job keeps it, a message that goes away is not enough.
     @Published var resumeRefused: (id: String, reason: String)?
@@ -142,6 +149,8 @@ final class AppModel: ObservableObject {
         language = chosen
         origin = prefs.get("origin") ?? ""
         confirmStart = prefs.get("confirm_start") != "0"
+        askPhoneLock = prefs.get(PhoneLock.switchKey).map { $0 != "0" } ?? PhoneLock.askByDefault
+        pinServerKey = prefs.get(TrustDelegate.pinSwitch) != "0"
         let store = prefs
         let loadedConnection = ConnectionSettings.read(int: { key, fallback in store.get(key).flatMap { Int($0) } ?? fallback }, bool: { key, fallback in store.get(key).map { $0 == "1" } ?? fallback })
         connection = loadedConnection
@@ -152,6 +161,7 @@ final class AppModel: ObservableObject {
         EmbeddedContract.ensureBundled()
         vault = SessionVault(secrets: KeychainSecrets(), prefs: prefs)
         let delegate = TrustDelegate(pins: PinStore(prefs))
+        delegate.pinning = prefs.get(TrustDelegate.pinSwitch) != "0"
         trust = delegate
         pinnedSession = URLSession(configuration: .ephemeral, delegate: delegate, delegateQueue: nil)
         api = Eh3dApi(origin: prefs.get("origin") ?? "", settings: loadedConnection, session: pinnedSession)
@@ -321,7 +331,9 @@ final class AppModel: ObservableObject {
 
     /// One order to a Bambu printer, sent once; the screen has asked twice for the ones that heat, pause or stop.
     func bambuOrder(_ machine: WorkMachine, _ name: String, _ body: String) {
-        order("bambu \(machine.id) \(name)") { try await self.api.bambuOrder(machine.id, order: name, body: body); self.message = self.tr("Orden enviada.") }
+        let send = { self.order("bambu \(machine.id) \(name)") { try await self.api.bambuOrder(machine.id, order: name, body: body); self.message = self.tr("Orden enviada.") } }
+        // the stop of a print is never held back
+        if body == BambuOrders.printBody(action: "stop") { send() } else { withPhoneLock(send) }
     }
 
     /// Starts a job of the queue naming the hash that was shown. Only a person's second touch calls this: nothing in the app starts a job by itself.
@@ -403,6 +415,67 @@ final class AppModel: ObservableObject {
 
     func dismissMessage() { message = nil }
     func setConfirmStart(_ value: Bool) { confirmStart = value; prefs.put("confirm_start", value ? "1" : "0") }
+    func setAskPhoneLock(_ value: Bool) { askPhoneLock = value; prefs.put(PhoneLock.switchKey, value ? "1" : "0") }
+    func setPinServerKey(_ value: Bool) { pinServerKey = value; trust.pinning = value; prefs.put(TrustDelegate.pinSwitch, value ? "1" : "0") }
+
+    /// The host of the address of the server, or "" when there is none.
+    var serverHost: String { URL(string: origin.trimmingCharacters(in: .whitespaces))?.host ?? "" }
+    /// The keys kept for the server.
+    var serverPins: [String] { PinStore(prefs).pins(for: serverHost) }
+    /// Pairs the server with the key of a QR code of Studio (`eh3d-pin:...`); false when the text is not a pin or names another host.
+    func pairServer(_ qrText: String) -> Bool {
+        let host = serverHost
+        guard !host.isEmpty, let parsed = PinStore.parseQr(qrText) else { return false }
+        if let named = parsed.host, named.lowercased() != host.lowercased() { return false }
+        let store = PinStore(prefs)
+        store.add(parsed.pin, for: host)
+        objectWillChange.send()
+        return store.pins(for: host).contains(parsed.pin)
+    }
+    func forgetPairing() { PinStore(prefs).clear(for: serverHost); objectWillChange.send() }
+
+    /// Runs `action` after the unlock of the iPhone when the switch asks for it; a cancelled unlock sends nothing and says so.
+    private func withPhoneLock(_ action: @escaping () -> Void) {
+        PhoneUnlock.ask(enabled: askPhoneLock, reason: tr("Confirme la orden con el desbloqueo del iPhone.")) { ok in
+            if ok { action() } else { self.message = self.tr("No se ha confirmado el desbloqueo: la orden no se ha enviado.") }
+        }
+    }
+
+    // ---- the hold-to-run button of a jog or a test fire: the person confirmed apart before the button is shown
+    /// The finger is on the button: a hold is asked for, beaten twice in each window of the server while the finger stays (for the longest time the server allows at the most), and the order
+    /// goes once with it. When the finger leaves, `holdUp` ends it and the hold is let go: the server stops a move it allowed that may still be going.
+    func holdDown(_ machine: WorkMachine, route: String, body: @escaping (String) -> String) {
+        if holdTask != nil || !canOrder { return }
+        holding = machine.id
+        holdTask = Task {
+            var ticket: HoldTicket?
+            do {
+                let t = try await api.holdArm(machine.id)
+                ticket = t
+                let started = clock()
+                let beats = Task {
+                    while !Task.isCancelled && !HoldToRun.overdue(t, startedMs: started, nowMs: self.clock()) {
+                        try? await Task.sleep(nanoseconds: UInt64(HoldToRun.beatEveryMs(t)) * 1_000_000)
+                        if Task.isCancelled { break }
+                        do { try await self.api.holdBeat(machine.id, hold: t.hold) } catch let e as ApiError { self.message = self.text(e); break } catch { break }
+                    }
+                    if HoldToRun.overdue(t, startedMs: started, nowMs: self.clock()) { self.message = self.tr("Se acabó el tiempo máximo del botón mantenido: suéltelo y vuelva a pulsarlo.") }
+                }
+                try await withTaskCancellationHandler {
+                    try await api.heldOrder(machine.id, route: route, body: body(t.hold))
+                    await beats.value
+                } onCancel: { beats.cancel() }
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else { message = orderText(e) }
+            } catch { }
+            if let t = ticket { try? await api.holdRelease(machine.id, hold: t.hold) }
+            holding = nil
+            holdTask = nil
+        }
+    }
+
+    /// The finger left the hold-to-run button.
+    func holdUp() { holdTask?.cancel() }
     /// Asks the server now instead of waiting for the next try (the waits grow while the server is away).
     func retryNow() { if phase == .signedIn { poll() } }
     func dismissStopNote(_ machineId: String) { stopNotes.removeAll { $0.machineId == machineId } }
@@ -525,7 +598,7 @@ final class AppModel: ObservableObject {
     private func unanswered() -> String { tr("El servidor no respondió: la orden puede haber llegado y la máquina puede estar moviéndose. Mire la máquina antes de repetirla.") }
 
     func start(_ id: String) { order("start \(id)") { try await self.api.start(id) } }
-    func confirm(_ id: String, question: String? = nil) { order("answer \(id)") { try await self.api.confirm(id, question: question) } }
+    func confirm(_ id: String, question: String? = nil) { withPhoneLock { self.order("answer \(id)") { try await self.api.confirm(id, question: question) } } }
     func cancel(_ id: String) { stopping(job.flatMap { $0.summary.id == id ? $0.summary.machine : nil }) { try await self.api.cancel(id) } }
     func delete(_ id: String) { act { try await self.api.delete(id); if case .job = self.page { self.back() } } }
 
@@ -557,7 +630,7 @@ final class AppModel: ObservableObject {
         }
     }
     func pause(_ id: String) { act { try await self.api.pause(id) } }
-    func resume(_ id: String, question: String? = nil) { order("answer \(id)") { try await self.api.resume(id, question: question) } }
+    func resume(_ id: String, question: String? = nil) { withPhoneLock { self.order("answer \(id)") { try await self.api.resume(id, question: question) } } }
 
     /// Goes on from a job that failed or was cancelled: the server made a new job from the request it kept (no file is asked for again), and it waits ready for a person to start it.
     func goOn(_ summary: JobSummary) {
