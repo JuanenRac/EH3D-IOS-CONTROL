@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The four new refusals of the server are told in the eight languages:** `hold_required`, `https_required`, `station_limit` and `unknown_station`, the same words as Studio.
 - **Moving a CNC machine by hand and the test fire of a laser, with a hold-to-run button (safety):** the same as the Android app: confirmed apart, then each jog or pulse goes only while a finger stays on its button, with a hold the app beats twice in each window of the server and lets go when the finger leaves. 4 new tests; not tried on a machine.
 - **The unlock of the iPhone before Resume, Confirm and the Bambu orders (safety):** the passcode of the iPhone, or Face ID / Touch ID when the person uses them; on by default with a switch in More, nothing is asked on a phone with no passcode, and the stop of a print is never held back.
 - **Pairing with the server by the QR code of Studio (security):** the More page takes the text of the QR code (`eh3d-pin:...`) and keeps the key of the certificate of the server; the keys can be forgotten and the pinning has a switch (on by default).
