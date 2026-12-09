@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/WorkSafety.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the safety of the machines of the plugins of the server (laser, pick-and-place, board station, CNC, Gerber, CAM, 3D printer, vision, CAD) as the phone shows it: whether a machine has
 // only run against a simulator, which interlock holds it, which safe actions a person has on it, the queue of its jobs and the switches of the server that are off by default.
 // Plain logic with no screen or network in it, so it is tested. The SERVER decides in the end: these rules only keep the app from offering what would be refused and from hiding what must be seen.

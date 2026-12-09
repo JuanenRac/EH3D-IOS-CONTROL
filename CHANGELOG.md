@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Every code file carries the header of authorship with the mail of the author:** the name of the repository and the path of the file, the author with his mail and the licence; `tools/headers.py` writes it (`--write`) and `tools/ci_validate.py` fails on a code file without it.
 - **The validation of the repository refuses the address of a real machine of the workshop:** `tools/ci_validate.py` (the shared copy) fails when a tracked file holds it and asks for an address of the documentation range (192.0.2.0/24).
 - **The QR code of Studio is read with the camera, and the jog and the test fire are settings of the app:** the pairing card has a button that reads the code with the camera (Android: ZXing Android Embedded 4.3.0 with ZXing core 3.5.3, Apache-2.0, fixed versions, the camera asked for only when the button is pressed; iPhone: the scanner of the system, VisionKit); the code only fills the box and Emparejar still checks the server. The three steps and the feed of a jog and the power and length of a test fire are in More (0.1 / 1 / 10 mm, 600 mm/min and 1 % for 0.2 s by default, checked against their ranges); the server keeps its own tops. New texts in the eight languages. 1 new test.
 - **The four new refusals of the server are told in the eight languages:** `hold_required`, `https_required`, `station_limit` and `unknown_station`, the same words as Studio.

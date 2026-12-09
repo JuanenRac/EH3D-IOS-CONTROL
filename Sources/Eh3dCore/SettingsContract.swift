@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/SettingsContract.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the settings of the server drawn from its contract (`GET /api/v1/settings/contract`, docs/settings-contract.json and docs/CLIENT_SYNC.md of EH3D-SERVER).
 // The server lists every key of `server.cfg` with its group, type, range, default, unit, whether a change applies at once or after a restart, the route that writes it, the role it needs,
 // whether it is a secret, its risk and its label, help and warning in eight languages. The app keeps a copy of that file (Resources/settings-contract.json, checked by tools/sync_settings_contract.py)

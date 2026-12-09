@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/ServerErrors.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the text of every refusal code of the server in the eight languages of the suite (English, Spanish, Italian, German, French, European Portuguese, Chinese, Japanese).
 // The table is Resources/server-errors.json, written by tools/gen_server_errors.py from the catalog of EH3D-SERVER and the rows `err_<code>` of Studio, so the app says what Studio says. A language the
 // table does not have (a language of the app that is not one of the eight) shows the English text; a code a newer server has and this table does not is not hidden: the caller shows the message of the server.

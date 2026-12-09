@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/Stop.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - what happened to a stop after the button was pressed: sent, confirmed by the next look at the fleet, or the machine still works.
 // Pure rules with no clock or screen in them, so they are tested; the Android app has the same rules and both read the same test cases.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.

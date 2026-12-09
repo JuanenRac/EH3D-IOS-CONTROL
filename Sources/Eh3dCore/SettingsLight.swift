@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/SettingsLight.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the light view of the values in force of the settings of the server (`GET /api/v1/settings/values`, docs/CLIENT_SYNC.md of EH3D-SERVER): read only, for any login (viewer, operator or
 // administrator), a few kilobytes and never more than 16 KiB, with an ETag. A login that is not an administrator cannot read the full contract, so the page draws the labels of the copy kept in the app and
 // puts on them the values of this answer. Nothing half-understood is drawn: an answer that is cut, too long, of another schema or hostile is refused whole and the page shows the copy with the reason. A secret

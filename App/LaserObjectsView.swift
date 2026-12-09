@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - App/LaserObjectsView.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the page of the settings of single objects of a laser job (an operator): the vector job, the objects the server lists (identity, name, layer, strokes, length), the five changes
 // a person may make to each one (power, speed, passes, mode, layer), what the rules would refuse before anything is sent and the check of the server. The server only checks for now: nothing is applied
 // to a job and nothing is sent to a machine, and the page says so. The same panel as the laser tab of EH3D-STUDIO and the page of the Android app; every text is a row `lo_*` of Studio in the eight languages.

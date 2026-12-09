@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/Printers.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the 3D printers the server watches (GET /printers of EH3D-SERVER, contract `eh3d.printers.status/1`), read only: the phone asks with GET and has no way to ask a printer to do
 // anything. The answer is read field by field: what is missing, of another type or not a number a printer can mean is unknown (nil), never zero, and an answer that is not the contract is refused. The
 // access code of a printer, its address and its serial number are never read. The Android app has the same rules (model/Printers.kt) and both walk the same file of cases.

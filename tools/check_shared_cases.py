@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/check_shared_cases.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # EH3D phone apps - tools/check_shared_cases.py: the case files that the Android app and the iPhone app both test from must be the same bytes.
 #   python -I tools/check_shared_cases.py [--other FOLDER_OF_THE_OTHER_REPOSITORY]
 # Without --other it looks for the sibling folder of the other app and, when there is none, asks GitHub (the public repository, main branch).

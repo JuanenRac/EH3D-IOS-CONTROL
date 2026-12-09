@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Package.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // swift-tools-version:5.9
 // EH3D-IOS-CONTROL - the rules of the iPhone app (server link, models, geometry, languages) in a package with no UIKit or SwiftUI, so they are tested without a phone.
 import PackageDescription

@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - App/PrepareView.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the page that prepares a job: what to do (drilling, routing, both or a free G-code program), the file from the phone, its tools with their count, the ones switched off,
 // the tool to start at, and the start. Nothing starts until the person confirms (the same as the Android app).
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.

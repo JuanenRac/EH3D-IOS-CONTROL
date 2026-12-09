@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/test_check_ios_build.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # EH3D-IOS-CONTROL - tools/test_check_ios_build.py: the check of the versions and the languages of the app, with small project descriptions made for the test.   python -I tools/test_check_ios_build.py
 import importlib.util
 import json

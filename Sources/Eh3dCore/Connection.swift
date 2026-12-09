@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/Connection.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - how the app talks to the server: the settings of the connection (time-out, retries, search on the local network) and the rules of the client of the suite that the app follows, as plain logic
 // with no clock or network in it so it is tested: the pauses between tries, which requests may be sent again, when a login is renewed, the sessions that the server lists, the machines of the plugins and the
 // servers found on the local network. The same rules as the Android app (Connection.kt).

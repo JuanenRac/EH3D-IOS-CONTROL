@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/test_sync_settings_contract.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # EH3D phone apps - tools/test_sync_settings_contract.py: the check of the copy of the settings contract and of the table of texts of the page, with small documents made for the test.   python -I tools/test_sync_settings_contract.py
 import copy
 import importlib.util

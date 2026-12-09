@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - App/RootView.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the frame of the app: the address and sign-in before, and after them the page that is open with the tabs at the foot.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import SwiftUI

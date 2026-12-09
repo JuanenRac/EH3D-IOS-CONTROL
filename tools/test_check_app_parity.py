@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/test_check_app_parity.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # EH3D phone apps - tools/test_check_app_parity.py: the comparison of the examples, the catalog and the tables of languages of the two apps, with small data made for the test and with the real repository.
 #   python -I tools/test_check_app_parity.py
 import contextlib

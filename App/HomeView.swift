@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - App/HomeView.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the home page: the machines of the workshop with what each one is doing, the emergency stop of all of them, and the page of one machine with its job, its views, its stop and the camera of its drill head.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import SwiftUI

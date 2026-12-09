@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - App/MoreView.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the pages of "More": the language, the help, the about page, the version of the app against the newest release on GitHub, and the sign-out. Also the live picture of the camera.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import SwiftUI

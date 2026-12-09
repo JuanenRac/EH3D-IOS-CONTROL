@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Tests/Eh3dCoreTests/OrdersTests.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the orders that set a machine going: sent once, never from old data, and an order with no answer or a plan that comes back late are not taken for what they are not.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import XCTest

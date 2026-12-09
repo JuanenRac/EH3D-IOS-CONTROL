@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Tests/Eh3dCoreTests/PhonePrintTests.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the job made from a file of the phone: it is always held, and only a text program is sent. GPL-3.0-or-later.
 import XCTest
 @testable import Eh3dCore

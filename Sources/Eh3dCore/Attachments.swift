@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/Attachments.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the attachments of an `.eh3d` project, read from the file a person chooses (docs/FORMAT_EH3D.md of EH3D-COMMON): a ZIP with `attachments/index.json` and the bytes under
 // `attachments/blobs/<sha256>/00000, 00001...`. The same rules as EH3D-STUDIO and the Android app: only the parts that are asked for are read, nothing is sent anywhere and nothing is run; text and
 // pictures are shown, any other kind can only be saved as a copy, and a content that does not have its SHA-256 is refused. The names of the ZIP are never used as paths of the phone.

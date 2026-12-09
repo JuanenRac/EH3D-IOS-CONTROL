@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/Summary.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the summary shown before a job starts: what it does, how long it takes, how far each axis goes (the dry run of the exact plan) and what looks wrong in the work.
 // Pure rules with no screen in them, so they are tested; the Android app has the same rules and both read the same test cases.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.

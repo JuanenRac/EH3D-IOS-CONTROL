@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/check_app_parity.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # EH3D phone apps - tools/check_app_parity.py: what the Android app and the iPhone app must hold the same, besides the case files (tools/check_shared_cases.py):
 # the examples of the answers of the server, the catalog of the refusal codes, the tables of the 8 languages and the files of the settings page (the copy of the settings contract of the server and the
 # table of its sentences in eight languages). The only phrase that may be in the iPhone tables and not in the Android ones is the

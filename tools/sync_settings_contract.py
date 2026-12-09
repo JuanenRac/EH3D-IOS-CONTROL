@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # EH3D phone apps - tools/sync_settings_contract.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """Keeps the copy of the settings contract of the server that the app draws its page of settings from, the table of texts of that page and the copy of the catalog of warnings (`warning-codes.json`, the sentence of every warning of a job in eight languages).

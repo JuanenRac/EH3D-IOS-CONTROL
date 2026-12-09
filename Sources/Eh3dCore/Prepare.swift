@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/Prepare.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - preparing a job from the phone: what to do (drilling, routing, both or a free G-code program), the tools of the file with their count, the ones switched off, the tool to start at
 // and the requests the server takes (docs/API.md of EH3D-SERVER). The same rules as the Android app, so both behave the same; the pure part, so a test can check it without a screen.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.

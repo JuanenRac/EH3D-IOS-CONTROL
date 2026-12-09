@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/LaserObjects.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the settings of single objects of a laser job (docs/MACHINE_PLUGINS.md and docs/CLIENT_SYNC.md of EH3D-SERVER; the contract of EH3D-PHOENIX-LASER, whose words, keys and codes these are):
 // the objects of a vector job, the five changes a person may make to one of them (power, speed, passes, mode, layer), the rules that decide before anything is sent, and the reading of the answers of the
 // two routes of the laser plugin. The rules here are a copy of the ones of the server so that a change that would be refused is shown before it is sent; the server decides in the end. The server only

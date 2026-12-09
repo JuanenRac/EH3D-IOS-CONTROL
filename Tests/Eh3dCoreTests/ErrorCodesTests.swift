@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Tests/Eh3dCoreTests/ErrorCodesTests.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 import XCTest
 
 /// Every refusal code of the catalog of the server has a text in the app, or a stated reason why it has none. The catalog is a copy of docs/error-codes.json of EH3D-SERVER.

@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - App/Platform/TrustDelegate.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the rules for the certificate of the server: the system's own checks, plus the pin of the installation's key kept the first time (or paired with a QR code of Studio).
 // The decision is Eh3dCore's `PinStore.decide`; here are the parts that need the system: reading the keys of the chain and hashing them.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.

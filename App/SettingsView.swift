@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - App/SettingsView.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the page of the settings of the server, drawn from its contract: the groups in the order of the contract and, for each setting, its label, help and warning in the language of the
 // app, the value in force, the default with a button to restore it, whether a change applies at once or needs a restart, and the control of its type (a switch, a number with its range and unit, a text,
 // a list, a choice). An administrator changes the ones the server changes while it runs (`PUT /auth/policy`) and the ones it writes in server.cfg (`PUT /settings/values`, in force after a restart, and the page says which are waiting); the ones only set in server.cfg are shown with their value and say so; a secret never shows its

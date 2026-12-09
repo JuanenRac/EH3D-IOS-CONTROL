@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/Tr.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the languages of the app: the eight of the EH3D programs (English, Spanish, Italian, German, French, Portuguese of Portugal, Chinese, Japanese), the same list and the same order as the programs on the computer.
 // The source text is Spanish and each phrase is looked up by it in a table per language (Resources/i18n/<code>.json: Spanish phrase -> translation), the same scheme and the same tables as the Android app.
 // A phrase with a hole is written with %s (or %d) and filled by `trf`. A variant of a language, if one is ever added, holds only the phrases that differ from its main language and takes the rest from it (none exists now).

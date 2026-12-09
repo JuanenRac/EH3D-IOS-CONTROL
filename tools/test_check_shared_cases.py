@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/test_check_shared_cases.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # EH3D phone apps - tools/test_check_shared_cases.py: the comparison of the shared case files, with small folders made for the test.   python -I tools/test_check_shared_cases.py
 import importlib.util
 import os

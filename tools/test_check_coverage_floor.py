@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/test_check_coverage_floor.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # EH3D-IOS-CONTROL - tools/test_check_coverage_floor.py: the reading of the coverage of the package and the floor, with small reports made for the test.   python -I tools/test_check_coverage_floor.py
 import contextlib
 import importlib.util

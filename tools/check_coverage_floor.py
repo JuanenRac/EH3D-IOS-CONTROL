@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/check_coverage_floor.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # EH3D-IOS-CONTROL - tools/check_coverage_floor.py: reads the coverage that `swift test --enable-code-coverage` writes (the JSON of llvm-cov) and fails when the lines of the package of rules are less covered than a floor.
 #   python -I tools/check_coverage_floor.py CODECOV_JSON --floor 70
 # Only the files of Sources/Eh3dCore count: that is the package with no screen in it. The screens of the app (App/) are built with Xcode and cannot be run by `swift test`.

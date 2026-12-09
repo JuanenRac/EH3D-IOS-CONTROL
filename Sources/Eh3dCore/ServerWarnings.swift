@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - Sources/Eh3dCore/ServerWarnings.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - the sentence of every warning of a job view in the eight languages of the suite (English, Spanish, Italian, German, French, European Portuguese, Chinese, Japanese).
 // The table is Resources/warning-codes.json, the file docs/warning-codes.json of EH3D-SERVER copied as it is by tools/sync_settings_contract.py (a list of {code, message: {language: sentence}}, the
 // languages named as the server names them: en, es, de, fr, it, ja, zh, pt-PT). A language of the app that is not one of the eight shows the English sentence; a code that a newer server has and this

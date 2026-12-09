@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# =============================================================================
+# EH3D-IOS-CONTROL - tools/i18n_check.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 """Checks the tables of the 8 languages of the app without a build: the list of languages, one JSON table per language, the same phrases in every complete table,
 the same holes (%s, %d, %.1f) as the Spanish phrase that is the key, no blank text and no table that is only English.

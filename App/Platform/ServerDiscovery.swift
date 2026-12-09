@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-IOS-CONTROL - App/Platform/ServerDiscovery.swift
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // EH3D-IOS-CONTROL - looks for EH3D-SERVER on the local network (Bonjour / mDNS, the service `_eh3d._tcp`) with Network.framework.
 // It is used only when the person turned the search on (it is off by default) and it only reports what the network answered: a name that answered proves nothing, so the person chooses and the sign-in still
 // asks for the password. Only IPv4 addresses are reported (an address with a scope cannot be written as host:port). The first search asks the person for the permission of the local network
