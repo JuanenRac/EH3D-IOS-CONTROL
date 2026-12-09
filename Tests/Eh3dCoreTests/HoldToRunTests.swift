@@ -43,4 +43,24 @@ final class HoldToRunTests: XCTestCase {
         XCTAssertFalse(PhoneLock.needed(enabled: true, deviceSecure: false))
         XCTAssertFalse(PhoneLock.needed(enabled: false, deviceSecure: true))
     }
+
+    func testTheStepsTheFeedAndTheTestFireAreSettingsOfTheAppWithTheirDefaults() throws {
+        let d = HoldSettings()
+        XCTAssertEqual(d.stepsMm, [0.1, 1.0, 10.0])
+        XCTAssertEqual(d.feed, 600.0)
+        XCTAssertEqual(d.firePct, 1.0)
+        XCTAssertEqual(d.fireSeconds, 0.2)
+        XCTAssertTrue(d.valid())
+        XCTAssertEqual(d.stepsText(), "0.1, 1, 10")
+        let s = try XCTUnwrap(HoldSettings.of(steps: "0,05; 0,5; 5", feed: "300", firePct: "0,5", fireSeconds: "0.1"))
+        XCTAssertEqual(s.stepsMm, [0.05, 0.5, 5.0])
+        XCTAssertNil(HoldSettings.of(steps: "1, 2", feed: "600", firePct: "1", fireSeconds: "0.2"))
+        XCTAssertNil(HoldSettings.of(steps: "0.1, 1, 10", feed: "0", firePct: "1", fireSeconds: "0.2"))
+        XCTAssertNil(HoldSettings.of(steps: "0.1, 1, 10", feed: "600", firePct: "101", fireSeconds: "0.2"))
+        XCTAssertNil(HoldSettings.of(steps: "0.1, 1, 10", feed: "600", firePct: "1", fireSeconds: "11"))
+        let kept = Dictionary(uniqueKeysWithValues: HoldSettings.pairs(s))
+        XCTAssertEqual(HoldSettings.read { kept[$0] }, s)
+        XCTAssertEqual(HoldSettings.read { _ in nil }, d)
+        XCTAssertEqual(HoldSettings.read { $0 == HoldSettings.keyFeed ? "99999" : kept[$0] }, d)
+    }
 }

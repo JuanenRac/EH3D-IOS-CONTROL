@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "EH3D Control";
 "NSLocalNetworkUsageDescription" = "Se connecte à votre serveur EH3D sur le réseau de votre atelier.";
+"NSCameraUsageDescription" = "Lit le code QR de Studio pour associer le téléphone au serveur.";

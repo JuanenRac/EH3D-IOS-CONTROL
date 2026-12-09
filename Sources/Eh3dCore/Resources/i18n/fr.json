@@ -553,7 +553,6 @@
  "Anclar el certificado del servidor": "Épingler le certificat du serveur",
  "Activado por defecto. Apagado, el móvil confía en las autoridades del sistema y no guarda la clave del servidor.": "Activé par défaut. Désactivé, le téléphone se fie aux autorités du système et ne garde pas la clé du serveur.",
  "Primero indique la dirección del servidor.": "Indiquez d'abord l'adresse du serveur.",
- "Pegue el texto del código QR de Studio (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "Collez le texte du code QR de Studio (eh3d-pin:...). Le téléphone n'acceptera le certificat du serveur qu'avec cette clé.",
  "Texto del código QR": "Texte du code QR",
  "Emparejar": "Appairer",
  "Emparejado: se aceptará el certificado con esa clave.": "Appairé : le certificat avec cette clé sera accepté.",
@@ -562,5 +561,19 @@
  "Confirme la orden con el desbloqueo del iPhone.": "Confirmez l'ordre avec le déverrouillage de l'iPhone.",
  "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "Le déverrouillage n'a pas été confirmé : l'ordre n'a pas été envoyé.",
  "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "Demander le déverrouillage de l'iPhone (code, ou Face ID / Touch ID si vous les utilisez) avant Reprendre, Confirmer et les ordres Bambu",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "Activé par défaut. Si le téléphone n'a pas de verrouillage, rien n'est demandé."
+ "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "Activé par défaut. Si le téléphone n'a pas de verrouillage, rien n'est demandé.",
+ "Mover a mano y disparo de prueba": "Déplacement manuel et tir d'essai",
+ "El servidor limita cada movimiento y cada disparo con sus propios topes.": "Le serveur limite chaque déplacement et chaque tir avec ses propres plafonds.",
+ "Pasos del movimiento a mano (mm, tres valores)": "Pas du déplacement manuel (mm, trois valeurs)",
+ "Avance del movimiento a mano (mm/min)": "Avance du déplacement manuel (mm/min)",
+ "Potencia del disparo de prueba (%)": "Puissance du tir d'essai (%)",
+ "Duración del disparo de prueba (s)": "Durée du tir d'essai (s)",
+ "Ajustes guardados.": "Réglages enregistrés.",
+ "Guardar los ajustes": "Enregistrer les réglages",
+ "Valores por defecto": "Valeurs par défaut",
+ "Apunte la cámara al código QR de Studio": "Pointez l'appareil photo vers le code QR de Studio",
+ "Escanear el código QR con la cámara": "Scanner le code QR avec l'appareil photo",
+ "No se leyó ningún código.": "Aucun code n'a été lu.",
+ "Escanee el código QR de Studio con la cámara o pegue su texto (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "Scannez le code QR de Studio avec l'appareil photo ou collez son texte (eh3d-pin:...). Le téléphone n'acceptera le certificat du serveur qu'avec cette clé.",
+ "Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.": "Une valeur n'est pas valide : trois pas de 0,001 à 1000 mm, une avance de 1 à 30000 mm/min, une durée de 0,01 à 10 s et une puissance de 0,1 à 100 %."
 }

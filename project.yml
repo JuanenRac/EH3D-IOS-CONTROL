@@ -34,6 +34,8 @@ targets:
         NSLocalNetworkUsageDescription: Reaches your EH3D server on your workshop network.
         # Face ID is only used when the person uses it to unlock the phone; the passcode of the iPhone is always offered
         NSFaceIDUsageDescription: Confirms an order that sets a machine going again with the unlock of your iPhone.
+        # the camera reads the QR code of Studio for the pairing with the server, only when the person asks for it
+        NSCameraUsageDescription: Reads the QR code of Studio to pair the phone with the server.
         # the search for the server on the local network (off by default) browses this Bonjour service
         NSBonjourServices: ["_eh3d._tcp"]
         NSAppTransportSecurity:

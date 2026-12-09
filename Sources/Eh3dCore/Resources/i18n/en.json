@@ -553,7 +553,6 @@
  "Anclar el certificado del servidor": "Pin the certificate of the server",
  "Activado por defecto. Apagado, el móvil confía en las autoridades del sistema y no guarda la clave del servidor.": "On by default. Off, the phone trusts the authorities of the system and does not keep the key of the server.",
  "Primero indique la dirección del servidor.": "First give the address of the server.",
- "Pegue el texto del código QR de Studio (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "Paste the text of the QR code of Studio (eh3d-pin:...). The phone will accept the certificate of the server only with that key.",
  "Texto del código QR": "Text of the QR code",
  "Emparejar": "Pair",
  "Emparejado: se aceptará el certificado con esa clave.": "Paired: the certificate with that key will be accepted.",
@@ -562,5 +561,19 @@
  "Confirme la orden con el desbloqueo del iPhone.": "Confirm the order with the unlock of the iPhone.",
  "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "The unlock was not confirmed: the order was not sent.",
  "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "Ask for the unlock of the iPhone (passcode, or Face ID / Touch ID if you use them) before Resume, Confirm and the Bambu orders",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "On by default. If the phone has no lock, nothing is asked."
+ "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "On by default. If the phone has no lock, nothing is asked.",
+ "Mover a mano y disparo de prueba": "Jog and test fire",
+ "El servidor limita cada movimiento y cada disparo con sus propios topes.": "The server holds every move and every fire to its own limits.",
+ "Pasos del movimiento a mano (mm, tres valores)": "Jog steps (mm, three values)",
+ "Avance del movimiento a mano (mm/min)": "Jog feed (mm/min)",
+ "Potencia del disparo de prueba (%)": "Test fire power (%)",
+ "Duración del disparo de prueba (s)": "Test fire length (s)",
+ "Ajustes guardados.": "Settings saved.",
+ "Guardar los ajustes": "Save the settings",
+ "Valores por defecto": "Defaults",
+ "Apunte la cámara al código QR de Studio": "Point the camera at the QR code of Studio",
+ "Escanear el código QR con la cámara": "Scan the QR code with the camera",
+ "No se leyó ningún código.": "No code was read.",
+ "Escanee el código QR de Studio con la cámara o pegue su texto (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "Scan the QR code of Studio with the camera or paste its text (eh3d-pin:...). The phone will accept the certificate of the server only with that key.",
+ "Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.": "A value is not valid: three steps of 0.001 to 1000 mm, a feed of 1 to 30000 mm/min, a length of 0.01 to 10 s and a power of 0.1 to 100 %."
 }

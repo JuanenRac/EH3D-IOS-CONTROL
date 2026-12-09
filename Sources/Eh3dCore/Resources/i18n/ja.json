@@ -553,7 +553,6 @@
  "Anclar el certificado del servidor": "サーバー証明書を固定",
  "Activado por defecto. Apagado, el móvil confía en las autoridades del sistema y no guarda la clave del servidor.": "既定はオン。オフにすると、スマートフォンはシステムの認証局を信頼し、サーバーの鍵を保存しません。",
  "Primero indique la dirección del servidor.": "まずサーバーのアドレスを指定してください。",
- "Pegue el texto del código QR de Studio (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "Studio の QR コードのテキスト (eh3d-pin:...) を貼り付けてください。スマートフォンはその鍵を持つサーバー証明書だけを受け入れます。",
  "Texto del código QR": "QR コードのテキスト",
  "Emparejar": "ペアリング",
  "Emparejado: se aceptará el certificado con esa clave.": "ペアリングしました。その鍵を持つ証明書が受け入れられます。",
@@ -562,5 +561,19 @@
  "Confirme la orden con el desbloqueo del iPhone.": "iPhone のロック解除で命令を確認してください。",
  "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "ロック解除が確認されませんでした。命令は送信されていません。",
  "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "再開、確認、Bambu の命令の前に iPhone のロック解除（パスコード、または使用している場合は Face ID / Touch ID）を求める",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "既定でオン。スマートフォンにロックがない場合は何も求めません。"
+ "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "既定でオン。スマートフォンにロックがない場合は何も求めません。",
+ "Mover a mano y disparo de prueba": "手動移動と試し照射",
+ "El servidor limita cada movimiento y cada disparo con sus propios topes.": "サーバーは移動と照射のたびに自身の上限で制限します。",
+ "Pasos del movimiento a mano (mm, tres valores)": "手動移動のステップ（mm、3 つの値）",
+ "Avance del movimiento a mano (mm/min)": "手動移動の送り速度（mm/min）",
+ "Potencia del disparo de prueba (%)": "試し照射の出力（%）",
+ "Duración del disparo de prueba (s)": "試し照射の時間（秒）",
+ "Ajustes guardados.": "設定を保存しました。",
+ "Guardar los ajustes": "設定を保存",
+ "Valores por defecto": "既定値",
+ "Apunte la cámara al código QR de Studio": "カメラを Studio の QR コードに向けてください",
+ "Escanear el código QR con la cámara": "カメラで QR コードを読み取る",
+ "No se leyó ningún código.": "コードを読み取れませんでした。",
+ "Escanee el código QR de Studio con la cámara o pegue su texto (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "Studio の QR コードをカメラで読み取るか、そのテキスト（eh3d-pin:...）を貼り付けてください。スマートフォンはそのキーを持つサーバー証明書だけを受け入れます。",
+ "Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.": "無効な値があります：ステップ 3 つは 0.001～1000 mm、送り速度は 1～30000 mm/min、時間は 0.01～10 秒、出力は 0.1～100 %。"
 }

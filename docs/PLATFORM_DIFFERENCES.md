@@ -44,6 +44,7 @@ This app is a port of the Android app (EH3D-ANDROID-CONTROL): whatever one app l
 | Notices through the push service of the system | Not there: it needs a key of a paid Apple developer account | Firebase, off by default, in a build with the owner's project; five phrases only that app has |
 | Listening while a job runs (off by default) | Not there: the system does not let an app go on asking in the background | A foreground service asks the server every few seconds and stops by itself |
 | Choosing an `.eh3d` file and saving a copy of an attachment | The document picker; the copy goes to the place chosen with "create document"; a provider that cannot seek in the file is refused | The Files importer; the copy is moved to the folder chosen with the Files mover |
+* The camera that reads the QR code of Studio for the pairing: on Android an activity of the library ZXing Android Embedded (the app asks for the camera only when the person presses the button, and a phone without a camera pastes the text); on the iPhone the scanner of the system (VisionKit, `DataScannerViewController`, where the phone supports it). In both the code only fills the box, and Emparejar still checks that it names this server. The steps and feed of a jog and the power and length of a test fire are settings of both apps (More), 0.1 / 1 / 10 mm, 600 mm/min and 1 % for 0.2 s by default; the server keeps its own tops.
 
 ## Not there in either app yet
 

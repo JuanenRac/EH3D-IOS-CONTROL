@@ -111,6 +111,7 @@ struct MoreView: View {
                     Button(model.tr("Avisos")) { model.requestNotices() }.buttonStyle(.bordered)
                 }
                 PairingCard(model: model)
+                HoldSettingsCard(model: model)
                 Card {
                     Title(model.tr("Conexión con el servidor"))
                     HStack {

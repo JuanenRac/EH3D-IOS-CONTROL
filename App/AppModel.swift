@@ -59,6 +59,8 @@ final class AppModel: ObservableObject {
     private var pendingStops: [PendingStop] = []
     /// Whether the summary of a job is shown before it starts (on by default; the person can turn it off in the settings).
     @Published var confirmStart = true
+    /// The steps and feed of a jog and the power and length of a test fire from this phone (settings of the app; the server keeps its own tops).
+    @Published var holdSettings = HoldSettings()
     /// Whether the unlock of the iPhone (passcode, or Face ID / Touch ID when the person uses them) is asked before Resume, Confirm and the orders to a Bambu printer (on by default).
     @Published var askPhoneLock = PhoneLock.askByDefault
     /// Whether the key of the certificate of the server is pinned (on by default); off, the system's authorities alone judge a secure connection.
@@ -149,6 +151,8 @@ final class AppModel: ObservableObject {
         language = chosen
         origin = prefs.get("origin") ?? ""
         confirmStart = prefs.get("confirm_start") != "0"
+        let holdStore = prefs
+        holdSettings = HoldSettings.read { holdStore.get($0) }
         askPhoneLock = prefs.get(PhoneLock.switchKey).map { $0 != "0" } ?? PhoneLock.askByDefault
         pinServerKey = prefs.get(TrustDelegate.pinSwitch) != "0"
         let store = prefs
@@ -415,6 +419,11 @@ final class AppModel: ObservableObject {
 
     func dismissMessage() { message = nil }
     func setConfirmStart(_ value: Bool) { confirmStart = value; prefs.put("confirm_start", value ? "1" : "0") }
+    func setHoldSettings(_ value: HoldSettings) {
+        guard value.valid() else { return }
+        holdSettings = value
+        for (key, text) in HoldSettings.pairs(value) { prefs.put(key, text) }
+    }
     func setAskPhoneLock(_ value: Bool) { askPhoneLock = value; prefs.put(PhoneLock.switchKey, value ? "1" : "0") }
     func setPinServerKey(_ value: Bool) { pinServerKey = value; trust.pinning = value; prefs.put(TrustDelegate.pinSwitch, value ? "1" : "0") }
 

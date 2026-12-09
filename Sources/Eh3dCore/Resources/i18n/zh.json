@@ -553,7 +553,6 @@
  "Anclar el certificado del servidor": "固定服务器证书",
  "Activado por defecto. Apagado, el móvil confía en las autoridades del sistema y no guarda la clave del servidor.": "默认开启。关闭后，手机信任系统的证书机构，不保存服务器的密钥。",
  "Primero indique la dirección del servidor.": "请先填写服务器地址。",
- "Pegue el texto del código QR de Studio (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "粘贴 Studio 二维码的文本 (eh3d-pin:...)。手机只接受带有该密钥的服务器证书。",
  "Texto del código QR": "二维码文本",
  "Emparejar": "配对",
  "Emparejado: se aceptará el certificado con esa clave.": "已配对：将接受带有该密钥的证书。",
@@ -562,5 +561,19 @@
  "Confirme la orden con el desbloqueo del iPhone.": "请用 iPhone 解锁确认此指令。",
  "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "未确认解锁：指令未发送。",
  "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "在继续、确认和 Bambu 指令之前要求 iPhone 解锁（密码，或您使用的面容 ID / 触控 ID）",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "默认开启。手机未设置锁屏时不作询问。"
+ "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "默认开启。手机未设置锁屏时不作询问。",
+ "Mover a mano y disparo de prueba": "手动移动与试射",
+ "El servidor limita cada movimiento y cada disparo con sus propios topes.": "服务器会用自己的上限限制每次移动和每次射击。",
+ "Pasos del movimiento a mano (mm, tres valores)": "手动移动步长（毫米，三个值）",
+ "Avance del movimiento a mano (mm/min)": "手动移动进给（毫米/分钟）",
+ "Potencia del disparo de prueba (%)": "试射功率（%）",
+ "Duración del disparo de prueba (s)": "试射时长（秒）",
+ "Ajustes guardados.": "设置已保存。",
+ "Guardar los ajustes": "保存设置",
+ "Valores por defecto": "默认值",
+ "Apunte la cámara al código QR de Studio": "将相机对准 Studio 的二维码",
+ "Escanear el código QR con la cámara": "用相机扫描二维码",
+ "No se leyó ningún código.": "未读取到任何代码。",
+ "Escanee el código QR de Studio con la cámara o pegue su texto (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "用相机扫描 Studio 的二维码或粘贴其文本（eh3d-pin:...）。手机只接受带有该密钥的服务器证书。",
+ "Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.": "有数值无效：三个步长 0.001 至 1000 毫米，进给 1 至 30000 毫米/分钟，时长 0.01 至 10 秒，功率 0.1 至 100 %。"
 }
