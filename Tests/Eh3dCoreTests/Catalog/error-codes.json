@@ -255,6 +255,11 @@
     "status": 422
   },
   {
+    "code": "bad_update_file",
+    "description": "The upload is not a file of a release of that component for this machine, is empty or did not arrive whole, or the files of another release are waiting.",
+    "status": 422
+  },
+  {
     "code": "bad_upload",
     "description": "The declaration of an upload or one of its parts does not fit (hash, empty part, a part past the declared size).",
     "status": 422
@@ -403,6 +408,16 @@
     "code": "heater_timeout",
     "description": "A heater did not get to its target in heat_timeout_s: the job stops and the heaters go off.",
     "status": 409
+  },
+  {
+    "code": "hold_required",
+    "description": "From a phone a jog or a test fire needs a live hold-to-run of the same login and machine: asked for apart with a confirmation, beaten at least every phone_deadman_ms and named in `hold`.",
+    "status": 403
+  },
+  {
+    "code": "https_required",
+    "description": "The client is not on this computer nor on a private network and came over plain HTTP: it has to come through the HTTPS address of the server (plain_http_private_only).",
+    "status": 403
   },
   {
     "code": "idempotency_conflict",
@@ -581,7 +596,7 @@
   },
   {
     "code": "phone_start_refused",
-    "description": "A phone makes no CNC or laser job except as a held file, and a job that came from a phone is authorized, started or resumed only by a person at Studio or at a panel.",
+    "description": "A phone sets no CNC, laser or Bungard machine going: its CNC and laser files wait held, its Bungard jobs are prepared only, and a person starts them at Studio or at a panel. With auth_start_needs_station on a login that was not made at a registered station counts as a phone, whatever application it names.",
     "status": 403
   },
   {
@@ -755,6 +770,11 @@
     "status": 409
   },
   {
+    "code": "station_limit",
+    "description": "The server already keeps as many registered stations as it may (256): remove one first.",
+    "status": 409
+  },
+  {
     "code": "storage",
     "description": "The data folder could not be written.",
     "status": 500
@@ -885,6 +905,11 @@
     "status": 404
   },
   {
+    "code": "unknown_station",
+    "description": "There is no registered station with this id.",
+    "status": 404
+  },
+  {
     "code": "unknown_task",
     "description": "There is no task with this id, or it belongs to somebody else.",
     "status": 404
@@ -917,6 +942,11 @@
   {
     "code": "update_refused",
     "description": "The update helper refused the request.",
+    "status": 409
+  },
+  {
+    "code": "update_upload_off",
+    "description": "Uploading the files of a release is off: the switch update_allow_upload of the security page.",
     "status": 409
   },
   {

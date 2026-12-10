@@ -509,6 +509,16 @@
 "某个刀具的参数超出范围。",
 "工具の値が範囲外です。"
 ],
+"bad_update_file":[
+"The file is not one of a release for this server, did not arrive whole, or the files of another release are waiting.",
+"El fichero no es de una versión para este servidor, no llegó entero o esperan los ficheros de otra versión.",
+"Il file non è di una versione per questo server, non è arrivato intero o attendono i file di un'altra versione.",
+"Die Datei gehört nicht zu einer Version für diesen Server, kam nicht vollständig an, oder die Dateien einer anderen Version warten.",
+"Le fichier n'est pas celui d'une version pour ce serveur, n'est pas arrivé entier, ou les fichiers d'une autre version attendent.",
+"O ficheiro não é de uma versão para este servidor, não chegou inteiro ou esperam os ficheiros de outra versão.",
+"该文件不属于适用于此服务器的发布版本、未完整到达，或另一版本的文件仍在等待。",
+"このサーバー向けリリースのファイルではないか、完全に届かなかったか、別のリリースのファイルが待機中です。"
+],
 "bad_upload":[
 "The declaration of the upload or one of its parts is not valid (hash, empty part or a part past the declared size).",
 "La declaración de la subida o de una de sus partes no es válida (hash, parte vacía o parte que pasa del tamaño declarado).",
@@ -1878,6 +1888,16 @@
 "O assistente de atualização recusou o pedido.",
 "更新助手拒绝了该请求。",
 "更新ヘルパーがリクエストを拒否しました。"
+],
+"update_upload_off":[
+"Uploading releases is off on this server (the switch update_allow_upload).",
+"La subida de versiones está desactivada en este servidor (interruptor update_allow_upload).",
+"Il caricamento delle versioni è disattivato su questo server (interruttore update_allow_upload).",
+"Das Hochladen von Versionen ist auf diesem Server ausgeschaltet (Schalter update_allow_upload).",
+"L'envoi de versions est désactivé sur ce serveur (interrupteur update_allow_upload).",
+"O carregamento de versões está desativado neste servidor (interruptor update_allow_upload).",
+"此服务器已关闭发布包上传（开关 update_allow_upload）。",
+"このサーバーではリリースのアップロードがオフです (スイッチ update_allow_upload)。"
 ],
 "updates_off":[
 "The updates are not set up on this server.",
