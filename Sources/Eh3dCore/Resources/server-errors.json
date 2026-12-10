@@ -529,6 +529,16 @@
 "上传或其某一部分的声明无效（哈希、空分片或超出声明大小的分片）。",
 "アップロードまたはその部分の宣言が正しくありません（ハッシュ、空の部分、宣言サイズを超える部分）。"
 ],
+"bambu_certificate_changed":[
+"The printer shows another certificate than the one that was remembered, so nothing was sent to it. If it was changed or reset on purpose, an administrator can make the server forget the old one.",
+"La impresora muestra un certificado distinto del recordado, así que no se le ha enviado nada. Si se cambió o se restableció a propósito, un administrador puede hacer que el servidor olvide el anterior.",
+"La stampante mostra un certificato diverso da quello memorizzato, quindi non le è stato inviato nulla. Se è stata sostituita o ripristinata di proposito, un amministratore può far dimenticare al server quello vecchio.",
+"Der Drucker zeigt ein anderes Zertifikat als das gemerkte, deshalb wurde ihm nichts gesendet. Wurde er absichtlich getauscht oder zurückgesetzt, kann ein Administrator den Server das alte vergessen lassen.",
+"L'imprimante montre un autre certificat que celui mémorisé, rien ne lui a donc été envoyé. Si elle a été remplacée ou réinitialisée volontairement, un administrateur peut faire oublier l'ancien au serveur.",
+"A impressora mostra um certificado diferente do memorizado, por isso nada lhe foi enviado. Se foi trocada ou reposta de propósito, um administrador pode fazer o servidor esquecer o antigo.",
+"打印机出示的证书与记住的不同，因此没有向它发送任何内容。如果是有意更换或重置的，管理员可以让服务器忘记旧证书。",
+"プリンターの証明書が記憶したものと異なるため、何も送信していません。意図して交換または初期化した場合は、管理者がサーバーに古い証明書を忘れさせることができます。"
+],
 "bambu_confirm_required":[
 "Confirm the order to send it.",
 "Confirma la orden para enviarla.",
