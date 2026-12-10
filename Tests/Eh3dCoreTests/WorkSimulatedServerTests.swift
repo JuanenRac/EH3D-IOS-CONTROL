@@ -65,7 +65,7 @@ private final class WorkSim: URLProtocol {
             case "/api/v1/work/machines/p1/emergency-stop": printerLatched = true; return (200, #"{"ok":true}"#)
             case "/api/v1/work/machines/l1/laser/release": if admin { laserLatched = false; return (200, #"{"released":true}"#) } else { return forbidden }
             case "/api/v1/work/machines/p1/release": if admin { printerLatched = false; return (200, #"{"released":true}"#) } else { return forbidden }
-            case "/api/v1/work/jobs/w-2/start": return (200, #"{"id":"w-2","state":"running"}"#)
+            case "/api/v1/work/jobs/w-2/cancel": return (200, #"{"id":"w-2","state":"cancelled"}"#)
             default: return (404, #"{"error":"not_found"}"#)
             }
         }
@@ -146,20 +146,18 @@ final class WorkSimulatedServerTests: XCTestCase {
         XCTAssertEqual(WorkSim.written, ["POST /api/v1/work/machines/p1/emergency-stop", "POST /api/v1/work/machines/p1/release", "POST /api/v1/work/machines/p1/release"])
     }
 
-    func testLookingAtTheQueueStartsNothingAndAJobStartsOnlyWhenItIsAskedForByItsId() async throws {
+    func testLookingAtTheQueueStartsNothingAndAWaitingJobCanBeCancelled() async throws {
         let api = phone()
         let jobs = try await api.workJobs()
         _ = try await api.workMachines()
         XCTAssertEqual(MachineSafety.activeJobs(jobs, machineId: "p1").map { $0.id }, ["w-2"])
         XCTAssertEqual(MachineSafety.activeJobs(jobs, machineId: "l1").map { $0.id }, ["w-1"])
         let waiting = try XCTUnwrap(jobs.first { $0.id == "w-2" })
-        XCTAssertTrue(MachineSafety.canStartJob(isOperator: true, waiting))
-        XCTAssertFalse(MachineSafety.canStartJob(isOperator: false, waiting))
-        let running = try XCTUnwrap(jobs.first { $0.id == "w-1" })
-        XCTAssertFalse(MachineSafety.canStartJob(isOperator: true, running))
+        XCTAssertTrue(MachineSafety.canCancelJob(isOperator: true, waiting))
+        XCTAssertFalse(MachineSafety.canCancelJob(isOperator: false, waiting))
         XCTAssertTrue(WorkSim.written.isEmpty, "reading the queue and the machines sent nothing")
-        try await api.startWorkJob(waiting.id)
-        XCTAssertEqual(WorkSim.written, ["POST /api/v1/work/jobs/w-2/start"])
+        try await api.cancelWorkJob(waiting.id)
+        XCTAssertEqual(WorkSim.written, ["POST /api/v1/work/jobs/w-2/cancel"])
     }
 
     func testTheSwitchesOfTheServerAreReadByAnAdministratorOnlyAndTheFourAreOff() async throws {

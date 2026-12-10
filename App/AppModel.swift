@@ -345,24 +345,6 @@ final class AppModel: ObservableObject {
         if body == BambuOrders.printBody(action: "stop") { send() } else { withPhoneLock(send) }
     }
 
-    /// Starts a job of the queue naming the hash that was shown. Only a person's second touch calls this: nothing in the app starts a job by itself.
-    func startWorkJob(_ job: WorkJob) { review { try await self.api.startWorkJob(job.id, hash: job.toolpathSha256) } }
-
-    /// Authorizes the hash that was shown for a job of the queue (a person's second touch).
-    func authorizeWorkJob(_ job: WorkJob) { review { try await self.api.authorizeWorkJob(job.id, hash: job.toolpathSha256); self.message = self.tr("Se ha autorizado el trabajo.") } }
-
-    /// An action on a job with a hash: when the server says the hash is not the one of the job now (or that none was authorised) the queue is read again, so the job shows its present hash.
-    private func review(_ work: @escaping () async throws -> Void) {
-        Task {
-            do { try await work(); await refresh() }
-            catch let e as ApiError {
-                if e.unauthorized { signOut() }
-                else if MachineSafety.needsReview(e.code) { message = text(e) + " " + tr("Se ha vuelto a leer el trabajo: compruebe su código y autorícelo de nuevo."); await refresh() }
-                else { message = text(e) }
-            } catch { message = error.localizedDescription }
-        }
-    }
-
     func cancelWorkJob(_ id: String) { act { try await self.api.cancelWorkJob(id) } }
 
     /// Reads the switches of security of the server that the app explains; only an administrator is allowed to, and a server that does not have them shows none.
@@ -901,7 +883,7 @@ final class AppModel: ObservableObject {
                 let picked = try read(url)
                 if !isTextProgram(picked.text) { message = tr("El archivo no es un programa de texto (G-code)."); return }
                 try await api.createHeldPrint(machine: machineId, name: picked.name, text: picked.text)
-                message = tr("El archivo está en la cola. No arranca solo.")
+                message = tr("El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.")
                 await refresh()
             } catch let e as ApiError {
                 if e.unauthorized { signOut() } else { message = prepareError(e) }

@@ -8,15 +8,13 @@ import XCTest
 @testable import Eh3dCore
 
 final class PhoneFileTests: XCTestCase {
-    func testAJobFromAPhoneIsNeverAuthorizedOrStartedFromThePhone() throws {
+    func testAJobFromAPhoneIsMarkedAndCanBeCancelled() throws {
         let jobs = try parseWorkJobs("""
         {"items":[{"id":"a","machine":"c1","plugin":"cnc","state":"queued","toolpath_sha256":"abc","held":true,"from_phone":true},
         {"id":"b","machine":"c1","plugin":"cnc","state":"queued","toolpath_sha256":"abc"}]}
         """)
-        XCTAssertFalse(MachineSafety.canStartJob(isOperator: true, jobs[0]))
-        XCTAssertFalse(MachineSafety.canAuthorize(isOperator: true, jobs[0]))
-        XCTAssertTrue(MachineSafety.canCancelJob(isOperator: true, jobs[0]))
-        XCTAssertTrue(MachineSafety.canStartJob(isOperator: true, jobs[1]))
+        XCTAssertEqual(jobs.map { $0.fromPhone }, [true, false])
+        XCTAssertTrue(jobs.allSatisfy { MachineSafety.canCancelJob(isOperator: true, $0) })
     }
 
     func testAFileIsOfferedOnlyWhenTheServerSaysSoAndTheQueueDoesNotStartByItself() throws {

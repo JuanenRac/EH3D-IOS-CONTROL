@@ -797,7 +797,6 @@ final class ApiConnectionTests: XCTestCase {
             let error = await refusal { try await client.startWorkJob("w-2", hash: "H1") }
             XCTAssertEqual(error?.status, 409)
             XCTAssertEqual(error?.code, code)
-            XCTAssertTrue(MachineSafety.needsReview(error?.code ?? ""))
             XCTAssertEqual(seen.count, 1, "a refused start is sent once")
         }
     }

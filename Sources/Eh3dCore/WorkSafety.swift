@@ -93,9 +93,6 @@ public enum MachineSafety {
     /// The plugins that latch and the route (under `/work/machines/{id}/`) that releases the latch.
     private static let releaseRoutes: [String: String] = ["cnc": "release", "printer3d": "release", "laser": "laser/release"]
 
-    /// The plugins whose queued job waits for a person to start it, and says so on the screen.
-    private static let manualStart: Set<String> = ["printer3d"]
-
     /// The values of `alarm` that say there is none.
     private static let noAlarm: Set<String> = ["", "none", "ok", "false", "0", "idle", "run"]
 
@@ -110,9 +107,6 @@ public enum MachineSafety {
 
     /// The route that releases the latch of the plugin under `/work/machines/{id}/`, or nil when the plugin does not latch.
     public static func releaseRoute(_ plugin: String) -> String? { releaseRoutes[plugin] }
-
-    /// Whether a queued job of this plugin waits for a person: the app never starts a job by itself, and says so for these.
-    public static func needsManualStart(_ plugin: String) -> Bool { manualStart.contains(plugin) }
 
     /// Whether the machine has only run against a simulator: the server says so in `detail` (`simulator_only`, `evidence`) and in the capabilities (`evidence`). Never shown as proven on hardware.
     static func simulatorOnly(detail: [String: Any]?, capabilities: [String: Any]?) -> Bool {
@@ -176,9 +170,6 @@ public enum MachineSafety {
         }.map { $0.element }
     }
 
-    /// Whether a person may start this job from the phone: an operator, only a job that waits in the queue, and never one that came from a phone.
-    public static func canStartJob(isOperator: Bool, _ job: WorkJob) -> Bool { isOperator && job.state == "queued" && !job.fromPhone }
-
     /// Whether a program file of the phone is offered for this machine: an operator, a CNC or laser machine the server says takes one, and whose queue does not start by itself.
     public static func canSendFile(isOperator: Bool, _ machine: WorkMachine) -> Bool { isOperator && machine.phoneFile && !machine.autoStart && ["cnc", "laser"].contains(machine.plugin) }
 
@@ -191,12 +182,6 @@ public enum MachineSafety {
 
     /// The first characters of a hash, enough for a person to compare it with the one on the other screen.
     public static func shortHash(_ hash: String) -> String { hash.isEmpty ? "-" : String(hash.prefix(12)) }
-
-    /// Whether the button to authorize is offered: an operator, a job that waits, that has a hash and whose present hash is not authorized yet. The scope `jobs:authorize` is the server's to check.
-    public static func canAuthorize(isOperator: Bool, _ job: WorkJob) -> Bool { isOperator && job.state == "queued" && !job.fromPhone && !job.toolpathSha256.isEmpty && authOf(job) != .authorized }
-
-    /// The refusals that say the hash the person saw is not the one the server has (or that none was authorised): the job is read again and shown with its present hash.
-    public static func needsReview(_ code: String) -> Bool { code == "stale_authorization" || code == "authorization_required" }
 
     /// Whether a person may cancel this job from the phone: an operator, and only a job that has not finished.
     public static func canCancelJob(isOperator: Bool, _ job: WorkJob) -> Bool { isOperator && (job.state == "queued" || job.state == "paused") }

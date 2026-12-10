@@ -270,13 +270,13 @@ public final class Eh3dApi: @unchecked Sendable {
     /// The jobs of the generic queue of the server (the newest first, at most 100): the ones that wait, run or are held are the ones the app shows.
     public func workJobs() async throws -> [WorkJob] { try parseWorkJobs(try await call("/work/jobs?limit=100")) }
 
-    /// Starts a job that waits in the queue. Only ever called from a button that a person pressed twice: nothing in the app starts a job by itself. With `hash` the start names the hash the person was
+    /// The route of the server that starts a job of the queue. No screen of the app calls it: a phone never sets a machine going. With `hash` the start names the hash that was
     /// shown, so a job that changed since is refused (`stale_authorization`) and nothing starts; without it the body is empty, as before.
     public func startWorkJob(_ id: String, hash: String = "") async throws {
         _ = try await call("/work/jobs/\(q(id))/start", method: "POST", body: hash.isEmpty ? "{}" : json(["toolpath_sha256": hash]))
     }
 
-    /// Authorizes the hash of a job that waits (scope `jobs:authorize`): the server records who authorised which hash. Only ever called from the second touch of a button.
+    /// The route that authorizes the hash of a job that waits (scope `jobs:authorize`). No screen of the app calls it: the authorization is given in Studio or on the panel of the machine.
     public func authorizeWorkJob(_ id: String, hash: String) async throws { _ = try await call("/work/jobs/\(q(id))/authorize", method: "POST", body: json(["toolpath_sha256": hash])) }
 
     /// Creates a print from a file of the phone: the server checks it and keeps it in the queue, held. Nothing is started.

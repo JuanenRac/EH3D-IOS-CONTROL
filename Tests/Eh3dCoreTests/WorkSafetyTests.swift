@@ -92,11 +92,6 @@ final class WorkSafetyTests: XCTestCase {
         XCTAssertFalse(MachineSafety.canRelease(isAdmin: true, machine("pnp", detail: #"{"alarm":true}"#)), "a pick-and-place machine has no route to release")
     }
 
-    func testAPrintWaitsForAPerson() {
-        XCTAssertTrue(MachineSafety.needsManualStart("printer3d"))
-        XCTAssertFalse(MachineSafety.needsManualStart("laser"))
-    }
-
     func testTheLimitsOfTemperatureAndTheHeatersOfAPrinterAreReadAndAMissingHeaterShowsADash() {
         let printer = machine("printer3d", detail: #"{"limits_c":{"hotend":260,"bed":100,"chamber":0},"temperatures":[{"name":"hotend","current_c":24.6,"target_c":200},{"name":"","current_c":1,"target_c":2},{"name":"bed","current_c":23,"target_c":60.4}]}"#)
         XCTAssertEqual(printer.limits, TempLimits(hotendC: 260, bedC: 100, chamberC: 0))
@@ -124,10 +119,7 @@ final class WorkSafetyTests: XCTestCase {
         XCTAssertEqual(MachineSafety.activeJobs([job("x", "p", "queued"), job("y", "p", "queued")], machineId: "p").map { $0.id }, ["x", "y"], "the same place keeps the order of the list")
     }
 
-    func testAJobIsStartedOnlyByAnOperatorAndOnlyWhileItWaitsAndCancelledWhileItWaitsOrIsHeld() {
-        XCTAssertTrue(MachineSafety.canStartJob(isOperator: true, job("a", "m", "queued")))
-        XCTAssertFalse(MachineSafety.canStartJob(isOperator: false, job("a", "m", "queued")))
-        for state in ["running", "paused", "done", "failed", "cancelled"] { XCTAssertFalse(MachineSafety.canStartJob(isOperator: true, job("a", "m", state)), state) }
+    func testAJobIsCancelledByAnOperatorWhileItWaitsOrIsHeld() {
         XCTAssertTrue(MachineSafety.canCancelJob(isOperator: true, job("a", "m", "queued")))
         XCTAssertTrue(MachineSafety.canCancelJob(isOperator: true, job("a", "m", "paused")))
         XCTAssertFalse(MachineSafety.canCancelJob(isOperator: true, job("a", "m", "running")), "a running job is stopped with the emergency stop")
@@ -183,22 +175,9 @@ final class WorkSafetyTests: XCTestCase {
         XCTAssertEqual(MachineSafety.authOf(hashed("", "aa")), .stale, "a job with no hash cannot be told authorized")
     }
 
-    func testTheButtonToAuthorizeIsOfferedToAnOperatorForAQueuedJobWhosePresentHashIsNotAuthorized() {
-        XCTAssertTrue(MachineSafety.canAuthorize(isOperator: true, hashed("aa")))
-        XCTAssertTrue(MachineSafety.canAuthorize(isOperator: true, hashed("bb", "aa")), "an expired authorization can be given again")
-        XCTAssertFalse(MachineSafety.canAuthorize(isOperator: true, hashed("aa", "aa")), "already authorized")
-        XCTAssertFalse(MachineSafety.canAuthorize(isOperator: false, hashed("aa")), "a viewer")
-        XCTAssertFalse(MachineSafety.canAuthorize(isOperator: true, hashed("")), "no hash to authorize")
-        for state in ["running", "paused", "done", "failed", "cancelled"] { XCTAssertFalse(MachineSafety.canAuthorize(isOperator: true, hashed("aa", state: state)), state) }
-    }
-
-    func testTheShortHashIsTheFirstTwelveCharactersAndTheRefusalsThatAskForANewLookAreTheTwoOfTheAuthorization() {
+    func testTheShortHashIsTheFirstTwelveCharacters() {
         XCTAssertEqual(MachineSafety.shortHash("a3f9c2d1e4b7a3f9c2d1"), "a3f9c2d1e4b7")
         XCTAssertEqual(MachineSafety.shortHash("abc"), "abc")
         XCTAssertEqual(MachineSafety.shortHash(""), "-")
-        XCTAssertTrue(MachineSafety.needsReview("stale_authorization"))
-        XCTAssertTrue(MachineSafety.needsReview("authorization_required"))
-        XCTAssertFalse(MachineSafety.needsReview("machine_busy"))
-        XCTAssertFalse(MachineSafety.needsReview("forbidden_scope"))
     }
 }

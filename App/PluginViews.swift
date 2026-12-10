@@ -5,7 +5,7 @@
 // =============================================================================
 // EH3D-IOS-CONTROL - the machines of the plugins of the server (laser, pick-and-place, board station, CNC, Gerber, CAM, 3D printer, vision, CAD) and the switches of the server: what each machine says of itself,
 // a badge when it has only run against a simulator, the interlocks in red, the emergency stop with one touch and no question, the release of a latch (administrators, asked twice), the queue of its jobs
-// (a job is started by a person, asked twice, and never by itself) and the limits of temperature of a printer. The rules are in Sources/Eh3dCore/WorkSafety.swift; the Android app and EH3D-STUDIO show the same.
+// (the phone shows and cancels them; it never authorizes or starts one) and the limits of temperature of a printer. The rules are in Sources/Eh3dCore/WorkSafety.swift; the Android app and EH3D-STUDIO show the same.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import SwiftUI
 import UniformTypeIdentifiers
@@ -81,9 +81,7 @@ struct PnpNodeCard: View {
 /// What a button of the card asks a second time before it does anything.
 private enum Pending: Equatable {
     case release
-    case start(WorkJob)
     case cancel(WorkJob)
-    case authorize(WorkJob)
 }
 
 /// The badge of the authorization of a job: green when the present hash is authorized, red when the authorization is for another hash, orange when nobody has authorized it.
@@ -96,7 +94,7 @@ func authBadge(_ auth: JobAuth, _ tr: (String) -> String) -> Pill {
 }
 
 /// A machine of a plugin of the server: its state, the badge of the simulator, its interlocks in red, what the plugin says of it, the emergency stop (an operator: one touch, no question), the release of a
-/// latch (an administrator: asked twice) and the jobs of its queue (an operator starts one, asked twice).
+/// latch (an administrator: asked twice) and the jobs of its queue (an operator cancels one; they are started in Studio or on the panel of the machine).
 struct WorkMachineCard: View {
     @ObservedObject var model: AppModel
     let w: WorkMachine
@@ -157,7 +155,7 @@ struct WorkMachineCard: View {
                     .fileImporter(isPresented: $pickingFile, allowedContentTypes: [.item], allowsMultipleSelection: false) { result in
                         if case .success(let urls) = result, let url = urls.first { model.sendPrintFile(w.id, url) }
                     }
-                Text(model.tr("El servidor comprueba el archivo y lo deja en la cola. No arranca solo: hay que empezarlo.")).font(.caption).foregroundColor(Forge.dim)
+                Text(model.tr("El servidor comprueba el archivo y lo deja retenido. Desde el móvil no se puede iniciar.")).font(.caption).foregroundColor(Forge.dim)
             }
             // a program file for a CNC or laser machine, only while the server offers it: it stays held and no phone starts it
             if MachineSafety.canSendFile(isOperator: model.canOperate, w) {
@@ -170,9 +168,8 @@ struct WorkMachineCard: View {
             }
             if !queue.isEmpty {
                 Title(model.tr("Trabajos en la cola"))
-                if MachineSafety.needsManualStart(w.plugin) {
-                    Text(model.tr("Una persona debe iniciar esta impresión: nada arranca solo.")).font(.caption).foregroundColor(Forge.dim)
-                }
+                // no phone sets a machine going, whatever its plugin: there is no button to start or authorize a job
+                Text(model.tr("Desde el móvil no se puede iniciar. El trabajo queda retenido hasta que se inicie en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim)
                 ForEach(Array(queue.prefix(5)), id: \.id) { job in
                     HStack {
                         VStack(alignment: .leading) {
@@ -185,8 +182,6 @@ struct WorkMachineCard: View {
                             }
                         }
                         Spacer()
-                        if MachineSafety.canAuthorize(isOperator: model.canOperate, job) { Button(model.tr("Autorizar")) { pending = .authorize(job) }.disabled(!model.canOrder) }
-                        if !w.latched && MachineSafety.canStartJob(isOperator: model.canOperate, job) { Button(model.tr("Empezar")) { pending = .start(job) }.disabled(!model.canOrder) }
                         if MachineSafety.canCancelJob(isOperator: model.canOperate, job) { Button(model.tr("Cancelar")) { pending = .cancel(job) } }
                     }
                 }
@@ -197,12 +192,6 @@ struct WorkMachineCard: View {
             case .release:
                 Button(model.tr("SOLTAR"), role: .destructive) { model.releaseWork(w) }
                 Button(model.tr("No soltar"), role: .cancel) {}
-            case .start(let job):
-                Button(model.tr("INICIAR")) { model.startWorkJob(job) }
-                Button(model.tr("No iniciar"), role: .cancel) {}
-            case .authorize(let job):
-                Button(model.tr("AUTORIZAR")) { model.authorizeWorkJob(job) }
-                Button(model.tr("No autorizar"), role: .cancel) {}
             case .cancel(let job):
                 Button(model.tr("Cancelar"), role: .destructive) { model.cancelWorkJob(job.id) }
                 Button(model.tr("No cancelar"), role: .cancel) {}
@@ -215,9 +204,7 @@ struct WorkMachineCard: View {
     private func askTitle(_ ask: Pending?) -> String {
         switch ask {
         case .release: return model.tr("Soltar el enclavamiento")
-        case .start: return model.tr("Empezar el trabajo")
         case .cancel: return model.tr("Cancelar")
-        case .authorize: return model.tr("Autorizar el trabajo")
         case nil: return ""
         }
     }
@@ -225,10 +212,6 @@ struct WorkMachineCard: View {
     private func askText(_ ask: Pending) -> String {
         switch ask {
         case .release: return model.tr("¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.")
-        case .start(let job):
-            let shown = job.toolpathSha256.isEmpty ? "" : "\n\n" + model.trf("Código del trabajo: %s", MachineSafety.shortHash(job.toolpathSha256))
-            return model.tr("¿Iniciar este trabajo? Compruebe que la máquina está lista y que nadie está en la zona de trabajo.") + shown
-        case .authorize(let job): return model.trf("¿Autorizar este trabajo con el código %s? Compruebe que es el que se le mostró al prepararlo.", MachineSafety.shortHash(job.toolpathSha256))
         case .cancel(let job): return model.tr("¿Cancelar este trabajo?") + "\n\n" + (job.name.isEmpty ? job.id : job.name)
         }
     }
