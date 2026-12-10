@@ -52,13 +52,13 @@ ANDROID_ONLY.update({phrase: _UPDATE for phrase in (
 _OVERLAY = "only Android lets another app draw over this one; the iPhone has no overlays to guard against"
 ANDROID_ONLY.update({phrase: _OVERLAY for phrase in (
     "Ignorar los toques cuando otra app se dibuja encima",
-    "Activado por defecto. Otra app no puede pulsar por usted Reanudar, Confirmar ni las órdenes Bambu tapando la pantalla; los botones de parada funcionan siempre.",
+    "Activado por defecto. Otra app no puede pulsar por usted Reanudar, Confirmar ni las órdenes Bambu tapando la pantalla; los botones de parada funcionan siempre.", "Activado por defecto. Otra app no puede pulsar por usted las órdenes Bambu tapando la pantalla; los botones de parada funcionan siempre.",
 )})
 
 _LOCK = "the lock before an order: Android asks for the PIN, pattern or password alone; the iPhone asks for its unlock (the passcode, or Face ID / Touch ID when the person uses them) with phrases of its own"
 ANDROID_ONLY.update({phrase: _LOCK for phrase in (
     "Confirmar la orden", "Desbloquee con el PIN, el patrón o la contraseña del móvil.",
-    "Pedir el bloqueo del móvil (PIN, patrón o contraseña) antes de Reanudar, Confirmar y las órdenes Bambu",
+    "Pedir el bloqueo del móvil (PIN, patrón o contraseña) antes de Reanudar, Confirmar y las órdenes Bambu", "Pedir el bloqueo del móvil (PIN, patrón o contraseña) antes de las órdenes Bambu",
 )})
 
 _LOCKED_SCREEN = "on the iPhone what a notice shows on the locked screen is chosen in the settings of the system, not by the app"

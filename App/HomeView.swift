@@ -187,8 +187,8 @@ struct MachineView: View {
                         Card(accent: Forge.orange) {
                             Title(model.tr("La máquina espera"))
                             Text(pauseText(p, model, jobKind: a.kind)).foregroundColor(Forge.text)
-                            if answersWithResume(jobKind: a.kind, pause: p) { Button(model.tr("Reanudar")) { model.resume(a.id, question: p.question) }.buttonStyle(.borderedProminent).disabled(!model.canOrder) }
-                            else { Button(model.tr("Confirmar")) { model.confirm(a.id, question: p.question) }.buttonStyle(.borderedProminent).disabled(!model.canOrder) }
+                            // no phone answers the question of a machine: the server refuses it
+                            Text(model.tr("Responda en Studio o en el panel de la máquina: desde el móvil no se puede reanudar ni confirmar. Desde el móvil sí se puede parar, pausar y cancelar.")).font(.caption).foregroundColor(Forge.orange)
                         }
                     }
                     if a.state == "running" { Button(model.tr("Pausar")) { model.pause(a.id) }.buttonStyle(.bordered).frame(maxWidth: .infinity).disabled(!model.canOperate) }
@@ -208,7 +208,7 @@ struct MachineView: View {
                 } else {
                     Card {
                         Text(model.tr("La máquina está libre.")).foregroundColor(Forge.text)
-                        Text(model.tr("Los trabajos que están listos se arrancan desde la pestaña Trabajos.")).font(.caption).foregroundColor(Forge.dim)
+                        Text(model.tr("Los trabajos retenidos se inician en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim)
                         Button(model.tr("Preparar trabajo")) { model.openPrepare(id) }.buttonStyle(.borderedProminent).disabled(!model.canOperate)
                     }
                 }
@@ -321,7 +321,6 @@ struct JobDetailView: View {
     @ObservedObject var model: AppModel
     let id: String
     @State private var askStop = false
-    @State private var askStart = false
     @State private var askDelete = false
 
     var body: some View {
@@ -355,24 +354,22 @@ struct JobDetailView: View {
                         }
                     }
                     HStack(spacing: 8) {
-                        if s.state == "ready" { Button(model.tr("Empezar")) { askStart = true }.buttonStyle(.borderedProminent).disabled(!model.canOrder) }
                         if JobStates.active(s.state) { Button(model.tr("PARAR")) { askStop = true }.buttonStyle(.borderedProminent).tint(Forge.danger).disabled(!model.canOperate) }
                         if s.state == "running" { Button(model.tr("Pausar")) { model.pause(s.id) }.buttonStyle(.bordered).disabled(!model.canOperate) }
-                        if s.state == "waiting_operator" && answersWithResume(jobKind: s.kind, pause: s.pause) { Button(model.tr("Reanudar")) { model.resume(s.id, question: s.pause?.question) }.buttonStyle(.borderedProminent).disabled(!model.canOrder) }
-                        else if s.state == "waiting_operator" { Button(model.tr("Confirmar")) { model.confirm(s.id, question: s.pause?.question) }.buttonStyle(.borderedProminent).disabled(!model.canOrder) }
                         if JobStates.canGoOn(s.state) { Button(model.tr("Seguir desde donde se detuvo")) { model.goOn(s) }.buttonStyle(.bordered).disabled(!model.canOrder) }
                         if !JobStates.active(s.state) { Button(model.tr("Borrar")) { askDelete = true }.buttonStyle(.bordered).disabled(!model.canOperate) }
                     }
                     if let p = s.pause { Text(pauseText(p, model, jobKind: s.kind)).foregroundColor(Forge.orange) }
+                    if s.state == "waiting_operator" { Text(model.tr("Responda en Studio o en el panel de la máquina: desde el móvil no se puede reanudar ni confirmar. Desde el móvil sí se puede parar, pausar y cancelar.")).font(.caption).foregroundColor(Forge.orange) }
                     if s.state == "running" && s.kind != "gcode" { Text(model.tr("Al pausar, el trabajo se para al terminar el agujero o la trayectoria en curso.")).font(.caption).foregroundColor(Forge.dim) }
                     if job.view.cutterApplied { Text(model.tr("Las trayectorias mostradas están desplazadas el radio de la fresa: este es el camino que se corta.")).font(.caption).foregroundColor(Forge.dim) }
                     ForEach(Array(job.view.warnings.enumerated()), id: \.offset) { _, w in Text(model.warningText(w)).font(.caption).foregroundColor(Forge.orange) }
                     if let refused = model.resumeRefused, refused.id == s.id { Text(model.trf("El servidor no continúa este trabajo por sí solo: %s. Deje la máquina en condiciones, prepare de nuevo el trabajo e indique por dónde empezar.", refused.reason)).foregroundColor(Forge.danger) }
-                    if JobStates.canGoOn(s.state) { Text(model.tr("El servidor guardó lo que se pidió: se crea un trabajo nuevo que deja fuera lo ya hecho, sin elegir el archivo otra vez. Espera a que lo empiece y nada se mueve solo.")).font(.caption).foregroundColor(Forge.dim) }
+                    if JobStates.canGoOn(s.state) { Text(model.tr("El servidor guardó lo que se pidió: se crea un trabajo nuevo que deja fuera lo ya hecho, sin elegir el archivo otra vez. Queda retenido y nada se mueve solo.")).font(.caption).foregroundColor(Forge.dim) }
                     if !s.resumedFrom.isEmpty { Text(model.trf("Continúa el trabajo %s", s.resumedFrom)).font(.caption).foregroundColor(Forge.dim) }
                     if !s.startedBy.isEmpty { Text(model.trf("Lanzado por %s", s.startedBy)).font(.caption).foregroundColor(Forge.dim) }
                     if !s.stoppedBy.isEmpty { Text(model.trf("Detenido por %s", s.stoppedBy)).font(.caption).foregroundColor(Forge.dim) }
-                    if s.state == "ready" { Text(model.tr("Un trabajo nunca arranca solo: pulse Empezar con la máquina preparada.")).font(.caption).foregroundColor(Forge.dim) }
+                    if s.state == "ready" { Text(model.tr("Desde el móvil no se puede iniciar. El trabajo queda retenido hasta que se inicie en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim) }
                 } else { Text(model.tr("Cargando…")).foregroundColor(Forge.dim) }
             }.padding(.horizontal, 16)
         }
@@ -380,14 +377,6 @@ struct JobDetailView: View {
             Button(model.tr("PARAR AHORA"), role: .destructive) { model.cancel(id) }
             Button(model.tr("No parar"), role: .cancel) {}
         } message: { Text(model.trf("Se cancelará %s.", job?.summary.name ?? "") + model.offlineStopWarning()) }
-        // starting shows the summary of the job (what it does, how long, how far the axes go, what looks wrong) unless the person turned it off; then it only asks once more
-        .sheet(isPresented: Binding(get: { askStart && model.confirmStart && job != nil }, set: { askStart = $0 })) {
-            StartSummarySheet(model: model, views: job.map { [$0.view] } ?? [], onStart: { askStart = false; model.start(id) }, onCancel: { askStart = false })
-        }
-        .confirmationDialog(model.tr("Empezar el trabajo"), isPresented: Binding(get: { askStart && !(model.confirmStart && job != nil) }, set: { askStart = $0 }), titleVisibility: .visible) {
-            Button(model.tr("Empezar")) { model.start(id) }
-            Button(model.tr("Cancelar"), role: .cancel) {}
-        } message: { Text(model.tr("Compruebe que la máquina está preparada y despejada. El trabajo empieza ahora.")) }
         .confirmationDialog(model.tr("Borrar el trabajo"), isPresented: $askDelete, titleVisibility: .visible) {
             Button(model.tr("Borrar"), role: .destructive) { model.delete(id) }
             Button(model.tr("Cancelar"), role: .cancel) {}

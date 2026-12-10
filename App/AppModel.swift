@@ -611,8 +611,6 @@ final class AppModel: ObservableObject {
 
     private func unanswered() -> String { tr("El servidor no respondió: la orden puede haber llegado y la máquina puede estar moviéndose. Mire la máquina antes de repetirla.") }
 
-    func start(_ id: String) { order("start \(id)") { try await self.api.start(id) } }
-    func confirm(_ id: String, question: String? = nil) { withPhoneLock { self.order("answer \(id)") { try await self.api.confirm(id, question: question) } } }
     func cancel(_ id: String) { stopping(job.flatMap { $0.summary.id == id ? $0.summary.machine : nil }) { try await self.api.cancel(id) } }
     func delete(_ id: String) { act { try await self.api.delete(id); if case .job = self.page { self.back() } } }
 
@@ -644,7 +642,6 @@ final class AppModel: ObservableObject {
         }
     }
     func pause(_ id: String) { act { try await self.api.pause(id) } }
-    func resume(_ id: String, question: String? = nil) { withPhoneLock { self.order("answer \(id)") { try await self.api.resume(id, question: question) } } }
 
     /// Goes on from a job that failed or was cancelled: the server made a new job from the request it kept (no file is asked for again), and it waits ready for a person to start it.
     func goOn(_ summary: JobSummary) {
@@ -657,7 +654,7 @@ final class AppModel: ObservableObject {
             do {
                 let next = try await api.resumeFrom(summary.id)
                 taken = true
-                message = tr("Se creó un trabajo nuevo a partir de este. Empiécelo cuando la máquina esté lista.")
+                message = tr("Se creó un trabajo nuevo a partir de este. Queda retenido: inícielo en Studio o en el panel de la máquina.")
                 await refresh()
                 open(.job(next.summary.id))
             } catch let e as ApiError {
@@ -942,37 +939,33 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// Creates the job (or the two of a drilling and routing pair) with the tools switched off and the tool to start at, and starts the first one. The second stays ready: a job never starts by itself.
-    func startPrepared(_ machineId: String) {
+    /// Creates the job (or the two of a drilling and routing pair) with the tools switched off and the tool to start at, and leaves it held. A phone never starts a job, answers its question or resumes it (the server refuses it): that is done in Studio or on the panel of the machine.
+    func sendPrepared(_ machineId: String) {
         let p = prepare
         if p.busy { return }
+        prepare.busy = true
         Task {
-            prepare.busy = true; defer { prepare.busy = false }
+            defer { prepare.busy = false }
             var made = 0
-            var starting = false
             do {
-                var jobs: [Job] = []
                 if p.work == .gcode {
                     let job = try await api.createJob(machineId, body: Prepare.gcodeBody(name: Prepare.jobName(p.gcodeName), gcode: p.gcode, skip: p.skip, restoreOutputs: p.restoreOutputs))
                     gcodeSources[job.summary.id] = (p.gcodeName, p.gcode)
-                    jobs.append(job); made += 1
+                    made += 1
                 } else {
                     let sides: [Side] = p.work == .drill ? [.drill] : p.work == .route ? [.route] : [.drill, .route]
                     for side in sides {
                         let st = p.side(side)
                         let skipTools = Prepare.skipTools(order: st.view.map { Prepare.toolOrder($0) } ?? [], off: st.off, startAt: st.startAt)
-                        jobs.append(try await api.createJob(machineId, body: Prepare.fileBody(side: side, name: Prepare.jobName(st.fileName), text: st.text, tableText: st.tableText, skipTools: skipTools, drillFormat: drillFormat)))
+                        _ = try await api.createJob(machineId, body: Prepare.fileBody(side: side, name: Prepare.jobName(st.fileName), text: st.text, tableText: st.tableText, skipTools: skipTools, drillFormat: drillFormat))
                         made += 1
                     }
                 }
-                starting = true
-                try await api.start(jobs[0].summary.id)
-                message = jobs.count > 1 ? tr("El primer trabajo está en marcha. El segundo queda listo: arránquelo desde la pestaña Trabajos cuando termine.") : nil
+                message = made > 1 ? tr("Los dos trabajos están retenidos en la cola. Solo se pueden iniciar en Studio o en el panel de la máquina.") : tr("El trabajo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.")
                 if case .prepare = page { back() }
                 await refresh()
             } catch let e as ApiError {
                 if e.unauthorized { signOut() }
-                else if starting && mayHaveArrived(status: e.status, neverSent: e.neverSent) { message = unanswered() }
                 else { message = prepareError(e) + (made > 0 ? " " + tr("Lo que ya se creó queda listo en la pestaña Trabajos.") : "") }
             } catch { message = error.localizedDescription }
         }

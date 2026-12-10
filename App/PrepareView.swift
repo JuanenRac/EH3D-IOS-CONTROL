@@ -4,7 +4,7 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // EH3D-IOS-CONTROL - the page that prepares a job: what to do (drilling, routing, both or a free G-code program), the file from the phone, its tools with their count, the ones switched off,
-// the tool to start at, and the start. Nothing starts until the person confirms (the same as the Android app).
+// the tool to start at, and the button that sends it held. Nothing is started from the phone: that is done in Studio or on the panel of the machine (the same as the Android app).
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import SwiftUI
 import UniformTypeIdentifiers
@@ -42,7 +42,7 @@ private enum PickTarget { case file(Side), table(Side), program }
 struct PrepareView: View {
     @ObservedObject var model: AppModel
     let machineId: String
-    @State private var askStart = false
+    @State private var askSend = false
     @State private var target: PickTarget?
     @State private var picking = false
     @State private var skipText = ""
@@ -62,16 +62,16 @@ struct PrepareView: View {
                     Picker("", selection: Binding(get: { model.prepare.work }, set: { model.setWork($0) })) {
                         ForEach(Prepare.works(connection), id: \.self) { w in Text(workName(w, model.tr)).tag(w) }
                     }.pickerStyle(.segmented)
-                    if p.work == .both { Text(model.tr("Son dos trabajos, uno detrás de otro: el taladrado se pone en marcha y el fresado queda listo para arrancarlo cuando termine.")).font(.caption).foregroundColor(Forge.dim) }
+                    if p.work == .both { Text(model.tr("Son dos trabajos, uno detrás de otro: los dos quedan retenidos y se inician en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim) }
                     if connection == "node" { Text(model.tr("Esta máquina solo admite taladrado y fresado.")).font(.caption).foregroundColor(Forge.dim) }
                     if connection == "grbl" { Text(model.tr("Esta máquina es un controlador GRBL: solo admite G-code.")).font(.caption).foregroundColor(Forge.dim) }
                 }
                 if p.work == .drill || p.work == .both { sideCard(.drill, p.drill) }
                 if p.work == .route || p.work == .both { sideCard(.route, p.route) }
                 if p.work == .gcode { gcodeCard(p) }
-                Button { askStart = true } label: { Text(p.busy ? model.tr("Preparando…") : model.tr("Empezar")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8) }
+                Button { if model.confirmStart && !planned(p).isEmpty { askSend = true } else { model.sendPrepared(machineId) } } label: { Text(p.busy ? model.tr("Enviando…") : model.tr("Enviar retenido")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8) }
                     .buttonStyle(.borderedProminent).disabled(!model.canOrder || !prepareReady(p))
-                Text(model.tr("Un trabajo nunca arranca solo: se pone en marcha cuando usted lo confirma.")).font(.caption).foregroundColor(Forge.dim)
+                Text(model.tr("Desde el móvil no se puede iniciar. El trabajo queda retenido hasta que se inicie en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim)
             }.padding(.horizontal, 16)
         }
         .fileImporter(isPresented: $picking, allowedContentTypes: [.item], allowsMultipleSelection: false) { result in
@@ -83,19 +83,15 @@ struct PrepareView: View {
             }
         }
         .onAppear { skipText = String(model.prepare.skip) }
-        // starting shows the summary of the plan (what it does, how long, how far the axes go, what looks wrong) unless the person turned it off; then it only asks once more
-        .sheet(isPresented: Binding(get: { askStart && model.confirmStart && !planned(p).isEmpty }, set: { askStart = $0 })) {
-            StartSummarySheet(model: model, views: planned(p), onStart: { askStart = false; model.startPrepared(machineId) }, onCancel: { askStart = false })
+        // sending shows the summary of the plan (what it does, how long, how far the axes go, what looks wrong) unless the person turned it off
+        .sheet(isPresented: $askSend) {
+            SendSummarySheet(model: model, views: planned(p), onSend: { askSend = false; model.sendPrepared(machineId) }, onCancel: { askSend = false })
         }
-        .confirmationDialog(model.tr("Empezar el trabajo"), isPresented: Binding(get: { askStart && !(model.confirmStart && !planned(p).isEmpty) }, set: { askStart = $0 }), titleVisibility: .visible) {
-            Button(model.tr("Empezar")) { model.startPrepared(machineId) }
-            Button(model.tr("Cancelar"), role: .cancel) {}
-        } message: { Text(model.tr("Compruebe que la máquina está preparada y despejada. El trabajo empieza ahora.")) }
     }
 
     private func pick(_ t: PickTarget) { target = t; picking = true }
 
-    /// The plans the server made from what was chosen: the views the summary shows before the job starts.
+    /// The plans the server made from what was chosen: the views the summary shows before the job is sent.
     private func planned(_ p: PrepareUi) -> [JobView] {
         switch p.work {
         case .gcode: return [p.gcodeView].compactMap { $0 }

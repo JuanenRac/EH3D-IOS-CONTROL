@@ -575,5 +575,21 @@
  "Escanear el código QR con la cámara": "用相机扫描二维码",
  "No se leyó ningún código.": "未读取到任何代码。",
  "Escanee el código QR de Studio con la cámara o pegue su texto (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "用相机扫描 Studio 的二维码或粘贴其文本（eh3d-pin:...）。手机只接受带有该密钥的服务器证书。",
- "Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.": "有数值无效：三个步长 0.001 至 1000 毫米，进给 1 至 30000 毫米/分钟，时长 0.01 至 10 秒，功率 0.1 至 100 %。"
+ "Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.": "有数值无效：三个步长 0.001 至 1000 毫米，进给 1 至 30000 毫米/分钟，时长 0.01 至 10 秒，功率 0.1 至 100 %。",
+ "Enviar retenido": "发送并暂挂",
+ "Enviando…": "正在发送…",
+ "Desde el móvil no se puede iniciar. El trabajo queda retenido hasta que se inicie en Studio o en el panel de la máquina.": "无法从手机启动。作业会一直暂挂，直到在 Studio 或机器面板上启动。",
+ "El trabajo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.": "作业已在队列中暂挂，只能在 Studio 或机器面板上启动。",
+ "Los dos trabajos están retenidos en la cola. Solo se pueden iniciar en Studio o en el panel de la máquina.": "两个作业已在队列中暂挂，只能在 Studio 或机器面板上启动。",
+ "Son dos trabajos, uno detrás de otro: los dos quedan retenidos y se inician en Studio o en el panel de la máquina.": "这是先后进行的两个作业：两者都会暂挂，并在 Studio 或机器面板上启动。",
+ "Responda en Studio o en el panel de la máquina: desde el móvil no se puede reanudar ni confirmar. Desde el móvil sí se puede parar, pausar y cancelar.": "请在 Studio 或机器面板上应答：手机无法继续或确认。手机仍可停止、暂停和取消。",
+ "Los trabajos retenidos se inician en Studio o en el panel de la máquina.": "暂挂的作业在 Studio 或机器面板上启动。",
+ "La pestaña Trabajos lista los trabajos del servidor. Un trabajo nunca arranca solo y desde el móvil no se inicia, no se reanuda ni se confirma: eso se hace en Studio o en el panel de la máquina. Desde el móvil puede pausarlo, pararlo, cancelarlo y borrarlo.": "“作业”页列出服务器上的作业。作业从不会自行启动，手机也不能启动、继续或确认作业：这些操作在 Studio 或机器面板上进行。手机可以暂停、停止、取消和删除作业。",
+ "En una máquina libre pulse Preparar trabajo. Elija qué se hace (taladrado, fresado, ambos o un programa de G-code) y el archivo del teléfono; el servidor lo planea y la app muestra las herramientas con su recuento. Apague las que no quiera hacer, o pulse Empezar aquí en una herramienta para omitir las anteriores en el orden del trabajo. Pulse Enviar retenido: el trabajo (con Ambos, los dos) queda retenido en la cola y se inicia en Studio o en el panel de la máquina. Un programa de G-code que falló o se paró se puede continuar desde su línea y el trabajo nuevo también queda retenido; al reanudarlo allí, la máquina vuelve sola al punto donde se paró y arranca el husillo si el programa lo tenía encendido; el refrigerante solo vuelve si activa esa opción.": "在空闲的机器上点“准备作业”。选择要做的内容（钻孔、铣削、两者或一个 G-code 程序）和手机上的文件；服务器进行规划，应用显示各刀具及其数量。关闭不想执行的刀具，或在某个刀具上点“从这里开始”以跳过作业顺序中它之前的刀具。点“发送并暂挂”：作业（选“两者”时为两个）会在队列中暂挂，并在 Studio 或机器面板上启动。失败或被停止的 G-code 程序可以从其所在行继续，新作业同样暂挂；在那里继续时，机器会自行回到停止处，若程序此前开启了主轴则启动主轴；只有开启该选项，冷却液才会恢复。",
+ "Se creó un trabajo nuevo a partir de este. Queda retenido: inícielo en Studio o en el panel de la máquina.": "已根据该作业创建新作业。它处于暂挂状态：请在 Studio 或机器面板上启动。",
+ "El servidor guardó lo que se pidió: se crea un trabajo nuevo que deja fuera lo ya hecho, sin elegir el archivo otra vez. Queda retenido y nada se mueve solo.": "服务器保留了原请求：会创建一个略去已完成部分的新作业，无需重新选择文件。它保持暂挂，任何部件都不会自行移动。",
+ "Revise antes de enviar": "发送前请检查",
+ "Mostrar el resumen antes de enviar un trabajo": "发送作业前显示摘要",
+ "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "默认开启：显示作业内容、耗时、各轴行程以及看起来异常之处，并提供发送按钮。关闭：不询问直接发送。",
+ "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "发送 Bambu 指令前要求解锁 iPhone（密码，或您使用的面容 ID / 触控 ID）"
 }

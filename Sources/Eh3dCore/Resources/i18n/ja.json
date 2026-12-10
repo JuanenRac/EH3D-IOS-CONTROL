@@ -575,5 +575,21 @@
  "Escanear el código QR con la cámara": "カメラで QR コードを読み取る",
  "No se leyó ningún código.": "コードを読み取れませんでした。",
  "Escanee el código QR de Studio con la cámara o pegue su texto (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.": "Studio の QR コードをカメラで読み取るか、そのテキスト（eh3d-pin:...）を貼り付けてください。スマートフォンはそのキーを持つサーバー証明書だけを受け入れます。",
- "Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.": "無効な値があります：ステップ 3 つは 0.001～1000 mm、送り速度は 1～30000 mm/min、時間は 0.01～10 秒、出力は 0.1～100 %。"
+ "Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.": "無効な値があります：ステップ 3 つは 0.001～1000 mm、送り速度は 1～30000 mm/min、時間は 0.01～10 秒、出力は 0.1～100 %。",
+ "Enviar retenido": "保留状態で送信",
+ "Enviando…": "送信中…",
+ "Desde el móvil no se puede iniciar. El trabajo queda retenido hasta que se inicie en Studio o en el panel de la máquina.": "スマートフォンからは開始できません。ジョブは、Studio または機械の操作パネルで開始されるまで保留されます。",
+ "El trabajo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.": "ジョブはキューに保留されています。開始できるのは Studio または機械の操作パネルだけです。",
+ "Los dos trabajos están retenidos en la cola. Solo se pueden iniciar en Studio o en el panel de la máquina.": "2 件のジョブはキューに保留されています。開始できるのは Studio または機械の操作パネルだけです。",
+ "Son dos trabajos, uno detrás de otro: los dos quedan retenidos y se inician en Studio o en el panel de la máquina.": "順に行う 2 件のジョブです。どちらも保留され、Studio または機械の操作パネルで開始します。",
+ "Responda en Studio o en el panel de la máquina: desde el móvil no se puede reanudar ni confirmar. Desde el móvil sí se puede parar, pausar y cancelar.": "Studio または機械の操作パネルで応答してください。スマートフォンからは再開も確認もできません。停止・一時停止・キャンセルはできます。",
+ "Los trabajos retenidos se inician en Studio o en el panel de la máquina.": "保留中のジョブは Studio または機械の操作パネルで開始します。",
+ "La pestaña Trabajos lista los trabajos del servidor. Un trabajo nunca arranca solo y desde el móvil no se inicia, no se reanuda ni se confirma: eso se hace en Studio o en el panel de la máquina. Desde el móvil puede pausarlo, pararlo, cancelarlo y borrarlo.": "「ジョブ」タブにはサーバーのジョブが並びます。ジョブが勝手に始まることはなく、スマートフォンからは開始も再開も確認もできません。これらは Studio または機械の操作パネルで行います。スマートフォンからは一時停止、停止、キャンセル、削除ができます。",
+ "En una máquina libre pulse Preparar trabajo. Elija qué se hace (taladrado, fresado, ambos o un programa de G-code) y el archivo del teléfono; el servidor lo planea y la app muestra las herramientas con su recuento. Apague las que no quiera hacer, o pulse Empezar aquí en una herramienta para omitir las anteriores en el orden del trabajo. Pulse Enviar retenido: el trabajo (con Ambos, los dos) queda retenido en la cola y se inicia en Studio o en el panel de la máquina. Un programa de G-code que falló o se paró se puede continuar desde su línea y el trabajo nuevo también queda retenido; al reanudarlo allí, la máquina vuelve sola al punto donde se paró y arranca el husillo si el programa lo tenía encendido; el refrigerante solo vuelve si activa esa opción.": "空いている機械で「ジョブを準備」をタップします。作業（穴あけ、切削、両方、または G-code プログラム）とスマートフォン内のファイルを選ぶと、サーバーが計画し、アプリが工具とその数を表示します。実行しない工具はオフにするか、工具の「ここから開始」をタップして、ジョブの順序でそれより前の工具を省きます。「保留状態で送信」をタップすると、ジョブ（「両方」の場合は 2 件）はキューに保留され、Studio または機械の操作パネルで開始します。失敗または停止した G-code プログラムはその行から続行でき、新しいジョブも保留されます。そこで再開すると、機械は停止した位置へ自動で戻り、プログラムが主軸を回していた場合は主軸を起動します。クーラントはそのオプションをオンにした場合のみ戻ります。",
+ "Se creó un trabajo nuevo a partir de este. Queda retenido: inícielo en Studio o en el panel de la máquina.": "このジョブから新しいジョブを作成しました。保留されています。Studio または機械の操作パネルで開始してください。",
+ "El servidor guardó lo que se pidió: se crea un trabajo nuevo que deja fuera lo ya hecho, sin elegir el archivo otra vez. Queda retenido y nada se mueve solo.": "サーバーは依頼内容を保持しています。ファイルを選び直さずに、完了分を除いた新しいジョブが作成されます。保留されたままで、勝手に動くことはありません。",
+ "Revise antes de enviar": "送信前に確認してください",
+ "Mostrar el resumen antes de enviar un trabajo": "ジョブを送信する前に概要を表示する",
+ "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "初期設定はオン：作業内容、所要時間、各軸の到達範囲、不自然な点を表示し、送信ボタンがあります。オフ：確認せずに送信します。",
+ "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Bambu の指示の前に iPhone のロック解除（パスコード、または利用中の Face ID / Touch ID）を求める"
 }

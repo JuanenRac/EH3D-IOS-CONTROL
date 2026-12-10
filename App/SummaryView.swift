@@ -120,26 +120,26 @@ private struct SummaryFacts: View {
     }
 }
 
-/// The summary before a job starts, with the button that starts it and the one that cancels. `views` are one or two (a drilling and a routing pair).
-struct StartSummarySheet: View {
+/// The summary before a job is sent, with the button that sends it held and the one that cancels. `views` are one or two (a drilling and a routing pair).
+struct SendSummarySheet: View {
     @ObservedObject var model: AppModel
     let views: [JobView]
-    let onStart: () -> Void
+    let onSend: () -> Void
     let onCancel: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(model.tr("Revise antes de empezar")).font(.title3.weight(.bold)).foregroundColor(Forge.text)
+            Text(model.tr("Revise antes de enviar")).font(.title3.weight(.bold)).foregroundColor(Forge.text)
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     ForEach(Array(views.enumerated()), id: \.offset) { _, v in SummaryFacts(model: model, view: v) }
-                    Text(model.tr("Compruebe que la máquina está preparada y despejada. El trabajo empieza ahora.")).font(.caption).foregroundColor(Forge.dim)
+                    Text(model.tr("Desde el móvil no se puede iniciar. El trabajo queda retenido hasta que se inicie en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
             HStack {
                 Button(model.tr("Cancelar")) { onCancel() }.buttonStyle(.bordered)
                 Spacer()
-                Button(model.tr("Empezar")) { onStart() }.buttonStyle(.borderedProminent)
+                Button(model.tr("Enviar retenido")) { onSend() }.buttonStyle(.borderedProminent)
             }
         }
         .padding(16)
