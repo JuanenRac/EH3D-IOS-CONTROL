@@ -592,5 +592,21 @@
  "Revise antes de enviar": "送信前に確認してください",
  "Mostrar el resumen antes de enviar un trabajo": "ジョブを送信する前に概要を表示する",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "初期設定はオン：作業内容、所要時間、各軸の到達範囲、不自然な点を表示し、送信ボタンがあります。オフ：確認せずに送信します。",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Bambu の指示の前に iPhone のロック解除（パスコード、または利用中の Face ID / Touch ID）を求める"
+ "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Bambu の指示の前に iPhone のロック解除（パスコード、または利用中の Face ID / Touch ID）を求める",
+ "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "サーバーはこのプリンターの証明書を記憶し、他の証明書は拒否します。プリンターを意図して交換または初期化した場合にのみ消去してください。次に提示される証明書が信頼されます。",
+ "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "サーバーはこのプリンターの証明書を記憶しています。消去できるのは管理者だけです。",
+ "Olvidar el certificado": "証明書を消去",
+ "El certificado se ha olvidado.": "証明書を消去しました。",
+ "El servidor no tenía ningún certificado que olvidar.": "消去する証明書はサーバーにありませんでした。",
+ "¿Olvidar el certificado de esta impresora? Se confiará en el siguiente que muestre.": "このプリンターの証明書を消去しますか？次に提示される証明書が信頼されます。",
+ "OLVIDAR": "消去",
+ "No olvidar": "保持",
+ "Ver la posición": "位置を表示",
+ "Ocultar la posición": "位置を隠す",
+ "Máquina": "機械座標",
+ "Pieza": "ワーク座標",
+ "Husillo %s rpm": "主軸 %s rpm",
+ "avance %s, rápido %s, husillo %s": "送り %s、早送り %s、主軸 %s",
+ "Actualizar la posición": "位置を更新",
+ "El servidor no ha dado la posición de la máquina.": "サーバーはマシンの位置を返しませんでした。"
 }

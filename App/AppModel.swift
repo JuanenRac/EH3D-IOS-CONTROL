@@ -116,6 +116,8 @@ final class AppModel: ObservableObject {
     /// The open logins of the person (this phone, Studio, the others) and the machines of the plugins of the server.
     @Published var sessionList: [AuthSession] = []
     @Published var workMachines: [WorkMachine] = []
+    /// The last position read of each CNC machine, by id of the machine; read only and only when the person asks (nothing is polled).
+    @Published var positions: [String: CncPosition] = [:]
     /// The feeder and head nodes of the pick-and-place machines, read only; empty while the server has none or has the nodes switched off.
     @Published var pnpNodes: [PnpNode] = []
     /// The 3D printers the server watches, read only; hidden while the server has the list switched off or does not have it.
@@ -377,6 +379,29 @@ final class AppModel: ObservableObject {
         let send = { self.order("bambu \(machine.id) \(name)") { try await self.api.bambuOrder(machine.id, order: name, body: body); self.message = self.tr("Orden enviada.") } }
         // the stop of a print is never held back
         if body == BambuOrders.printBody(action: "stop") { send() } else { withPhoneLock(send) }
+    }
+
+    /// Makes the server forget the certificate it remembered for a Bambu printer: an administrator only, sent once, and the screen has asked twice; the unlock of the iPhone comes first when the switch asks for it.
+    func bambuForgetCertificate(_ machine: WorkMachine) {
+        if !canAdmin { return }
+        withPhoneLock {
+            self.order("bambu \(machine.id) forget-certificate") {
+                let forgotten = BambuCertificate.wasForgotten(answer: try await self.api.bambuForgetCertificate(machine.id))
+                self.message = forgotten ? self.tr("El certificado se ha olvidado.") : self.tr("El servidor no tenía ningún certificado que olvidar.")
+            }
+        }
+    }
+
+    /// Reads where a CNC machine is. An answer that is not a position says so; a login that ended signs out.
+    func readPosition(_ machine: WorkMachine) {
+        Task {
+            do {
+                let body = try await api.cncPosition(machine.id)
+                if let read = CncPosition.parse(body) { positions[machine.id] = read } else { message = tr("El servidor no ha dado la posición de la máquina.") }
+            }
+            catch let e as ApiError { if e.unauthorized { signOut() } else { message = text(e) } }
+            catch { message = error.localizedDescription }
+        }
     }
 
     func cancelWorkJob(_ id: String) { act { try await self.api.cancelWorkJob(id) } }

@@ -592,5 +592,21 @@
  "Revise antes de enviar": "发送前请检查",
  "Mostrar el resumen antes de enviar un trabajo": "发送作业前显示摘要",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "默认开启：显示作业内容、耗时、各轴行程以及看起来异常之处，并提供发送按钮。关闭：不询问直接发送。",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "发送 Bambu 指令前要求解锁 iPhone（密码，或您使用的面容 ID / 触控 ID）"
+ "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "发送 Bambu 指令前要求解锁 iPhone（密码，或您使用的面容 ID / 触控 ID）",
+ "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "服务器记住了此打印机的证书，并拒绝任何其他证书。仅当您有意更换或重置了打印机时才让服务器忘记它：打印机下次出示的证书将被信任。",
+ "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "服务器记住了此打印机的证书。只有管理员可以让它忘记。",
+ "Olvidar el certificado": "忘记证书",
+ "El certificado se ha olvidado.": "证书已忘记。",
+ "El servidor no tenía ningún certificado que olvidar.": "服务器没有可忘记的证书。",
+ "¿Olvidar el certificado de esta impresora? Se confiará en el siguiente que muestre.": "忘记此打印机的证书？打印机下次出示的证书将被信任。",
+ "OLVIDAR": "忘记",
+ "No olvidar": "保留",
+ "Ver la posición": "查看位置",
+ "Ocultar la posición": "隐藏位置",
+ "Máquina": "机床坐标",
+ "Pieza": "工件坐标",
+ "Husillo %s rpm": "主轴 %s 转/分",
+ "avance %s, rápido %s, husillo %s": "进给 %s，快移 %s，主轴 %s",
+ "Actualizar la posición": "刷新位置",
+ "El servidor no ha dado la posición de la máquina.": "服务器没有给出机床的位置。"
 }

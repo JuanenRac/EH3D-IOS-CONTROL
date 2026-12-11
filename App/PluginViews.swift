@@ -141,7 +141,12 @@ struct WorkMachineCard: View {
             } else if !w.interlocks.isEmpty && !model.canAdmin {
                 Text(model.tr("Solo un administrador puede soltar el enclavamiento de una máquina.")).font(.caption).foregroundColor(Forge.dim)
             }
-            if w.plugin == "bambu" { BambuOrdersBlock(model: model, w: w) }
+            if w.plugin == "bambu" {
+                BambuOrdersBlock(model: model, w: w)
+                BambuCertificateBlock(model: model, w: w)
+            }
+            // where a CNC machine is, read only and only when the person asks
+            if w.plugin == "cnc" { CncPositionBlock(model: model, w: w) }
             // moving a CNC machine by hand or a test fire of a laser: confirmed apart, then only while a finger holds the button
             HoldBlock(model: model, w: w)
             // the settings of single objects of a laser job: an operator only; the server only checks the changes

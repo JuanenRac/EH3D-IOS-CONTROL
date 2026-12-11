@@ -54,3 +54,25 @@ public struct BambuOrders: Equatable, Sendable {
     }
     public static func printBody(action: String) -> String { body(["action": action]) }
 }
+
+/// The certificate of a Bambu printer that the server remembers (switch `bambu_remember_certificate`): the machine says `detail.access.certificate_remembered: true` only when there is one to forget.
+/// Forgetting it is `POST /work/machines/{id}/bambu/forget-certificate` with `confirm: true`, for an administrator; the next certificate the printer shows is then remembered instead.
+public enum BambuCertificate {
+    /// True only when the server says it keeps a certificate of this printer; anything else (no `access`, another kind, false, the number 1) is false.
+    public static func remembered(detail: [String: Any]?) -> Bool {
+        guard let access = detail?["access"] as? [String: Any], let flag = access["certificate_remembered"] as? NSNumber else { return false }
+        return String(cString: flag.objCType) == "c" && flag.boolValue
+    }
+
+    public static func forgetBody() -> String {
+        let data = (try? JSONSerialization.data(withJSONObject: ["confirm": true], options: [.sortedKeys])) ?? Data()
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    /// False only when the server answered that it had no certificate to forget (`forgotten: false`); an answer that is not understood counts as forgotten, the order was accepted.
+    public static func wasForgotten(answer: String) -> Bool {
+        guard let data = answer.data(using: .utf8), let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+              let flag = root["forgotten"] as? NSNumber, String(cString: flag.objCType) == "c" else { return true }
+        return flag.boolValue
+    }
+}

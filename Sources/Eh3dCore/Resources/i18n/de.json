@@ -592,5 +592,21 @@
  "Revise antes de enviar": "Vor dem Senden prüfen",
  "Mostrar el resumen antes de enviar un trabajo": "Zusammenfassung vor dem Senden eines Auftrags zeigen",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "Standardmäßig an: was der Auftrag tut, wie lange er dauert, wie weit die Achsen fahren und was falsch aussieht, mit einem Knopf zum Senden. Aus: Er wird ohne Nachfrage gesendet.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Vor den Bambu-Befehlen das Entsperren des iPhones verlangen (Code oder Face ID / Touch ID, falls genutzt)"
+ "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Vor den Bambu-Befehlen das Entsperren des iPhones verlangen (Code oder Face ID / Touch ID, falls genutzt)",
+ "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "Der Server merkt sich das Zertifikat dieses Druckers und lehnt jedes andere ab. Vergessen Sie es nur, wenn Sie den Drucker absichtlich getauscht oder zurückgesetzt haben: dem nächsten Zertifikat, das er zeigt, wird vertraut.",
+ "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "Der Server merkt sich das Zertifikat dieses Druckers. Nur ein Administrator kann es vergessen lassen.",
+ "Olvidar el certificado": "Zertifikat vergessen",
+ "El certificado se ha olvidado.": "Das Zertifikat wurde vergessen.",
+ "El servidor no tenía ningún certificado que olvidar.": "Der Server hatte kein Zertifikat zu vergessen.",
+ "¿Olvidar el certificado de esta impresora? Se confiará en el siguiente que muestre.": "Das Zertifikat dieses Druckers vergessen? Dem nächsten, das er zeigt, wird vertraut.",
+ "OLVIDAR": "VERGESSEN",
+ "No olvidar": "Behalten",
+ "Ver la posición": "Position anzeigen",
+ "Ocultar la posición": "Position ausblenden",
+ "Máquina": "Maschine",
+ "Pieza": "Werkstück",
+ "Husillo %s rpm": "Spindel %s U/min",
+ "avance %s, rápido %s, husillo %s": "Vorschub %s, Eilgang %s, Spindel %s",
+ "Actualizar la posición": "Position aktualisieren",
+ "El servidor no ha dado la posición de la máquina.": "Der Server hat die Position der Maschine nicht geliefert."
 }

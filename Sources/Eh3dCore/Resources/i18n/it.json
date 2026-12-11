@@ -592,5 +592,21 @@
  "Revise antes de enviar": "Controlla prima di inviare",
  "Mostrar el resumen antes de enviar un trabajo": "Mostra il riepilogo prima di inviare un lavoro",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "Attivo per impostazione predefinita: cosa fa il lavoro, quanto dura, fin dove arrivano gli assi e cosa sembra sbagliato, con un pulsante per inviarlo. Disattivo: viene inviato senza chiedere.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Chiedi lo sblocco dell'iPhone (codice, o Face ID / Touch ID se li usi) prima dei comandi Bambu"
+ "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Chiedi lo sblocco dell'iPhone (codice, o Face ID / Touch ID se li usi) prima dei comandi Bambu",
+ "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "Il server ricorda il certificato di questa stampante e rifiuta qualsiasi altro. Dimenticalo solo se hai cambiato o ripristinato la stampante di proposito: il prossimo certificato che mostra sarà accettato.",
+ "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "Il server ricorda il certificato di questa stampante. Solo un amministratore può farglielo dimenticare.",
+ "Olvidar el certificado": "Dimentica il certificato",
+ "El certificado se ha olvidado.": "Il certificato è stato dimenticato.",
+ "El servidor no tenía ningún certificado que olvidar.": "Il server non aveva alcun certificato da dimenticare.",
+ "¿Olvidar el certificado de esta impresora? Se confiará en el siguiente que muestre.": "Dimenticare il certificato di questa stampante? Verrà accettato il prossimo che mostra.",
+ "OLVIDAR": "DIMENTICA",
+ "No olvidar": "Mantieni",
+ "Ver la posición": "Mostra la posizione",
+ "Ocultar la posición": "Nascondi la posizione",
+ "Máquina": "Macchina",
+ "Pieza": "Pezzo",
+ "Husillo %s rpm": "Mandrino %s giri/min",
+ "avance %s, rápido %s, husillo %s": "avanzamento %s, rapido %s, mandrino %s",
+ "Actualizar la posición": "Aggiorna la posizione",
+ "El servidor no ha dado la posición de la máquina.": "Il server non ha dato la posizione della macchina."
 }

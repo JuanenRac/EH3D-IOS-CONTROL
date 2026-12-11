@@ -592,5 +592,21 @@
  "Revise antes de enviar": "Vérifiez avant d'envoyer",
  "Mostrar el resumen antes de enviar un trabajo": "Afficher le résumé avant d'envoyer un travail",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "Activé par défaut : ce que fait le travail, sa durée, jusqu'où vont les axes et ce qui semble anormal, avec un bouton pour l'envoyer. Désactivé : il est envoyé sans demander.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Demander le déverrouillage de l'iPhone (code, ou Face ID / Touch ID si vous les utilisez) avant les ordres Bambu"
+ "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Demander le déverrouillage de l'iPhone (code, ou Face ID / Touch ID si vous les utilisez) avant les ordres Bambu",
+ "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "Le serveur retient le certificat de cette imprimante et refuse tout autre. Ne l'oubliez que si vous avez changé ou réinitialisé l'imprimante exprès : le prochain certificat qu'elle présente sera accepté.",
+ "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "Le serveur retient le certificat de cette imprimante. Seul un administrateur peut le lui faire oublier.",
+ "Olvidar el certificado": "Oublier le certificat",
+ "El certificado se ha olvidado.": "Le certificat a été oublié.",
+ "El servidor no tenía ningún certificado que olvidar.": "Le serveur n'avait aucun certificat à oublier.",
+ "¿Olvidar el certificado de esta impresora? Se confiará en el siguiente que muestre.": "Oublier le certificat de cette imprimante ? Le prochain qu'elle présentera sera accepté.",
+ "OLVIDAR": "OUBLIER",
+ "No olvidar": "Conserver",
+ "Ver la posición": "Voir la position",
+ "Ocultar la posición": "Masquer la position",
+ "Máquina": "Machine",
+ "Pieza": "Pièce",
+ "Husillo %s rpm": "Broche %s tr/min",
+ "avance %s, rápido %s, husillo %s": "avance %s, rapide %s, broche %s",
+ "Actualizar la posición": "Actualiser la position",
+ "El servidor no ha dado la posición de la máquina.": "Le serveur n'a pas donné la position de la machine."
 }

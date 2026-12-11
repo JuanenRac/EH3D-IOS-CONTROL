@@ -14,6 +14,35 @@ private struct BambuAsk {
     let body: String
 }
 
+/// The certificate of a Bambu printer that the server remembers, shown only when the machine says there is one. Only an administrator can make the server forget it, after being asked twice and after
+/// the unlock of the iPhone; whoever else sees only why the server refuses a printer that shows another certificate.
+struct BambuCertificateBlock: View {
+    @ObservedObject var model: AppModel
+    let w: WorkMachine
+    @State private var asking = false
+
+    var body: some View {
+        if w.certificateRemembered {
+            if model.canAdmin {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(model.tr("El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre."))
+                        .font(.caption).foregroundColor(Forge.dim)
+                    Button { asking = true } label: { Text(model.tr("Olvidar el certificado")).frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered).disabled(!model.canOrder)
+                }
+                .confirmationDialog(model.tr("Olvidar el certificado"), isPresented: $asking, titleVisibility: .visible) {
+                    Button(model.tr("OLVIDAR"), role: .destructive) { model.bambuForgetCertificate(w) }
+                    Button(model.tr("No olvidar"), role: .cancel) {}
+                } message: {
+                    Text(model.tr("¿Olvidar el certificado de esta impresora? Se confiará en el siguiente que muestre."))
+                }
+            } else {
+                Text(model.tr("El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.")).font(.caption).foregroundColor(Forge.dim)
+            }
+        }
+    }
+}
+
 /// The orders of a Bambu printer, for an operator: only the groups the server opens are drawn, and heating, pause and stop are asked twice. The server gives them only to its simulated printer so far.
 struct BambuOrdersBlock: View {
     @ObservedObject var model: AppModel

@@ -592,5 +592,21 @@
  "Revise antes de enviar": "Check before sending",
  "Mostrar el resumen antes de enviar un trabajo": "Show the summary before sending a job",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "On by default: what the job does, how long it takes, how far the axes go and what looks wrong, and a button to send it. Off: it is sent without asking.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Ask for the unlock of the iPhone (passcode, or Face ID / Touch ID if you use them) before the Bambu orders"
+ "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Ask for the unlock of the iPhone (passcode, or Face ID / Touch ID if you use them) before the Bambu orders",
+ "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "The server remembers the certificate of this printer and refuses any other. Forget it only if you changed or reset the printer on purpose: the next certificate it shows is trusted.",
+ "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "The server remembers the certificate of this printer. Only an administrator can make it forget it.",
+ "Olvidar el certificado": "Forget the certificate",
+ "El certificado se ha olvidado.": "The certificate was forgotten.",
+ "El servidor no tenía ningún certificado que olvidar.": "The server had no certificate to forget.",
+ "¿Olvidar el certificado de esta impresora? Se confiará en el siguiente que muestre.": "Forget the certificate of this printer? The next one it shows will be trusted.",
+ "OLVIDAR": "FORGET",
+ "No olvidar": "Keep it",
+ "Ver la posición": "Show the position",
+ "Ocultar la posición": "Hide the position",
+ "Máquina": "Machine",
+ "Pieza": "Work",
+ "Husillo %s rpm": "Spindle %s rpm",
+ "avance %s, rápido %s, husillo %s": "feed %s, rapid %s, spindle %s",
+ "Actualizar la posición": "Refresh the position",
+ "El servidor no ha dado la posición de la máquina.": "The server did not give the position of the machine."
 }

@@ -327,6 +327,16 @@ public final class Eh3dApi: @unchecked Sendable {
         _ = try await call("/work/machines/\(q(machine))/bambu/\(order)", method: "POST", body: body)
     }
 
+    /// Where a CNC machine is (`GET`, read only); the text of the answer is read by `CncPosition.parse`.
+    public func cncPosition(_ machine: String) async throws -> String {
+        try await call("/work/machines/\(q(machine))/position")
+    }
+
+    /// Makes the server forget the certificate it remembered for a Bambu printer (an administrator, after the person confirmed); the answer says `forgotten`. Sent once like any order.
+    public func bambuForgetCertificate(_ machine: String) async throws -> String {
+        try await call("/work/machines/\(q(machine))/bambu/forget-certificate", method: "POST", body: BambuCertificate.forgetBody())
+    }
+
     /// Asks for a hold-to-run of a machine after the person confirmed apart: a phone jogs or test-fires only while it beats the hold.
     public func holdArm(_ machine: String) async throws -> HoldTicket {
         let text = try await call("/work/machines/\(q(machine))/hold", method: "POST", body: HoldToRun.askBody())
