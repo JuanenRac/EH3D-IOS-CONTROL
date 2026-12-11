@@ -755,6 +755,23 @@ final class ApiConnectionTests: XCTestCase {
         XCTAssertEqual(seen.count, 1)
     }
 
+    func testAStopThatDidNotReachTheControllerIsToldWithTheReasonOfTheServer() async throws {
+        answer(#"{"stopped_job":null,"estop_latched":true,"controller":{"sent":false,"detail":"connection refused"}}"#)
+        let lost = try await api(token: "t").emergencyStopWorkReply(pluginMachine("laser"))
+        XCTAssertEqual(lost, StopReply(sent: true, notDelivered: "connection refused"))
+        StandIn.reset()
+        answer(#"{"estop_latched":true,"controller":{"sent":true,"detail":""}}"#)
+        let fine = try await api(token: "t").emergencyStopWorkReply(pluginMachine("laser"))
+        XCTAssertEqual(fine, StopReply(sent: true, notDelivered: nil))
+    }
+
+    func testAStopDidNotReachTheControllerOnlyWhenTheServerSaysSo() {
+        XCTAssertEqual(MachineSafety.stopNotDelivered(#"{"controller":{"sent":false}}"#), "")
+        for fine in [#"{"controller":{"sent":true}}"#, #"{"ok":true}"#, #"{"controller":null}"#, "", "not json"] {
+            XCTAssertNil(MachineSafety.stopNotDelivered(fine), fine)
+        }
+    }
+
     func testTheHoldIsLetGoEvenFromTheTaskThatTheFingerLeavingCancelled() async throws {
         answer(#"{"ok":true}"#)
         let client = api(token: "t")

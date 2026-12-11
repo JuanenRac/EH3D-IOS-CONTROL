@@ -408,6 +408,7 @@
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "Limites de temperatura (°C): bico %s · mesa %s · câmara %s",
  "Temperaturas (°C): %s": "Temperaturas (°C): %s",
  "Parada de emergencia enviada.": "Paragem de emergência enviada.",
+ "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "PARAGEM NÃO ENTREGUE: a paragem de emergência de %s não chegou ao controlador da máquina. Pode continuar a mover-se ou a disparar: carregue na paragem da própria máquina ou corte-lhe a corrente.",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "Esta máquina só funcionou contra um simulador: ainda não há prova numa máquina real.",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "Libertar o bloqueio desta máquina? Verifique primeiro que é seguro voltar a trabalhar.",
  "SOLTAR": "LIBERTAR",

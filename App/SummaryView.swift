@@ -87,6 +87,14 @@ struct LinkBanner: View {
 struct StopNotes: View {
     @ObservedObject var model: AppModel
     var body: some View {
+        // a stop that did not reach the controller stays first and in red until it is closed
+        ForEach(model.stopLost.keys.sorted(), id: \.self) { machine in
+            HStack {
+                Text(model.stopLost[machine] ?? "").font(.callout.weight(.semibold)).foregroundColor(Forge.danger)
+                Spacer()
+                Button(model.tr("Cerrar")) { model.stopLost[machine] = nil }.font(.caption)
+            }.padding(8).frame(maxWidth: .infinity).background(Forge.danger.opacity(0.2))
+        }
         ForEach(model.stopNotes, id: \.machineId) { note in
             let color = note.outcome == .confirmed ? Forge.green : note.outcome == .stillWorking ? Forge.danger : Forge.orange
             HStack {

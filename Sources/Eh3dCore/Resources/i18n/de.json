@@ -408,6 +408,7 @@
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "Temperaturgrenzen (°C): Hotend %s · Bett %s · Kammer %s",
  "Temperaturas (°C): %s": "Temperaturen (°C): %s",
  "Parada de emergencia enviada.": "Not-Halt gesendet.",
+ "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "STOPP NICHT ANGEKOMMEN: Der Not-Halt von %s hat die Steuerung der Maschine nicht erreicht. Sie kann sich noch bewegen oder feuern: Drücken Sie den Not-Halt an der Maschine oder trennen Sie den Strom.",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "Diese Maschine lief bisher nur gegen einen Simulator: es gibt noch keinen Nachweis an einer echten Maschine.",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "Die Verriegelung dieser Maschine lösen? Prüfe vorher, dass ein erneutes Arbeiten sicher ist.",
  "SOLTAR": "LÖSEN",

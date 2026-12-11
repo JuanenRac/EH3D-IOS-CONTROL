@@ -46,10 +46,6 @@ This app is a port of the Android app (EH3D-ANDROID-CONTROL): whatever one app l
 | Choosing an `.eh3d` file and saving a copy of an attachment | The document picker; the copy goes to the place chosen with "create document"; a provider that cannot seek in the file is refused | The Files importer; the copy is moved to the folder chosen with the Files mover |
 * The camera that reads the QR code of Studio for the pairing: on Android an activity of the library ZXing Android Embedded (the app asks for the camera only when the person presses the button, and a phone without a camera pastes the text); on the iPhone the scanner of the system (VisionKit, `DataScannerViewController`, where the phone supports it). In both the code only fills the box, and Emparejar still checks that it names this server. The steps and feed of a jog and the power and length of a test fire are settings of both apps (More), 0.1 / 1 / 10 mm, 600 mm/min and 1 % for 0.2 s by default; the server keeps its own tops.
 
-## Ahead in the iPhone app until the Android app follows
-
-* The emergency stop of a laser machine of a plugin calls the stop of the server (`POST /work/machines/{id}/emergency-stop`), with a job or without one, and falls back to cancelling the job on a server that has no such route. The Android app still cancels the job.
-
 ## Not there in either app yet
 
 * Anything about the 3D printers but reading them: registering, changing and removing them is done on the server, nothing can be sent to a printer, there is no notice when a print finishes or fails, and the list is not updated by the `printer` event of the websocket.

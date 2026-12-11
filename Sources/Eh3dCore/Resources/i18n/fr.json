@@ -408,6 +408,7 @@
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "Limites de température (°C) : buse %s · plateau %s · chambre %s",
  "Temperaturas (°C): %s": "Températures (°C) : %s",
  "Parada de emergencia enviada.": "Arrêt d'urgence envoyé.",
+ "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "ARRÊT NON TRANSMIS : l'arrêt d'urgence de %s n'est pas arrivé au contrôleur de la machine. Elle peut encore bouger ou tirer : appuyez sur l'arrêt de la machine ou coupez son alimentation.",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "Cette machine n'a fonctionné que face à un simulateur : il n'y a pas encore de preuve sur une machine réelle.",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "Lever le verrouillage de cette machine ? Vérifiez d'abord qu'il est sûr de retravailler.",
  "SOLTAR": "LEVER",

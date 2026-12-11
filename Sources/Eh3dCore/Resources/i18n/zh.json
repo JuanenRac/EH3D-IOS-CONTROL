@@ -408,6 +408,7 @@
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "温度上限 (°C)：喷嘴 %s · 热床 %s · 腔体 %s",
  "Temperaturas (°C): %s": "温度 (°C)：%s",
  "Parada de emergencia enviada.": "已发送急停。",
+ "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "急停未送达：%s 的急停没有到达机器的控制器。机器可能仍在运动或出光：请按机器上的急停按钮或切断电源。",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "这台机器只在模拟器上运行过：还没有在真实机器上的验证。",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "要解除这台机器的锁定吗？请先确认可以安全地继续工作。",
  "SOLTAR": "解除",

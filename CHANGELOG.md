@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A stop that did not reach the controller is said clearly (safety; not compiled, not tried on a phone or a laser):** when the server answers `controller.sent: false` to the emergency stop of a laser, a red line that stays until it is closed says that the machine may still be moving or firing and to use its physical stop, with the reason of the server. The Android app does the same, with the stop of the server too. 2 new tests; texts in the eight languages (translations not reviewed by a native speaker).
 - **The README in eight languages and the notes on the differences with Android are up to date:** what the app does when something fails, 590 tests, and the current counts of the settings page (135 keys). None of this version is compiled: there is no Mac.
 - **A stop answered by something that is not the server says that it did not arrive (safety; not compiled):** with an answer that is not JSON the app now says that the stop did not reach the server and to use the physical stop, instead of only that the answer was not understood.
 - **The camera of the head is read through the pinned connection (security fix; not compiled):** the stream used the shared session of the system, without the pinned key of the server, so it did not work with a paired authority of the installation and was not held to the pin. It uses the same session as every other request. Keys of RSA 3072 and EC 521 bits can now be pinned too. 1 new test.

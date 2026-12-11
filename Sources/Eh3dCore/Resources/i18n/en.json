@@ -408,6 +408,7 @@
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "Temperature limits (°C): hotend %s · bed %s · chamber %s",
  "Temperaturas (°C): %s": "Temperatures (°C): %s",
  "Parada de emergencia enviada.": "Emergency stop sent.",
+ "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "STOP NOT DELIVERED: the emergency stop of %s did not reach the controller of the machine. It may still be moving or firing: press the stop on the machine itself or cut its power.",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "This machine has only run against a simulator: there is no proof on a real machine yet.",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "Release the latch of this machine? First check that it is safe to work again.",
  "SOLTAR": "RELEASE",

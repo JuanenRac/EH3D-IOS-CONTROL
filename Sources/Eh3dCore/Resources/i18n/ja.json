@@ -408,6 +408,7 @@
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "温度の上限 (°C)：ホットエンド %s ・ ベッド %s ・ チャンバー %s",
  "Temperaturas (°C): %s": "温度 (°C)：%s",
  "Parada de emergencia enviada.": "非常停止を送信しました。",
+ "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "停止が届いていません: %s の非常停止はマシンのコントローラーに届きませんでした。まだ動作中またはレーザー照射中の可能性があります。本体の停止ボタンを押すか、電源を切ってください。",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "このマシンはシミュレーターでのみ動作しています。実機での検証はまだありません。",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "このマシンのラッチを解除しますか？先に、再び作業しても安全かどうか確認してください。",
  "SOLTAR": "解除",

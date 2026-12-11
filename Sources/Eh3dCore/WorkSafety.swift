@@ -86,7 +86,27 @@ private func wholeValue(_ any: Any?) -> Int {
 
 private func wordValue(_ json: SafetyJson, _ key: String, _ fallback: String = "") -> String { (json[key] as? String) ?? fallback }
 
+/// What became of an emergency stop: whether anything was sent, and the reason of the server when the stop did not reach the controller of the machine (it may be empty).
+public struct StopReply: Equatable, Sendable {
+    public let sent: Bool
+    public let notDelivered: String?
+
+    public init(sent: Bool, notDelivered: String?) {
+        self.sent = sent
+        self.notDelivered = notDelivered
+    }
+}
+
 public enum MachineSafety {
+    /// What the answer of an emergency stop says of the controller of the machine: nil when it says nothing (a plugin that does not tell, an older server, an answer that is not JSON) or when the
+    /// stop got there; otherwise the stop did NOT reach the controller (`controller.sent` is false) and this is the reason the server gives.
+    public static func stopNotDelivered(_ answer: String) -> String? {
+        guard let object = (try? JSONSerialization.jsonObject(with: Data(answer.utf8))) as? [String: Any],
+              let controller = object["controller"] as? [String: Any],
+              let sent = controller["sent"] as? Bool, !sent else { return nil }
+        return String(((controller["detail"] as? String) ?? "").prefix(200))
+    }
+
     /// The plugins with a route of their own for the emergency stop; the others stop by cancelling the job that runs.
     private static let stopRoutes: [String: String] = ["cnc": "emergency-stop", "printer3d": "emergency-stop", "laser": "emergency-stop"]
 

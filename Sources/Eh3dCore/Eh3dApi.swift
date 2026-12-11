@@ -296,23 +296,29 @@ public final class Eh3dApi: @unchecked Sendable {
     /// without harm, and one that never arrived is worse than one that arrives twice. Answers false when there was nothing to send.
     @discardableResult
     public func emergencyStopWork(_ machine: WorkMachine) async throws -> Bool {
+        try await emergencyStopWorkReply(machine).sent
+    }
+
+    /// The same stop, with what the server says of the controller of the machine: `notDelivered` carries its reason when the stop did NOT reach it.
+    public func emergencyStopWorkReply(_ machine: WorkMachine) async throws -> StopReply {
         let cancel: String? = machine.job.isEmpty ? nil : "/work/jobs/\(q(machine.job))/cancel"
         let own: String? = MachineSafety.stopRoute(machine.plugin).map { "/work/machines/\(q(machine.id))/\($0)" }
-        guard let path = own ?? cancel else { return false }
-        do { try await sendStop(path) }
+        guard let path = own ?? cancel else { return StopReply(sent: false, notDelivered: nil) }
+        let answer: String
+        do { answer = try await sendStop(path) }
         catch let error as ApiError {
             guard machine.plugin == "laser", own != nil, let cancel, error.status == 404 || error.status == 501 else { throw error }
-            try await sendStop(cancel)
+            answer = try await sendStop(cancel)
         }
-        return true
+        return StopReply(sent: true, notDelivered: MachineSafety.stopNotDelivered(answer))
     }
 
     /// One stop, sent once more when it got no answer.
-    private func sendStop(_ path: String) async throws {
-        do { _ = try await call(path, method: "POST", body: "{}") }
+    private func sendStop(_ path: String) async throws -> String {
+        do { return try await call(path, method: "POST", body: "{}") }
         catch let error as ApiError {
             if error.status != 0 { throw error }
-            _ = try await call(path, method: "POST", body: "{}")
+            return try await call(path, method: "POST", body: "{}")
         }
     }
 

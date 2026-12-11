@@ -61,6 +61,8 @@ final class AppModel: ObservableObject {
     var offline: Bool { linkState == .offline || linkState == .wrongServer }
     /// The stops that were sent and what the fleet says of them since.
     @Published var stopNotes: [StopNote] = []
+    /// The machines whose emergency stop did not reach their controller, with what to say of each: a red line that stays until the person closes it.
+    @Published var stopLost: [String: String] = [:]
     private var pendingStops: [PendingStop] = []
     /// Whether the summary of a job is shown before it starts (on by default; the person can turn it off in the settings).
     @Published var confirmStart = true
@@ -347,7 +349,18 @@ final class AppModel: ObservableObject {
     /// The emergency stop of a machine of a plugin: one touch, no question. A stop that did not get there is said plainly: the machine was NOT stopped.
     func emergencyStopWork(_ machine: WorkMachine) {
         Task {
-            do { if try await api.emergencyStopWork(machine) { message = tr("Parada de emergencia enviada.") } }
+            do {
+                let reply = try await api.emergencyStopWorkReply(machine)
+                if let reason = reply.notDelivered {
+                    let text = trf("PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.", machine.name)
+                        + (reason.isEmpty ? "" : " (\(reason))")
+                    stopLost[machine.id] = text
+                    message = text
+                } else if reply.sent {
+                    stopLost[machine.id] = nil
+                    message = tr("Parada de emergencia enviada.")
+                }
+            }
             catch let e as ApiError {
                 message = (e.unauthorized || e.status == 0 || e.status >= 500 || e.code == "bad_json") ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
                 if e.unauthorized { signOut() }
