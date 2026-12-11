@@ -10,3 +10,6 @@ DerivedData/
 # private data and local files: never in the repository
 __pycache__/
 *.pyc
+
+# the folder of the releases kept on this computer: one folder for each version, never in the repository
+dist/
