@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The tests count the 135 settings of the contract of the server (fix):** they still expected 133, so they would have failed (not compiled).
+
 ## [0.2.4] - No job is started from the phone, pairing by QR code and the pinned key of the server (not compiled)
 
 - **The copies of the server are up to date with the Android app that the server can offer:** the settings page knows `app_update_offer` (off by default) and the folder of the app, and the new refusal `no_app_release` is told in the eight languages. The iPhone app has no update from the server: an iPhone cannot install an app by itself.
