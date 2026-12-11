@@ -61,7 +61,7 @@ private final class WorkSim: URLProtocol {
         if path.hasPrefix("/api/v1/work/") && method == "POST" {
             calls.append("POST \(path)")
             switch path {
-            case "/api/v1/work/jobs/w-1/cancel": laserLatched = true; return (200, #"{"ok":true}"#)
+            case "/api/v1/work/machines/l1/emergency-stop": laserLatched = true; return (200, #"{"stopped_job":"w-1","estop_latched":true}"#)
             case "/api/v1/work/machines/p1/emergency-stop": printerLatched = true; return (200, #"{"ok":true}"#)
             case "/api/v1/work/machines/l1/laser/release": if admin { laserLatched = false; return (200, #"{"released":true}"#) } else { return forbidden }
             case "/api/v1/work/machines/p1/release": if admin { printerLatched = false; return (200, #"{"released":true}"#) } else { return forbidden }
@@ -113,7 +113,7 @@ final class WorkSimulatedServerTests: XCTestCase {
         XCTAssertFalse(MachineSafety.canStop(isOperator: false, laser))
         let sent = try await api.emergencyStopWork(laser)
         XCTAssertTrue(sent)
-        XCTAssertEqual(WorkSim.written, ["POST /api/v1/work/jobs/w-1/cancel"])
+        XCTAssertEqual(WorkSim.written, ["POST /api/v1/work/machines/l1/emergency-stop"])
         let held = try await found(api, "l1")
         XCTAssertEqual(held.interlocks, [.estopLatched])
         XCTAssertTrue(held.latched)

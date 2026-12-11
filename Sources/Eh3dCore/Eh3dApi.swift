@@ -288,21 +288,30 @@ public final class Eh3dApi: @unchecked Sendable {
 
     public func cancelWorkJob(_ id: String) async throws { _ = try await call("/work/jobs/\(q(id))/cancel", method: "POST", body: "{}") }
 
-    /// The emergency stop of a machine of a plugin, at once and with no question: the route of its plugin when it has one (CNC and 3D printer: heaters off, motors released, machine latched), else the
-    /// cancel of the job that runs on it (a laser: the beam goes off and the machine latches). A machine with neither a route nor a job asks for nothing. A stop that got no answer is sent once more:
-    /// the server takes a stop twice without harm, and one that never arrived is worse than one that arrives twice. Answers false when there was nothing to send.
+    /// The emergency stop of a machine of a plugin, at once and with no question: the route of its plugin when it has one (CNC and 3D printer: heaters off, motors released, machine latched; laser:
+    /// the job ends, a real controller gets the feed hold and the soft reset, and the machine latches), else the cancel of the job that runs on it. A server from before the laser had that route
+    /// (404 or 501) is asked to cancel the job instead. A machine with neither a route nor a job asks for nothing. A stop that got no answer is sent once more: the server takes a stop twice
+    /// without harm, and one that never arrived is worse than one that arrives twice. Answers false when there was nothing to send.
     @discardableResult
     public func emergencyStopWork(_ machine: WorkMachine) async throws -> Bool {
-        let path: String
-        if let route = MachineSafety.stopRoute(machine.plugin) { path = "/work/machines/\(q(machine.id))/\(route)" }
-        else if !machine.job.isEmpty { path = "/work/jobs/\(q(machine.job))/cancel" }
-        else { return false }
+        let cancel: String? = machine.job.isEmpty ? nil : "/work/jobs/\(q(machine.job))/cancel"
+        let own: String? = MachineSafety.stopRoute(machine.plugin).map { "/work/machines/\(q(machine.id))/\($0)" }
+        guard let path = own ?? cancel else { return false }
+        do { try await sendStop(path) }
+        catch let error as ApiError {
+            guard machine.plugin == "laser", own != nil, let cancel, error.status == 404 || error.status == 501 else { throw error }
+            try await sendStop(cancel)
+        }
+        return true
+    }
+
+    /// One stop, sent once more when it got no answer.
+    private func sendStop(_ path: String) async throws {
         do { _ = try await call(path, method: "POST", body: "{}") }
         catch let error as ApiError {
             if error.status != 0 { throw error }
             _ = try await call(path, method: "POST", body: "{}")
         }
-        return true
     }
 
     /// One order to a machine of the plugin `bambu` (`light`, `fan`, `temperature` or `print`); the bodies are those of `BambuOrders`. The POST is never sent twice once the server has answered.

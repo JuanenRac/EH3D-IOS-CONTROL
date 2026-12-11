@@ -66,7 +66,8 @@ final class WorkSafetyTests: XCTestCase {
     func testThePluginsThatStopByARouteOfTheirOwnAndTheOnesThatStopByCancellingTheJob() {
         XCTAssertEqual(MachineSafety.stopRoute("cnc"), "emergency-stop")
         XCTAssertEqual(MachineSafety.stopRoute("printer3d"), "emergency-stop")
-        for plugin in ["laser", "pnp", "pcb", "gerber", "cam", "vision", "cad", "demo"] { XCTAssertNil(MachineSafety.stopRoute(plugin), plugin) }
+        XCTAssertEqual(MachineSafety.stopRoute("laser"), "emergency-stop")
+        for plugin in ["pnp", "pcb", "gerber", "cam", "vision", "cad", "demo"] { XCTAssertNil(MachineSafety.stopRoute(plugin), plugin) }
     }
 
     func testThePluginsThatLatchHaveARouteToReleaseTheLatch() {
@@ -79,7 +80,9 @@ final class WorkSafetyTests: XCTestCase {
     func testTheEmergencyStopIsForAnOperatorWithARouteOrAJobAndNotForAMachineThatIsAlreadyHeld() {
         XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("printer3d")))
         XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("laser", job: "w-1")))
-        XCTAssertFalse(MachineSafety.canStop(isOperator: true, machine("laser")), "a laser with no job has nothing to cancel")
+        XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("laser")), "a laser has a stop of its own, with a job or without one")
+        XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("pcb", job: "w-2")))
+        XCTAssertFalse(MachineSafety.canStop(isOperator: true, machine("pcb")), "a machine with no route and no job has nothing to cancel")
         XCTAssertFalse(MachineSafety.canStop(isOperator: false, machine("printer3d")), "a viewer only watches")
         XCTAssertFalse(MachineSafety.canStop(isOperator: true, machine("printer3d", detail: #"{"latched":true}"#)), "a held machine is released, not stopped")
     }

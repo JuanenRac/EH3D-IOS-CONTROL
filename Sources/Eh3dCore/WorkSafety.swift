@@ -88,7 +88,7 @@ private func wordValue(_ json: SafetyJson, _ key: String, _ fallback: String = "
 
 public enum MachineSafety {
     /// The plugins with a route of their own for the emergency stop; the others stop by cancelling the job that runs.
-    private static let stopRoutes: [String: String] = ["cnc": "emergency-stop", "printer3d": "emergency-stop"]
+    private static let stopRoutes: [String: String] = ["cnc": "emergency-stop", "printer3d": "emergency-stop", "laser": "emergency-stop"]
 
     /// The plugins that latch and the route (under `/work/machines/{id}/`) that releases the latch.
     private static let releaseRoutes: [String: String] = ["cnc": "release", "printer3d": "release", "laser": "laser/release"]

@@ -694,8 +694,8 @@ final class ApiConnectionTests: XCTestCase {
 
     private func pluginMachine(_ kind: String, job: String = "") -> WorkMachine { WorkMachine(id: "m1", name: "M", plugin: kind, state: "idle", latched: false, detail: [], job: job) }
 
-    func testTheEmergencyStopOfACncMachineOrAPrinterIsItsOwnRouteSentAtOnceWithNoOtherRequest() async throws {
-        for kind in ["cnc", "printer3d"] {
+    func testTheEmergencyStopOfACncMachineAPrinterOrALaserIsItsOwnRouteSentAtOnceWithNoOtherRequest() async throws {
+        for kind in ["cnc", "printer3d", "laser"] {
             StandIn.reset()
             answer(#"{"ok":true}"#)
             let sent = try await api(token: "t").emergencyStopWork(pluginMachine(kind))
@@ -707,9 +707,34 @@ final class ApiConnectionTests: XCTestCase {
 
     func testTheEmergencyStopOfAMachineWithoutARouteOfItsOwnCancelsTheJobThatRunsOnIt() async throws {
         answer(#"{"ok":true}"#)
-        let sent = try await api(token: "t").emergencyStopWork(pluginMachine("laser", job: "w-7"))
+        let sent = try await api(token: "t").emergencyStopWork(pluginMachine("pcb", job: "w-7"))
         XCTAssertTrue(sent)
         XCTAssertEqual(seen.map { "\($0.method) \($0.path)" }, ["POST /api/v1/work/jobs/w-7/cancel"])
+    }
+
+    func testAServerThatHasNoStopForTheLaserYetIsAskedToCancelItsJob() async throws {
+        for status in [404, 501] {
+            StandIn.reset()
+            StandIn.reply = { note in note.path.hasSuffix("/emergency-stop") ? (status, #"{"error":"not_supported"}"#) : (200, #"{"ok":true}"#) }
+            let sent = try await api(token: "t").emergencyStopWork(pluginMachine("laser", job: "w-7"))
+            XCTAssertTrue(sent)
+            XCTAssertEqual(seen.map { "\($0.method) \($0.path)" }, ["POST /api/v1/work/machines/m1/emergency-stop", "POST /api/v1/work/jobs/w-7/cancel"], "\(status)")
+        }
+    }
+
+    func testARefusedStopOfALaserOrAServerWithNoJobToCancelIsAnErrorToShow() async {
+        answer(#"{"error":"forbidden"}"#, status: 403)
+        let client = api(token: "t")
+        let working = pluginMachine("laser", job: "w-7")
+        let refused = await refusal { _ = try await client.emergencyStopWork(working) }
+        XCTAssertEqual(refused?.status, 403)
+        XCTAssertEqual(seen.count, 1)
+        StandIn.reset()
+        answer(#"{"error":"not_supported"}"#, status: 501)
+        let idle = pluginMachine("laser")
+        let unknown = await refusal { _ = try await client.emergencyStopWork(idle) }
+        XCTAssertEqual(unknown?.status, 501)
+        XCTAssertEqual(seen.count, 1)
     }
 
     func testTheHoldIsLetGoEvenFromTheTaskThatTheFingerLeavingCancelled() async throws {
