@@ -226,6 +226,24 @@ final class ApiClientTests: XCTestCase {
         XCTAssertEqual(error?.code, "bad_json")
     }
 
+    func testAnOrderAnsweredByAPageOfAnotherServiceWasNotTaken() async {
+        answer("<html>router login</html>")
+        let stop = await refusal { try await self.api(token: "t").stopMachine("m1") }
+        XCTAssertEqual(stop?.code, "bad_json")
+        XCTAssertEqual(stop?.status, 200)
+        let setup = await refusal { _ = try await self.api().setupNeeded() }
+        XCTAssertEqual(setup?.code, "bad_json")
+    }
+
+    func testOnlyARefusalOfTheServerEndsTheKeptSession() {
+        XCTAssertTrue(ApiError(status: 401, code: "unauthorized", detail: "no").endsKeptSession)
+        XCTAssertFalse(ApiError(status: 0, code: "unreachable", detail: "no answer").endsKeptSession)
+        XCTAssertFalse(ApiError(status: 500, code: "server_error", detail: "boom").endsKeptSession)
+        XCTAssertFalse(ApiError(status: 503, code: "unavailable", detail: "busy").endsKeptSession)
+        XCTAssertFalse(ApiError(status: 200, code: "bad_json", detail: "the answer is not JSON").endsKeptSession)
+        XCTAssertFalse(ApiError(status: 403, code: "forbidden", detail: "no").endsKeptSession)
+    }
+
     func testNobodyListeningIsAnUnreachableServerWithNoStatus() async {
         StandIn.failure = URLError(.cannotConnectToHost)
         let error = await refusal { _ = try await self.api().fleet() }

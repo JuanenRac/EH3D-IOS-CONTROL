@@ -180,17 +180,35 @@ final class AppModel: ObservableObject {
         Task { await start() }
     }
 
+    /// How many times the start-up is tried again while the server is out of reach and the kept session is waiting.
+    private static let startRetries = 12
+
     private func start() async {
         if origin.isEmpty { phase = .signedOut; return }
         api = Eh3dApi(origin: origin, settings: connection, session: pinnedSession)
         if let kept = vault.loadSession(origin: origin) {
-            api.token = kept.value
-            if let me = try? await api.session() {
-                login = me
-                _ = try? await api.refresh()   // a session that is back from a start gets its life whole again, and the app learns how long it lasts
-                phase = .signedIn; poll(); return
+            let mine = api
+            mine.token = kept.value
+            var waitMs: UInt64 = 5_000
+            for _ in 0..<Self.startRetries {
+                do {
+                    let me = try await mine.session()
+                    login = me
+                    _ = try? await mine.refresh()   // a session that is back from a start gets its life whole again, and the app learns how long it lasts
+                    message = nil
+                    phase = .signedIn; poll(); return
+                } catch let e as ApiError where e.endsKeptSession {
+                    // only a refusal of the server deletes the kept session
+                    vault.dropSession(); mine.token = ""; break
+                } catch {
+                    // with no link it stays and the start is tried again
+                    message = tr("Sin conexión con el servidor.")
+                    phase = .signedOut
+                    try? await Task.sleep(nanoseconds: waitMs * 1_000_000)
+                    waitMs = min(waitMs * 2, 60_000)
+                    if api !== mine || phase != .signedOut || mine.token != kept.value { return }   // the person signed in, signed out or chose another server in the meantime
+                }
             }
-            vault.dropSession(); api.token = ""
         }
         phase = .signedOut
     }
@@ -226,7 +244,8 @@ final class AppModel: ObservableObject {
     }
 
     private func doSignIn(origin address: String, name: String, password: String, remember: Bool) async throws -> Login {
-        if api.token.isEmpty && origin != address { api = Eh3dApi(origin: address, settings: connection, session: pinnedSession); origin = address }
+        // signing in happens only while signed out: another address is another server, also while a kept session of the old one still waits to be tried
+        if origin != address { api = Eh3dApi(origin: address, settings: connection, session: pinnedSession); origin = address }
         let result = try await api.login(name: name.trimmingCharacters(in: .whitespaces), password: password)
         api.token = result.token
         login = result
@@ -1010,6 +1029,7 @@ final class AppModel: ObservableObject {
         if e.code == "bad_setup" { return tr("El código de alta no es correcto.") }
         if e.code == "weak_password" { return tr("La contraseña debe tener de 8 a 128 caracteres.") }
         if e.code == "bad_name" { return tr("El nombre no es válido: letras, dígitos, punto, guion bajo y guion, hasta 32 caracteres.") }
+        if e.code == "bad_json" { return tr("El servidor no respondió con JSON: compruebe que la dirección es la de EH3D-SERVER.") }
         if e.code == "throttled" { return tr("Demasiados intentos: espere un momento.") }
         if e.code == "machine_busy" { return tr("La máquina ya está trabajando.") }
         if e.code == "no_head" { return tr("Esta máquina no tiene nodo de cabezal.") }

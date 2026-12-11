@@ -354,6 +354,8 @@ public struct ApiError: Error, Equatable, Sendable {
     public var unauthorized: Bool { status == 401 }
     /// The server knows who it is but the role does not allow it: the login is kept.
     public var forbidden: Bool { status == 403 }
+    /// At start-up the kept session is deleted only when the server itself refused it (401); a server out of reach, a 5xx or a page of another service keeps it.
+    public var endsKeptSession: Bool { unauthorized }
 }
 
 /// The pure part of the error of the server: its code and its detail, or what the status says.

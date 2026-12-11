@@ -132,6 +132,8 @@ public final class Eh3dApi: @unchecked Sendable {
             if status == 401 && !token.isEmpty && !path.hasSuffix("/login") { forgetToken() }
             throw ApiError(status: status, code: e.code, detail: e.detail.isEmpty ? e.code : e.detail)
         }
+        // another web service (a router, a proxy page) answers 200 with something that is not JSON: that is an error to show, never an order that was taken
+        if (try? JSONSerialization.jsonObject(with: data)) == nil { throw ApiError(status: status, code: "bad_json", detail: "the answer is not JSON") }
         return text
     }
 
