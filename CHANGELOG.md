@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A stop answered by something that is not the server says that it did not arrive (safety; not compiled):** with an answer that is not JSON the app now says that the stop did not reach the server and to use the physical stop, instead of only that the answer was not understood.
 - **The camera of the head is read through the pinned connection (security fix; not compiled):** the stream used the shared session of the system, without the pinned key of the server, so it did not work with a paired authority of the installation and was not held to the pin. It uses the same session as every other request. Keys of RSA 3072 and EC 521 bits can now be pinned too. 1 new test.
 - **A kept session is not lost when the server is out of reach at start (fix; not compiled):** any failure of the first request deleted the session kept with "remember me". Only a refusal of the server deletes it now; with no link the app says so and tries again up to 12 times, as the Android app does.
 - **An answer that is not JSON is an error (safety fix; not compiled):** a router or proxy page answered with 200 could pass for an order that was taken, a stop too. It now ends as `bad_json`, which the app says in the eight languages, as the Android app does. 2 new tests.

@@ -349,7 +349,7 @@ final class AppModel: ObservableObject {
         Task {
             do { if try await api.emergencyStopWork(machine) { message = tr("Parada de emergencia enviada.") } }
             catch let e as ApiError {
-                message = (e.unauthorized || e.status == 0 || e.status >= 500) ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
+                message = (e.unauthorized || e.status == 0 || e.status >= 500 || e.code == "bad_json") ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
                 if e.unauthorized { signOut() }
             } catch { message = tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") }
             refreshNow()
@@ -638,7 +638,8 @@ final class AppModel: ObservableObject {
                 await refresh()
             } catch let e as ApiError {
                 // A stop that did not get there is said plainly in every case, also when the session is the reason (the notice stays for the sign-in screen).
-                message = (e.unauthorized || e.status == 0 || e.status >= 500) ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
+                // an answer that is not the server's (`bad_json`, another service on that address) did not stop anything either
+                message = (e.unauthorized || e.status == 0 || e.status >= 500 || e.code == "bad_json") ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
                 if e.unauthorized {
                     // the session ended: the stop is kept for a short time and sent again after the next sign-in
                     if let machineId { pendingStops.removeAll { $0.machineId == machineId }; pendingStops.append(PendingStop(machineId: machineId, atMs: clock())) }
