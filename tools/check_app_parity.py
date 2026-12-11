@@ -49,6 +49,14 @@ ANDROID_ONLY.update({phrase: _UPDATE for phrase in (
     "El lanzamiento no publica la huella SHA-256 del APK: no se puede comprobar y no se instala.", "No se pudo leer quién firmó el APK descargado: no se instala.",
 )})
 
+_SERVER_APP = "an iPhone cannot install an app by itself, so only the Android app takes its new version from the server"
+ANDROID_ONLY.update({phrase: _SERVER_APP for phrase in (
+    "El APK descargado no es la versión que anunció el servidor.", "El archivo descargado no coincide con la huella SHA-256 que dio el servidor: no se instala.",
+    "No se pudo preguntar a su servidor por la app: %s", "Actualización desde su servidor", "Preguntar al abrir si su servidor tiene una versión nueva",
+    "Activado por defecto. Solo avisa: no se descarga ni se instala nada si usted no lo acepta. El servidor tiene que ofrecerla (interruptor app_update_offer).",
+    "Su servidor tiene una versión nueva de la app: %s", "Ahora no", "Buscar en el servidor", "Su servidor no tiene una versión más nueva.",
+)})
+
 _OVERLAY = "only Android lets another app draw over this one; the iPhone has no overlays to guard against"
 ANDROID_ONLY.update({phrase: _OVERLAY for phrase in (
     "Ignorar los toques cuando otra app se dibuja encima",

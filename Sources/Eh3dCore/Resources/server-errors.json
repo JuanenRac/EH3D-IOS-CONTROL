@@ -1009,6 +1009,16 @@
 "作业没有文件，或检查需要铜层而所有文件都不是铜层。",
 "ジョブにファイルがないか、チェックに銅層が必要なのにどのファイルも銅層ではありません。"
 ],
+"no_app_release":[
+"The server offers no Android app (the switch app_update_offer, and an app installed from an upload).",
+"El servidor no ofrece ninguna app Android (interruptor app_update_offer y una app instalada desde una subida).",
+"Il server non offre nessuna app Android (interruttore app_update_offer e un'app installata da un caricamento).",
+"Der Server bietet keine Android-App an (Schalter app_update_offer und eine aus einem Upload installierte App).",
+"Le serveur ne propose aucune application Android (interrupteur app_update_offer et une application installée depuis un envoi).",
+"O servidor não disponibiliza nenhuma aplicação Android (interruptor app_update_offer e uma aplicação instalada a partir de um carregamento).",
+"服务器没有提供 Android 应用（开关 app_update_offer，以及通过上传安装的应用）。",
+"サーバーは Android アプリを配布していません（app_update_offer スイッチと、アップロードからインストールしたアプリが必要です）。"
+],
 "no_head":[
 "This machine has no node of the drill head: set head_address in its configuration.",
 "Esta máquina no tiene nodo de cabezal de taladro: pon head_address en su configuración.",
