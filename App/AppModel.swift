@@ -136,6 +136,8 @@ final class AppModel: ObservableObject {
     /// The certificate of an https server is judged by the system and by the pin kept the first time (or paired from Studio); plain http to the local network never gets here.
     private let trust: TrustDelegate
     private let pinnedSession: URLSession
+    /// The session the picture of the camera is read with: the pinned one.
+    var cameraSession: URLSession { pinnedSession }
     private var poller: Task<Void, Never>?
     private var visible = true
     private var lastStates: [String: String] = [:]

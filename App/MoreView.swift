@@ -37,7 +37,8 @@ struct MjpegView: View {
             do {
                 var request = URLRequest(url: await resolve?(url) ?? url)
                 request.timeoutInterval = 20
-                let (bytes, response) = try await URLSession.shared.bytes(for: request)
+                // the camera comes through the server: the same certificate and the same pinned key as every other request
+                let (bytes, response) = try await model.cameraSession.bytes(for: request)
                 if let status = (response as? HTTPURLResponse)?.statusCode, status != 200 { throw FeedFailure(text: model.trf("El servidor respondió HTTP %s", status)) }
                 guard response is HTTPURLResponse else { throw URLError(.badServerResponse) }
                 var parser = MjpegFrameParser()

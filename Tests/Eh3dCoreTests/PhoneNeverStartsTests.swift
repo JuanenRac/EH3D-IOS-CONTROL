@@ -51,6 +51,13 @@ final class PhoneNeverStartsTests: XCTestCase {
         XCTAssertTrue(try source("AppModel.swift").contains("if !value { holdUp() }"))
     }
 
+    func testTheCameraIsReadWithThePinnedSession() throws {
+        let screen = try source("MoreView.swift")
+        let camera = try XCTUnwrap(screen.components(separatedBy: "struct MjpegView").dropFirst().first?.components(separatedBy: "struct MoreView").first)
+        XCTAssertTrue(camera.contains("model.cameraSession.bytes("))
+        XCTAssertFalse(camera.contains("URLSession.shared"))
+    }
+
     func testStopPauseAndCancelStay() throws {
         let screens = try source("HomeView.swift")
         for order in ["model.emergencyStop(id)", "model.pause(a.id)", "model.pause(s.id)", "model.cancel(id)"] {
