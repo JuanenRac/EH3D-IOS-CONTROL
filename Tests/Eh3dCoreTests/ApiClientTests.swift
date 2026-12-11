@@ -712,6 +712,19 @@ final class ApiConnectionTests: XCTestCase {
         XCTAssertEqual(seen.map { "\($0.method) \($0.path)" }, ["POST /api/v1/work/jobs/w-7/cancel"])
     }
 
+    func testTheHoldIsLetGoEvenFromTheTaskThatTheFingerLeavingCancelled() async throws {
+        answer(#"{"ok":true}"#)
+        let client = api(token: "t")
+        let held = Task { () throws -> Void in
+            // as the app does: the finger leaves, the task is cancelled, and then it lets the hold go
+            while !Task.isCancelled { await Task.yield() }
+            try await client.holdRelease("m1", hold: "h1")
+        }
+        held.cancel()
+        try await held.value
+        XCTAssertEqual(seen.map { "\($0.method) \($0.path)" }, ["DELETE /api/v1/work/machines/m1/hold/h1"])
+    }
+
     func testAMachineWithNeitherARouteNorAJobIsAskedNothing() async throws {
         let sent = try await api(token: "t").emergencyStopWork(pluginMachine("pnp"))
         XCTAssertFalse(sent)

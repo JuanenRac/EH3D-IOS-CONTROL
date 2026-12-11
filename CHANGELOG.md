@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A held button lets go in every case (safety fix; not compiled, not tried on a phone or a machine):** the release of the hold of a jog or of a test fire was asked from the task that the finger leaving had just cancelled, so it never went out and the server only stopped the machine when the beats ran out; it is now sent from a task of its own. The button also lets go when the system takes the gesture away (the page scrolls, a call comes in) and the moment the app leaves the screen, a refused order stops its beats, and letting go no longer says that an order got no answer. 2 new tests.
 - **The test of the refusal codes knows `no_app_release` (fix, not compiled).**
 
 ## [0.2.5] - The tests count the 135 settings of the server (not compiled)

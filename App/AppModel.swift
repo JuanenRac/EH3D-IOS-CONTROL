@@ -453,16 +453,18 @@ final class AppModel: ObservableObject {
                     while !Task.isCancelled && !HoldToRun.overdue(t, startedMs: started, nowMs: self.clock()) {
                         try? await Task.sleep(nanoseconds: UInt64(HoldToRun.beatEveryMs(t)) * 1_000_000)
                         if Task.isCancelled { break }
-                        do { try await self.api.holdBeat(machine.id, hold: t.hold) } catch let e as ApiError { self.message = self.text(e); break } catch { break }
+                        do { try await self.api.holdBeat(machine.id, hold: t.hold) } catch let e as ApiError { if !Task.isCancelled { self.message = self.text(e) }; break } catch { break }
                     }
                     if HoldToRun.overdue(t, startedMs: started, nowMs: self.clock()) { self.message = self.tr("Se acabó el tiempo máximo del botón mantenido: suéltelo y vuelva a pulsarlo.") }
                 }
                 try await withTaskCancellationHandler {
-                    try await api.heldOrder(machine.id, route: route, body: body(t.hold))
+                    // a refused order ends the beats too: nothing keeps a hold alive for an order that is not going
+                    do { try await api.heldOrder(machine.id, route: route, body: body(t.hold)) } catch { beats.cancel(); throw error }
                     await beats.value
                 } onCancel: { beats.cancel() }
             } catch let e as ApiError {
-                if e.unauthorized { signOut() } else { message = orderText(e) }
+                // a request cut short because the finger left is not an order without an answer: the hold is let go just below
+                if e.unauthorized { signOut() } else if !Task.isCancelled { message = orderText(e) }
             } catch { }
             if let t = ticket { try? await api.holdRelease(machine.id, hold: t.hold) }
             holding = nil
@@ -476,7 +478,8 @@ final class AppModel: ObservableObject {
     func retryNow() { if phase == .signedIn { poll() } }
     func dismissStopNote(_ machineId: String) { stopNotes.removeAll { $0.machineId == machineId } }
     private func clock() -> Int64 { Int64(DispatchTime.now().uptimeNanoseconds / 1_000_000) }
-    func setVisible(_ value: Bool) { visible = value; if value && phase == .signedIn { poll() } }
+    /// The app came to the screen or left it. A button that is held is let go the moment the app is not in front: the machine never goes on behind another screen.
+    func setVisible(_ value: Bool) { visible = value; if !value { holdUp() }; if value && phase == .signedIn { poll() } }
 
     // ---- the pages
     func open(_ page: Page) {

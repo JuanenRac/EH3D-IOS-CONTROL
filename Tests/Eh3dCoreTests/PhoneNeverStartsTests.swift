@@ -42,6 +42,15 @@ final class PhoneNeverStartsTests: XCTestCase {
         XCTAssertTrue(card.contains("model.emergencyStopWork(w)"))
     }
 
+    func testAHeldButtonIsLetGoAlsoWhenTheSystemTakesTheGestureAwayOrTheAppLeavesTheScreen() throws {
+        let button = try XCTUnwrap(try source("HoldViews.swift").components(separatedBy: "struct HeldButton").dropFirst().first?.components(separatedBy: "struct HoldBlock").first)
+        // the end of a gesture is not called when the system cancels it: the state of the gesture is what says that the finger is still there
+        XCTAssertTrue(button.contains("@GestureState"))
+        XCTAssertTrue(button.contains(".onChange(of: touching)"))
+        XCTAssertFalse(button.contains(".onEnded"))
+        XCTAssertTrue(try source("AppModel.swift").contains("if !value { holdUp() }"))
+    }
+
     func testStopPauseAndCancelStay() throws {
         let screens = try source("HomeView.swift")
         for order in ["model.emergencyStop(id)", "model.pause(a.id)", "model.pause(s.id)", "model.cancel(id)"] {

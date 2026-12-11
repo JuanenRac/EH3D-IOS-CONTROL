@@ -6,13 +6,16 @@ import SwiftUI
 import VisionKit
 import Eh3dCore
 
-/// A button that acts only while it is held: `down` when the finger lands on it, `up` when it leaves.
+/// A button that acts only while it is held: `down` when the finger lands on it, `up` when it leaves (or the gesture is taken away).
 struct HeldButton: View {
     let label: String
     let enabled: Bool
     let active: Bool
     let down: () -> Void
     let up: () -> Void
+    /// True while the gesture of the finger is alive. The system puts it back to false when the finger leaves and also when it takes the gesture away (the page scrolls, a call
+    /// comes in, the app leaves the screen), which the end of a gesture does not tell.
+    @GestureState private var touching = false
     @State private var pressed = false
 
     var body: some View {
@@ -20,11 +23,11 @@ struct HeldButton: View {
             .frame(maxWidth: .infinity).frame(height: 44)
             .background(RoundedRectangle(cornerRadius: 10).fill(!enabled ? Forge.dim : active ? Forge.danger : Forge.amber))
             .foregroundColor(.black)
-            .gesture(
-                DragGesture(minimumDistance: 0)
-                    .onChanged { _ in if enabled && !pressed { pressed = true; down() } }
-                    .onEnded { _ in if pressed { pressed = false; up() } }
-            )
+            .gesture(DragGesture(minimumDistance: 0).updating($touching) { _, state, _ in state = true })
+            .onChange(of: touching) { now in
+                if now { if enabled && !pressed { pressed = true; down() } }
+                else if pressed { pressed = false; up() }
+            }
             .onDisappear { if pressed { pressed = false; up() } }
     }
 }

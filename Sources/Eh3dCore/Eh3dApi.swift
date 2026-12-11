@@ -320,8 +320,13 @@ public final class Eh3dApi: @unchecked Sendable {
     /// One beat of the hold while the finger is on the button.
     public func holdBeat(_ machine: String, hold: String) async throws { _ = try await call("/work/machines/\(q(machine))/hold/\(q(hold))/beat", method: "POST", body: "{}") }
 
-    /// The finger left the button: the hold ends (and the server stops a move it allowed that may still be going).
-    public func holdRelease(_ machine: String, hold: String) async throws { _ = try await call("/work/machines/\(q(machine))/hold/\(q(hold))", method: "DELETE") }
+    /// The finger left the button: the hold ends (and the server stops a move it allowed that may still be going). It goes out even when the task that held the button was
+    /// cancelled by the finger leaving: a request made from a cancelled task is dropped before it is sent, so this one is made from a task of its own.
+    public func holdRelease(_ machine: String, hold: String) async throws {
+        let path = "/work/machines/\(q(machine))/hold/\(q(hold))"
+        let release = Task { _ = try await self.call(path, method: "DELETE") }
+        try await release.value
+    }
 
     /// A jog or a test fire that names the hold. Never sent twice once the server has answered.
     public func heldOrder(_ machine: String, route: String, body: String) async throws { _ = try await call("/work/machines/\(q(machine))/\(route)", method: "POST", body: body) }
