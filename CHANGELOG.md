@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.5] - The tests count the 135 settings of the server (not compiled)
+
 - **The tests count the 135 settings of the contract of the server (fix):** they still expected 133, so they would have failed (not compiled).
 
 ## [0.2.4] - No job is started from the phone, pairing by QR code and the pinned key of the server (not compiled)
