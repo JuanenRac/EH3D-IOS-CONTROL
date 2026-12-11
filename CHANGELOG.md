@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README in eight languages and the notes on the differences with Android are up to date:** what the app does when something fails, 590 tests, and the current counts of the settings page (135 keys). None of this version is compiled: there is no Mac.
 - **A stop answered by something that is not the server says that it did not arrive (safety; not compiled):** with an answer that is not JSON the app now says that the stop did not reach the server and to use the physical stop, instead of only that the answer was not understood.
 - **The camera of the head is read through the pinned connection (security fix; not compiled):** the stream used the shared session of the system, without the pinned key of the server, so it did not work with a paired authority of the installation and was not held to the pin. It uses the same session as every other request. Keys of RSA 3072 and EC 521 bits can now be pinned too. 1 new test.
 - **A kept session is not lost when the server is out of reach at start (fix; not compiled):** any failure of the first request deleted the session kept with "remember me". Only a refusal of the server deletes it now; with no link the app says so and tries again up to 12 times, as the Android app does.
