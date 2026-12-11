@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.4] - No job is started from the phone, pairing by QR code and the pinned key of the server (not compiled)
+
 - **The copies of the server are up to date with the Android app that the server can offer:** the settings page knows `app_update_offer` (off by default) and the folder of the app, and the new refusal `no_app_release` is told in the eight languages. The iPhone app has no update from the server: an iPhone cannot install an app by itself.
 - **The remembered certificate of a Bambu printer:** the new switch of the server `bambu_remember_certificate` (off by default) is in the settings page and the new refusal `bambu_certificate_changed` has its sentence in the eight languages (translations not reviewed by a native speaker). Forgetting the certificate is a route of the server with no button here yet. Not compiled or tested.
 - **No job of the general queue is started from the phone either (security):** the queue of the machines of the plugins (CNC, laser, 3D printer and the others) no longer has the buttons to authorize and to start a job; the phone shows the job, with its code, says that it is started in EH3D-STUDIO or on the panel of the machine, and keeps the cancel and the emergency stop. A file sent to a 3D printer is announced as held. The eight READMEs say so. Ported from the Android app; not compiled or tested.
