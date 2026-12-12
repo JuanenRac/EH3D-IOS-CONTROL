@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copy of the settings contract has the new setting `auth_remember_cookie` (not compiled, not tried on a phone):** the contract that the app carries, its hash and the copy of the warning catalog are the ones of the server again (`tools/sync_settings_contract.py --write`). The app does not use the cookie: it keeps sending the token in `Authorization`.
+
 - **The folder `dist/` with the releases kept on this computer is ignored by git:** a `git add -A` can no longer put the packages of the versions in the repository (change of a list of ignored files, nothing to compile).
 
 - **An administrator can make the server forget the certificate of a Bambu printer (security; not compiled, not tried on a phone or a printer):** when a Bambu machine says the server remembers its certificate, its card says so and an administrator has a button "Forget the certificate", asked twice and after the unlock of the iPhone, that calls `POST /work/machines/{id}/bambu/forget-certificate`; anyone else is told that only an administrator can. The answer says whether there was a certificate to forget. The refusal `bambu_certificate_changed` keeps its sentence in the eight languages, which names the administrator, and 8 new phrases are in the seven tables (translations not reviewed by a native speaker). 5 new tests.
