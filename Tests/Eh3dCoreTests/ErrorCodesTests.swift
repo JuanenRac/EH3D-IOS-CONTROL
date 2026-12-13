@@ -45,7 +45,7 @@ final class ErrorCodesTests: XCTestCase {
         "air_assist_off", "question_changed", "question_required", "bad_axis", "bad_feed", "bad_gerber", "bad_heater", "bad_mesh",
         "bad_operation", "bad_placement_list", "bad_rules", "compat_off", "compat_write_off", "enclosure_open",
         "farm_no_free_printer", "focus_not_checked", "heater_timeout", "input_too_large", "jog_while_running", "laser_estop_latched",
-        "laser_feed_limit", "laser_power_limit", "machine_alarm", "missing_layer", "out_of_travel", "pnp_feeder_short",
+        "laser_feed_limit", "laser_power_limit", "laser_adjust_limit", "laser_adjust_off", "machine_alarm", "missing_layer", "out_of_travel", "pnp_feeder_short",
         "printer_disconnected", "printer_latched", "printer_untrusted", "program_over_limit", "sensor_fault", "slice_failed",
         "slice_limit", "slice_off", "temperature_over_limit", "test_fire_refused", "thermal_runaway", "unit_unknown",
         "authorization_required", "bad_bgcode", "bad_pnp_node", "bambu_lan_off", "bgcode_unsupported", "pnp_node_disabled",
