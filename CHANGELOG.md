@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 - **The folder `dist/` with the releases kept on this computer is ignored by git:** a `git add -A` can no longer put the packages of the versions in the repository (change of a list of ignored files, nothing to compile).
 
 - **An administrator can make the server forget the certificate of a Bambu printer (security; not compiled, not tried on a phone or a printer):** when a Bambu machine says the server remembers its certificate, its card says so and an administrator has a button "Forget the certificate", asked twice and after the unlock of the iPhone, that calls `POST /work/machines/{id}/bambu/forget-certificate`; anyone else is told that only an administrator can. The answer says whether there was a certificate to forget. The refusal `bambu_certificate_changed` keeps its sentence in the eight languages, which names the administrator, and 8 new phrases are in the seven tables (translations not reviewed by a native speaker). 5 new tests.
