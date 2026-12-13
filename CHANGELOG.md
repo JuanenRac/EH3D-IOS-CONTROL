@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The two refusals of the adjustment of a running laser job have their text:** `laser_adjust_limit` and `laser_adjust_off` are told in the eight languages (translations not reviewed by a native speaker) instead of showing the bare code. The app does not offer the adjustment itself. Swift not compiled.
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **The folder `dist/` with the releases kept on this computer is ignored by git:** a `git add -A` can no longer put the packages of the versions in the repository (change of a list of ignored files, nothing to compile).
