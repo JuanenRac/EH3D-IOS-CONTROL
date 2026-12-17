@@ -30,12 +30,8 @@ ASSET_FILES = ("settings-contract.json", "settings-texts.json", "warning-codes.j
 # the phrases that only the iPhone app has, with the reason (the system makes the difference); none at the moment
 IOS_ONLY: dict = {}
 
-# the phrases that only the Android app has: the iPhone app has no notices through Apple yet (it needs a key of a paid developer account)
-_PUSH = "notices with the app closed are on Android only until there is a key of Apple"
-ANDROID_ONLY = {phrase: _PUSH for phrase in (
-    "Un trabajo espera al operario.", "Un trabajo ha fallado.", "Un trabajo ha terminado.", "Avisos aunque la app esté cerrada (Firebase)",
-    "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.",
-)}
+# the phrases that only the Android app has, with the reason (the system makes the difference)
+ANDROID_ONLY: dict = {}
 
 _LISTEN = "the listening while a job runs is a foreground service of Android; the iPhone does not let an app go on asking in the background"
 ANDROID_ONLY.update({phrase: _LISTEN for phrase in (

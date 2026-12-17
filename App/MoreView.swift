@@ -132,6 +132,10 @@ struct MoreView: View {
                         Button("-") { model.chooseRetries(model.connection.retries - 1) }.buttonStyle(.bordered)
                         Button("+") { model.chooseRetries(model.connection.retries + 1) }.buttonStyle(.bordered)
                     }
+                    if Push.available {
+                        Toggle(model.tr("Avisos aunque la app esté cerrada (Firebase)"), isOn: Binding(get: { model.push }, set: { model.choosePush($0) })).foregroundColor(Forge.text)
+                        Text(model.tr("Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.")).font(.caption).foregroundColor(Forge.dim)
+                    }
                     Toggle(model.tr("Buscar el servidor en la red local (mDNS)"), isOn: Binding(get: { model.connection.mdns }, set: { model.chooseMdns($0) })).foregroundColor(Forge.text)
                     Text(model.tr("Apagado por defecto. Lo que se encuentra solo se propone: nunca se conecta solo, y cualquier aparato de la red puede responder.")).font(.caption).foregroundColor(Forge.dim)
                 }

@@ -149,6 +149,8 @@ struct WorkMachineCard: View {
             if w.plugin == "cnc" { CncPositionBlock(model: model, w: w) }
             // moving a CNC machine by hand or a test fire of a laser: confirmed apart, then only while a finger holds the button
             HoldBlock(model: model, w: w)
+            // the adjustment of a laser job that runs, only while the server has it on and a job is active
+            if w.plugin == "laser" { LaserAdjustBlock(model: model, w: w) }
             // the settings of single objects of a laser job: an operator only; the server only checks the changes
             if w.plugin == "laser" && model.canOperate {
                 Button { model.openLaserObjects(w.id) } label: { Text(model.lo("lo_title")).frame(maxWidth: .infinity) }.buttonStyle(.bordered)

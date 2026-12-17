@@ -123,12 +123,14 @@ public struct WorkMachine: Equatable, Sendable {
     public let phoneFile: Bool
     /// The server keeps a certificate of this Bambu printer that an administrator can make it forget (`BambuCertificate`).
     public let certificateRemembered: Bool
+    /// What a laser machine says about adjusting the job that runs on it (`LiveAdjust`); nil for a machine that says nothing.
+    public let liveAdjust: LiveAdjust?
     public init(id: String, name: String, plugin: String, state: String, latched: Bool, detail: [DetailLine], job: String = "", simulatorOnly: Bool = false,
                 interlocks: [Interlock] = [], autoStart: Bool = false, limits: TempLimits? = nil, heaters: [Heater] = [], bambu: BambuOrders = BambuOrders(), phoneFile: Bool = false,
-                certificateRemembered: Bool = false) {
+                certificateRemembered: Bool = false, liveAdjust: LiveAdjust? = nil) {
         self.id = id; self.name = name; self.plugin = plugin; self.state = state; self.latched = latched; self.detail = detail
         self.job = job; self.simulatorOnly = simulatorOnly; self.interlocks = interlocks; self.autoStart = autoStart; self.limits = limits; self.heaters = heaters; self.bambu = bambu; self.phoneFile = phoneFile
-        self.certificateRemembered = certificateRemembered
+        self.certificateRemembered = certificateRemembered; self.liveAdjust = liveAdjust
     }
 }
 
@@ -153,7 +155,8 @@ public func parseWorkMachines(_ body: String) throws -> [WorkMachine] {
         return WorkMachine(id: text(m, "id"), name: text(m, "name", text(m, "id")), plugin: text(m, "plugin"), state: text(m, "state", "idle"), latched: !held.isEmpty, detail: lines,
                            job: text(m, "job"), simulatorOnly: MachineSafety.simulatorOnly(detail: detail, capabilities: m["capabilities"] as? Json), interlocks: held,
                            autoStart: MachineSafety.startsByItself(detail: detail), limits: MachineSafety.limits(detail: detail), heaters: MachineSafety.heaters(detail: detail), bambu: BambuOrders.from(detail: detail), phoneFile: (m["phone_file"] as? Bool) == true,
-                           certificateRemembered: BambuCertificate.remembered(detail: detail))
+                           certificateRemembered: BambuCertificate.remembered(detail: detail),
+                           liveAdjust: text(m, "plugin") == "laser" ? LiveAdjust.from(detail: detail) : nil)
     }
 }
 

@@ -11,11 +11,16 @@ import SwiftUI
 struct Eh3dApp: App {
     @StateObject private var model = AppModel()
     @Environment(\.scenePhase) private var scenePhase
+    // the push service exists only in a build that carries the Firebase SDK (see Push.swift); without it nothing here is compiled
+    #if canImport(FirebaseCore) && canImport(FirebaseMessaging) && canImport(UIKit)
+    @UIApplicationDelegateAdaptor(PushDelegate.self) private var pushDelegate
+    #endif
 
     var body: some Scene {
         WindowGroup {
             RootView(model: model)
                 .onAppear { model.requestNotices() }
+                .onReceive(NotificationCenter.default.publisher(for: .eh3dPushTokenChanged)) { _ in model.registerForPush() }
                 .onChange(of: scenePhase) { phase in model.setVisible(phase == .active) }
         }
     }

@@ -297,6 +297,29 @@ final class AppModel: ObservableObject {
     func chooseTimeout(_ seconds: Int) { saveConnection(connection.withTimeout(seconds)) }
     func chooseRetries(_ count: Int) { saveConnection(connection.withRetries(count)) }
 
+    /// The notices with the app closed are off until the person switches them on, and the switch is not even shown in a build without the push service (`Push.available`).
+    var push: Bool { Push.available && prefs.get(PushNotice.switchKey) == "1" }
+
+    /// Switches the notices: the server learns or forgets this phone. A server without them answers an error that changes nothing here.
+    func choosePush(_ on: Bool) {
+        guard Push.available else { return }
+        prefs.put(PushNotice.switchKey, on ? "1" : "0")
+        objectWillChange.send()
+        let server = api
+        if on { registerForPush() } else {
+            Push.withToken { token in Task { _ = try? await server.forgetPhone(token: token); Push.stop() } }
+        }
+    }
+
+    /// Tells the server this phone's token when the notices are on; called when the switch is turned on and after signing in.
+    func registerForPush() {
+        guard Push.available, push else { return }
+        let server = api
+        Push.withToken { token in
+            if PushNotice.shouldRegister(available: Push.available, on: true, token: token) { Task { _ = try? await server.registerPhone(token: token) } }
+        }
+    }
+
     /// The search for the server on the local network is off by default; turning it off also stops a search that is running and forgets what it found.
     func chooseMdns(_ on: Bool) {
         saveConnection(connection.withMdns(on))
@@ -379,6 +402,18 @@ final class AppModel: ObservableObject {
         let send = { self.order("bambu \(machine.id) \(name)") { try await self.api.bambuOrder(machine.id, order: name, body: body); self.message = self.tr("Orden enviada.") } }
         // the stop of a print is never held back
         if body == BambuOrders.printBody(action: "stop") { send() } else { withPhoneLock(send) }
+    }
+
+    /// Adjusts the laser job that runs on a machine, sent once: the screen checked the percents against the bounds of the server and the ceiling of the phone, and the server decides in the end; the
+    /// unlock of the iPhone comes first when the switch asks for it.
+    func laserAdjust(_ machine: WorkMachine, _ body: String) {
+        withPhoneLock {
+            self.order("laser \(machine.id) adjust") {
+                let done = LiveAdjust.parseAnswer(try await self.api.laserAdjust(machine.id, body: body))
+                self.message = done == nil ? self.tr("Orden enviada.")
+                    : self.trf("Trabajo ajustado: potencia %s %%, velocidad %s %%.", done?.powerPct.map(String.init) ?? "-", done?.speedPct.map(String.init) ?? "-")
+            }
+        }
     }
 
     /// Makes the server forget the certificate it remembered for a Bambu printer: an administrator only, sent once, and the screen has asked twice; the unlock of the iPhone comes first when the switch asks for it.

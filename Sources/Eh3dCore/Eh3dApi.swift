@@ -332,6 +332,17 @@ public final class Eh3dApi: @unchecked Sendable {
         try await call("/work/machines/\(q(machine))/position")
     }
 
+    /// Tells the server this phone takes notices (`POST /push/devices`); only called when the notices are switched on and the build carries the push service (see `PushNotice`).
+    public func registerPhone(token: String) async throws { _ = try await call("/push/devices", method: "POST", body: PushNotice.deviceBody(token: token)) }
+
+    /// Takes this phone away from the notices (`DELETE /push/devices`).
+    public func forgetPhone(token: String) async throws { _ = try await call("/push/devices", method: "DELETE", body: PushNotice.deviceBody(token: token)) }
+
+    /// Adjusts the laser job that runs on a machine (`POST /work/machines/{id}/laser/adjust`, an operator): the body is the one `checkAdjust` made; the text of the answer is read by `LiveAdjust.parseAnswer`.
+    public func laserAdjust(_ machine: String, body: String) async throws -> String {
+        try await call("/work/machines/\(q(machine))/laser/adjust", method: "POST", body: body)
+    }
+
     /// Makes the server forget the certificate it remembered for a Bambu printer (an administrator, after the person confirmed); the answer says `forgotten`. Sent once like any order.
     public func bambuForgetCertificate(_ machine: String) async throws -> String {
         try await call("/work/machines/\(q(machine))/bambu/forget-certificate", method: "POST", body: BambuCertificate.forgetBody())
