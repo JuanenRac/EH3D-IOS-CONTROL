@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.6] - The error texts of the laser adjustment and the contract of 140 settings, as in the Android app
+
 - **The copy of the settings contract of the server has its 140 settings (tests written, not compiled):** besides `auth_remember_cookie`, the switches and limits of the laser vector bridges and of the live adjustment of a laser job are in the page, read-only; the tests count 69 settings set in `server.cfg`.
 - **The two refusals of the adjustment of a running laser job have their text:** `laser_adjust_limit` and `laser_adjust_off` are told in the eight languages (translations not reviewed by a native speaker) instead of showing the bare code. The app does not offer the adjustment itself. Swift not compiled.
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
