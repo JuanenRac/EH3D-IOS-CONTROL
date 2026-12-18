@@ -8,7 +8,7 @@ import SwiftUI
 import Eh3dCore
 
 /// The adjustment of a laser job that runs or is held, for an operator: it is drawn only while the machine says the adjustment is on and a job is active. Whole percents of what the job was planned
-/// with, inside the bounds the server gave and the lower ceiling of the phone (never more power, never a slower head: that is done in Studio). The server decides in the end. Simulator only.
+/// with, inside the bounds the server gave and the limits of EH3D-STUDIO (10 to 200 %), with the same gates first (an operator, the adjustment on, a job active). The server decides in the end. Simulator only.
 struct LaserAdjustBlock: View {
     @ObservedObject var model: AppModel
     let w: WorkMachine
@@ -34,11 +34,11 @@ struct LaserAdjustBlock: View {
     private func controls(_ live: LiveAdjust) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(model.trf("Trabajo %s: potencia %s %%, velocidad %s %%", live.job, live.powerPct.map(String.init) ?? "-", live.speedPct.map(String.init) ?? "-")).font(.caption).foregroundColor(Forge.text)
-            TextField(model.trf("Potencia (%s)", range(live.power, max: LiveAdjust.phonePowerMax)), text: $power).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
+            TextField(model.trf("Potencia (%s)", range(live.power)), text: $power).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
                 .onChange(of: power) { _ in problem = "" }
-            TextField(model.trf("Velocidad (%s)", range(live.speed, min: LiveAdjust.phoneSpeedMin)), text: $speed).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
+            TextField(model.trf("Velocidad (%s)", range(live.speed)), text: $speed).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
                 .onChange(of: speed) { _ in problem = "" }
-            Text(model.tr("Desde el móvil solo se baja la potencia o se sube la velocidad: un cabezal más lento o más potencia quema más y se ajusta en Studio.")).font(.caption).foregroundColor(Forge.dim)
+            Text(model.tr("Porcentaje entero de lo planificado, dentro de los límites del servidor; vacío lo deja como está. Más potencia o un cabezal más lento queman más.")).font(.caption).foregroundColor(Forge.dim)
             if !problem.isEmpty { Text(problem).font(.caption).foregroundColor(Forge.danger) }
             Button {
                 switch checkAdjust(power: power, speed: speed, live: live) {
@@ -51,16 +51,16 @@ struct LaserAdjustBlock: View {
         }
     }
 
-    private func range(_ bound: AdjustBound?, min: Int = 0, max: Int = Int.max) -> String {
+    private func range(_ bound: AdjustBound?) -> String {
         guard let bound else { return "-" }
-        return "\(Swift.max(bound.min, min))-\(Swift.min(bound.max, max)) %"
+        return "\(bound.min)-\(bound.max) %"
     }
 
     private func word(_ problem: String) -> String {
         switch problem {
         case "not_whole": return model.tr("Usa un número entero de porcentaje.")
-        case "below": return model.tr("Es menos que el valor mínimo que admite el teléfono o el servidor.")
-        case "above": return model.tr("Es más que el valor máximo que admite el teléfono o el servidor.")
+        case "below": return model.tr("Es menos que el valor mínimo que admite el servidor.")
+        case "above": return model.tr("Es más que el valor máximo que admite el servidor.")
         default: return model.tr("El servidor no ha dado límites para este valor.")
         }
     }

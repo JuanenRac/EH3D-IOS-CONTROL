@@ -63,11 +63,46 @@ final class LaserAdjustTests: XCTestCase {
         XCTAssertEqual(checkAdjust(power: "", speed: "151", live: l), .refused(field: "speed", problem: "above"))
     }
 
-    func testThePhoneNeverAsksForMorePowerOrASlowerHeadEvenWhenTheServerWouldAllowIt() throws {
-        let loose = try live(#"{"live_adjust":{"enabled":true,"job":"j","bounds":{"power_pct":{"min":10,"max":150},"speed_pct":{"min":50,"max":150}}}}"#)
-        XCTAssertEqual(checkAdjust(power: "120", speed: "", live: loose), .refused(field: "power", problem: "above"))
-        XCTAssertEqual(checkAdjust(power: "", speed: "80", live: loose), .refused(field: "speed", problem: "below"))
+    private let looseDetail = #"{"live_adjust":{"enabled":true,"job":"j","bounds":{"power_pct":{"min":10,"max":150},"speed_pct":{"min":50,"max":150}}}}"#
+
+    func testThePhoneHasTheSameLimitsAsStudioAndMayRaiseThePowerOrSlowTheHeadInsideTheBounds() throws {
+        let loose = try live(looseDetail)
+        XCTAssertEqual(checkAdjust(power: "120", speed: "", live: loose), .ready(body: #"{"power_pct":120}"#))
+        XCTAssertEqual(checkAdjust(power: "", speed: "80", live: loose), .ready(body: #"{"speed_pct":80}"#))
         XCTAssertEqual(checkAdjust(power: "100", speed: "100", live: loose), .ready(body: #"{"power_pct":100,"speed_pct":100}"#))
+    }
+
+    func testThePowerIsStillRefusedAboveTheServerBoundAndUnderTheFloor() throws {
+        let loose = try live(looseDetail)
+        XCTAssertEqual(checkAdjust(power: "151", speed: "", live: loose), .refused(field: "power", problem: "above"))
+        XCTAssertEqual(checkAdjust(power: "9", speed: "", live: loose), .refused(field: "power", problem: "below"))
+    }
+
+    func testTheSpeedIsStillRefusedUnderTheServerBoundAndAboveTheCeiling() throws {
+        let loose = try live(looseDetail)
+        XCTAssertEqual(checkAdjust(power: "", speed: "49", live: loose), .refused(field: "speed", problem: "below"))
+        XCTAssertEqual(checkAdjust(power: "", speed: "151", live: loose), .refused(field: "speed", problem: "above"))
+        let wide = try live(#"{"live_adjust":{"enabled":true,"job":"j","bounds":{"power_pct":{"min":10,"max":900},"speed_pct":{"min":1,"max":900}}}}"#)
+        XCTAssertEqual(checkAdjust(power: "201", speed: "", live: wide), .refused(field: "power", problem: "above"))
+        XCTAssertEqual(checkAdjust(power: "", speed: "9", live: wide), .refused(field: "speed", problem: "below"))
+        XCTAssertEqual(checkAdjust(power: "200", speed: "200", live: wide), .ready(body: #"{"power_pct":200,"speed_pct":200}"#))
+    }
+
+    func testTheLimitsAreTheOnesOfStudio() {
+        XCTAssertEqual(LiveAdjust.floor, 10)
+        XCTAssertEqual(LiveAdjust.ceil, 200)
+    }
+
+    func testThePhoneKeepsNoCeilingOfItsOwnInTheSource() throws {
+        let path = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Sources/Eh3dCore/LaserAdjust.swift")
+        let source = try String(contentsOf: path, encoding: .utf8)
+        XCTAssertFalse(source.contains("phonePowerMax")); XCTAssertFalse(source.contains("phoneSpeedMin"))
+    }
+
+    func testNothingIsOfferedWithoutTheGatesTheServerSets() throws {
+        XCTAssertFalse(try live(#"{"live_adjust":{"enabled":false,"job":"j","bounds":{"power_pct":{"min":10,"max":150}}}}"#).offered)
+        XCTAssertFalse(try live(#"{"live_adjust":{"enabled":true,"job":"","bounds":{"power_pct":{"min":10,"max":150}}}}"#).offered)
+        XCTAssertTrue(try live(looseDetail).offered)
     }
 
     func testAValueWithoutBoundsIsNotSent() throws {
