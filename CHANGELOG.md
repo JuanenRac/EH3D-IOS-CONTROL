@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.7] - Printer state in plain words and live laser adjustment
+
 - **The package manifest names its Swift tools version on the first line:** newer toolchains refuse a manifest that declares it further down.
 
 - **The printers say what they mean in plain words and the iPhone shows how their last prints went, as in the Android app (read only; simulator only, Swift not compiled, not tried on an iPhone or a printer):** the card of each printer on the home page reads `GET /printers/{id}/access?lang=` and `GET /printers/{id}/history?limit=50` of the server (at most 16 printers, asked again with the home page) and shows one sentence for the state with how urgent it is, each alert explained in the language of the app, and the last 8 prints with their moment, job and alert codes. The iPhone reads the sentence aloud with its own voice (`AVSpeechSynthesizer`) only when the person presses **Leer en voz alta**, and plays no sound by itself. An urgency or a sound the app does not know is taken as needing attention and as no sound, and an event of a kind it does not know is not shown. A server without the two routes shows nothing and is not asked again for the other printers. 17 new phrases in the eight languages (translations not reviewed by a native speaker), the cases `printer_access_cases.json` shared byte for byte with the Android app, and 8 new tests; the test that no request can send anything to a printer now allows exactly these two reads besides the list.
