@@ -122,6 +122,8 @@ final class AppModel: ObservableObject {
     @Published var pnpNodes: [PnpNode] = []
     /// The 3D printers the server watches, read only; hidden while the server has the list switched off or does not have it.
     @Published var printers = PrinterListing.hidden
+    /// What each printer of the list says in plain words and how its last prints went, by the key of the printer; empty while the server does not give them (an older server) or the list is hidden. Read only.
+    @Published var printerWords: [String: PrinterWords] = [:]
     /// The jobs of the generic queue of the server (the ones of the machines of the plugins) and, for an administrator, the switches of security of the server that the app explains.
     @Published var workJobs: [WorkJob] = []
     @Published var switches: [PolicySwitch] = []
@@ -280,7 +282,7 @@ final class AppModel: ObservableObject {
         rememberMe = false
         api.token = ""
         login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
-        sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; switches = []; printers = .hidden
+        sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; switches = []; printers = .hidden; printerWords = [:]
         laserObjects = LaserObjectsState()
         phase = .signedOut
     }
@@ -600,6 +602,35 @@ final class AppModel: ObservableObject {
 
     private func refreshNow() { if phase == .signedIn { Task { await refresh() } } }
 
+    /// The plain words and the history of each printer of the list (at most 16), read only. A server that does not have the routes (an older one) gives nothing and is not asked again for the other printers;
+    /// a server that did not answer keeps what was read before; any other refusal leaves that printer without words. A login that ended (401) is for the caller.
+    private func readPrinterWords(_ list: [Printer]) async throws -> [String: PrinterWords] {
+        var out: [String: PrinterWords] = [:]
+        for p in list.prefix(16) {
+            var absent = false
+            let before = printerWords[p.key]
+            var access: PrinterAccess?
+            var history: PrinterHistory?
+            do { access = try await api.printerAccess(p.id, lang: language) }
+            catch let e as ApiError {
+                if e.unauthorized { throw e }
+                if accessMissing(status: e.status, code: e.code) { absent = true }
+                if e.status == 0 { access = before?.access }
+            }
+            if !absent {
+                do { history = try await api.printerHistory(p.id) }
+                catch let e as ApiError {
+                    if e.unauthorized { throw e }
+                    if accessMissing(status: e.status, code: e.code) { absent = true }
+                    if e.status == 0 { history = before?.history }
+                }
+            }
+            if absent { return [:] }
+            out[p.key] = PrinterWords(access: access, history: history)
+        }
+        return out
+    }
+
     private func refresh() async {
         let asked = clock()
         do {
@@ -642,11 +673,12 @@ final class AppModel: ObservableObject {
                 }
                 do { printers = PrinterListing(.listed, printers: try await api.printers()) }
                 catch let e as ApiError { if e.unauthorized { throw e } else { printers = printersAfterFailure(printers, status: e.status, code: e.code) } }
+                printerWords = printers.view == .listed ? try await readPrinterWords(printers.printers) : [:]
             default: break
             }
             link = link.succeeded(nowMs: clock())
         } catch let e as ApiError {
-            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; printers = .hidden; phase = .signedOut; poller?.cancel() }
+            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; printers = .hidden; printerWords = [:]; phase = .signedOut; poller?.cancel() }
             else if let why = classifyFailure(status: e.status, code: e.code) { link = link.failed(why, nowMs: clock()) }
             else { link = link.succeeded(nowMs: clock()) }   // an answer of the server itself (a job that is gone) is a link that works
         } catch { link = link.failed(.unreachable, nowMs: clock()) }

@@ -627,5 +627,22 @@
  "Un trabajo ha fallado.": "Um trabalho falhou.",
  "Un trabajo ha terminado.": "Um trabalho terminou.",
  "Avisos aunque la app esté cerrada (Firebase)": "Avisos com a aplicação fechada (Firebase)",
- "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "Desligado por omissão. O servidor envia através da Google apenas o que aconteceu, sem nomes; tem de ser ligado também no servidor."
+ "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "Desligado por omissão. O servidor envia através da Google apenas o que aconteceu, sem nomes; tem de ser ligado também no servidor.",
+ "En palabras claras": "Em palavras simples",
+ "Leer en voz alta": "Ler em voz alta",
+ "Últimas impresiones": "Últimas impressões",
+ "Todavía no se ha visto empezar ni terminar ninguna impresión.": "Ainda não se viu começar nem terminar nenhuma impressão.",
+ "alertas: %s": "alertas: %s",
+ "Tranquilo": "Tranquilo",
+ "Para su información": "Para sua informação",
+ "Necesita atención": "Precisa de atenção",
+ "Urgente": "Urgente",
+ "Empezó una impresión": "Começou uma impressão",
+ "Impresión en pausa": "Impressão em pausa",
+ "La impresión continuó": "A impressão continuou",
+ "Impresión terminada": "Impressão terminada",
+ "La impresión falló": "A impressão falhou",
+ "Impresión cancelada": "Impressão cancelada",
+ "Error de la impresora": "Erro da impressora",
+ "Parada de emergencia de la impresora": "Paragem de emergência da impressora"
 }

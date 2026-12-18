@@ -627,5 +627,22 @@
  "Un trabajo ha fallado.": "Un lavoro è fallito.",
  "Un trabajo ha terminado.": "Un lavoro è terminato.",
  "Avisos aunque la app esté cerrada (Firebase)": "Avvisi con l'app chiusa (Firebase)",
- "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "Spento per impostazione predefinita. Il server invia tramite Google solo cosa è successo, senza nomi; va attivato anche nel server."
+ "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "Spento per impostazione predefinita. Il server invia tramite Google solo cosa è successo, senza nomi; va attivato anche nel server.",
+ "En palabras claras": "In parole semplici",
+ "Leer en voz alta": "Leggi ad alta voce",
+ "Últimas impresiones": "Ultime stampe",
+ "Todavía no se ha visto empezar ni terminar ninguna impresión.": "Non si è ancora vista iniziare o finire nessuna stampa.",
+ "alertas: %s": "avvisi: %s",
+ "Tranquilo": "Tranquillo",
+ "Para su información": "Per sua informazione",
+ "Necesita atención": "Richiede attenzione",
+ "Urgente": "Urgente",
+ "Empezó una impresión": "Stampa avviata",
+ "Impresión en pausa": "Stampa in pausa",
+ "La impresión continuó": "La stampa è ripresa",
+ "Impresión terminada": "Stampa terminata",
+ "La impresión falló": "Stampa fallita",
+ "Impresión cancelada": "Stampa annullata",
+ "Error de la impresora": "Errore della stampante",
+ "Parada de emergencia de la impresora": "Arresto di emergenza della stampante"
 }

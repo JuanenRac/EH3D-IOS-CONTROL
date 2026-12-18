@@ -627,5 +627,22 @@
  "Un trabajo ha fallado.": "A job has failed.",
  "Un trabajo ha terminado.": "A job has finished.",
  "Avisos aunque la app esté cerrada (Firebase)": "Notices with the app closed (Firebase)",
- "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "Off by default. The server sends through Google only what happened, with no names; it must be switched on in the server too."
+ "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "Off by default. The server sends through Google only what happened, with no names; it must be switched on in the server too.",
+ "En palabras claras": "In plain words",
+ "Leer en voz alta": "Read aloud",
+ "Últimas impresiones": "Last prints",
+ "Todavía no se ha visto empezar ni terminar ninguna impresión.": "No print has been seen to start or end yet.",
+ "alertas: %s": "alerts: %s",
+ "Tranquilo": "Calm",
+ "Para su información": "For your information",
+ "Necesita atención": "Needs attention",
+ "Urgente": "Urgent",
+ "Empezó una impresión": "Print started",
+ "Impresión en pausa": "Print paused",
+ "La impresión continuó": "Print went on",
+ "Impresión terminada": "Print finished",
+ "La impresión falló": "Print failed",
+ "Impresión cancelada": "Print cancelled",
+ "Error de la impresora": "Printer error",
+ "Parada de emergencia de la impresora": "Emergency stop of the printer"
 }

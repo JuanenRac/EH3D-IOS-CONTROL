@@ -31,7 +31,7 @@
 |---|---|
 | Version | `0.2.6` |
 | Maturity | Scaffolding |
-| Tests | 621 tests of the Swift package |
+| Tests | 629 tests of the Swift package |
 | Stack | Swift, SwiftUI |
 | On real hardware | Not yet: the app has not been run on a iPhone, against a real server or with a machine; the first thing to try is signing in to the EH3D-SERVER of the workshop. |
 
@@ -80,6 +80,7 @@ Each line is one part of this repository and the light says how far it is today.
 * A laser job that runs or is held can be adjusted from the phone, while the server has the adjustment on (off by default, in `server.cfg` only), with the same limits as EH3D-STUDIO: whole percents of the planned power and speed, from 10 % to 200 % and inside the bounds the server gives (more power or a slower head are allowed inside them). Written, never run with a real laser.
 * The home page lists the feeder and head nodes of the pick-and-place machines that the server keeps, read only: kind, address and machine, ready (green) or not (red) as the server counts it, the health it reports, the last error of its poll and the numbers it said last; the token is never read or shown, and the nodes are registered and changed in EH3D-STUDIO. Written and tested against a simulated server; never run against a real feeder, head or server.
 * The home page lists, read only, the 3D printers the server watches: health, state, temperatures, progress, time left, layer and alerts; what a printer did not say is shown as unknown, never as zero, nothing is shown while the server has the list switched off, and nothing can be sent to a printer (the access code is never read). Written and tested against simulated answers; never run against a real printer, server or phone.
+* Each printer of the home page also shows, read only, what it says in plain words (a short sentence with how urgent it is and each alert explained) and how its last prints went, in the language of the app. The words come from the server, which only turns what the printers said into words; the phone reads them aloud with its own voice only when the person asks, plays no sound by itself, and sends nothing to a printer. A server that does not have them yet shows nothing. Written, never run with a real printer.
 * In More, an `.eh3d` file kept on the phone is chosen and its attachments are listed: text and pictures are shown inside the app, anything else can only be saved as a copy, and a program, a script, a page, an archive or an unknown file asks first. HTML and SVG are never drawn, nothing is run, a link is only written out, a content that does not match its SHA-256 is refused and the server is not used. Limits: 60000 entries, 1 MiB of text shown, 32 MiB of picture, 256 MiB of copy. Written and tested without a phone; never tried on one.
 
 * **When something fails:** a held button (jog or test fire) lets go when the finger leaves, when the system takes the touch away and when the app leaves the screen; the stop of a laser uses the emergency stop of the server, with a job or without one; an answer that is not the server's counts as a failure, a stop too; a remembered session is kept while the server is out of reach at start; the camera is read through the same pinned connection as everything else. Written without a Mac: not compiled or tried on an iPhone.

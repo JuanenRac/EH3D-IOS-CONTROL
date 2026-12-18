@@ -269,6 +269,18 @@ public final class Eh3dApi: @unchecked Sendable {
         return list
     }
 
+    /// What a printer says in plain words, in the language of the person (`GET /printers/{id}/access?lang=`, contract `eh3d.printers.access/1`). Read only. An answer that is not the contract is `bad_json`.
+    public func printerAccess(_ id: String, lang: String) async throws -> PrinterAccess {
+        guard let words = parsePrinterAccess(try await call("/printers/\(q(id))/access?lang=\(q(lang))")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the plain words of a printer") }
+        return words
+    }
+
+    /// How the last prints of a printer went (`GET /printers/{id}/history?limit=`, contract `eh3d.printers.history/1`), the newest first. Read only.
+    public func printerHistory(_ id: String) async throws -> PrinterHistory {
+        guard let history = parsePrinterHistory(try await call("/printers/\(q(id))/history?limit=\(historyAsk)")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the history of a printer") }
+        return history
+    }
+
     /// The jobs of the generic queue of the server (the newest first, at most 100): the ones that wait, run or are held are the ones the app shows.
     public func workJobs() async throws -> [WorkJob] { try parseWorkJobs(try await call("/work/jobs?limit=100")) }
 

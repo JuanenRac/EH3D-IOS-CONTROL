@@ -627,5 +627,22 @@
  "Un trabajo ha fallado.": "有作业失败。",
  "Un trabajo ha terminado.": "有作业已结束。",
  "Avisos aunque la app esté cerrada (Firebase)": "应用关闭时也通知 (Firebase)",
- "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "默认关闭。服务器仅通过 Google 发送发生了什么，不含名称；还需在服务器上开启。"
+ "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "默认关闭。服务器仅通过 Google 发送发生了什么，不含名称；还需在服务器上开启。",
+ "En palabras claras": "通俗说明",
+ "Leer en voz alta": "朗读",
+ "Últimas impresiones": "最近的打印",
+ "Todavía no se ha visto empezar ni terminar ninguna impresión.": "尚未看到任何打印开始或结束。",
+ "alertas: %s": "警报：%s",
+ "Tranquilo": "正常",
+ "Para su información": "供参考",
+ "Necesita atención": "需要关注",
+ "Urgente": "紧急",
+ "Empezó una impresión": "打印开始",
+ "Impresión en pausa": "打印暂停",
+ "La impresión continuó": "打印继续",
+ "Impresión terminada": "打印完成",
+ "La impresión falló": "打印失败",
+ "Impresión cancelada": "打印已取消",
+ "Error de la impresora": "打印机错误",
+ "Parada de emergencia de la impresora": "打印机紧急停止"
 }

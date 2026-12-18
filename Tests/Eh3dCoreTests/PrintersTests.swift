@@ -217,7 +217,9 @@ final class PrintersTests: XCTestCase {
                 uses += try String(contentsOf: file, encoding: .utf8).split(whereSeparator: { $0.isNewline }).map(String.init).filter { $0.contains("\"/printers") }
             }
         }
-        XCTAssertEqual(uses.count, 1)
-        XCTAssertTrue(uses.first?.contains("call(\"/printers\")") ?? false)
+        // the list, the plain words and the history: three reads, none with a method of its own and none with a body
+        XCTAssertEqual(uses.count, 3, "\(uses)")
+        XCTAssertTrue(uses.allSatisfy { $0.contains("call(\"/printers") && !["POST", "PUT", "DELETE", "PATCH"].contains(where: $0.contains) }, "\(uses)")
+        XCTAssertEqual(uses.filter { $0.contains("call(\"/printers\")") }.count, 1)
     }
 }

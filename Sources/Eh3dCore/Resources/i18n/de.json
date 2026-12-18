@@ -627,5 +627,22 @@
  "Un trabajo ha fallado.": "Ein Auftrag ist fehlgeschlagen.",
  "Un trabajo ha terminado.": "Ein Auftrag ist beendet.",
  "Avisos aunque la app esté cerrada (Firebase)": "Hinweise bei geschlossener App (Firebase)",
- "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "Standardmäßig aus. Der Server sendet über Google nur, was passiert ist, ohne Namen; es muss auch im Server eingeschaltet werden."
+ "Apagado por defecto. El servidor envía a través de Google solo qué ha pasado, sin nombres; hay que activarlo también en el servidor.": "Standardmäßig aus. Der Server sendet über Google nur, was passiert ist, ohne Namen; es muss auch im Server eingeschaltet werden.",
+ "En palabras claras": "In einfachen Worten",
+ "Leer en voz alta": "Vorlesen",
+ "Últimas impresiones": "Letzte Drucke",
+ "Todavía no se ha visto empezar ni terminar ninguna impresión.": "Es wurde noch kein Druck beginnen oder enden gesehen.",
+ "alertas: %s": "Meldungen: %s",
+ "Tranquilo": "Ruhig",
+ "Para su información": "Zur Information",
+ "Necesita atención": "Braucht Aufmerksamkeit",
+ "Urgente": "Dringend",
+ "Empezó una impresión": "Druck gestartet",
+ "Impresión en pausa": "Druck pausiert",
+ "La impresión continuó": "Druck lief weiter",
+ "Impresión terminada": "Druck beendet",
+ "La impresión falló": "Druck fehlgeschlagen",
+ "Impresión cancelada": "Druck abgebrochen",
+ "Error de la impresora": "Druckerfehler",
+ "Parada de emergencia de la impresora": "Notaus des Druckers"
 }

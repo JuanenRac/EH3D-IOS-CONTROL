@@ -1,0 +1,102 @@
+{
+ "about": "How the two phone apps read the plain words of a printer (GET /printers/{id}/access, contract eh3d.printers.access/1) and the history of its prints (GET /printers/{id}/history, contract eh3d.printers.history/1). Each case gives the text the server sent and what both apps must read from it: null when the answer is refused. Simulated answers and hostile ones; nothing here came from a real printer.",
+ "access": [
+  {
+   "name": "a calm printer",
+   "input": {"schema": "eh3d.printers.access/1", "read_only": true, "printer": "a1", "name": "Bench A1", "lang": "en", "state": "printing", "summary": "Printing. 42% done.", "urgency": "none", "sound": "none", "speak": "", "large_text": false, "alerts": [], "translations_reviewed": false},
+   "expect": {"printer": "a1", "name": "Bench A1", "lang": "en", "state": "printing", "summary": "Printing. 42% done.", "urgency": "none", "sound": "none", "speak": "", "large_text": false, "reviewed": false, "alerts": []}
+  },
+  {
+   "name": "an urgent printer with an alert and a voice text",
+   "input": {"schema": "eh3d.printers.access/1", "printer": "a1", "name": "Bench A1", "lang": "es", "state": "error", "summary": "Error.", "urgency": "urgent", "sound": "alarm", "speak": "Alarma. Error.", "large_text": true, "translations_reviewed": true,
+             "alerts": [{"source": "hms", "code": "HMS_0300_0100_0001_0007", "severity": "error", "urgency": "urgent", "sound": "alarm", "plain": "Un fallo grave del movimiento.", "detail": "x"}]},
+   "expect": {"printer": "a1", "name": "Bench A1", "lang": "es", "state": "error", "summary": "Error.", "urgency": "urgent", "sound": "alarm", "speak": "Alarma. Error.", "large_text": true, "reviewed": true,
+              "alerts": [{"code": "HMS_0300_0100_0001_0007", "urgency": "urgent", "sound": "alarm", "plain": "Un fallo grave del movimiento."}]}
+  },
+  {
+   "name": "an urgency or a sound that is not known is not taken as calm or as loud",
+   "input": {"schema": "eh3d.printers.access/1", "printer": "p", "urgency": "panic", "sound": "siren", "alerts": [{"plain": "x", "urgency": "??", "sound": "??"}, 7, null, "text"]},
+   "expect": {"printer": "p", "name": "", "lang": "", "state": "", "summary": "", "urgency": "attention", "sound": "none", "speak": "", "large_text": false, "reviewed": false,
+              "alerts": [{"code": "", "urgency": "attention", "sound": "none", "plain": "x"}]}
+  },
+  {
+   "name": "a text of the wrong kind is empty and a flag that is not true is false",
+   "input": {"schema": "eh3d.printers.access/1", "printer": 5, "name": ["a"], "summary": {"x": 1}, "urgency": 3, "sound": null, "speak": 1, "large_text": "yes", "translations_reviewed": 1, "alerts": {"a": 1}},
+   "expect": {"printer": "", "name": "", "lang": "", "state": "", "summary": "", "urgency": "attention", "sound": "none", "speak": "", "large_text": false, "reviewed": false, "alerts": []}
+  },
+  {
+   "name": "control characters and the ones that turn the reading order are dropped",
+   "input": {"schema": "eh3d.printers.access/1", "printer": "p", "summary": "a\u0007b\u202ec\u200bd\u2066e\u0085f"},
+   "expect": {"printer": "p", "name": "", "lang": "", "state": "", "summary": "abcdef", "urgency": "attention", "sound": "none", "speak": "", "large_text": false, "reviewed": false, "alerts": []}
+  },
+  {
+   "name": "the answer of another contract is refused",
+   "input": {"schema": "eh3d.printers.status/1", "printer": "p"},
+   "expect": null
+  },
+  {
+   "name": "an answer with no schema is refused",
+   "input": {"printer": "p", "summary": "x"},
+   "expect": null
+  },
+  {
+   "name": "a list is refused",
+   "input": [1, 2],
+   "expect": null
+  },
+  {
+   "name": "text that is not JSON is refused",
+   "raw": "not json at all",
+   "expect": null
+  }
+ ],
+ "access_limits": {
+  "alerts_kept": 32,
+  "summary_kept": 400,
+  "speak_kept": 1000,
+  "code_kept": 64,
+  "detail_kept": 128
+ },
+ "history": [
+  {
+   "name": "the events of a print, the newest first as the server sends them",
+   "input": {"schema": "eh3d.printers.history/1", "read_only": true, "printer": "a1", "kept": 200, "events": [
+     {"at_unix": 20, "printer": "a1", "kind": "failed", "job_name": "box", "alerts": ["HMS_1", 5, ""]},
+     {"at_unix": 10, "printer": "a1", "kind": "started", "job_name": "box", "alerts": []}]},
+   "expect": {"printer": "a1", "kept": 200, "events": [
+     {"at": 20, "kind": "failed", "job": "box", "alerts": ["HMS_1"]},
+     {"at": 10, "kind": "started", "job": "box", "alerts": []}]}
+  },
+  {
+   "name": "an event of a kind that is not known, with no date or with a date that is not a time is dropped",
+   "input": {"schema": "eh3d.printers.history/1", "printer": "p", "events": [
+     {"at_unix": 1, "kind": "exploded"}, {"kind": "started"}, {"at_unix": -1, "kind": "started"}, {"at_unix": "7", "kind": "started"}, {"at_unix": 2, "kind": "finished", "job_name": "x"}, "text", null]},
+   "expect": {"printer": "p", "kept": 0, "events": [{"at": 2, "kind": "finished", "job": "x", "alerts": []}]}
+  },
+  {
+   "name": "an empty history is a history, not a refusal",
+   "input": {"schema": "eh3d.printers.history/1", "printer": "p", "kept": 200, "events": []},
+   "expect": {"printer": "p", "kept": 200, "events": []}
+  },
+  {
+   "name": "an answer with no list of events is refused",
+   "input": {"schema": "eh3d.printers.history/1", "printer": "p"},
+   "expect": null
+  },
+  {
+   "name": "events that are not a list are refused",
+   "input": {"schema": "eh3d.printers.history/1", "printer": "p", "events": {"a": 1}},
+   "expect": null
+  },
+  {
+   "name": "the answer of another contract is refused",
+   "input": {"schema": "eh3d.printers.access/1", "printer": "p", "events": []},
+   "expect": null
+  }
+ ],
+ "history_limits": {
+  "events_kept": 200,
+  "alerts_kept": 32,
+  "job_kept": 128
+ }
+}

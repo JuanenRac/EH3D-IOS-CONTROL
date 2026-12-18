@@ -132,6 +132,7 @@ struct PrinterCard: View {
             Text(timeLeftLine).font(.caption).foregroundColor(Forge.dim)
             Text(layerLine).font(.caption).foregroundColor(Forge.dim)
             ForEach(Array(alertLines.enumerated()), id: \.offset) { _, line in Text(line).font(.caption).foregroundColor(serious ? Forge.orange : Forge.dim) }
+            PrinterWordsBlock(model: model, words: model.printerWords[p.key])
         }
     }
 }
