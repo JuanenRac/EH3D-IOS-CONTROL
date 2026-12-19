@@ -51,7 +51,7 @@ final class ErrorCodesTests: XCTestCase {
         "authorization_required", "bad_bgcode", "bad_pnp_node", "bambu_lan_off", "bgcode_unsupported", "pnp_node_disabled",
         "pnp_node_exists", "pnp_node_not_ready", "pnp_nodes_full", "pnp_nodes_off", "stale_authorization", "unknown_pnp_node", "bambu_certificate_changed", "bambu_confirm_required", "bambu_heat_too_long", "bambu_network_pending", "bambu_off", "bambu_read_only", "bambu_source", "bambu_write_failed", "bambu_write_no_link", "bambu_write_off",
         "bad_printer", "printer_exists", "printer_is_machine", "printers_full", "printers_off", "unknown_printer",
-        "cutter_does_not_fit", "paths_changed", "bad_setting", "setting_not_writable", "settings_file", "settings_write_off", "setting_not_stricter",
+        "cutter_does_not_fit", "paths_changed", "bad_setting", "setting_not_writable", "settings_file", "settings_write_off", "setting_not_stricter", "machine_limit_looser",
         "bad_objects",
         "phone_file_off", "phone_file_refused", "phone_start_refused",
         "bad_update_file", "hold_required", "https_required", "station_limit", "unknown_station", "update_upload_off", "no_app_release",
