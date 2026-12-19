@@ -77,7 +77,7 @@ public struct ContractGroup: Equatable, Sendable {
     public let label: [String: String]
 }
 
-/// One setting of a machine of a plugin (section `machine_settings` of the contract). The app only shows it. `stricter` is `lower`, `higher`, `true`, `false` or nil.
+/// One setting of a machine of a plugin (section `machine_settings` of the contract). The app only shows it. `stricter` is `lower`, `higher`, `true`, `false`, the strict word of a list or nil.
 public struct MachineSetting: Equatable, Sendable {
     public let key: String
     public let type: String
