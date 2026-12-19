@@ -35,6 +35,13 @@ final class MachineSettingsTests: XCTestCase {
         XCTAssertEqual(laser.first { $0.key == "over_limit" }?.range, "reject | clamp")
     }
 
+    func testTheFieldsOfTheBungardMachinesAreListedAndAStrictWordIsKept() throws {
+        let bungard = try XCTUnwrap(parseContract(try copy())?.machines.first { $0.plugin == "bungard" }).settings
+        XCTAssertEqual(bungard.first { $0.key == "spindle_guard" }?.stricter, "reject")
+        XCTAssertEqual(bungard.first { $0.key == "allow_dollar" }?.stricter, "false")
+        XCTAssertEqual(bungard.first { $0.key == "connection" }?.secret, true)
+    }
+
     func testAContractWithoutTheSectionHasNoMachines() {
         XCTAssertEqual(parseContract(#"{"schema":"eh3d.settings.contract/1","groups":[],"settings":[]}"#)?.machines.count, 0)
     }

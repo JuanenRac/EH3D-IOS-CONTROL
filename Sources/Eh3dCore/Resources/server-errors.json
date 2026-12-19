@@ -1009,6 +1009,16 @@
 "已存在使用该 ID 的机床。",
 "その ID のマシンは既に存在します。"
 ],
+"machine_limit_looser":[
+"The server only lets a limit of a machine be made stricter from a client. To loosen it, stop the server and edit the file of the machines on the computer of the server.",
+"El servidor solo deja que un cliente haga más estricto un límite de máquina. Para aflojarlo, detenga el servidor y edite el fichero de máquinas en el equipo del servidor.",
+"Il server permette a un client solo di rendere più restrittivo un limite di macchina. Per allentarlo, ferma il server e modifica il file delle macchine sul computer del server.",
+"Der Server lässt eine Maschinengrenze von einem Programm aus nur strenger setzen. Zum Lockern den Server anhalten und die Maschinendatei auf dem Serverrechner bearbeiten.",
+"Le serveur ne laisse un client que durcir une limite de machine. Pour l'assouplir, arrêtez le serveur et modifiez le fichier des machines sur l'ordinateur du serveur.",
+"O servidor só deixa um cliente tornar mais restritivo um limite de máquina. Para o aliviar, pare o servidor e edite o ficheiro das máquinas no computador do servidor.",
+"服务器只允许客户端把机器限制调得更严格。如需放宽，请停止服务器并在服务器电脑上编辑机器文件。",
+"サーバーはクライアントから機械の上限を厳しくする変更だけを受け付けます。緩めるにはサーバーを停止し、サーバーのコンピューターで機械ファイルを編集してください。"
+],
 "machines_busy":[
 "A job is running: updating restarts the server and would stop it. Wait for it to end.",
 "Hay un trabajo en marcha: actualizar reinicia el servidor y lo detendría. Espera a que termine.",

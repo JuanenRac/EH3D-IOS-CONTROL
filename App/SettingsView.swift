@@ -131,7 +131,10 @@ struct ServerSettingsView: View {
         switch stricter {
         case "lower": way = st("ssc_machines_lower")
         case "higher": way = st("ssc_machines_higher")
-        default: way = st(stricter == "true" ? "ssc_on" : "ssc_off")
+        case "true": way = st("ssc_on")
+        case "false": way = st("ssc_off")
+        // the strict word of a list, such as `reject`
+        default: way = stricter
         }
         return st("ssc_machines_stricter", ["way": way])
     }
