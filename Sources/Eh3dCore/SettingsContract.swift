@@ -77,11 +77,31 @@ public struct ContractGroup: Equatable, Sendable {
     public let label: [String: String]
 }
 
+/// One setting of a machine of a plugin (section `machine_settings` of the contract). The app only shows it. `stricter` is `lower`, `higher`, `true`, `false` or nil.
+public struct MachineSetting: Equatable, Sendable {
+    public let key: String
+    public let type: String
+    public let defaultValue: SettingValue?
+    public let unit: String?
+    public let stricter: String?
+    public let secret: Bool
+    public let range: String
+    public let label: [String: String]
+    public let help: [String: String]
+}
+
+public struct MachinePlugin: Equatable, Sendable {
+    public let plugin: String
+    public let title: [String: String]
+    public let settings: [MachineSetting]
+}
+
 public struct SettingsContract: Equatable, Sendable {
     public let schema: String
     public let languages: [String]
     public let groups: [ContractGroup]
     public let settings: [Setting]
+    public var machines: [MachinePlugin] = []
 }
 
 /// The contract as the page holds it: where it came from, the values in force (none for the copy) and why the live one was not used (a code of the server, `unreachable`, `shape`, `newer`); nil for a live one.
@@ -191,7 +211,34 @@ public func parseContract(_ text: String) -> SettingsContract? {
         guard let object = item as? [String: Any], let id = word(object, "id") else { return nil }
         return ContractGroup(id: id, label: texts(object["label"]))
     }
-    return SettingsContract(schema: contractSchema, languages: (root["languages"] as? [String]) ?? [], groups: listed, settings: parsed)
+    return SettingsContract(schema: contractSchema, languages: (root["languages"] as? [String]) ?? [], groups: listed, settings: parsed, machines: parseMachines(root["machine_settings"]))
+}
+
+public let machineSchema = "eh3d.machines.settings/1"
+
+/// The settings of the machines of each plugin; empty when the contract has none (an older server) or another schema. A setting that is not well formed is left out.
+private func parseMachines(_ any: Any?) -> [MachinePlugin] {
+    guard let section = any as? [String: Any], word(section, "schema") == machineSchema, let plugins = section["plugins"] as? [Any] else { return [] }
+    return plugins.compactMap { item in
+        guard let object = item as? [String: Any], let plugin = word(object, "plugin"), let list = object["settings"] as? [Any] else { return nil }
+        let settings = list.compactMap { parseMachineSetting($0) }
+        return settings.isEmpty ? nil : MachinePlugin(plugin: plugin, title: texts(object["title"]), settings: settings)
+    }
+}
+
+private func parseMachineSetting(_ any: Any) -> MachineSetting? {
+    guard let o = any as? [String: Any], let key = word(o, "key"), let type = word(o, "type") else { return nil }
+    let unit = word(o, "unit")
+    var range = ""
+    if let low = o["min"] as? NSNumber, let high = o["max"] as? NSNumber {
+        range = "\(shownValue(plainValue(low))) – \(shownValue(plainValue(high)))" + (unit.map { " " + $0 } ?? "")
+    } else if let values = o["values"] as? [Any] {
+        range = values.map { String(describing: $0) }.joined(separator: " | ")
+    }
+    // `stricter` is a word for a number and a boolean for a switch
+    let stricter: String?
+    if let text = word(o, "stricter") { stricter = text } else if case .bool(let flag)? = plainValue(o["stricter"]) { stricter = flag ? "true" : "false" } else { stricter = nil }
+    return MachineSetting(key: key, type: type, defaultValue: plainValue(o["default"]), unit: unit, stricter: stricter, secret: (o["secret"] as? Bool) ?? false, range: range, label: texts(o["label"]), help: texts(o["help"]))
 }
 
 /// The answer of `GET /api/v1/settings/contract`: the contract with the values in force and the version of the server; nil when it is not a contract.

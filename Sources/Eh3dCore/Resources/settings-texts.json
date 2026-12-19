@@ -239,6 +239,56 @@
   "zh": "开",
   "pt": "ativado"
  },
+ "ssc_machines_title": {
+  "en": "Settings of the machines",
+  "es": "Ajustes de las máquinas",
+  "de": "Einstellungen der Maschinen",
+  "fr": "Réglages des machines",
+  "it": "Impostazioni delle macchine",
+  "ja": "機械の設定",
+  "zh": "机器设置",
+  "pt": "Definições das máquinas"
+ },
+ "ssc_machines_help": {
+  "en": "What an administrator can set on a machine of each kind. They are shown here to read: the phone does not change them or loosen a limit.",
+  "es": "Lo que un administrador puede ajustar en cada tipo de máquina. Aquí solo se leen: el teléfono no los cambia ni afloja ningún límite.",
+  "de": "Was ein Administrator je Maschinenart einstellen kann. Hier nur zum Lesen: das Telefon ändert nichts und lockert keine Grenze.",
+  "fr": "Ce qu'un administrateur peut régler sur chaque type de machine. En lecture seule : le téléphone ne les modifie pas et n'assouplit aucune limite.",
+  "it": "Ciò che un amministratore può impostare su ogni tipo di macchina. Qui si leggono soltanto: il telefono non le modifica né allenta limiti.",
+  "ja": "管理者が機械の種類ごとに設定できる項目です。ここは閲覧のみで、電話は変更も制限の緩和もしません。",
+  "zh": "管理员可在各类机器上设置的项目。此处仅供查看：手机不更改它们，也不放宽任何限值。",
+  "pt": "O que um administrador pode definir em cada tipo de máquina. Aqui só se leem: o telemóvel não as altera nem alarga nenhum limite."
+ },
+ "ssc_machines_stricter": {
+  "en": "Stricter: {way}",
+  "es": "Más estricto: {way}",
+  "de": "Strenger: {way}",
+  "fr": "Plus strict : {way}",
+  "it": "Più restrittivo: {way}",
+  "ja": "より厳しい：{way}",
+  "zh": "更严格：{way}",
+  "pt": "Mais restrito: {way}"
+ },
+ "ssc_machines_lower": {
+  "en": "a lower value",
+  "es": "un valor menor",
+  "de": "ein kleinerer Wert",
+  "fr": "une valeur plus basse",
+  "it": "un valore più basso",
+  "ja": "小さい値",
+  "zh": "数值更小",
+  "pt": "um valor menor"
+ },
+ "ssc_machines_higher": {
+  "en": "a higher value",
+  "es": "un valor mayor",
+  "de": "ein größerer Wert",
+  "fr": "une valeur plus haute",
+  "it": "un valore più alto",
+  "ja": "大きい値",
+  "zh": "数值更大",
+  "pt": "um valor maior"
+ },
  "ssc_other": {
   "en": "Other settings the server reports",
   "es": "Otros ajustes que informa el servidor",

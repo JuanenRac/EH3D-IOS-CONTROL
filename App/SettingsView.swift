@@ -24,6 +24,7 @@ struct ServerSettingsView: View {
     @ObservedObject var model: AppModel
     @State private var drafts: [String: String] = [:]
     @State private var pending: PendingChange?
+    @State private var openPlugin: String?
     private let known = Set(EmbeddedContract.get().settings.map { $0.key })
 
     private var role: String { model.login?.role ?? "" }
@@ -92,6 +93,7 @@ struct ServerSettingsView: View {
                         Title(st("ssc_other"))
                         ForEach(unlisted, id: \.key) { s in card(view, s, notInCopy: false) }
                     }
+                    machineSettings(view)
                 }
             }.padding(16)
         }
@@ -105,6 +107,45 @@ struct ServerSettingsView: View {
         } message: { change in
             Text(confirmText(change))
         }
+    }
+
+    /// The settings a machine of each kind may have, to read; an older server has no section of its own and the copy of the app is shown.
+    @ViewBuilder private func machineSettings(_ view: LoadedContract) -> some View {
+        let machines = view.contract.machines.isEmpty ? EmbeddedContract.get().machines : view.contract.machines
+        if !machines.isEmpty {
+            Title(st("ssc_machines_title"))
+            Text(st("ssc_machines_help")).font(.caption).foregroundColor(Forge.dim)
+            ForEach(machines, id: \.plugin) { plugin in
+                let name = contractText(plugin.title, model.language).isEmpty ? plugin.plugin : contractText(plugin.title, model.language)
+                Button((openPlugin == plugin.plugin ? "▾ " : "▸ ") + name + " (\(plugin.settings.count))") {
+                    openPlugin = openPlugin == plugin.plugin ? nil : plugin.plugin
+                }
+                if openPlugin == plugin.plugin { ForEach(plugin.settings, id: \.key) { s in machineLine(s) } }
+            }
+        }
+    }
+
+    private func stricterText(_ stricter: String?) -> String {
+        guard let stricter else { return "" }
+        let way: String
+        switch stricter {
+        case "lower": way = st("ssc_machines_lower")
+        case "higher": way = st("ssc_machines_higher")
+        default: way = st(stricter == "true" ? "ssc_on" : "ssc_off")
+        }
+        return st("ssc_machines_stricter", ["way": way])
+    }
+
+    /// One setting of a machine, to read: its name, its help, its range, its default and which way is stricter.
+    @ViewBuilder private func machineLine(_ s: MachineSetting) -> some View {
+        let way = stricterText(s.stricter)
+        let byDefault = s.defaultValue == nil || shownValue(s.defaultValue).isEmpty ? "" : st("ssc_default") + ": " + said(s.defaultValue)
+        VStack(alignment: .leading, spacing: 2) {
+            Text(contractText(s.label, model.language).isEmpty ? s.key : contractText(s.label, model.language)).foregroundColor(Forge.text)
+            Text(s.key).font(.caption2).foregroundColor(Forge.dim)
+            Text(contractText(s.help, model.language)).font(.caption).foregroundColor(Forge.dim)
+            Text([s.range, byDefault, way].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundColor(Forge.dim)
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder private var header: some View {

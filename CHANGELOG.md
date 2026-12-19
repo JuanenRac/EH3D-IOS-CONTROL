@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The settings of the machines of each plugin are shown (read only; simulator only, not compiled or tried on a phone):** at the end of the page of the settings, **Settings of the machines** lists what an administrator can set on each kind of machine, with its help, range, default and which way is stricter, in the eight languages (no native speaker has reviewed them). The phone writes none of them and loosens no limit; the copy of the settings contract of the server carries them.
+
 ## [0.2.7] - Printer state in plain words and live laser adjustment
 
 - **The package manifest names its Swift tools version on the first line:** newer toolchains refuse a manifest that declares it further down.
