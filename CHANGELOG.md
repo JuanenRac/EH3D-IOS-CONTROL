@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The README now starts with the name and e-mail of the author.
+
 - **The settings of the Bungard machines are shown, to be read only,** from the contract of the server with the other machines, and a strict word of a list (such as `reject`) is said as it is.
 - **A limit of a machine that the server refuses to loosen is explained** in the eight languages (`machine_limit_looser`).
 
