@@ -187,6 +187,9 @@ public struct SpindleWarning: Equatable, Sendable { public let code: String; pub
 /// The limits of one spindle.
 public struct SpindleLimits: Equatable, Sendable { public let minRpm: Int; public let maxRpm: Int; public let powerW: Int; public let maxXyMmMin: Int; public let maxZMmMin: Int; public let maxBitMm: Double }
 
+/// Whether going from the switch `current` to `wanted` loosens the limit: the server refuses it, so the choice is shown to read.
+public func guardLoosens(_ current: String, _ wanted: String) -> Bool { wanted == "warn" && current != "warn" }
+
 /// The spindle of a machine: `original`, `vfd` or empty (none), the switch (`reject` or `warn`), the limits of both, those in use (nil with none) and the top speed the node should be set to.
 public struct SpindleInfo: Equatable, Sendable {
     public let spindle: String, guardMode: String

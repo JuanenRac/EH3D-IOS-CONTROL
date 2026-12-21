@@ -644,5 +644,6 @@
  "La impresión falló": "Stampa fallita",
  "Impresión cancelada": "Stampa annullata",
  "Error de la impresora": "Errore della stampante",
- "Parada de emergencia de la impresora": "Arresto di emergenza della stampante"
+ "Parada de emergencia de la impresora": "Arresto di emergenza della stampante",
+ "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "Sola lettura: da qui un limite si può solo rendere più restrittivo e l'unica modifica possibile lo allenterebbe. Per allentarlo, ferma il server e modifica il file delle macchine sul suo computer."
 }

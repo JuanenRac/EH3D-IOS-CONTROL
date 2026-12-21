@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The choice of the spindle switch that would loosen a limit is shown to read:** with the switch on `reject` the option `warn` cannot be chosen (the server refuses to loosen a limit) and a short explanation says how to loosen it, in the eight languages.
 - The README now starts with the name and e-mail of the author.
 
 - **The settings of the Bungard machines are shown, to be read only,** from the contract of the server with the other machines, and a strict word of a list (such as `reject`) is said as it is.
