@@ -1989,6 +1989,26 @@
 "该用户已存在。",
 "そのユーザーは既に存在します。"
 ],
+"voice_failed":[
+"The voice program of the server did not work (it did not start, took too long, failed or wrote no sound). The sound and the text of the notice are still there.",
+"El programa de voz del servidor no ha funcionado (no arrancó, tardó demasiado, falló o no escribió sonido). El sonido y el texto del aviso siguen disponibles.",
+"Il programma vocale del server non ha funzionato (non è partito, ha impiegato troppo, ha dato errore o non ha scritto audio). Il suono e il testo dell'avviso restano disponibili.",
+"Das Sprachprogramm des Servers hat nicht funktioniert (es startete nicht, brauchte zu lange, schlug fehl oder schrieb keinen Ton). Ton und Text der Meldung sind weiter da.",
+"Le programme de voix du serveur n'a pas fonctionné (il n'a pas démarré, a pris trop de temps, a échoué ou n'a écrit aucun son). Le son et le texte de l'avis restent disponibles.",
+"O programa de voz do servidor não funcionou (não arrancou, demorou demasiado, falhou ou não escreveu som). O som e o texto do aviso continuam disponíveis.",
+"服务器的语音程序没有正常工作（未启动、耗时过长、失败或没有输出声音）。通知的提示音和文字仍然可用。",
+"サーバーの音声プログラムが動作しませんでした（起動しない、時間がかかりすぎる、失敗した、または音声が出力されなかった）。通知の音とテキストは引き続き利用できます。"
+],
+"voice_off":[
+"The server has no voice: an administrator has to turn on the voice switch of the security page and set a voice program. The sound and the text of the notice are still there.",
+"El servidor no tiene voz: un administrador debe activar el interruptor de voz de la página de seguridad y definir un programa de voz. El sonido y el texto del aviso siguen disponibles.",
+"Il server non ha la voce: un amministratore deve attivare l'interruttore della voce nella pagina di sicurezza e impostare un programma vocale. Il suono e il testo dell'avviso restano disponibili.",
+"Der Server hat keine Stimme: Ein Administrator muss den Sprachschalter der Sicherheitsseite einschalten und ein Sprachprogramm festlegen. Ton und Text der Meldung sind weiter da.",
+"Le serveur n'a pas de voix : un administrateur doit activer l'interrupteur de voix de la page de sécurité et définir un programme de voix. Le son et le texte de l'avis restent disponibles.",
+"O servidor não tem voz: um administrador tem de ligar o interruptor de voz da página de segurança e definir um programa de voz. O som e o texto do aviso continuam disponíveis.",
+"服务器没有语音：管理员需要在安全页面开启语音开关并设置语音程序。通知的提示音和文字仍然可用。",
+"サーバーに音声がありません。管理者がセキュリティページで音声スイッチをオンにし、音声プログラムを設定する必要があります。通知の音とテキストは引き続き利用できます。"
+],
 "weak_confirm_required":[
 "That value is less strict than recommended and needs your confirmation.",
 "Ese valor es menos estricto de lo recomendado y necesita tu confirmación.",
