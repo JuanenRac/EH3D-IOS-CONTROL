@@ -645,5 +645,21 @@
  "Impresión cancelada": "Impressão cancelada",
  "Error de la impresora": "Erro da impressora",
  "Parada de emergencia de la impresora": "Paragem de emergência da impressora",
- "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "Só de leitura: a partir daqui um limite só pode ser tornado mais restrito e a única alteração possível alargá-lo-ia. Para o alargar, pare o servidor e edite o ficheiro das máquinas no respetivo computador."
+ "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "Só de leitura: a partir daqui um limite só pode ser tornado mais restrito e a única alteração possível alargá-lo-ia. Para o alargar, pare o servidor e edite o ficheiro das máquinas no respetivo computador.",
+ "Parando": "A parar",
+ "Nota desconocida": "Nota desconhecida",
+ "Sellada": "Selada",
+ "Cifrada (sin abrir)": "Cifrada (não aberta)",
+ "Firmada": "Assinada",
+ "Desactualizada": "Desatualizada",
+ "Rama %s · programa %s · %s ficheros": "Ramo %s · programa %s · %s ficheiros",
+ "Ficheros de proyecto de la carpeta del servidor": "Ficheiros de projeto da pasta do servidor",
+ "Solo lectura: los ficheros .eh3d que el servidor encuentra en su carpeta, con sus ramas. La ruta del disco nunca se muestra.": "Só de leitura: os ficheiros .eh3d que o servidor encontra na sua pasta, com os seus ramos. O caminho no disco nunca é mostrado.",
+ "Ver los ficheros de proyecto": "Ver os ficheiros de projeto",
+ "Volver a leer la carpeta": "Ler a pasta novamente",
+ "La carpeta no tiene ficheros de proyecto.": "A pasta não tem ficheiros de projeto.",
+ "La carpeta tiene más ficheros de los que se listan: solo se muestran los 500 primeros por nombre.": "A pasta tem mais ficheiros do que os listados: só são mostrados os primeiros 500 por nome.",
+ "No se puede leer (%s)": "Não é possível ler (%s)",
+ "Este proyecto no tiene ramas.": "Este projeto não tem ramos.",
+ "Volver a leer las ramas": "Ler os ramos novamente"
 }

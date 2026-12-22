@@ -645,5 +645,21 @@
  "Impresión cancelada": "Impression annulée",
  "Error de la impresora": "Erreur de l'imprimante",
  "Parada de emergencia de la impresora": "Arrêt d'urgence de l'imprimante",
- "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "Lecture seule : d'ici une limite ne peut qu'être durcie et le seul changement possible l'assouplirait. Pour l'assouplir, arrêtez le serveur et modifiez le fichier des machines sur son ordinateur."
+ "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "Lecture seule : d'ici une limite ne peut qu'être durcie et le seul changement possible l'assouplirait. Pour l'assouplir, arrêtez le serveur et modifiez le fichier des machines sur son ordinateur.",
+ "Parando": "Arrêt en cours",
+ "Nota desconocida": "Remarque inconnue",
+ "Sellada": "Scellée",
+ "Cifrada (sin abrir)": "Chiffrée (non ouverte)",
+ "Firmada": "Signée",
+ "Desactualizada": "Périmée",
+ "Rama %s · programa %s · %s ficheros": "Branche %s · programme %s · %s fichiers",
+ "Ficheros de proyecto de la carpeta del servidor": "Fichiers de projet du dossier du serveur",
+ "Solo lectura: los ficheros .eh3d que el servidor encuentra en su carpeta, con sus ramas. La ruta del disco nunca se muestra.": "Lecture seule : les fichiers .eh3d que le serveur trouve dans son dossier, avec leurs branches. Le chemin sur le disque n'est jamais affiché.",
+ "Ver los ficheros de proyecto": "Afficher les fichiers de projet",
+ "Volver a leer la carpeta": "Relire le dossier",
+ "La carpeta no tiene ficheros de proyecto.": "Le dossier ne contient aucun fichier de projet.",
+ "La carpeta tiene más ficheros de los que se listan: solo se muestran los 500 primeros por nombre.": "Le dossier contient plus de fichiers que ceux listés : seuls les 500 premiers par nom sont affichés.",
+ "No se puede leer (%s)": "Illisible (%s)",
+ "Este proyecto no tiene ramas.": "Ce projet n'a aucune branche.",
+ "Volver a leer las ramas": "Relire les branches"
 }

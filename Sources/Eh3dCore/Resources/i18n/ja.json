@@ -645,5 +645,21 @@
  "Impresión cancelada": "印刷をキャンセル",
  "Error de la impresora": "プリンターのエラー",
  "Parada de emergencia de la impresora": "プリンターの非常停止",
- "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "読み取り専用：ここでは制限を厳しくする変更だけが可能で、残る変更は制限を緩めるものです。緩めるには、サーバーを停止し、そのコンピューター上のマシンのファイルを編集してください。"
+ "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "読み取り専用：ここでは制限を厳しくする変更だけが可能で、残る変更は制限を緩めるものです。緩めるには、サーバーを停止し、そのコンピューター上のマシンのファイルを編集してください。",
+ "Parando": "停止中",
+ "Nota desconocida": "不明なメモ",
+ "Sellada": "封印済み",
+ "Cifrada (sin abrir)": "暗号化（未展開）",
+ "Firmada": "署名済み",
+ "Desactualizada": "古い",
+ "Rama %s · programa %s · %s ficheros": "ブランチ %s · プログラム %s · %s 個のファイル",
+ "Ficheros de proyecto de la carpeta del servidor": "サーバーのフォルダーにあるプロジェクトファイル",
+ "Solo lectura: los ficheros .eh3d que el servidor encuentra en su carpeta, con sus ramas. La ruta del disco nunca se muestra.": "読み取り専用：サーバーがフォルダーで見つけた .eh3d ファイルとそのブランチです。ディスク上のパスは表示されません。",
+ "Ver los ficheros de proyecto": "プロジェクトファイルを表示",
+ "Volver a leer la carpeta": "フォルダーを再読み込み",
+ "La carpeta no tiene ficheros de proyecto.": "フォルダーにプロジェクトファイルはありません。",
+ "La carpeta tiene más ficheros de los que se listan: solo se muestran los 500 primeros por nombre.": "フォルダーには一覧よりも多くのファイルがあります。名前順の先頭 500 件のみ表示しています。",
+ "No se puede leer (%s)": "読み取れません（%s）",
+ "Este proyecto no tiene ramas.": "このプロジェクトにはブランチがありません。",
+ "Volver a leer las ramas": "ブランチを再読み込み"
 }

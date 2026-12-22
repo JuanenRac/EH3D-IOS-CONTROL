@@ -122,6 +122,12 @@ final class WorkSafetyTests: XCTestCase {
         XCTAssertEqual(MachineSafety.activeJobs([job("x", "p", "queued"), job("y", "p", "queued")], machineId: "p").map { $0.id }, ["x", "y"], "the same place keeps the order of the list")
     }
 
+    func testAJobWhoseStopTheMachineDidNotHearIsStillActiveAndListedWithTheRunningOnesAndThePhoneDoesNotCancelItAgain() {
+        let jobs = [job("a", "p1", "queued"), job("s", "p1", "stopping"), job("r", "p1", "running"), job("e", "p1", "paused")]
+        XCTAssertEqual(MachineSafety.activeJobs(jobs, machineId: "p1").map { $0.id }, ["s", "r", "e", "a"])
+        XCTAssertFalse(MachineSafety.canCancelJob(isOperator: true, job("s", "p1", "stopping")), "the server asks the machine again by itself")
+    }
+
     func testAJobIsCancelledByAnOperatorWhileItWaitsOrIsHeld() {
         XCTAssertTrue(MachineSafety.canCancelJob(isOperator: true, job("a", "m", "queued")))
         XCTAssertTrue(MachineSafety.canCancelJob(isOperator: true, job("a", "m", "paused")))

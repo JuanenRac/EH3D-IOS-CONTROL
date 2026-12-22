@@ -25,6 +25,7 @@ func workJobWord(_ job: WorkJob, _ tr: (String) -> String) -> String {
     switch job.state {
     case "running": return tr("En marcha") + " · \(job.percent) %"
     case "paused": return tr("En pausa")
+    case "stopping": return tr("Parando")
     default: return tr("En cola")
     }
 }

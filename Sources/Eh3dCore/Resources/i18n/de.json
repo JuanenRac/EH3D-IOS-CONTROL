@@ -645,5 +645,21 @@
  "Impresión cancelada": "Druck abgebrochen",
  "Error de la impresora": "Druckerfehler",
  "Parada de emergencia de la impresora": "Notaus des Druckers",
- "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "Nur Lesen: eine Grenze kann von hier nur strenger gemacht werden, und die einzige mögliche Änderung würde sie lockern. Zum Lockern den Server anhalten und die Datei der Maschinen auf seinem Rechner bearbeiten."
+ "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "Nur Lesen: eine Grenze kann von hier nur strenger gemacht werden, und die einzige mögliche Änderung würde sie lockern. Zum Lockern den Server anhalten und die Datei der Maschinen auf seinem Rechner bearbeiten.",
+ "Parando": "Wird gestoppt",
+ "Nota desconocida": "Unbekannter Hinweis",
+ "Sellada": "Versiegelt",
+ "Cifrada (sin abrir)": "Verschlüsselt (nicht geöffnet)",
+ "Firmada": "Signiert",
+ "Desactualizada": "Veraltet",
+ "Rama %s · programa %s · %s ficheros": "Zweig %s · Programm %s · %s Dateien",
+ "Ficheros de proyecto de la carpeta del servidor": "Projektdateien im Ordner des Servers",
+ "Solo lectura: los ficheros .eh3d que el servidor encuentra en su carpeta, con sus ramas. La ruta del disco nunca se muestra.": "Nur lesen: die .eh3d-Dateien, die der Server in seinem Ordner findet, mit ihren Zweigen. Der Pfad auf dem Datenträger wird nie angezeigt.",
+ "Ver los ficheros de proyecto": "Projektdateien anzeigen",
+ "Volver a leer la carpeta": "Ordner erneut lesen",
+ "La carpeta no tiene ficheros de proyecto.": "Der Ordner enthält keine Projektdateien.",
+ "La carpeta tiene más ficheros de los que se listan: solo se muestran los 500 primeros por nombre.": "Der Ordner enthält mehr Dateien als aufgelistet: Es werden nur die ersten 500 nach Namen angezeigt.",
+ "No se puede leer (%s)": "Nicht lesbar (%s)",
+ "Este proyecto no tiene ramas.": "Dieses Projekt hat keine Zweige.",
+ "Volver a leer las ramas": "Zweige erneut lesen"
 }

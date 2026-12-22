@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The project files of the folder of the server are listed on the home page, read only (not compiled or tried on a phone: simulated answers only):** the card **Project files of the server folder** reads `GET /folder-projects` and, for the button **Read the branches again**, `GET /folder-projects/{id}/branches` (contract `eh3d.project-list/1`) only when the person asks, and shows each file with its branches and their notes (`unknown`, `sealed`, `encrypted`, `signed`, `out_of_date`) in the eight languages (translations not reviewed by a native speaker). A file the server could not read is a line with its `EH3D-PKG-0NN` code and does not hide the others, a code the app does not know is shown as it is, an answer of another schema is refused, and no path of the disk is shown. While the server has no folder (`project_folder` empty, the default) the card says so with the sentence of `project_folder_off`. The cases shared with the Android app are in `folder_projects_cases.json`.
+- **The two new refusals of the server, `project_folder_off` and `project_folder_unreadable`, have their sentence in the eight languages,** and the copy of the settings contract has the 146 settings of the server (`project_folder`, off by default, and `login_ip_trusted`, empty by default, both set only in `server.cfg`).
+- **A job whose stop the machine did not hear (`stopping`) is shown in the queue of a machine** as "Parando", listed with the running jobs; before it was left out of the list. The phone does not offer to cancel it again: the server asks the machine again by itself.
+
 ## [0.2.8] - Current settings, refusals and projects of the server
 
 - **Portuguese of Portugal, "reduzir" instead of "baixar":** the texts of the settings, of the laser objects and the Portuguese README that say a limit can only be lowered no longer use a verb that reads as "download".

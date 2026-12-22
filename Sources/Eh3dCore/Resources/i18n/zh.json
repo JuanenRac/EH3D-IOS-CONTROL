@@ -645,5 +645,21 @@
  "Impresión cancelada": "打印已取消",
  "Error de la impresora": "打印机错误",
  "Parada de emergencia de la impresora": "打印机紧急停止",
- "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "只读：在此只能收紧限值，而唯一可做的更改会放宽它。如需放宽，请停止服务器并在其电脑上编辑机器文件。"
+ "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "只读：在此只能收紧限值，而唯一可做的更改会放宽它。如需放宽，请停止服务器并在其电脑上编辑机器文件。",
+ "Parando": "正在停止",
+ "Nota desconocida": "未知备注",
+ "Sellada": "已封存",
+ "Cifrada (sin abrir)": "已加密（未打开）",
+ "Firmada": "已签名",
+ "Desactualizada": "已过时",
+ "Rama %s · programa %s · %s ficheros": "分支 %s · 程序 %s · %s 个文件",
+ "Ficheros de proyecto de la carpeta del servidor": "服务器文件夹中的项目文件",
+ "Solo lectura: los ficheros .eh3d que el servidor encuentra en su carpeta, con sus ramas. La ruta del disco nunca se muestra.": "只读：服务器在其文件夹中找到的 .eh3d 文件及其分支。绝不显示磁盘路径。",
+ "Ver los ficheros de proyecto": "显示项目文件",
+ "Volver a leer la carpeta": "重新读取文件夹",
+ "La carpeta no tiene ficheros de proyecto.": "该文件夹中没有项目文件。",
+ "La carpeta tiene más ficheros de los que se listan: solo se muestran los 500 primeros por nombre.": "文件夹中的文件多于所列数量：仅按名称显示前 500 个。",
+ "No se puede leer (%s)": "无法读取（%s）",
+ "Este proyecto no tiene ramas.": "此项目没有分支。",
+ "Volver a leer las ramas": "重新读取分支"
 }

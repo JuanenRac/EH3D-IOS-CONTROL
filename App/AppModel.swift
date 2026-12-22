@@ -124,6 +124,8 @@ final class AppModel: ObservableObject {
     @Published var printers = PrinterListing.hidden
     /// What each printer of the list says in plain words and how its last prints went, by the key of the printer; empty while the server does not give them (an older server) or the list is hidden. Read only.
     @Published var printerWords: [String: PrinterWords] = [:]
+    /// The project files (`.eh3d`) of the folder of the server, read only: nothing is asked until the person asks (the server reads its folder each time).
+    @Published var folder = FolderListing.idle
     /// The jobs of the generic queue of the server (the ones of the machines of the plugins) and, for an administrator, the switches of security of the server that the app explains.
     @Published var workJobs: [WorkJob] = []
     @Published var switches: [PolicySwitch] = []
@@ -282,7 +284,7 @@ final class AppModel: ObservableObject {
         rememberMe = false
         api.token = ""
         login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
-        sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; switches = []; printers = .hidden; printerWords = [:]
+        sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
         laserObjects = LaserObjectsState()
         phase = .signedOut
     }
@@ -353,6 +355,31 @@ final class AppModel: ObservableObject {
         discovery?.stop(); discovery = nil
         if searching { searchEnded = true }
         searching = false
+    }
+
+    // ---- the project files of the folder of the server (read only)
+    /// Reads the list of project files of the folder of the server. A server without a folder (409 `project_folder_off`) is said as a plain fact; any other refusal is told with its sentence.
+    func readFolder() {
+        Task {
+            do {
+                let read = try await api.folderProjects()
+                folder = FolderListing(.listed, projects: read.projects, truncated: read.truncated)
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else { folder = FolderListing(folderViewAfterFailure(code: e.code), message: text(e)) }
+            } catch { message = error.localizedDescription }
+        }
+    }
+
+    /// Reads again the branches of one project file, by the identifier inside the file.
+    func readFolderBranches(_ project: FolderProject) {
+        if project.id.isEmpty { return }
+        Task {
+            do {
+                let read = try await api.folderBranches(project.id)
+                folder = folder.withFresh(project.id, read.branches)
+            } catch let e as ApiError { if e.unauthorized { signOut() } else { message = text(e) } }
+            catch { message = error.localizedDescription }
+        }
     }
 
     // ---- the open logins
@@ -678,7 +705,7 @@ final class AppModel: ObservableObject {
             }
             link = link.succeeded(nowMs: clock())
         } catch let e as ApiError {
-            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; printers = .hidden; printerWords = [:]; phase = .signedOut; poller?.cancel() }
+            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; printers = .hidden; printerWords = [:]; folder = .idle; phase = .signedOut; poller?.cancel() }
             else if let why = classifyFailure(status: e.status, code: e.code) { link = link.failed(why, nowMs: clock()) }
             else { link = link.succeeded(nowMs: clock()) }   // an answer of the server itself (a job that is gone) is a link that works
         } catch { link = link.failed(.unreachable, nowMs: clock()) }
