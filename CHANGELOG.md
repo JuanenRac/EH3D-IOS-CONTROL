@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.8] - Current settings, refusals and projects of the server
+
 - **Portuguese of Portugal, "reduzir" instead of "baixar":** the texts of the settings, of the laser objects and the Portuguese README that say a limit can only be lowered no longer use a verb that reads as "download".
 - **The table of refusals of the server has the sentence of its new code `update_pending`, in the eight languages:** it is the answer (`409`) of the server to a job that is prepared, resumed or started while an update of the server waits or runs, because the restart would stop it; the copy of the catalog of the server and the contract tests of the table were brought up to date (205 codes).
 
