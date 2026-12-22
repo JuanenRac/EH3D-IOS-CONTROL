@@ -64,10 +64,11 @@ struct SpindleCard: View {
                 Text(model.tr("Si el trabajo pide más de lo que da el husillo")).font(.caption).foregroundColor(Forge.dim)
                 HStack(spacing: 8) {
                     ForEach(["reject", "warn"], id: \.self) { g in
-                        Choice(selected: info.guardMode == g, label: guardName(model, g), enabled: model.canAdmin) { model.setSpindle(machineId, spindle: nil, guardMode: g) }
+                        Choice(selected: info.guardMode == g, label: guardName(model, g), enabled: model.canAdmin && !guardLoosens(info.guardMode, g)) { model.setSpindle(machineId, spindle: nil, guardMode: g) }
                     }
                 }
                 if !model.canAdmin { Text(model.tr("Solo un administrador puede cambiar el husillo.")).font(.caption).foregroundColor(Forge.dim) }
+                else if info.guardMode != "warn" { Text(model.tr("Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.")).font(.caption).foregroundColor(Forge.dim) }
             }
         }
     }

@@ -644,5 +644,6 @@
  "La impresión falló": "打印失败",
  "Impresión cancelada": "打印已取消",
  "Error de la impresora": "打印机错误",
- "Parada de emergencia de la impresora": "打印机紧急停止"
+ "Parada de emergencia de la impresora": "打印机紧急停止",
+ "Solo lectura: desde aquí un límite solo se puede endurecer y el único cambio posible lo aflojaría. Para aflojarlo, para el servidor y edita el fichero de las máquinas en su equipo.": "只读：在此只能收紧限值，而唯一可做的更改会放宽它。如需放宽，请停止服务器并在其电脑上编辑机器文件。"
 }
