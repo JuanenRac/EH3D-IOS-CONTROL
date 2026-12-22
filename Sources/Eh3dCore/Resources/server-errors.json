@@ -1929,6 +1929,16 @@
 "文件没有该版本（可能已被丢弃）。",
 "ファイルにそのバージョンはありません（破棄された可能性があります）。"
 ],
+"update_pending":[
+"An update that restarts the server is waiting or running: no job is prepared, resumed or started until it ends, because the restart would stop it.",
+"Hay una actualización que reinicia el servidor en espera o en curso: no se prepara, reanuda ni inicia ningún trabajo hasta que termine, porque el reinicio lo detendría.",
+"È in attesa o in corso un aggiornamento che riavvia il server: nessun lavoro viene preparato, ripreso o avviato finché non termina, perché il riavvio lo fermerebbe.",
+"Ein Update, das den Server neu startet, wartet oder läuft: Bis es beendet ist, wird kein Auftrag vorbereitet, fortgesetzt oder gestartet, weil ihn der Neustart anhalten würde.",
+"Une mise à jour qui redémarre le serveur est en attente ou en cours : aucun travail n'est préparé, repris ni démarré tant qu'elle n'est pas terminée, car le redémarrage l'arrêterait.",
+"Há uma atualização que reinicia o servidor em espera ou em curso: nenhum trabalho é preparado, retomado ou iniciado até ela terminar, porque o reinício o pararia.",
+"有一个会重启服务器的更新正在等待或运行：在其结束之前不会准备、恢复或启动任何作业，因为重启会使作业中断。",
+"サーバーを再起動する更新が待機中または実行中です。再起動でジョブが止まってしまうため、更新が終わるまでジョブの準備・再開・開始はできません。"
+],
 "update_refused":[
 "The update helper refused the request.",
 "El asistente de actualización rechazó la petición.",
@@ -1990,24 +2000,24 @@
 "そのユーザーは既に存在します。"
 ],
 "voice_failed":[
-"The voice program of the server did not work (it did not start, took too long, failed or wrote no sound). The sound and the text of the notice are still there.",
-"El programa de voz del servidor no ha funcionado (no arrancó, tardó demasiado, falló o no escribió sonido). El sonido y el texto del aviso siguen disponibles.",
-"Il programma vocale del server non ha funzionato (non è partito, ha impiegato troppo, ha dato errore o non ha scritto audio). Il suono e il testo dell'avviso restano disponibili.",
-"Das Sprachprogramm des Servers hat nicht funktioniert (es startete nicht, brauchte zu lange, schlug fehl oder schrieb keinen Ton). Ton und Text der Meldung sind weiter da.",
-"Le programme de voix du serveur n'a pas fonctionné (il n'a pas démarré, a pris trop de temps, a échoué ou n'a écrit aucun son). Le son et le texte de l'avis restent disponibles.",
-"O programa de voz do servidor não funcionou (não arrancou, demorou demasiado, falhou ou não escreveu som). O som e o texto do aviso continuam disponíveis.",
-"服务器的语音程序没有正常工作（未启动、耗时过长、失败或没有输出声音）。通知的提示音和文字仍然可用。",
-"サーバーの音声プログラムが動作しませんでした（起動しない、時間がかかりすぎる、失敗した、または音声が出力されなかった）。通知の音とテキストは引き続き利用できます。"
+"The voice program of the server did not start, took too long, failed or did not write a WAV file; the voice of the browser reads the text instead.",
+"El programa de voz del servidor no arrancó, tardó demasiado, falló o no escribió un fichero WAV; la voz del navegador lee el texto en su lugar.",
+"Il programma vocale del server non è partito, ha impiegato troppo, ha fallito o non ha scritto un file WAV; la voce del browser legge il testo al suo posto.",
+"Das Sprachprogramm des Servers wurde nicht gestartet, brauchte zu lange, ist fehlgeschlagen oder hat keine WAV-Datei geschrieben; stattdessen liest die Stimme des Browsers den Text vor.",
+"Le programme de voix du serveur n'a pas démarré, a pris trop de temps, a échoué ou n'a pas écrit de fichier WAV ; la voix du navigateur lit le texte à la place.",
+"O programa de voz do servidor não arrancou, demorou demasiado, falhou ou não escreveu um ficheiro WAV; a voz do navegador lê o texto em seu lugar.",
+"服务器的语音程序未能启动、耗时过长、失败或未写出 WAV 文件；改由浏览器的语音朗读文字。",
+"サーバーの音声プログラムが起動しなかった、時間がかかりすぎた、失敗した、または WAV ファイルを書き出しませんでした。代わりにブラウザーの音声でテキストを読み上げます。"
 ],
 "voice_off":[
-"The server has no voice: an administrator has to turn on the voice switch of the security page and set a voice program. The sound and the text of the notice are still there.",
-"El servidor no tiene voz: un administrador debe activar el interruptor de voz de la página de seguridad y definir un programa de voz. El sonido y el texto del aviso siguen disponibles.",
-"Il server non ha la voce: un amministratore deve attivare l'interruttore della voce nella pagina di sicurezza e impostare un programma vocale. Il suono e il testo dell'avviso restano disponibili.",
-"Der Server hat keine Stimme: Ein Administrator muss den Sprachschalter der Sicherheitsseite einschalten und ein Sprachprogramm festlegen. Ton und Text der Meldung sind weiter da.",
-"Le serveur n'a pas de voix : un administrateur doit activer l'interrupteur de voix de la page de sécurité et définir un programme de voix. Le son et le texte de l'avis restent disponibles.",
-"O servidor não tem voz: um administrador tem de ligar o interruptor de voz da página de segurança e definir um programa de voz. O som e o texto do aviso continuam disponíveis.",
-"服务器没有语音：管理员需要在安全页面开启语音开关并设置语音程序。通知的提示音和文字仍然可用。",
-"サーバーに音声がありません。管理者がセキュリティページで音声スイッチをオンにし、音声プログラムを設定する必要があります。通知の音とテキストは引き続き利用できます。"
+"The server has no voice: the switch voice_engine is off or voice_program is not set. The sound and the text are still given.",
+"El servidor no tiene voz: el interruptor voice_engine está apagado o voice_program no está definido. El sonido y el texto se siguen dando.",
+"Il server non ha la voce: l'interruttore voice_engine è spento o voice_program non è impostato. Suono e testo vengono comunque forniti.",
+"Der Server hat keine Stimme: Der Schalter voice_engine ist aus oder voice_program ist nicht gesetzt. Ton und Text werden weiterhin geliefert.",
+"Le serveur n'a pas de voix : l'interrupteur voice_engine est désactivé ou voice_program n'est pas défini. Le son et le texte restent fournis.",
+"O servidor não tem voz: o interruptor voice_engine está desligado ou voice_program não está definido. O som e o texto continuam a ser dados.",
+"服务器没有语音：开关 voice_engine 已关闭，或未设置 voice_program。仍会提供提示音和文字。",
+"サーバーに音声がありません。スイッチ voice_engine がオフか、voice_program が未設定です。音とテキストは引き続き提供されます。"
 ],
 "weak_confirm_required":[
 "That value is less strict than recommended and needs your confirmation.",

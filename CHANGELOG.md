@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - **Portuguese of Portugal, "reduzir" instead of "baixar":** the texts of the settings, of the laser objects and the Portuguese README that say a limit can only be lowered no longer use a verb that reads as "download".
+- **The table of refusals of the server has the sentence of its new code `update_pending`, in the eight languages:** it is the answer (`409`) of the server to a job that is prepared, resumed or started while an update of the server waits or runs, because the restart would stop it; the copy of the catalog of the server and the contract tests of the table were brought up to date (205 codes).
 
 - **The settings contract and the refusals of the server now include its voice:** the copy of the contract has the four new keys (`voice_engine`, `voice_program`, `voice_args` and `voice_timeout_s`; 144 settings) and the table of refusals has the sentences of `voice_off` and `voice_failed` in the eight languages. The settings page shows the switch and the three keys from the contract; a notice of a printer is still told with its sound and its text, and the voice of the server is not played by the app yet.
 
