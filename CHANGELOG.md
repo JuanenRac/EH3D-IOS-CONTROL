@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **"Stop all" reaches every machine (safety; tested against a simulated server only, nothing was tried on a machine):** the button stopped only the machines of the main fleet and left out CNC, laser, 3D printers and the other machines. It now asks the server to stop everything with one request (`POST /stop-all`) and shows how each machine ended; nothing is called stopped unless the server says so. With no report (no answer, or an older server) every machine the phone knows is asked one by one and the screen says that nothing is confirmed. The button now shows whenever the server has a machine, and the texts say that it is a software stop, not a hardware emergency stop (eight languages).
+
 - **Portuguese of Portugal, "reduzir" instead of "baixar":** the texts of the settings, of the laser objects and the Portuguese README that say a limit can only be lowered no longer use a verb that reads as "download".
 - **The table of refusals of the server has the sentence of its new code `update_pending`, in the eight languages:** it is the answer (`409`) of the server to a job that is prepared, resumed or started while an update of the server waits or runs, because the restart would stop it; the copy of the catalog of the server and the contract tests of the table were brought up to date (205 codes).
 

@@ -107,9 +107,11 @@ public final class Eh3dApi: @unchecked Sendable {
     public static let apiMaxBytes = 16 * 1024 * 1024
 
     /// One try.
-    private func once(_ path: String, method: String, body: String?) async throws -> String {
+    private func once(_ path: String, method: String, body: String?, timeoutS: Int? = nil) async throws -> String {
         let (bytes, response): (URLSession.AsyncBytes, URLResponse)
-        do { (bytes, response) = try await urlSession.bytes(for: request(path, method: method, body: body)) }
+        var asked = try request(path, method: method, body: body)
+        if let timeoutS { asked.timeoutInterval = TimeInterval(timeoutS) }
+        do { (bytes, response) = try await urlSession.bytes(for: asked) }
         catch let error as ApiError { throw error }
         catch let error as URLError { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription, neverSent: Eh3dApi.neverSent(error.code)) }
         catch { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription) }
@@ -323,6 +325,17 @@ public final class Eh3dApi: @unchecked Sendable {
             answer = try await sendStop(cancel)
         }
         return StopReply(sent: true, notDelivered: MachineSafety.stopNotDelivered(answer))
+    }
+
+    /// Longer than the server can wait for a machine (its setting goes up to 60 s, plus 12 s).
+    static let stopAllWaitS = 75
+
+    /// The stop of every machine the server drives (`POST /stop-all`): one request, sent once, and the report of how each machine ended. The answer may take as long as the server waits for the
+    /// slowest machine, so it is given longer than the other requests.
+    public func stopEverything() async throws -> StopAllReport {
+        let answer = try await once("/stop-all", method: "POST", body: "{}", timeoutS: max(settings.timeoutS, Eh3dApi.stopAllWaitS))
+        guard let report = parseStopAll(answer) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not a stop report") }
+        return report
     }
 
     /// One stop, sent once more when it got no answer.

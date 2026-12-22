@@ -63,6 +63,12 @@ final class AppModel: ObservableObject {
     @Published var stopNotes: [StopNote] = []
     /// The machines whose emergency stop did not reach their controller, with what to say of each: a red line that stays until the person closes it.
     @Published var stopLost: [String: String] = [:]
+    /// The report of the last stop of every machine; it stays on screen until the person closes it.
+    @Published var stopAll: StopAllReport?
+    /// A stop of every machine was sent and its report has not come yet.
+    @Published var stopAllWaiting = false
+    /// The server gave no report: the machines were asked one by one and nothing is confirmed.
+    @Published var stopAllFailed = false
     private var pendingStops: [PendingStop] = []
     /// Whether the summary of a job is shown before it starts (on by default; the person can turn it off in the settings).
     @Published var confirmStart = true
@@ -728,8 +734,27 @@ final class AppModel: ObservableObject {
     /// The emergency stop of one machine: its running job is cancelled, which stops the machine and switches the drivers off.
     /// The server ends whatever is active on the machine at once, without waiting for the line it is sending; a stop that did not get there shows its error.
     func emergencyStop(_ machineId: String) { stopping(machineId) { try await self.api.stopMachine(machineId) } }
-    /// Every machine the fleet lists, working or not: the last reading may be older than a job that has just started, and stopping an idle machine does no harm.
-    func emergencyStopAll() { for m in fleet.machines { let id = m.id; stopping(id) { try await self.api.stopMachine(id) } } }
+    /// Stops every machine the server drives, working or not, with one request whose answer says how each one ended. With no answer (or a server from before that route) every machine
+    /// the phone knows is asked one by one, and the screen says that nothing is confirmed.
+    func emergencyStopAll() {
+        let bench = fleet.machines.map { $0.id }
+        let others = workMachines
+        stopAll = nil
+        stopAllFailed = false
+        stopAllWaiting = true
+        Task {
+            do { stopAll = try await api.stopEverything() }
+            catch {
+                for id in bench { emergencyStop(id) }
+                for w in others { emergencyStopWork(w) }
+                stopAllFailed = true
+            }
+            stopAllWaiting = false
+            refreshNow()
+        }
+    }
+
+    func dismissStopAll() { stopAll = nil; stopAllFailed = false }
 
     /// A stop: when the server takes it a note follows what the fleet says next; when it does not get there the person is told plainly that the machine was NOT stopped.
     private func stopping(_ machineId: String?, _ work: @escaping () async throws -> Void) {
