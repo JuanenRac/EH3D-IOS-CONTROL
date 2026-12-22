@@ -54,7 +54,7 @@ final class ErrorCodesTests: XCTestCase {
         "cutter_does_not_fit", "paths_changed", "bad_setting", "setting_not_writable", "settings_file", "settings_write_off", "setting_not_stricter", "machine_limit_looser",
         "bad_objects",
         "phone_file_off", "phone_file_refused", "phone_start_refused",
-        "bad_update_file", "hold_required", "https_required", "station_limit", "unknown_station", "update_upload_off", "no_app_release",
+        "bad_update_file", "hold_required", "https_required", "station_limit", "unknown_station", "update_upload_off", "no_app_release", "voice_off", "voice_failed",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {

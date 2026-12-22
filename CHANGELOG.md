@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The settings contract and the refusals of the server now include its voice:** the copy of the contract has the four new keys (`voice_engine`, `voice_program`, `voice_args` and `voice_timeout_s`; 144 settings) and the table of refusals has the sentences of `voice_off` and `voice_failed` in the eight languages. The settings page shows the switch and the three keys from the contract; a notice of a printer is still told with its sound and its text, and the voice of the server is not played by the app yet.
+
 ### Changed
 
 - **The choice of the spindle switch that would loosen a limit is shown to read:** with the switch on `reject` the option `warn` cannot be chosen (the server refuses to loosen a limit) and a short explanation says how to loosen it, in the eight languages.
