@@ -418,5 +418,106 @@
    "host": "10.0.0.1",
    "value": false
   }
+ ],
+ "sign_in": [
+  {
+   "host": "192.168.1.20",
+   "port": "18200",
+   "saved": "http://192.168.1.10:18200",
+   "origin": "http://192.168.1.20:18200"
+  },
+  {
+   "host": "192.168.1.10",
+   "port": "18200",
+   "saved": "http://192.168.1.10:18200",
+   "origin": "http://192.168.1.10:18200"
+  },
+  {
+   "host": "micasa.ddns.net",
+   "port": "18200",
+   "saved": "http://192.168.1.10:18200",
+   "origin": null
+  },
+  {
+   "host": "8.8.8.8",
+   "port": "18200",
+   "saved": "http://192.168.1.10:18200",
+   "origin": null
+  },
+  {
+   "host": "192.168.1.10",
+   "port": "",
+   "saved": "http://192.168.1.10:18200",
+   "origin": null
+  },
+  {
+   "host": "192.168.1.10",
+   "port": "70000",
+   "saved": "http://192.168.1.10:18200",
+   "origin": null
+  },
+  {
+   "host": "",
+   "port": "18200",
+   "saved": "http://192.168.1.10:18200",
+   "origin": null
+  },
+  {
+   "host": "",
+   "port": "18200",
+   "saved": "",
+   "origin": null
+  },
+  {
+   "host": "https://eh3d.example",
+   "port": "8443",
+   "saved": "https://eh3d.example:8443",
+   "origin": "https://eh3d.example:8443"
+  },
+  {
+   "host": "https://eh3d.example",
+   "port": "443",
+   "saved": "https://eh3d.example",
+   "origin": "https://eh3d.example"
+  },
+  {
+   "host": "eh3d.example",
+   "port": "8443",
+   "saved": "https://eh3d.example:8443",
+   "origin": null
+  },
+  {
+   "host": "https://other.example",
+   "port": "8443",
+   "saved": "https://eh3d.example:8443",
+   "origin": "https://other.example:8443"
+  }
+ ],
+ "entry_fields": [
+  {
+   "origin": "",
+   "host": "",
+   "port": "18200"
+  },
+  {
+   "origin": "http://192.168.1.10:18200",
+   "host": "192.168.1.10",
+   "port": "18200"
+  },
+  {
+   "origin": "https://eh3d.example:8443",
+   "host": "https://eh3d.example",
+   "port": "8443"
+  },
+  {
+   "origin": "https://eh3d.example",
+   "host": "https://eh3d.example",
+   "port": "443"
+  },
+  {
+   "origin": "http://192.168.1.10",
+   "host": "192.168.1.10",
+   "port": "80"
+  }
  ]
 }

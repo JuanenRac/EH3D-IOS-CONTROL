@@ -57,6 +57,7 @@ struct HomeView: View {
                     Text(model.tr("Se registran y se cambian en EH3D-STUDIO.")).font(.caption).foregroundColor(Forge.dim)
                 }
                 PrintersSection(model: model)
+                FolderSection(model: model)
             }.padding(.horizontal, 16).padding(.top, 12)
         }
         .confirmationDialog(model.tr("PARADA DE EMERGENCIA"), isPresented: $askAll, titleVisibility: .visible) {

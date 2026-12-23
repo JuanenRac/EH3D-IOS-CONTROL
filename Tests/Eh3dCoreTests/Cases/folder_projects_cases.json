@@ -1,0 +1,107 @@
+{
+ "about": "How the two phone apps read the project files that the server lists from its folder (GET /folder-projects and GET /folder-projects/{id}/branches, contract eh3d.project-list/1), read only. Each case gives the text the server sent and what both apps must read from it: null when the answer is refused. Simulated answers and hostile ones; nothing here came from a real server.",
+ "list": [
+  {
+   "name": "a good file and a file that cannot be read",
+   "input": {"schema": "eh3d.project-list/1", "truncated": false, "projects": [
+     {"file": "board.eh3d", "name": "Board A", "id": "proj-a", "warnings": ["unknown"], "branches": [
+       {"id": "pcb", "app": "pcb", "format": "eh3d.branch/1", "app_version": "0.3.0", "files": 4, "hash": "ab12", "codes": ["signed", "encrypted"]}]},
+     {"file": "broken.eh3d", "error": {"code": "EH3D-PKG-007", "message": "not a container"}}]},
+   "expect": {"truncated": false, "projects": [
+     {"file": "board.eh3d", "name": "Board A", "id": "proj-a", "warnings": ["unknown"], "error_code": null, "error_message": "", "branches": [
+       {"id": "pcb", "app": "pcb", "format": "eh3d.branch/1", "app_version": "0.3.0", "files": 4, "hash": "ab12", "codes": ["signed", "encrypted"]}]},
+     {"file": "broken.eh3d", "name": "", "id": "", "warnings": [], "error_code": "EH3D-PKG-007", "error_message": "not a container", "branches": []}]}
+  },
+  {
+   "name": "a row without a file name and a row that is not an object are left out",
+   "input": {"schema": "eh3d.project-list/1", "truncated": false, "projects": [{"name": "no file"}, 7, {"file": "ok.eh3d", "name": "Ok", "id": "ok"}]},
+   "expect": {"truncated": false, "projects": [{"file": "ok.eh3d", "name": "Ok", "id": "ok", "warnings": [], "error_code": null, "error_message": "", "branches": []}]}
+  },
+  {
+   "name": "an error without a code gets the plain code",
+   "input": {"schema": "eh3d.project-list/1", "truncated": false, "projects": [{"file": "x.eh3d", "error": {}}]},
+   "expect": {"truncated": false, "projects": [{"file": "x.eh3d", "name": "", "id": "", "warnings": [], "error_code": "EH3D-PKG-000", "error_message": "", "branches": []}]}
+  },
+  {
+   "name": "truncated is true only when it is true",
+   "input": {"schema": "eh3d.project-list/1", "truncated": "yes", "projects": []},
+   "expect": {"truncated": false, "projects": []}
+  },
+  {
+   "name": "the server cut the list",
+   "input": {"schema": "eh3d.project-list/1", "truncated": true, "projects": []},
+   "expect": {"truncated": true, "projects": []}
+  },
+  {
+   "name": "a branch without an id is left out and a count that is negative or not a number is unknown (a fraction is cut)",
+   "input": {"schema": "eh3d.project-list/1", "truncated": false, "projects": [{"file": "a.eh3d", "name": "A", "id": "a", "branches": [
+     {"id": "one", "files": "3"}, {"app": "no id"}, {"id": "two", "files": -1}, {"id": "three", "files": 2.9}, {"id": "four"}]}]},
+   "expect": {"truncated": false, "projects": [{"file": "a.eh3d", "name": "A", "id": "a", "warnings": [], "error_code": null, "error_message": "", "branches": [
+     {"id": "one", "app": "", "format": "", "app_version": "", "files": null, "hash": "", "codes": []},
+     {"id": "two", "app": "", "format": "", "app_version": "", "files": null, "hash": "", "codes": []},
+     {"id": "three", "app": "", "format": "", "app_version": "", "files": 2, "hash": "", "codes": []},
+     {"id": "four", "app": "", "format": "", "app_version": "", "files": null, "hash": "", "codes": []}]}]}
+  },
+  {
+   "name": "the notes keep the strings that are not empty and a code that is not known as it is",
+   "input": {"schema": "eh3d.project-list/1", "truncated": false, "projects": [{"file": "a.eh3d", "name": "A", "id": "a", "branches": [{"id": "b", "codes": ["signed", 3, "", "from_the_future", null]}]}]},
+   "expect": {"truncated": false, "projects": [{"file": "a.eh3d", "name": "A", "id": "a", "warnings": [], "error_code": null, "error_message": "", "branches": [
+     {"id": "b", "app": "", "format": "", "app_version": "", "files": null, "hash": "", "codes": ["signed", "from_the_future"]}]}]}
+  },
+  {
+   "name": "the schema of another version is refused",
+   "input": {"schema": "eh3d.project-list/2", "truncated": false, "projects": []},
+   "expect": null
+  },
+  {
+   "name": "an answer without a schema is refused",
+   "input": {"truncated": false, "projects": []},
+   "expect": null
+  },
+  {
+   "name": "an answer without a list of projects is refused",
+   "input": {"schema": "eh3d.project-list/1", "truncated": false},
+   "expect": null
+  },
+  {
+   "name": "a page of a router is refused",
+   "raw": "<html>router</html>",
+   "expect": null
+  },
+  {
+   "name": "a list that is not an object is refused",
+   "raw": "[]",
+   "expect": null
+  }
+ ],
+ "branches": [
+  {
+   "name": "the branches of a project",
+   "input": {"schema": "eh3d.project-list/1", "id": "proj-a", "name": "Board A", "warnings": ["out_of_date"], "branches": [
+     {"id": "cad", "app": "cad", "format": "f", "app_version": "1.0", "files": 2, "hash": "cd34", "codes": ["sealed"]}]},
+   "expect": {"id": "proj-a", "name": "Board A", "warnings": ["out_of_date"], "branches": [
+     {"id": "cad", "app": "cad", "format": "f", "app_version": "1.0", "files": 2, "hash": "cd34", "codes": ["sealed"]}]}
+  },
+  {
+   "name": "a project with no branch is an empty list and not a refusal",
+   "input": {"schema": "eh3d.project-list/1", "id": "p", "name": "P", "branches": []},
+   "expect": {"id": "p", "name": "P", "warnings": [], "branches": []}
+  },
+  {
+   "name": "an answer without a list of branches is refused",
+   "input": {"schema": "eh3d.project-list/1", "id": "p", "name": "P"},
+   "expect": null
+  },
+  {
+   "name": "the schema of another version is refused",
+   "input": {"schema": "other/1", "id": "p", "name": "P", "branches": []},
+   "expect": null
+  }
+ ],
+ "view_after_failure": [
+  {"code": "project_folder_off", "view": "off"},
+  {"code": "project_folder_unreadable", "view": "failed"},
+  {"code": "bad_json", "view": "failed"},
+  {"code": "http_404", "view": "failed"}
+ ]
+}

@@ -178,9 +178,9 @@ public enum MachineSafety {
     /// Whether the release of a latch is offered: to an administrator only, for a machine that is held and whose plugin has a route for it. The screen asks twice.
     public static func canRelease(isAdmin: Bool, _ machine: WorkMachine) -> Bool { isAdmin && !machine.interlocks.isEmpty && releaseRoute(machine.plugin) != nil }
 
-    /// The jobs of the queue that belong to a machine and are not finished, the running ones first, then the held, then the queued in their place.
+    /// The jobs of the queue that belong to a machine and are not finished, the running ones (and the ones whose stop the machine did not hear yet) first, then the held, then the queued in their place.
     public static func activeJobs(_ jobs: [WorkJob], machineId: String) -> [WorkJob] {
-        let rank = ["running": 0, "paused": 1, "queued": 2]
+        let rank = ["running": 0, "stopping": 0, "paused": 1, "queued": 2]
         let mine = jobs.enumerated().filter { $0.element.machine == machineId && rank[$0.element.state] != nil }
         return mine.sorted { a, b in
             let ra = rank[a.element.state] ?? 3, rb = rank[b.element.state] ?? 3

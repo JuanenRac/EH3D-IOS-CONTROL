@@ -28,6 +28,29 @@ public struct ServerEndpoint: Equatable, Sendable {
         return String(text.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
     }
 
+    /// What the two fields of the entry screen show for a saved address. The scheme is written when it is https, so the field still says how the password travels.
+    public static func entryFields(_ origin: String) -> (host: String, port: String) {
+        if origin.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return ("", "18200") }
+        let secure = origin.lowercased().hasPrefix("https://")
+        var rest = origin
+        if let scheme = rest.range(of: "://") { rest = String(rest[scheme.upperBound...]) }
+        var host = rest
+        var port = secure ? "443" : "80"
+        if let colon = rest.lastIndex(of: ":") {
+            let digits = String(rest[rest.index(after: colon)...])
+            if !digits.isEmpty && digits.allSatisfy({ $0 >= "0" && $0 <= "9" }) { host = String(rest[..<colon]); port = digits }
+        }
+        return (secure ? "https://\(host)" : host, port)
+    }
+
+    /// Where the password goes: the saved address only while the fields still show it, else the address they name. Nil when they name none, and then nothing is sent:
+    /// never a fall back to another server than the one typed.
+    public static func signInOrigin(_ hostInput: String, _ portInput: String, saved: String) -> String? {
+        let shown = entryFields(saved)
+        if parse(saved) != nil && shown.host == hostInput.trimmingCharacters(in: .whitespacesAndNewlines) && shown.port == portInput.trimmingCharacters(in: .whitespacesAndNewlines) { return saved }
+        return fromHostAndPort(hostInput, portInput)?.origin
+    }
+
     /// True when what was typed names a place outside the home network without asking for a secure connection: the app refuses to send the password that way.
     public static func needsSecureConnection(_ hostInput: String) -> Bool {
         let source = hostInput.trimmingCharacters(in: .whitespacesAndNewlines)

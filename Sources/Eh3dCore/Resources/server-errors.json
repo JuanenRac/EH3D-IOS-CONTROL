@@ -1419,6 +1419,26 @@
 "程序要求的温度或进给速度超过机器的某项上限，因此整个程序被拒绝。",
 "プログラムが機械の上限を超える温度または送り速度を要求しているため、全体を拒否しました。"
 ],
+"project_folder_off":[
+"The server lists no project files: its folder is not set (project_folder in server.cfg).",
+"El servidor no lista ficheros de proyecto: no tiene carpeta fijada (project_folder en server.cfg).",
+"Il server non elenca file di progetto: la sua cartella non è impostata (project_folder in server.cfg).",
+"Der Server listet keine Projektdateien auf: sein Ordner ist nicht gesetzt (project_folder in server.cfg).",
+"Le serveur ne liste aucun fichier de projet : son dossier n'est pas défini (project_folder dans server.cfg).",
+"O servidor não lista ficheiros de projeto: não tem pasta definida (project_folder em server.cfg).",
+"服务器不列出项目文件：未设置其文件夹（server.cfg 中的 project_folder）。",
+"サーバーはプロジェクトファイルを一覧しません。フォルダーが未設定です（server.cfg の project_folder）。"
+],
+"project_folder_unreadable":[
+"The server cannot read its folder of project files. Check the folder and its permissions on the server.",
+"El servidor no puede leer su carpeta de ficheros de proyecto. Revise en el servidor la carpeta y sus permisos.",
+"Il server non riesce a leggere la sua cartella dei file di progetto. Controlla sul server la cartella e i permessi.",
+"Der Server kann seinen Ordner mit Projektdateien nicht lesen. Ordner und Rechte auf dem Server prüfen.",
+"Le serveur ne peut pas lire son dossier de fichiers de projet. Vérifiez le dossier et ses droits sur le serveur.",
+"O servidor não consegue ler a sua pasta de ficheiros de projeto. Verifique no servidor a pasta e as permissões.",
+"服务器无法读取其项目文件文件夹。请在服务器上检查该文件夹及其权限。",
+"サーバーがプロジェクトファイルのフォルダーを読み取れません。サーバーでフォルダーと権限を確認してください。"
+],
 "project_quota":[
 "The project or the store has no room left.",
 "El proyecto o el almacén no tiene más espacio.",
