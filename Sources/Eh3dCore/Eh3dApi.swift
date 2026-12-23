@@ -298,6 +298,11 @@ public final class Eh3dApi: @unchecked Sendable {
 
     /// The jobs of the generic queue of the server (the newest first, at most 100): the ones that wait, run or are held are the ones the app shows.
     public func workJobs() async throws -> [WorkJob] { try parseWorkJobs(try await call("/work/jobs?limit=100")) }
+    /// The travel check and the loosened rules of one job, from its view (`GET /work/jobs/{id}`).
+    public func workCheck(_ id: String) async throws -> WorkCheck {
+        guard let check = WorkChecks.parse(try await call("/work/jobs/\(q(id))")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not a job") }
+        return check
+    }
 
     /// The route of the server that starts a job of the queue. No screen of the app calls it: a phone never sets a machine going. With `hash` the start names the hash that was
     /// shown, so a job that changed since is refused (`stale_authorization`) and nothing starts; without it the body is empty, as before.

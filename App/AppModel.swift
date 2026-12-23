@@ -134,6 +134,8 @@ final class AppModel: ObservableObject {
     @Published var folder = FolderListing.idle
     /// The jobs of the generic queue of the server (the ones of the machines of the plugins) and, for an administrator, the switches of security of the server that the app explains.
     @Published var workJobs: [WorkJob] = []
+    /// The travel check and the loosened rules of the jobs on screen, by job id; the view of a job does not change, so it is asked once.
+    @Published var workChecks: [String: WorkCheck] = [:]
     @Published var switches: [PolicySwitch] = []
     /// The page of the settings: the contract (the live one, or the copy of the app read-only), what became of each change and the key that is being saved.
     @Published var settingsView: LoadedContract?
@@ -290,7 +292,7 @@ final class AppModel: ObservableObject {
         rememberMe = false
         api.token = ""
         login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
-        sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
+        sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
         laserObjects = LaserObjectsState()
         phase = .signedOut
     }
@@ -704,6 +706,7 @@ final class AppModel: ObservableObject {
                     do { workJobs = try await api.workJobs() }
                     catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { workJobs = [] } }
                 }
+                workChecks = try await readWorkChecks()
                 do { printers = PrinterListing(.listed, printers: try await api.printers()) }
                 catch let e as ApiError { if e.unauthorized { throw e } else { printers = printersAfterFailure(printers, status: e.status, code: e.code) } }
                 printerWords = printers.view == .listed ? try await readPrinterWords(printers.printers) : [:]
@@ -715,6 +718,17 @@ final class AppModel: ObservableObject {
             else if let why = classifyFailure(status: e.status, code: e.code) { link = link.failed(why, nowMs: clock()) }
             else { link = link.succeeded(nowMs: clock()) }   // an answer of the server itself (a job that is gone) is a link that works
         } catch { link = link.failed(.unreachable, nowMs: clock()) }
+    }
+
+    /// Asks the view of the jobs not read yet; one that could not be read is asked again on the next look. A login that ended (401) is for the caller.
+    private func readWorkChecks() async throws -> [String: WorkCheck] {
+        var out: [String: WorkCheck] = [:]
+        for job in workMachines.flatMap({ WorkChecks.wanted(workJobs, machineId: $0.id) }) {
+            if let known = workChecks[job.id] { out[job.id] = known; continue }
+            do { out[job.id] = try await api.workCheck(job.id) }
+            catch let e as ApiError { if e.unauthorized { throw e } }
+        }
+        return out
     }
 
     /// A machine that stops, finishes or waits for the operator is told in a notice, once.

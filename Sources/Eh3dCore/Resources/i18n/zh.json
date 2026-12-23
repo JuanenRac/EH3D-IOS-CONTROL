@@ -675,5 +675,10 @@
  "El servidor no puede parar esta máquina": "服务器无法停止这台机器",
  "La parada ha fallado": "停止失败",
  "Sin respuesta a tiempo": "未及时响应",
- "El servidor no tiene ninguna máquina que pueda parar.": "服务器没有可以停止的机器。"
+ "El servidor no tiene ninguna máquina que pueda parar.": "服务器没有可以停止的机器。",
+ "Programa hecho sin recorrido configurado en la máquina: no se ha comprobado que quepa en X ni en Y.": "生成程序时机器未设置行程：未检查它在 X 或 Y 方向是否放得下。",
+ "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "机器没有同时设置两个行程：未检查程序在两个轴上是否放得下。",
+ "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "仅按请求中的规则通过，这些规则比机器的规则宽松：%s",
+ "La petición puso reglas menos exigentes que las de la máquina: %s": "请求设置了比机器规则宽松的规则：%s",
+ "Última comprobación: %s": "上次检查：%s"
 }

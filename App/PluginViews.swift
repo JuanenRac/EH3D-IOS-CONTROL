@@ -85,6 +85,14 @@ private enum Pending: Equatable {
     case cancel(WorkJob)
 }
 
+/// The warnings of the travel check and of the loosened rules of a job.
+@ViewBuilder
+func checkLines(_ check: WorkCheck?, _ tr: (String) -> String) -> some View {
+    if let check {
+        ForEach(WorkChecks.lines(check, tr), id: \.self) { Text($0).font(.caption).foregroundColor(Forge.orange) }
+    }
+}
+
 /// The badge of the authorization of a job: green when the present hash is authorized, red when the authorization is for another hash, orange when nobody has authorized it.
 func authBadge(_ auth: JobAuth, _ tr: (String) -> String) -> Pill {
     switch auth {
@@ -183,6 +191,7 @@ struct WorkMachineCard: View {
                         VStack(alignment: .leading) {
                             Text(job.name.isEmpty ? job.id : job.name).foregroundColor(Forge.text)
                             Text(workJobWord(job, model.tr)).font(.caption).foregroundColor(Forge.dim)
+                            checkLines(model.workChecks[job.id], model.tr)
                             if job.fromPhone { Text(model.tr("Enviado desde un móvil: solo se inicia en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.orange) }
                             if !job.toolpathSha256.isEmpty {
                                 Text(model.trf("Código del trabajo: %s", MachineSafety.shortHash(job.toolpathSha256))).font(.caption).foregroundColor(Forge.dim)
@@ -193,6 +202,11 @@ struct WorkMachineCard: View {
                         if MachineSafety.canCancelJob(isOperator: model.canOperate, job) { Button(model.tr("Cancelar")) { pending = .cancel(job) } }
                     }
                 }
+            }
+            // the last finished check of a board stays on the card while it has something to warn of
+            if let job = WorkChecks.lastCheck(model.workJobs, machineId: w.id), let check = model.workChecks[job.id], check.warns {
+                Text(model.trf("Última comprobación: %s", job.name.isEmpty ? job.id : job.name)).font(.caption).foregroundColor(Forge.text)
+                checkLines(check, model.tr)
             }
         }
         .confirmationDialog(askTitle(pending), isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible, presenting: pending) { ask in

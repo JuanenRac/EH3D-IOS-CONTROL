@@ -675,5 +675,10 @@
  "El servidor no puede parar esta máquina": "The server cannot stop this machine",
  "La parada ha fallado": "The stop failed",
  "Sin respuesta a tiempo": "No answer in time",
- "El servidor no tiene ninguna máquina que pueda parar.": "The server has no machine it can stop."
+ "El servidor no tiene ninguna máquina que pueda parar.": "The server has no machine it can stop.",
+ "Programa hecho sin recorrido configurado en la máquina: no se ha comprobado que quepa en X ni en Y.": "Program made with no travel set on the machine: it was not checked to fit in X or in Y.",
+ "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "The machine does not have both travels set: the program was not checked to fit on both axes.",
+ "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Passed only by the rules of the request, which ask less than the ones of the machine: %s",
+ "La petición puso reglas menos exigentes que las de la máquina: %s": "The request put rules that ask less than the ones of the machine: %s",
+ "Última comprobación: %s": "Last check: %s"
 }

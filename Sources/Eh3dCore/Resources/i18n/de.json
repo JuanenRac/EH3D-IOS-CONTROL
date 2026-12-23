@@ -675,5 +675,10 @@
  "El servidor no puede parar esta máquina": "Der Server kann diese Maschine nicht stoppen",
  "La parada ha fallado": "Der Stopp ist fehlgeschlagen",
  "Sin respuesta a tiempo": "Keine rechtzeitige Antwort",
- "El servidor no tiene ninguna máquina que pueda parar.": "Der Server hat keine Maschine, die er stoppen könnte."
+ "El servidor no tiene ninguna máquina que pueda parar.": "Der Server hat keine Maschine, die er stoppen könnte.",
+ "Programa hecho sin recorrido configurado en la máquina: no se ha comprobado que quepa en X ni en Y.": "Programm ohne eingestellten Verfahrweg der Maschine erstellt: ob es in X oder Y passt, wurde nicht geprüft.",
+ "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "Bei der Maschine sind nicht beide Verfahrwege eingestellt: ob das Programm auf beiden Achsen passt, wurde nicht geprüft.",
+ "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Nur nach den Regeln der Anfrage bestanden, die weniger verlangen als die der Maschine: %s",
+ "La petición puso reglas menos exigentes que las de la máquina: %s": "Die Anfrage hat Regeln gesetzt, die weniger verlangen als die der Maschine: %s",
+ "Última comprobación: %s": "Letzte Prüfung: %s"
 }

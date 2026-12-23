@@ -94,6 +94,22 @@ final class SharedCasesTests: XCTestCase {
         return m
     }
 
+    func testTheChecksOfAJobAreReadAsEveryCaseSays() throws {
+        let root = try object("work_check_cases")
+        for c in try XCTUnwrap(root["views"] as? [Obj]) {
+            let name = c["name"] as? String ?? ""
+            let e = try XCTUnwrap(c["expect"] as? Obj)
+            let want = WorkCheck(travel: e["travel"] as? String ?? "?", looser: strings(e, "looser"), passed: try XCTUnwrap(e["passed"] as? Bool))
+            XCTAssertEqual(WorkChecks.parse(try jsonText(try XCTUnwrap(c["job"] as? Obj))), want, name)
+            XCTAssertEqual(WorkChecks.lines(want, { $0 }).count, (want.travel.isEmpty ? 0 : 1) + (want.looser.isEmpty ? 0 : 1), name)
+        }
+        for c in try XCTUnwrap(root["wanted"] as? [Obj]) {
+            let jobs = try parseWorkJobs(try jsonText(["items": try XCTUnwrap(c["jobs"] as? [Obj])]))
+            XCTAssertEqual(WorkChecks.wanted(jobs, machineId: c["machine"] as? String ?? "").map { $0.id }, strings(c, "expect"), c["name"] as? String ?? "")
+        }
+        XCTAssertNil(WorkChecks.parse("<html>"))
+    }
+
     func testAStopBecomesSentThenConfirmedOrStillWorkingAsEveryCaseSays() throws {
         let root = try object("stop_cases")
         let keep = Int64(try XCTUnwrap(root["keep_ms"] as? Int)), grace = Int64(try XCTUnwrap(root["grace_ms"] as? Int))
