@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.8` |
 | Maturity | Scaffolding |
-| Tests | 629 tests of the Swift package |
+| Tests | 647 tests of the Swift package |
 | Stack | Swift, SwiftUI |
 | On real hardware | Not yet: the app has not been run on a iPhone, against a real server or with a machine; the first thing to try is signing in to the EH3D-SERVER of the workshop. |
 

@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.2.8` |
 | Madurez | Andamiaje |
-| Pruebas | 629 pruebas del paquete Swift |
+| Pruebas | 647 pruebas del paquete Swift |
 | Pila tecnológica | Swift, SwiftUI |
 | En hardware real | Todavía no: la app no se ha ejecutado en un iPhone, contra un servidor real ni con una máquina; lo primero que hay que probar es entrar en el EH3D-SERVER del taller. |
 

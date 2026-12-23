@@ -675,5 +675,10 @@
  "El servidor no puede parar esta máquina": "Il server non può fermare questa macchina",
  "La parada ha fallado": "L'arresto è fallito",
  "Sin respuesta a tiempo": "Nessuna risposta in tempo",
- "El servidor no tiene ninguna máquina que pueda parar.": "Il server non ha nessuna macchina da fermare."
+ "El servidor no tiene ninguna máquina que pueda parar.": "Il server non ha nessuna macchina da fermare.",
+ "Programa hecho sin recorrido configurado en la máquina: no se ha comprobado que quepa en X ni en Y.": "Programma creato senza corsa impostata sulla macchina: non è stato verificato che rientri in X né in Y.",
+ "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "La macchina non ha impostate entrambe le corse: non è stato verificato che il programma rientri su entrambi gli assi.",
+ "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Approvata solo secondo le regole della richiesta, meno esigenti di quelle della macchina: %s",
+ "La petición puso reglas menos exigentes que las de la máquina: %s": "La richiesta ha posto regole meno esigenti di quelle della macchina: %s",
+ "Última comprobación: %s": "Ultima verifica: %s"
 }

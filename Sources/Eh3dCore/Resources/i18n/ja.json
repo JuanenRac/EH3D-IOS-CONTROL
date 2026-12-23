@@ -675,5 +675,10 @@
  "El servidor no puede parar esta máquina": "サーバーはこの機械を停止できません",
  "La parada ha fallado": "停止に失敗しました",
  "Sin respuesta a tiempo": "時間内に応答がありません",
- "El servidor no tiene ninguna máquina que pueda parar.": "サーバーには停止できる機械がありません。"
+ "El servidor no tiene ninguna máquina que pueda parar.": "サーバーには停止できる機械がありません。",
+ "Programa hecho sin recorrido configurado en la máquina: no se ha comprobado que quepa en X ni en Y.": "機械の移動量が未設定のまま作られたプログラムです。XにもYにも収まるかは確認されていません。",
+ "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "機械の移動量が両方とも設定されていないため、プログラムが両方の軸に収まるかは確認されていません。",
+ "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "機械より緩いリクエストのルールでのみ合格です: %s",
+ "La petición puso reglas menos exigentes que las de la máquina: %s": "リクエストは機械より緩いルールを指定しました: %s",
+ "Última comprobación: %s": "前回のチェック: %s"
 }

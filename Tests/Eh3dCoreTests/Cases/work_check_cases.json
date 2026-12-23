@@ -1,0 +1,234 @@
+{
+ "views": [
+  {
+   "name": "a program held to both travels has nothing to say",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued",
+    "view": {
+     "kind": "drill",
+     "travel_check": "on"
+    }
+   },
+   "expect": {
+    "travel": "",
+    "looser": [],
+    "passed": false
+   }
+  },
+  {
+   "name": "no travel set is told",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued",
+    "view": {
+     "kind": "drill",
+     "travel_check": "off"
+    }
+   },
+   "expect": {
+    "travel": "off",
+    "looser": [],
+    "passed": false
+   }
+  },
+  {
+   "name": "one travel set is told",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued",
+    "view": {
+     "kind": "outline",
+     "travel_check": "partial"
+    }
+   },
+   "expect": {
+    "travel": "partial",
+    "looser": [],
+    "passed": false
+   }
+  },
+  {
+   "name": "a travel word that is not known is not on",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued",
+    "view": {
+     "kind": "outline",
+     "travel_check": "maybe"
+    }
+   },
+   "expect": {
+    "travel": "partial",
+    "looser": [],
+    "passed": false
+   }
+  },
+  {
+   "name": "a report with no travel check says nothing of it",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued",
+    "view": {
+     "kind": "inspect"
+    }
+   },
+   "expect": {
+    "travel": "",
+    "looser": [],
+    "passed": false
+   }
+  },
+  {
+   "name": "a job with no view says nothing",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued"
+   },
+   "expect": {
+    "travel": "",
+    "looser": [],
+    "passed": false
+   }
+  },
+  {
+   "name": "a pass by looser rules of the request",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued",
+    "view": {
+     "verdict": "pass",
+     "rules_source": "request",
+     "rules_looser": [
+      "min_track_mm",
+      "min_gap_mm"
+     ]
+    }
+   },
+   "expect": {
+    "travel": "",
+    "looser": [
+     "min_track_mm",
+     "min_gap_mm"
+    ],
+    "passed": true
+   }
+  },
+  {
+   "name": "a failed check with looser rules",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued",
+    "view": {
+     "verdict": "fail",
+     "rules_looser": [
+      "min_hole_mm"
+     ]
+    }
+   },
+   "expect": {
+    "travel": "",
+    "looser": [
+     "min_hole_mm"
+    ],
+    "passed": false
+   }
+  },
+  {
+   "name": "a pass by the rules of the machine",
+   "job": {
+    "id": "j",
+    "plugin": "cam",
+    "state": "queued",
+    "view": {
+     "verdict": "pass",
+     "rules_source": "station",
+     "rules_looser": []
+    }
+   },
+   "expect": {
+    "travel": "",
+    "looser": [],
+    "passed": true
+   }
+  }
+ ],
+ "wanted": [
+  {
+   "name": "the active jobs of the four plugins and the newest finished check of a board",
+   "machine": "m1",
+   "jobs": [
+    {
+     "id": "new",
+     "machine": "m1",
+     "plugin": "pcb",
+     "name": "new",
+     "state": "done"
+    },
+    {
+     "id": "old",
+     "machine": "m1",
+     "plugin": "pcb",
+     "name": "old",
+     "state": "done"
+    },
+    {
+     "id": "run",
+     "machine": "m1",
+     "plugin": "pcb",
+     "name": "run",
+     "state": "running"
+    },
+    {
+     "id": "other",
+     "machine": "m2",
+     "plugin": "pcb",
+     "name": "other",
+     "state": "queued"
+    }
+   ],
+   "expect": [
+    "run",
+    "new"
+   ]
+  },
+  {
+   "name": "a finished CAM job and an active printer job are not asked",
+   "machine": "m1",
+   "jobs": [
+    {
+     "id": "done",
+     "machine": "m1",
+     "plugin": "cam",
+     "name": "done",
+     "state": "done"
+    },
+    {
+     "id": "print",
+     "machine": "m1",
+     "plugin": "printer3d",
+     "name": "print",
+     "state": "queued"
+    },
+    {
+     "id": "cut",
+     "machine": "m1",
+     "plugin": "cam",
+     "name": "cut",
+     "state": "queued"
+    }
+   ],
+   "expect": [
+    "cut"
+   ]
+  }
+ ]
+}
