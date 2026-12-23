@@ -676,9 +676,11 @@
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Validée seulement selon les règles de la demande, moins exigeantes que celles de la machine : %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "La demande a fixé des règles moins exigeantes que celles de la machine : %s",
  "Última comprobación: %s": "Dernière vérification : %s",
- "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "Ce téléphone n'a pas de verrouillage d'écran : il ne peut pas lever un verrouillage d'arrêt, déplacer à la main, tester le laser, changer des réglages de sécurité ni donner des ordres Bambu. L'arrêt fonctionne toujours. Définissez un verrouillage d'écran dans les réglages du téléphone.",
  "No se ha confirmado el desbloqueo: no se ha hecho nada.": "Le déverrouillage n'a pas été confirmé : rien n'a été fait.",
  "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "Demander le déverrouillage du téléphone (empreinte, visage ou code PIN) avant de lever un verrouillage d'arrêt, de déplacer à la main, de tester le laser, de changer des réglages de sécurité et avant les ordres Bambu",
  "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "Activé par défaut. L'arrêt ne demande jamais le déverrouillage. Le désactiver le demande aussi.",
- "Confirme con el desbloqueo del móvil.": "Confirmez avec le déverrouillage du téléphone."
+ "Confirme con el desbloqueo del móvil.": "Confirmez avec le déverrouillage du téléphone.",
+ "Sin bloqueo de pantalla": "Pas de verrouillage d'écran",
+ "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "Ce téléphone n'a pas de verrouillage d'écran (code PIN, schéma, empreinte ou visage) : quiconque le prend peut faire ceci. Il est recommandé d'en définir un dans les réglages du téléphone. Continuer quand même ?",
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Ce téléphone n'a pas de verrouillage d'écran : au lieu du déverrouillage, seule une confirmation à l'écran est demandée. Il est recommandé d'en définir un dans les réglages du téléphone."
 }

@@ -676,9 +676,11 @@
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "仅按请求中的规则通过，这些规则比机器的规则宽松：%s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "请求设置了比机器规则宽松的规则：%s",
  "Última comprobación: %s": "上次检查：%s",
- "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "此手机没有屏幕锁：无法用它解除停止锁定、手动移动、测试激光、更改安全设置或向 Bambu 下达指令。停止始终可用。请在手机设置中设置屏幕锁。",
  "No se ha confirmado el desbloqueo: no se ha hecho nada.": "未确认解锁：没有执行任何操作。",
  "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "在解除停止锁定、手动移动、测试激光、更改安全设置以及向 Bambu 下达指令之前要求解锁手机（指纹、面容或 PIN）",
  "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "默认开启。停止从不要求解锁。关闭此项也要求解锁。",
- "Confirme con el desbloqueo del móvil.": "请用手机解锁进行确认。"
+ "Confirme con el desbloqueo del móvil.": "请用手机解锁进行确认。",
+ "Sin bloqueo de pantalla": "没有屏幕锁",
+ "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "此手机没有屏幕锁（PIN、图案、指纹或面容）：任何拿到它的人都可以执行此操作。建议在手机设置中设置屏幕锁。仍要继续吗？",
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "此手机没有屏幕锁：只要求在屏幕上确认，而不是解锁。建议在手机设置中设置屏幕锁。"
 }

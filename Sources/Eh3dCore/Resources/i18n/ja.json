@@ -676,9 +676,11 @@
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "機械より緩いリクエストのルールでのみ合格です: %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "リクエストは機械より緩いルールを指定しました: %s",
  "Última comprobación: %s": "前回のチェック: %s",
- "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "この電話には画面ロックがありません。停止ロックの解除、手動移動、レーザーのテスト、安全設定の変更、Bambuへの指示はこの電話からはできません。停止はいつでもできます。電話の設定で画面ロックを設定してください。",
  "No se ha confirmado el desbloqueo: no se ha hecho nada.": "ロック解除が確認されなかったため、何も実行していません。",
  "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "停止ロックの解除、手動移動、レーザーのテスト、安全設定の変更、Bambuへの指示の前に電話のロック解除（指紋、顔、PIN）を求める",
  "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "初期設定はオンです。停止ではロック解除を求めません。オフにするときもロック解除が必要です。",
- "Confirme con el desbloqueo del móvil.": "電話のロック解除で確認してください。"
+ "Confirme con el desbloqueo del móvil.": "電話のロック解除で確認してください。",
+ "Sin bloqueo de pantalla": "画面ロックがありません",
+ "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "この電話には画面ロック（PIN、パターン、指紋、顔）がありません。手に取った人は誰でもこの操作ができます。電話の設定で画面ロックを設定することをおすすめします。このまま続けますか？",
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "この電話には画面ロックがありません。ロック解除の代わりに画面での確認のみを求めます。電話の設定で画面ロックを設定することをおすすめします。"
 }

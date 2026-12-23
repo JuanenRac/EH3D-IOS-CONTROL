@@ -676,9 +676,11 @@
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Approvata solo secondo le regole della richiesta, meno esigenti di quelle della macchina: %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "La richiesta ha posto regole meno esigenti di quelle della macchina: %s",
  "Última comprobación: %s": "Ultima verifica: %s",
- "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "Questo telefono non ha il blocco schermo: da qui non si può togliere un blocco di arresto, muovere a mano, provare il laser, cambiare le impostazioni di sicurezza né dare ordini Bambu. L'arresto funziona sempre. Imposti un blocco schermo nelle impostazioni del telefono.",
  "No se ha confirmado el desbloqueo: no se ha hecho nada.": "Lo sblocco non è stato confermato: non è stato fatto nulla.",
  "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "Chiedere lo sblocco del telefono (impronta, volto o PIN) prima di togliere un blocco di arresto, muovere a mano, provare il laser, cambiare le impostazioni di sicurezza e per gli ordini Bambu",
  "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "Attivo per impostazione predefinita. L'arresto non chiede mai lo sblocco. Anche disattivarlo lo richiede.",
- "Confirme con el desbloqueo del móvil.": "Confermi con lo sblocco del telefono."
+ "Confirme con el desbloqueo del móvil.": "Confermi con lo sblocco del telefono.",
+ "Sin bloqueo de pantalla": "Nessun blocco schermo",
+ "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "Questo telefono non ha il blocco schermo (PIN, sequenza, impronta o volto): chiunque lo prenda può fare questo. Si consiglia di impostarne uno nelle impostazioni del telefono. Continuare comunque?",
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Questo telefono non ha il blocco schermo: al posto dello sblocco si chiede solo una conferma sullo schermo. Si consiglia di impostarne uno nelle impostazioni del telefono."
 }

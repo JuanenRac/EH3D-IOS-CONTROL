@@ -7,7 +7,7 @@
  {
   "enabled": true,
   "secure": false,
-  "gate": "refuse"
+  "gate": "confirm"
  },
  {
   "enabled": false,

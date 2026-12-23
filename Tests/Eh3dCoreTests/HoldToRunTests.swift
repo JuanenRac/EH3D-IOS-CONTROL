@@ -42,7 +42,7 @@ final class HoldToRunTests: XCTestCase {
         return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8).replacingOccurrences(of: "\r\n", with: "\n")
     }
 
-    func testTheUnlockIsAskedByDefaultAndAPhoneWithNoPasscodeIsRefused() throws {
+    func testTheUnlockIsAskedByDefaultAndAPhoneWithNoPasscodeIsAskedToConfirm() throws {
         XCTAssertTrue(PhoneLock.askByDefault)
         let cases = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(try repositoryFile("Tests/Eh3dCoreTests/Cases/lock_cases.json").utf8)) as? [[String: Any]])
         for c in cases {

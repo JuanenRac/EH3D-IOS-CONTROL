@@ -676,9 +676,11 @@
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Nur nach den Regeln der Anfrage bestanden, die weniger verlangen als die der Maschine: %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "Die Anfrage hat Regeln gesetzt, die weniger verlangen als die der Maschine: %s",
  "Última comprobación: %s": "Letzte Prüfung: %s",
- "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "Dieses Telefon hat keine Bildschirmsperre: Von hier aus kann keine Stopp-Verriegelung gelöst, nicht von Hand verfahren, der Laser nicht getestet, keine Sicherheitseinstellung geändert und kein Bambu-Befehl gegeben werden. Stoppen geht immer. Richten Sie in den Einstellungen des Telefons eine Bildschirmsperre ein.",
  "No se ha confirmado el desbloqueo: no se ha hecho nada.": "Die Entsperrung wurde nicht bestätigt: Es wurde nichts getan.",
  "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "Vor dem Lösen einer Stopp-Verriegelung, dem Verfahren von Hand, dem Testen des Lasers, dem Ändern von Sicherheitseinstellungen und den Bambu-Befehlen die Entsperrung des Telefons verlangen (Fingerabdruck, Gesicht oder PIN)",
  "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "Standardmäßig eingeschaltet. Stoppen verlangt nie die Entsperrung. Auch das Ausschalten verlangt sie.",
- "Confirme con el desbloqueo del móvil.": "Bestätigen Sie mit der Entsperrung des Telefons."
+ "Confirme con el desbloqueo del móvil.": "Bestätigen Sie mit der Entsperrung des Telefons.",
+ "Sin bloqueo de pantalla": "Keine Bildschirmsperre",
+ "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "Dieses Telefon hat keine Bildschirmsperre (PIN, Muster, Fingerabdruck oder Gesicht): Wer es in die Hand nimmt, kann dies tun. Es wird empfohlen, in den Einstellungen des Telefons eine einzurichten. Trotzdem fortfahren?",
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Dieses Telefon hat keine Bildschirmsperre: Statt der Entsperrung wird nur eine Bestätigung auf dem Bildschirm verlangt. Es wird empfohlen, in den Einstellungen des Telefons eine einzurichten."
 }

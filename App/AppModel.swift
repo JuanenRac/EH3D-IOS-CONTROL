@@ -46,6 +46,9 @@ struct SettingNote: Equatable {
 
 enum Phase { case booting, signedOut, firstSetup, signedIn }
 
+/// An order that waits for the person to confirm it on a phone with no passcode.
+struct PendingWithoutLock { let action: () -> Void }
+
 @MainActor
 final class AppModel: ObservableObject {
     @Published var phase: Phase = .booting
@@ -571,21 +574,26 @@ final class AppModel: ObservableObject {
     }
     func forgetPairing() { withPhoneLock { PinStore(self.prefs).clear(for: self.serverHost); self.objectWillChange.send() } }
 
-    /// Runs `action` after the unlock of the iPhone when the switch asks for it; a cancelled unlock does nothing, and a phone with no passcode is refused. Both are said on the screen.
+    /// Runs `action` after the unlock of the iPhone when the switch asks for it; a cancelled unlock does nothing and says so; a phone with no passcode is warned and asked to confirm.
     func withPhoneLock(_ action: @escaping () -> Void) {
         PhoneUnlock.ask(enabled: askPhoneLock, reason: tr("Confirme con el desbloqueo del móvil.")) { gate in
             switch gate {
             case .run: action()
             case .ask: self.message = self.tr("No se ha confirmado el desbloqueo: no se ha hecho nada.")
-            case .refuse: self.message = self.tr("Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.")
+            case .confirm:
+                // the dialog of the order that was just answered has to be gone before another one can show
+                Task { try? await Task.sleep(nanoseconds: 500_000_000); self.withoutLock = PendingWithoutLock(action: action) }
             }
         }
     }
 
+    /// The order that waits for a confirmation on a phone with no passcode, or nil.
+    @Published var withoutLock: PendingWithoutLock?
+
     /// The machines whose move by hand or test fire was confirmed and unlocked; forgotten when the app goes to the background.
     func unlockHand(_ machineId: String) { withPhoneLock { self.handUnlocked.insert(machineId) } }
     func lockHand(_ machineId: String) { handUnlocked.remove(machineId) }
-    func lockAllHands() { handUnlocked = [] }
+    func lockAllHands() { handUnlocked = []; withoutLock = nil }
 
     // ---- the hold-to-run button of a jog or a test fire: the person confirmed apart before the button is shown
     /// The finger is on the button: a hold is asked for, beaten twice in each window of the server while the finger stays (for the longest time the server allows at the most), and the order

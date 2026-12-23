@@ -676,9 +676,11 @@
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Passed only by the rules of the request, which ask less than the ones of the machine: %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "The request put rules that ask less than the ones of the machine: %s",
  "Última comprobación: %s": "Last check: %s",
- "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "This phone has no screen lock: it cannot release a stop latch, move by hand, test the laser, change safety settings or give Bambu orders. Stopping always works. Set a screen lock in the settings of the phone.",
  "No se ha confirmado el desbloqueo: no se ha hecho nada.": "The unlock was not confirmed: nothing was done.",
  "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "Ask for the unlock of the phone (fingerprint, face or PIN) before releasing a stop latch, moving by hand, testing the laser, changing safety settings and the Bambu orders",
  "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "On by default. Stopping never asks for the unlock. Switching it off asks for it too.",
- "Confirme con el desbloqueo del móvil.": "Confirm with the unlock of the phone."
+ "Confirme con el desbloqueo del móvil.": "Confirm with the unlock of the phone.",
+ "Sin bloqueo de pantalla": "No screen lock",
+ "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "This phone has no screen lock (PIN, pattern, fingerprint or face): anyone who picks it up can do this. Setting one in the settings of the phone is recommended. Go on anyway?",
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "This phone has no screen lock: instead of the unlock only a confirmation on the screen is asked. Setting one in the settings of the phone is recommended."
 }
