@@ -830,14 +830,14 @@
 "ヒーターが時間内に目標温度に達しませんでした。ジョブを停止し、ヒーターをオフにしました。"
 ],
 "hold_required":[
-"From a phone, a jog or a test fire goes only while the button is held: hold it and try again.",
-"Desde un móvil, un movimiento a mano o un disparo de prueba solo va mientras se mantiene pulsado el botón: manténgalo y vuelva a intentarlo.",
-"Da un telefono, un movimento a mano o uno sparo di prova parte solo mentre si tiene premuto il pulsante: tienilo premuto e riprova.",
-"Vom Telefon aus läuft ein Handverfahren oder ein Testschuss nur, solange die Taste gehalten wird: halten Sie sie und versuchen Sie es erneut.",
-"Depuis un téléphone, un déplacement à la main ou un tir d'essai ne part que tant que le bouton est maintenu : maintenez-le et réessayez.",
-"A partir de um telemóvel, um movimento à mão ou um disparo de teste só segue enquanto se mantém o botão premido: mantenha-o e tente de novo.",
-"从手机进行手动移动或试射时，只有按住按钮才会执行：请按住按钮后重试。",
-"スマートフォンからの手動移動やテスト照射は、ボタンを押している間だけ行われます。押したまま、もう一度お試しください。"
+"From a phone or from Studio, a jog or a test fire goes only while the button is held: hold it and try again.",
+"Desde un móvil o desde Studio, un movimiento a mano o un disparo de prueba solo va mientras se mantiene pulsado el botón: manténgalo y vuelva a intentarlo.",
+"Da un telefono o da Studio, un movimento a mano o uno sparo di prova parte solo mentre si tiene premuto il pulsante: tienilo premuto e riprova.",
+"Vom Telefon oder aus Studio läuft ein Handverfahren oder ein Testschuss nur, solange die Taste gehalten wird: halten Sie sie und versuchen Sie es erneut.",
+"Depuis un téléphone ou depuis Studio, un déplacement à la main ou un tir d'essai ne part que tant que le bouton est maintenu : maintenez-le et réessayez.",
+"A partir de um telemóvel ou do Studio, um movimento à mão ou um disparo de teste só segue enquanto se mantém o botão premido: mantenha-o e tente de novo.",
+"从手机或 Studio 进行手动移动或试射时，只有按住按钮才会执行：请按住按钮后重试。",
+"スマートフォンや Studio からの手動移動やテスト照射は、ボタンを押している間だけ行われます。押したまま、もう一度お試しください。"
 ],
 "https_required":[
 "The server answers plain HTTP only on its own computer and on private addresses: connect with https.",
@@ -1038,6 +1038,16 @@
 "O trabalho não traz nenhum ficheiro, ou a verificação precisa de uma camada de cobre e nenhum ficheiro o é.",
 "作业没有文件，或检查需要铜层而所有文件都不是铜层。",
 "ジョブにファイルがないか、チェックに銅層が必要なのにどのファイルも銅層ではありません。"
+],
+"motion_locked":[
+"Movement is locked: type your password again.",
+"El movimiento está bloqueado: vuelve a escribir tu contraseña.",
+"Il movimento è bloccato: scrivi di nuovo la password.",
+"Die Bewegung ist gesperrt: Geben Sie Ihr Passwort erneut ein.",
+"Le mouvement est verrouillé : retapez votre mot de passe.",
+"O movimento está bloqueado: escreva de novo a palavra-passe.",
+"移动已锁定：请重新输入密码。",
+"操作はロックされています。パスワードをもう一度入力してください。"
 ],
 "no_app_release":[
 "The server offers no Android app (the switch app_update_offer, and an app installed from an upload).",
@@ -1440,14 +1450,14 @@
 "サーバーがプロジェクトファイルのフォルダーを読み取れません。サーバーでフォルダーと権限を確認してください。"
 ],
 "project_quota":[
-"The project or the store has no room left.",
-"El proyecto o el almacén no tiene más espacio.",
-"Il progetto o l'archivio non ha più spazio.",
-"Im Projekt oder im Speicher ist kein Platz mehr.",
-"Le projet ou le stockage n'a plus de place.",
-"O projeto ou o armazém já não tem espaço.",
-"项目或存储已没有剩余空间。",
-"プロジェクトまたはストアに空きがありません。"
+"A limit of the projects would be passed: space, files, or number of projects, revisions or shares.",
+"Se superaría un límite de los proyectos: espacio, ficheros o número de proyectos, revisiones o comparticiones.",
+"Si supererebbe un limite dei progetti: spazio, file o numero di progetti, revisioni o condivisioni.",
+"Eine Grenze der Projekte würde überschritten: Speicherplatz, Dateien oder Anzahl der Projekte, Revisionen oder Freigaben.",
+"Une limite des projets serait dépassée : espace, fichiers ou nombre de projets, de révisions ou de partages.",
+"Seria ultrapassado um limite dos projetos: espaço, ficheiros ou número de projetos, revisões ou partilhas.",
+"将超出项目限制：空间、文件，或项目、修订、共享的数量。",
+"プロジェクトの上限を超えます：容量、ファイル、またはプロジェクト・リビジョン・共有の数。"
 ],
 "question_changed":[
 "The job no longer asks that question: nothing was answered. Read what it asks now.",
@@ -2068,5 +2078,15 @@
 "Esta máquina não aceita este tipo de trabalho: um nó aceita furação e fresagem, uma máquina GRBL aceita G-code e o simulador aceita os três.",
 "此机床不接受这种作业：节点接受钻孔和铣切，GRBL 机床接受 G 代码，模拟器三种都接受。",
 "このマシンはこの種類のジョブを受け付けません。ノードは穴あけとルーティング、GRBL マシンは G コード、シミュレーターは三つとも受け付けます。"
+],
+"wrong_password":[
+"That is not your password.",
+"Esa no es tu contraseña.",
+"Questa non è la tua password.",
+"Das ist nicht Ihr Passwort.",
+"Ce n'est pas votre mot de passe.",
+"Essa não é a sua palavra-passe.",
+"密码不正确。",
+"パスワードが違います。"
 ]
 }
