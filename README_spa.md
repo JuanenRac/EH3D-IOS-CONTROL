@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.2.9` |
 | Madurez | Andamiaje |
-| Pruebas | 648 pruebas del paquete Swift |
+| Pruebas | 651 pruebas del paquete Swift |
 | Pila tecnológica | Swift, SwiftUI |
 | En hardware real | Todavía no: la app no se ha ejecutado en un iPhone, contra un servidor real ni con una máquina; lo primero que hay que probar es entrar en el EH3D-SERVER del taller. |
 
@@ -53,7 +53,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 |---|---|---|
 | Software | 🟠 | Las pantallas y las reglas de la app están escritas para iPhone; las reglas compilan y se prueban sin teléfono. |
 | Pruebas | 🟡 | pruebas del paquete Swift: lo que dice el servidor de la flota, los trabajos y el cabezal, la posición del cabezal, la geometría 2D e isométrica, los idiomas y las comprobaciones de dirección y versión. |
-| Monitorización | 🟠 | Cada máquina del taller con su estado, su trabajo, el progreso, los pasos hechos y el tiempo que queda, leído del servidor cada segundo y medio; un aviso cuando una máquina espera al operario o se detiene. Escrito, no ejecutado contra un servidor real. |
+| Monitorización | 🟠 | Cada máquina del taller con su estado, su trabajo, el progreso, los pasos hechos y el tiempo que queda, leído del servidor cada segundo y medio, o al momento cuando un evento en vivo del servidor dice que algo ha cambiado (cada tres segundos mientras los dos flujos de eventos están abiertos); un aviso cuando una máquina espera al operario o se detiene. Escrito, no ejecutado contra un servidor real. |
 | Conexión | 🟠 | La sesión se renueva sola en el último cuarto de su vida, se pueden listar y cerrar las sesiones abiertas, las negativas del servidor se dicen en ocho idiomas desde la misma tabla que Studio, y el tiempo de espera, los reintentos y una búsqueda opcional del servidor en la red local (apagada por defecto) son ajustes. Escrito y probado contra un servidor simulado; no ejecutado contra uno real ni en un iPhone. |
 | Parada de emergencia | 🟠 | Un botón rojo que pregunta dos veces y cancela el trabajo en curso a través del servidor (una máquina o todas). Solo operarios y administradores. Nunca ha parado una máquina real y no sustituye a su parada física. |
 | Preparar trabajos | 🟠 | Elegir taladrado, fresado, ambos o un programa de G-code y el archivo del teléfono; las herramientas del archivo con su recuento (y diámetro si el archivo lo declara), apagar herramientas, empezar por una; pausar, cancelar y seguir un trabajo detenido (de cualquier tipo) desde donde se detuvo, con el archivo guardado por el servidor; leer el interruptor de las líneas `$` de GRBL de la máquina. El servidor no tiene lista de archivos, así que el archivo se envía desde el teléfono. El trabajo se envía retenido: esta app nunca lo inicia, reanuda ni confirma; eso se hace en EH3D-STUDIO o en el panel de la máquina. Escrito, nunca ejecutado contra un servidor ni una máquina reales. |
@@ -70,7 +70,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 
 ## 🎯 Resumen
 
-* Cada máquina del taller con su estado, su trabajo, el progreso, los pasos hechos y el tiempo que queda, leído del servidor cada segundo y medio; un aviso cuando una máquina espera al operario o se detiene. Escrito, no ejecutado contra un servidor real.
+* Cada máquina del taller con su estado, su trabajo, el progreso, los pasos hechos y el tiempo que queda, leído del servidor cada segundo y medio, o al momento cuando un evento en vivo del servidor dice que algo ha cambiado (cada tres segundos mientras los dos flujos de eventos están abiertos); un aviso cuando una máquina espera al operario o se detiene. Escrito, no ejecutado contra un servidor real.
 * Un botón rojo que pregunta dos veces y cancela el trabajo en curso a través del servidor (una máquina o todas). Solo operarios y administradores. Nunca ha parado una máquina real y no sustituye a su parada física.
 * Desde el móvil no se inicia ningún trabajo, ni desde su página, ni desde Preparar, ni desde la cola de una máquina (CNC, láser, impresora 3D y las demás): espera a que una persona lo inicie en EH3D-STUDIO o en el panel de la máquina. El servidor decide al final; la parada, la pausa y la cancelación siguen en el móvil.
 * Antes de enviar un trabajo, un resumen muestra qué hace, cuánto tarda, hasta dónde llega cada eje (la simulación en seco del plan exacto que hizo el servidor) y qué parece mal, con Enviar retenido y Cancelar; un ajuste lo apaga (activado por defecto). Escrito, nunca probado con un servidor real.

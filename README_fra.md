@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.9` |
 | Maturité | Échafaudage |
-| Tests | 648 tests du paquet Swift |
+| Tests | 651 tests du paquet Swift |
 | Pile technique | Swift, SwiftUI |
 | Sur du matériel réel | Pas encore : l'application n'a pas été exécutée sur un iPhone, contre un vrai serveur ni avec une machine ; la première chose à essayer est de se connecter au EH3D-SERVER de l'atelier. |
 
@@ -53,7 +53,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 |---|---|---|
 | Logiciel | 🟠 | Les écrans et les règles de l'application sont écrits pour iPhone ; les règles se compilent et se testent sans téléphone. |
 | Tests | 🟡 | tests du paquet Swift : ce que dit le serveur de la flotte, des travaux et de la tête, la position de la tête, la géométrie 2D et isométrique, les langues et les contrôles d'adresse et de version. |
-| Surveillance | 🟠 | Chaque machine de l'atelier avec son état, son travail, la progression, les étapes faites et le temps restant, lu depuis le serveur toutes les secondes et demie ; un avis quand une machine attend l'opérateur ou s'arrête. Écrit, non exécuté contre un vrai serveur. |
+| Surveillance | 🟠 | Chaque machine de l'atelier avec son état, son travail, la progression, les étapes faites et le temps restant, lu depuis le serveur toutes les secondes et demie, ou aussitôt qu’un événement en direct du serveur signale un changement (toutes les trois secondes tant que les deux flux d’événements sont ouverts); un avis quand une machine attend l'opérateur ou s'arrête. Écrit, non exécuté contre un vrai serveur. |
 | Connexion | 🟠 | La session se renouvelle d'elle-même dans le dernier quart de sa durée de vie, les sessions ouvertes peuvent être listées et fermées, les refus du serveur sont dits en huit langues depuis la même table que Studio, et le délai d'attente, les nouvelles tentatives et une recherche facultative du serveur sur le réseau local (désactivée par défaut) sont des réglages. Écrit et testé contre un serveur simulé ; non exécuté contre un vrai serveur ni sur un iPhone. |
 | Arrêt d'urgence | 🟠 | Un bouton rouge qui demande deux fois et annule le travail en cours via le serveur (une machine ou toutes). Seulement opérateurs et administrateurs. Il n'a jamais arrêté une vraie machine et ne remplace pas son arrêt physique. |
 | Préparer des travaux | 🟠 | Choisir perçage, fraisage, les deux ou un programme G-code et le fichier du téléphone ; les outils du fichier avec leur nombre (et leur diamètre quand le fichier le déclare), désactiver des outils, commencer par l'un d'eux ; mettre en pause, annuler et reprendre un travail arrêté (de tout type) là où il s'est arrêté, avec le fichier gardé par le serveur ; lire l'interrupteur des lignes `$` de GRBL de la machine. Le serveur n'a pas de liste de fichiers : le fichier est envoyé depuis le téléphone. Le travail est envoyé en attente : cette application ne le démarre, ne le reprend ni ne le confirme jamais ; cela se fait dans EH3D-STUDIO ou sur le pupitre de la machine. Écrit, jamais exécuté contre un vrai serveur ni une vraie machine. |
@@ -70,7 +70,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 
 ## 🎯 Présentation
 
-* Chaque machine de l'atelier avec son état, son travail, la progression, les étapes faites et le temps restant, lu depuis le serveur toutes les secondes et demie ; un avis quand une machine attend l'opérateur ou s'arrête. Écrit, non exécuté contre un vrai serveur.
+* Chaque machine de l'atelier avec son état, son travail, la progression, les étapes faites et le temps restant, lu depuis le serveur toutes les secondes et demie, ou aussitôt qu’un événement en direct du serveur signale un changement (toutes les trois secondes tant que les deux flux d’événements sont ouverts); un avis quand une machine attend l'opérateur ou s'arrête. Écrit, non exécuté contre un vrai serveur.
 * Un bouton rouge qui demande deux fois et annule le travail en cours via le serveur (une machine ou toutes). Seulement opérateurs et administrateurs. Il n'a jamais arrêté une vraie machine et ne remplace pas son arrêt physique.
 * Aucun travail n'est démarré depuis le téléphone, ni depuis sa page, ni depuis Préparer, ni depuis la file d'une machine (CNC, laser, imprimante 3D et les autres) : il attend qu'une personne le démarre dans EH3D-STUDIO ou sur le panneau de la machine. Le serveur décide en dernier ressort ; l'arrêt, la pause et l'annulation restent sur le téléphone.
 * Avant l'envoi d'un travail, un résumé montre ce qu'il fait, sa durée, jusqu'où va chaque axe (l'essai à blanc du plan exact fait par le serveur) et ce qui semble faux, avec Envoyer en attente et Annuler ; un réglage le désactive (activé par défaut). Écrit, jamais exécuté avec un vrai serveur.

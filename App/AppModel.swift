@@ -159,6 +159,11 @@ final class AppModel: ObservableObject {
     /// The session the picture of the camera is read with: the pinned one.
     var cameraSession: URLSession { pinnedSession }
     private var poller: Task<Void, Never>?
+    private var listeners: [Task<Void, Never>] = []
+    private var listening: Eh3dApi?
+    private var streamsUp: Set<LiveKind> = []
+    private var serverChanged = false
+    private var listenRound = 0
     private var visible = true
     private var lastStates: [String: String] = [:]
 
@@ -286,6 +291,7 @@ final class AppModel: ObservableObject {
 
     func signOut(everywhere: Bool = false) {
         poller?.cancel()
+        stopListening()
         stopSearch()
         // the call that ends the session goes with the token that is being closed, not with the empty one set just below; a sign-out waits for nothing, so it is not tried again
         let closing = Eh3dApi(origin: origin, token: api.token, settings: ConnectionSettings(timeoutS: connection.timeoutS, retries: 0), session: pinnedSession)
@@ -637,7 +643,7 @@ final class AppModel: ObservableObject {
     func dismissStopNote(_ machineId: String) { stopNotes.removeAll { $0.machineId == machineId } }
     private func clock() -> Int64 { Int64(DispatchTime.now().uptimeNanoseconds / 1_000_000) }
     /// The app came to the screen or left it. A button that is held is let go the moment the app is not in front: the machine never goes on behind another screen.
-    func setVisible(_ value: Bool) { visible = value; if !value { holdUp() }; if value && phase == .signedIn { poll() } }
+    func setVisible(_ value: Bool) { visible = value; if !value { holdUp(); stopListening() }; if value && phase == .signedIn { poll() } }
 
     // ---- the pages
     func open(_ page: Page) {
@@ -654,12 +660,52 @@ final class AppModel: ObservableObject {
     // ---- the watch: the fleet every second and a half while the app is in sight
     private func poll() {
         poller?.cancel()
+        if visible { listen() }
         poller = Task { [weak self] in
             while let self, self.phase == .signedIn, !Task.isCancelled {
+                self.serverChanged = false
                 if self.visible { await self.refresh() }
-                try? await Task.sleep(nanoseconds: self.visible ? UInt64(self.linkPolicy.retryDelayMs(self.link.failures)) * 1_000_000 : 10_000_000_000)
+                let pace = self.visible ? LiveRules.paceMs(streamsUp: self.streamsUp.count, normalMs: self.linkPolicy.retryDelayMs(self.link.failures)) : 10_000
+                var waited = 0
+                repeat {
+                    try? await Task.sleep(nanoseconds: UInt64(LiveRules.stepMs) * 1_000_000)
+                    waited += LiveRules.stepMs
+                } while !Task.isCancelled && !LiveRules.due(waitedMs: waited, paceMs: pace, changed: self.visible && self.serverChanged)
             }
         }
+    }
+
+    /// The live events of the server, only while the app is in sight: each one makes the next question come at once.
+    private func listen() {
+        let server = api
+        if listening === server && !listeners.isEmpty { return }
+        stopListening()
+        listening = server
+        let round = listenRound   // a stream that was stopped and ends late changes nothing of the next ones
+        listeners = LiveKind.allCases.map { kind in
+            Task { [weak self] in
+                await keepListening({ onMessage in try await server.listen(kind, onMessage: onMessage) },
+                                    tell: { signal in await self?.heard(signal, of: kind, round: round) },
+                                    pause: { ms in _ = try? await Task.sleep(nanoseconds: UInt64(ms) * 1_000_000) })
+            }
+        }
+    }
+
+    private func heard(_ signal: LiveSignal, of kind: LiveKind, round: Int) {
+        if round != listenRound { return }
+        switch signal {
+        case .up: streamsUp.insert(kind)
+        case .down: streamsUp.remove(kind)
+        case .change: serverChanged = true
+        }
+    }
+
+    private func stopListening() {
+        listeners.forEach { $0.cancel() }
+        listeners = []
+        listening = nil
+        streamsUp = []
+        listenRound += 1
     }
 
     private func refreshNow() { if phase == .signedIn { Task { await refresh() } } }
@@ -741,7 +787,7 @@ final class AppModel: ObservableObject {
             }
             link = link.succeeded(nowMs: clock())
         } catch let e as ApiError {
-            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; printers = .hidden; printerWords = [:]; folder = .idle; phase = .signedOut; poller?.cancel() }
+            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; printers = .hidden; printerWords = [:]; folder = .idle; phase = .signedOut; poller?.cancel(); stopListening() }
             else if let why = classifyFailure(status: e.status, code: e.code) { link = link.failed(why, nowMs: clock()) }
             else { link = link.succeeded(nowMs: clock()) }   // an answer of the server itself (a job that is gone) is a link that works
         } catch { link = link.failed(.unreachable, nowMs: clock()) }

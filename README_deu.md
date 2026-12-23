@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.9` |
 | Reifegrad | Gerüst |
-| Tests | 648 Tests des Swift-Pakets |
+| Tests | 651 Tests des Swift-Pakets |
 | Technologie-Stack | Swift, SwiftUI |
 | Auf echter Hardware | Noch nicht: Die App wurde nicht auf einem iPhone, gegen einen echten Server oder mit einer Maschine ausgeführt; als Erstes ist die Anmeldung am EH3D-SERVER der Werkstatt zu versuchen. |
 
@@ -53,7 +53,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 |---|---|---|
 | Software | 🟠 | Die Bildschirme und die Regeln der App sind für iPhone geschrieben; die Regeln werden ohne Telefon gebaut und getestet. |
 | Tests | 🟡 | Tests des Swift-Pakets: was der Server über Flotte, Aufträge und Kopf sagt, die Position des Kopfes, die 2D- und isometrische Geometrie, die Sprachen und die Adress- und Versionsprüfungen. |
-| Überwachung | 🟠 | Jede Maschine der Werkstatt mit Zustand, Auftrag, Fortschritt, erledigten Schritten und Restzeit, alle anderthalb Sekunden vom Server gelesen; eine Meldung, wenn eine Maschine auf den Bediener wartet oder stoppt. Geschrieben, nicht gegen einen echten Server ausgeführt. |
+| Überwachung | 🟠 | Jede Maschine der Werkstatt mit Zustand, Auftrag, Fortschritt, erledigten Schritten und Restzeit, alle anderthalb Sekunden vom Server gelesen, oder sofort, wenn ein Live-Ereignis des Servers eine Änderung meldet (alle drei Sekunden, solange beide Ereignisströme offen sind); eine Meldung, wenn eine Maschine auf den Bediener wartet oder stoppt. Geschrieben, nicht gegen einen echten Server ausgeführt. |
 | Verbindung | 🟠 | Die Anmeldung wird im letzten Viertel ihrer Lebensdauer von selbst erneuert, die offenen Anmeldungen lassen sich auflisten und schließen, die Ablehnungen des Servers werden in acht Sprachen aus derselben Tabelle wie in Studio genannt, und Zeitlimit, Wiederholungen und eine optionale Suche nach dem Server im lokalen Netz (standardmäßig aus) sind Einstellungen. Geschrieben und gegen einen simulierten Server getestet; nicht gegen einen echten Server und nicht auf einem iPhone ausgeführt. |
 | Not-Halt | 🟠 | Ein roter Knopf, der zweimal fragt und den laufenden Auftrag über den Server abbricht (eine Maschine oder alle). Nur Bediener und Administratoren. Er hat nie eine echte Maschine angehalten und ersetzt nicht deren physischen Stopp. |
 | Aufträge vorbereiten | 🟠 | Bohren, Fräsen, beides oder ein G-Code-Programm und die Datei vom Telefon wählen; die Werkzeuge der Datei mit Anzahl (und Durchmesser, wenn die Datei ihn angibt), Werkzeuge abschalten, bei einem Werkzeug beginnen; ein G-Code-Programm pausieren, abbrechen und einen angehaltenen Auftrag (jeder Art) dort fortsetzen, wo er angehalten wurde, mit der vom Server gespeicherten Datei; den Schalter für die `$`-Zeilen von GRBL der Maschine lesen. Der Server hat keine Dateiliste, deshalb wird die Datei vom Telefon gesendet. Der Auftrag wird zurückgehalten gesendet: Diese App startet ihn nie, setzt ihn nie fort und bestätigt ihn nie; das geschieht in EH3D-STUDIO oder am Bedienfeld der Maschine. Geschrieben, nie gegen einen echten Server oder eine echte Maschine gelaufen. |
@@ -70,7 +70,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 
 ## 🎯 Überblick
 
-* Jede Maschine der Werkstatt mit Zustand, Auftrag, Fortschritt, erledigten Schritten und Restzeit, alle anderthalb Sekunden vom Server gelesen; eine Meldung, wenn eine Maschine auf den Bediener wartet oder stoppt. Geschrieben, nicht gegen einen echten Server ausgeführt.
+* Jede Maschine der Werkstatt mit Zustand, Auftrag, Fortschritt, erledigten Schritten und Restzeit, alle anderthalb Sekunden vom Server gelesen, oder sofort, wenn ein Live-Ereignis des Servers eine Änderung meldet (alle drei Sekunden, solange beide Ereignisströme offen sind); eine Meldung, wenn eine Maschine auf den Bediener wartet oder stoppt. Geschrieben, nicht gegen einen echten Server ausgeführt.
 * Ein roter Knopf, der zweimal fragt und den laufenden Auftrag über den Server abbricht (eine Maschine oder alle). Nur Bediener und Administratoren. Er hat nie eine echte Maschine angehalten und ersetzt nicht deren physischen Stopp.
 * Vom Telefon aus wird kein Auftrag gestartet, weder von seiner Seite noch von Vorbereiten noch aus der Warteschlange einer Maschine (CNC, Laser, 3D-Drucker und die anderen): Er wartet, bis eine Person ihn in EH3D-STUDIO oder am Bedienfeld der Maschine startet. Am Ende entscheidet der Server; Stoppen, Pausieren und Abbrechen bleiben auf dem Telefon.
 * Vor dem Senden eines Auftrags zeigt eine Zusammenfassung, was er tut, wie lange er dauert, wie weit jede Achse fährt (der Trockenlauf des genauen Plans, den der Server gemacht hat) und was falsch aussieht, mit Zurückgehalten senden und Abbrechen; eine Einstellung schaltet sie ab (standardmäßig an). Geschrieben, nie mit einem echten Server ausgeführt.

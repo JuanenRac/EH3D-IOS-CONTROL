@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.2.9` |
 | Maturità | Impalcatura |
-| Test | 648 test del pacchetto Swift |
+| Test | 651 test del pacchetto Swift |
 | Stack tecnologico | Swift, SwiftUI |
 | Su hardware reale | Non ancora: l'app non è stata eseguita su un iPhone, contro un server reale né con una macchina; la prima cosa da provare è accedere all'EH3D-SERVER dell'officina. |
 
@@ -53,7 +53,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 |---|---|---|
 | Software | 🟠 | Le schermate e le regole dell'app sono scritte per iPhone; le regole si compilano e si provano senza telefono. |
 | Test | 🟡 | test del pacchetto Swift: ciò che dice il server di flotta, lavori e testa, la posizione della testa, la geometria 2D e isometrica, le lingue e i controlli di indirizzo e versione. |
-| Monitoraggio | 🟠 | Ogni macchina dell'officina con il suo stato, il lavoro, l'avanzamento, i passi fatti e il tempo restante, letti dal server ogni secondo e mezzo; un avviso quando una macchina attende l'operatore o si ferma. Scritto, non eseguito contro un server reale. |
+| Monitoraggio | 🟠 | Ogni macchina dell'officina con il suo stato, il lavoro, l'avanzamento, i passi fatti e il tempo restante, letti dal server ogni secondo e mezzo, o subito quando un evento in diretta del server dice che qualcosa è cambiato (ogni tre secondi mentre entrambi i flussi di eventi sono aperti); un avviso quando una macchina attende l'operatore o si ferma. Scritto, non eseguito contro un server reale. |
 | Connessione | 🟠 | L'accesso si rinnova da solo nell'ultimo quarto della sua durata, gli accessi aperti si possono elencare e chiudere, i rifiuti del server sono detti in otto lingue dalla stessa tabella di Studio, e il timeout, i nuovi tentativi e una ricerca facoltativa del server sulla rete locale (disattivata per impostazione predefinita) sono impostazioni. Scritto e provato contro un server simulato; non eseguito contro uno reale né su un iPhone. |
 | Arresto di emergenza | 🟠 | Un pulsante rosso che chiede due volte e annulla il lavoro in corso tramite il server (una macchina o tutte). Solo operatori e amministratori. Non ha mai fermato una macchina reale e non sostituisce il suo arresto fisico. |
 | Preparare lavori | 🟠 | Scegliere foratura, fresatura, entrambe o un programma G-code e il file del telefono; gli utensili del file con il loro conteggio (e il diametro quando il file lo dichiara), disattivare utensili, iniziare da uno; mettere in pausa, annullare e riprendere un lavoro fermato (di qualsiasi tipo) da dove si è fermato, con il file conservato dal server; leggere l'interruttore delle righe `$` di GRBL della macchina. Il server non ha un elenco di file, quindi il file viene inviato dal telefono. Il lavoro viene inviato in attesa: questa app non lo avvia, non lo riprende e non lo conferma mai; lo si fa in EH3D-STUDIO o sul pannello della macchina. Scritto, mai eseguito contro un server o una macchina reali. |
@@ -70,7 +70,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 
 ## 🎯 Panoramica
 
-* Ogni macchina dell'officina con il suo stato, il lavoro, l'avanzamento, i passi fatti e il tempo restante, letti dal server ogni secondo e mezzo; un avviso quando una macchina attende l'operatore o si ferma. Scritto, non eseguito contro un server reale.
+* Ogni macchina dell'officina con il suo stato, il lavoro, l'avanzamento, i passi fatti e il tempo restante, letti dal server ogni secondo e mezzo, o subito quando un evento in diretta del server dice che qualcosa è cambiato (ogni tre secondi mentre entrambi i flussi di eventi sono aperti); un avviso quando una macchina attende l'operatore o si ferma. Scritto, non eseguito contro un server reale.
 * Un pulsante rosso che chiede due volte e annulla il lavoro in corso tramite il server (una macchina o tutte). Solo operatori e amministratori. Non ha mai fermato una macchina reale e non sostituisce il suo arresto fisico.
 * Nessun lavoro viene avviato dal telefono, né dalla sua pagina, né da Prepara, né dalla coda di una macchina (CNC, laser, stampante 3D e le altre): aspetta che una persona lo avvii in EH3D-STUDIO o sul pannello della macchina. Alla fine decide il server; l'arresto, la pausa e l'annullamento restano sul telefono.
 * Prima di inviare un lavoro, un riepilogo mostra cosa fa, quanto dura, fin dove arriva ogni asse (la prova a secco del piano esatto fatto dal server) e cosa sembra sbagliato, con Invia in attesa e Annulla; un'impostazione lo disattiva (attivo per impostazione predefinita). Scritto, mai eseguito con un server reale.
