@@ -643,7 +643,7 @@ final class AppModel: ObservableObject {
     func dismissStopNote(_ machineId: String) { stopNotes.removeAll { $0.machineId == machineId } }
     private func clock() -> Int64 { Int64(DispatchTime.now().uptimeNanoseconds / 1_000_000) }
     /// The app came to the screen or left it. A button that is held is let go the moment the app is not in front: the machine never goes on behind another screen.
-    func setVisible(_ value: Bool) { visible = value; if !value { holdUp(); stopListening() }; if value && phase == .signedIn { poll() } }
+    func setVisible(_ value: Bool) { visible = value; if !value { holdUp() }; if !value { stopListening() }; if value && phase == .signedIn { poll() } }
 
     // ---- the pages
     func open(_ page: Page) {
