@@ -557,10 +557,6 @@
  "Emparejado: se aceptará el certificado con esa clave.": "Emparelhado: será aceite o certificado com essa chave.",
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "Esse texto não é um código de emparelhamento EH3D para este servidor.",
  "Olvidar el emparejamiento": "Esquecer o emparelhamento",
- "Confirme la orden con el desbloqueo del iPhone.": "Confirme a ordem com o desbloqueio do iPhone.",
- "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "O desbloqueio não foi confirmado: a ordem não foi enviada.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "Pedir o desbloqueio do iPhone (código, ou Face ID / Touch ID se os usar) antes de Retomar, Confirmar e das ordens Bambu",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "Ativado por omissão. Se o telemóvel não tiver bloqueio, nada é pedido.",
  "Mover a mano y disparo de prueba": "Movimento manual e disparo de teste",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "O servidor limita cada movimento e cada disparo com os seus próprios limites.",
  "Pasos del movimiento a mano (mm, tres valores)": "Passos do movimento manual (mm, três valores)",
@@ -590,7 +586,6 @@
  "Revise antes de enviar": "Verifique antes de enviar",
  "Mostrar el resumen antes de enviar un trabajo": "Mostrar o resumo antes de enviar um trabalho",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "Ativado por predefinição: o que o trabalho faz, quanto demora, até onde chegam os eixos e o que parece mal, com um botão para o enviar. Desativado: é enviado sem perguntar.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Pedir o desbloqueio do iPhone (código, ou Face ID / Touch ID se os usar) antes das ordens Bambu",
  "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "O servidor memoriza o certificado desta impressora e recusa qualquer outro. Esqueça-o apenas se trocou ou repôs a impressora de propósito: o próximo certificado que ela apresentar será aceite.",
  "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "O servidor memoriza o certificado desta impressora. Só um administrador o pode fazer esquecer.",
  "Olvidar el certificado": "Esquecer o certificado",
@@ -680,5 +675,10 @@
  "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "A máquina não tem os dois cursos definidos: não se verificou se o programa cabe nos dois eixos.",
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Aprovada apenas segundo as regras do pedido, menos exigentes que as da máquina: %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "O pedido definiu regras menos exigentes que as da máquina: %s",
- "Última comprobación: %s": "Última verificação: %s"
+ "Última comprobación: %s": "Última verificação: %s",
+ "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "Este telemóvel não tem bloqueio de ecrã: a partir dele não se pode remover um bloqueio de paragem, mover à mão, testar o laser, alterar definições de segurança nem dar ordens Bambu. Parar funciona sempre. Defina um bloqueio de ecrã nas definições do telemóvel.",
+ "No se ha confirmado el desbloqueo: no se ha hecho nada.": "O desbloqueio não foi confirmado: nada foi feito.",
+ "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "Pedir o desbloqueio do telemóvel (impressão digital, rosto ou PIN) antes de remover um bloqueio de paragem, mover à mão, testar o laser, alterar definições de segurança e das ordens Bambu",
+ "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "Ativado por predefinição. Parar nunca pede desbloqueio. Desativá-lo também o pede.",
+ "Confirme con el desbloqueo del móvil.": "Confirme com o desbloqueio do telemóvel."
 }

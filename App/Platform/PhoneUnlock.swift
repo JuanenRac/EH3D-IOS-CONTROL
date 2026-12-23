@@ -1,5 +1,5 @@
-// EH3D-IOS-CONTROL - the phone's own unlock before Resume, Confirm and the orders to a Bambu printer: the passcode of the iPhone, or Face ID / Touch ID when the person uses them
-// (`deviceOwnerAuthentication` lets the system choose; the passcode is always offered). A phone with no passcode has nothing to ask and the order goes on.
+// EH3D-IOS-CONTROL - the phone's own unlock before what releases, moves by hand, test-fires, loosens safety or orders a Bambu printer: the passcode of the iPhone, or Face ID / Touch ID when the
+// person uses them (`deviceOwnerAuthentication` lets the system choose; the passcode is always offered). A phone with no passcode is refused (see `PhoneLock`).
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 import Foundation
@@ -13,13 +13,14 @@ enum PhoneUnlock {
         return LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: &error)
     }
 
-    /// Calls `done(true)` after the unlock when the switch asks for it and the phone has a passcode, at once when nothing is to be asked, and `done(false)` when the person cancelled
-    /// or the unlock failed. `done` runs on the main actor.
-    static func ask(enabled: Bool, reason: String, done: @escaping @MainActor (Bool) -> Void) {
-        guard PhoneLock.needed(enabled: enabled, deviceSecure: deviceSecure) else { Task { @MainActor in done(true) }; return }
+    /// Calls `done(.run)` when nothing is to be asked or after the unlock, `done(.ask)` when the person cancelled or the unlock failed and `done(.refuse)` when the phone has no passcode.
+    /// `done` runs on the main actor.
+    static func ask(enabled: Bool, reason: String, done: @escaping @MainActor (LockGate) -> Void) {
+        let gate = PhoneLock.gate(enabled: enabled, deviceSecure: deviceSecure)
+        guard gate == .ask else { Task { @MainActor in done(gate) }; return }
         let context = LAContext()
         context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { ok, _ in
-            Task { @MainActor in done(ok) }
+            Task { @MainActor in done(ok ? .run : .ask) }
         }
     }
 }

@@ -1,3 +1,4 @@
 "CFBundleDisplayName" = "EH3D Control";
 "NSLocalNetworkUsageDescription" = "连接您车间网络中的 EH3D 服务器。";
 "NSCameraUsageDescription" = "读取 Studio 的二维码，将手机与服务器配对。";
+"NSFaceIDUsageDescription" = "在解除机器锁定、手动移动机器或更改安全设置之前，用 iPhone 解锁进行确认。";

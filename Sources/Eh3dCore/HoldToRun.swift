@@ -122,10 +122,14 @@ public enum HoldToRun {
     public static func fireBody(powerPct: Double, seconds: Double, hold: String) -> String { body(["power_pct": powerPct, "seconds": seconds, "hold": hold]) }
 }
 
-/// The phone's own unlock asked before an order that sets a waiting machine going again (Resume, Confirm) or changes a Bambu printer (the stop of a print is never held back).
-/// On the iPhone it is the passcode, or Face ID / Touch ID when the person uses them (`deviceOwnerAuthentication`); on by default; a phone with no passcode asks nothing.
+/// What happens with an order behind the phone's own lock: it runs at once, it waits for the unlock, or it is refused.
+public enum LockGate: String, Sendable { case run, ask, refuse }
+
+/// The phone's own unlock asked before what releases a stop latch, moves a machine by hand, test-fires a laser, changes a setting of safety or orders a Bambu printer. On the iPhone it is the
+/// passcode, or Face ID / Touch ID when the person uses them (`deviceOwnerAuthentication`). On by default, and switching it off asks for it too. A phone with no passcode is refused those
+/// (nothing proves who holds it). A stop is never asked.
 public enum PhoneLock {
     public static let askByDefault = true
     public static let switchKey = "ask_phone_lock"
-    public static func needed(enabled: Bool, deviceSecure: Bool) -> Bool { enabled && deviceSecure }
+    public static func gate(enabled: Bool, deviceSecure: Bool) -> LockGate { !enabled ? .run : deviceSecure ? .ask : .refuse }
 }

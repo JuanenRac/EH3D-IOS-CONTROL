@@ -557,10 +557,6 @@
  "Emparejado: se aceptará el certificado con esa clave.": "Appairé : le certificat avec cette clé sera accepté.",
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "Ce texte n'est pas un code d'appairage EH3D pour ce serveur.",
  "Olvidar el emparejamiento": "Oublier l'appairage",
- "Confirme la orden con el desbloqueo del iPhone.": "Confirmez l'ordre avec le déverrouillage de l'iPhone.",
- "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "Le déverrouillage n'a pas été confirmé : l'ordre n'a pas été envoyé.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "Demander le déverrouillage de l'iPhone (code, ou Face ID / Touch ID si vous les utilisez) avant Reprendre, Confirmer et les ordres Bambu",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "Activé par défaut. Si le téléphone n'a pas de verrouillage, rien n'est demandé.",
  "Mover a mano y disparo de prueba": "Déplacement manuel et tir d'essai",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "Le serveur limite chaque déplacement et chaque tir avec ses propres plafonds.",
  "Pasos del movimiento a mano (mm, tres valores)": "Pas du déplacement manuel (mm, trois valeurs)",
@@ -590,7 +586,6 @@
  "Revise antes de enviar": "Vérifiez avant d'envoyer",
  "Mostrar el resumen antes de enviar un trabajo": "Afficher le résumé avant d'envoyer un travail",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "Activé par défaut : ce que fait le travail, sa durée, jusqu'où vont les axes et ce qui semble anormal, avec un bouton pour l'envoyer. Désactivé : il est envoyé sans demander.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Demander le déverrouillage de l'iPhone (code, ou Face ID / Touch ID si vous les utilisez) avant les ordres Bambu",
  "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "Le serveur retient le certificat de cette imprimante et refuse tout autre. Ne l'oubliez que si vous avez changé ou réinitialisé l'imprimante exprès : le prochain certificat qu'elle présente sera accepté.",
  "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "Le serveur retient le certificat de cette imprimante. Seul un administrateur peut le lui faire oublier.",
  "Olvidar el certificado": "Oublier le certificat",
@@ -680,5 +675,10 @@
  "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "Les deux courses de la machine ne sont pas réglées : il n'a pas été vérifié que le programme tient sur les deux axes.",
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Validée seulement selon les règles de la demande, moins exigeantes que celles de la machine : %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "La demande a fixé des règles moins exigeantes que celles de la machine : %s",
- "Última comprobación: %s": "Dernière vérification : %s"
+ "Última comprobación: %s": "Dernière vérification : %s",
+ "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "Ce téléphone n'a pas de verrouillage d'écran : il ne peut pas lever un verrouillage d'arrêt, déplacer à la main, tester le laser, changer des réglages de sécurité ni donner des ordres Bambu. L'arrêt fonctionne toujours. Définissez un verrouillage d'écran dans les réglages du téléphone.",
+ "No se ha confirmado el desbloqueo: no se ha hecho nada.": "Le déverrouillage n'a pas été confirmé : rien n'a été fait.",
+ "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "Demander le déverrouillage du téléphone (empreinte, visage ou code PIN) avant de lever un verrouillage d'arrêt, de déplacer à la main, de tester le laser, de changer des réglages de sécurité et avant les ordres Bambu",
+ "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "Activé par défaut. L'arrêt ne demande jamais le déverrouillage. Le désactiver le demande aussi.",
+ "Confirme con el desbloqueo del móvil.": "Confirmez avec le déverrouillage du téléphone."
 }

@@ -37,11 +37,37 @@ final class HoldToRunTests: XCTestCase {
         XCTAssertEqual(HoldToRun.fireRoute, "laser/test-fire")
     }
 
-    func testTheUnlockIsAskedOnlyWhenSwitchedOnAndThePhoneHasAPasscode() {
+    private func repositoryFile(_ path: String) throws -> String {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8).replacingOccurrences(of: "\r\n", with: "\n")
+    }
+
+    func testTheUnlockIsAskedByDefaultAndAPhoneWithNoPasscodeIsRefused() throws {
         XCTAssertTrue(PhoneLock.askByDefault)
-        XCTAssertTrue(PhoneLock.needed(enabled: true, deviceSecure: true))
-        XCTAssertFalse(PhoneLock.needed(enabled: true, deviceSecure: false))
-        XCTAssertFalse(PhoneLock.needed(enabled: false, deviceSecure: true))
+        let cases = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(try repositoryFile("Tests/Eh3dCoreTests/Cases/lock_cases.json").utf8)) as? [[String: Any]])
+        for c in cases {
+            let gate = PhoneLock.gate(enabled: try XCTUnwrap(c["enabled"] as? Bool), deviceSecure: try XCTUnwrap(c["secure"] as? Bool))
+            XCTAssertEqual(gate.rawValue, c["gate"] as? String, "\(c)")
+        }
+    }
+
+    /// The text of one function of the model of the app, from its name to the next function.
+    private func body(_ name: String, in source: String) throws -> String {
+        let start = try XCTUnwrap(source.range(of: "func \(name)("), name)
+        let rest = source[start.upperBound...]
+        let end = [rest.range(of: "\n    func "), rest.range(of: "\n    private func ")].compactMap { $0?.lowerBound }.min() ?? rest.endIndex
+        return String(rest[..<end])
+    }
+
+    func testEveryReleaseMoveByHandAndChangeOfSafetyIsBehindTheUnlockAndNoStopIs() throws {
+        let source = try repositoryFile("App/AppModel.swift")
+        for name in ["releaseWork", "unlockHand", "changeSetting", "setSpindle", "setHoldSettings", "forgetPairing", "laserAdjust", "bambuForgetCertificate"] {
+            XCTAssertTrue(try body(name, in: source).contains("withPhoneLock"), name)
+        }
+        for name in ["setConfirmStart", "setAskPhoneLock", "setPinServerKey"] { XCTAssertTrue(try body(name, in: source).contains("loosen(value)"), name) }
+        for name in ["emergencyStop", "emergencyStopAll", "emergencyStopWork", "holdUp", "pause", "cancel", "cancelWorkJob"] {
+            XCTAssertFalse(try body(name, in: source).contains("withPhoneLock"), name)
+        }
     }
 
     func testTheStepsTheFeedAndTheTestFireAreSettingsOfTheAppWithTheirDefaults() throws {

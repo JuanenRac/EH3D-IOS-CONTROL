@@ -557,10 +557,6 @@
  "Emparejado: se aceptará el certificado con esa clave.": "已配对：将接受带有该密钥的证书。",
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "该文本不是此服务器的 EH3D 配对码。",
  "Olvidar el emparejamiento": "忘记配对",
- "Confirme la orden con el desbloqueo del iPhone.": "请用 iPhone 解锁确认此指令。",
- "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "未确认解锁：指令未发送。",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "在继续、确认和 Bambu 指令之前要求 iPhone 解锁（密码，或您使用的面容 ID / 触控 ID）",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "默认开启。手机未设置锁屏时不作询问。",
  "Mover a mano y disparo de prueba": "手动移动与试射",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "服务器会用自己的上限限制每次移动和每次射击。",
  "Pasos del movimiento a mano (mm, tres valores)": "手动移动步长（毫米，三个值）",
@@ -590,7 +586,6 @@
  "Revise antes de enviar": "发送前请检查",
  "Mostrar el resumen antes de enviar un trabajo": "发送作业前显示摘要",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "默认开启：显示作业内容、耗时、各轴行程以及看起来异常之处，并提供发送按钮。关闭：不询问直接发送。",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "发送 Bambu 指令前要求解锁 iPhone（密码，或您使用的面容 ID / 触控 ID）",
  "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "服务器记住了此打印机的证书，并拒绝任何其他证书。仅当您有意更换或重置了打印机时才让服务器忘记它：打印机下次出示的证书将被信任。",
  "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "服务器记住了此打印机的证书。只有管理员可以让它忘记。",
  "Olvidar el certificado": "忘记证书",
@@ -680,5 +675,10 @@
  "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "机器没有同时设置两个行程：未检查程序在两个轴上是否放得下。",
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "仅按请求中的规则通过，这些规则比机器的规则宽松：%s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "请求设置了比机器规则宽松的规则：%s",
- "Última comprobación: %s": "上次检查：%s"
+ "Última comprobación: %s": "上次检查：%s",
+ "Este móvil no tiene bloqueo de pantalla: desde él no se puede quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad ni dar órdenes Bambu. Parar funciona siempre. Ponga un bloqueo de pantalla en los ajustes del móvil.": "此手机没有屏幕锁：无法用它解除停止锁定、手动移动、测试激光、更改安全设置或向 Bambu 下达指令。停止始终可用。请在手机设置中设置屏幕锁。",
+ "No se ha confirmado el desbloqueo: no se ha hecho nada.": "未确认解锁：没有执行任何操作。",
+ "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "在解除停止锁定、手动移动、测试激光、更改安全设置以及向 Bambu 下达指令之前要求解锁手机（指纹、面容或 PIN）",
+ "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "默认开启。停止从不要求解锁。关闭此项也要求解锁。",
+ "Confirme con el desbloqueo del móvil.": "请用手机解锁进行确认。"
 }

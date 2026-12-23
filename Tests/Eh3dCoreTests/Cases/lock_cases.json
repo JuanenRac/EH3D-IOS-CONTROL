@@ -1,0 +1,22 @@
+[
+ {
+  "enabled": true,
+  "secure": true,
+  "gate": "ask"
+ },
+ {
+  "enabled": true,
+  "secure": false,
+  "gate": "refuse"
+ },
+ {
+  "enabled": false,
+  "secure": true,
+  "gate": "run"
+ },
+ {
+  "enabled": false,
+  "secure": false,
+  "gate": "run"
+ }
+]

@@ -1,3 +1,4 @@
 "CFBundleDisplayName" = "EH3D Control";
 "NSLocalNetworkUsageDescription" = "Conecta con tu servidor EH3D en la red de tu taller.";
 "NSCameraUsageDescription" = "Lee el código QR de Studio para emparejar el móvil con el servidor.";
+"NSFaceIDUsageDescription" = "Confirma con el desbloqueo de su iPhone antes de soltar o mover a mano una máquina o de cambiar un ajuste de seguridad.";

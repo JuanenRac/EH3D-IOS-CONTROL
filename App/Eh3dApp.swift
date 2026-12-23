@@ -21,7 +21,7 @@ struct Eh3dApp: App {
             RootView(model: model)
                 .onAppear { model.requestNotices() }
                 .onReceive(NotificationCenter.default.publisher(for: .eh3dPushTokenChanged)) { _ in model.registerForPush() }
-                .onChange(of: scenePhase) { phase in model.setVisible(phase == .active) }
+                .onChange(of: scenePhase) { phase in model.setVisible(phase == .active); if phase == .background { model.lockAllHands() } }
         }
     }
 }
