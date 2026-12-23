@@ -127,6 +127,14 @@ final class SharedCasesTests: XCTestCase {
     // ---- the address of the server
     func testTheAddressesAreJudgedAsEveryCaseSays() throws {
         let root = try object("endpoint_cases")
+        for c in try XCTUnwrap(root["sign_in"] as? [Obj]) {
+            XCTAssertEqual(ServerEndpoint.signInOrigin(c["host"] as? String ?? "", c["port"] as? String ?? "", saved: c["saved"] as? String ?? ""), c["origin"] as? String, "\(c)")
+        }
+        for c in try XCTUnwrap(root["entry_fields"] as? [Obj]) {
+            let shown = ServerEndpoint.entryFields(c["origin"] as? String ?? "")
+            XCTAssertEqual(shown.host, c["host"] as? String, "\(c)")
+            XCTAssertEqual(shown.port, c["port"] as? String, "\(c)")
+        }
         for c in try XCTUnwrap(root["from_host_and_port"] as? [Obj]) {
             XCTAssertEqual(ServerEndpoint.fromHostAndPort(c["host"] as? String ?? "", c["port"] as? String ?? "")?.origin, c["origin"] as? String, "\(c)")
         }

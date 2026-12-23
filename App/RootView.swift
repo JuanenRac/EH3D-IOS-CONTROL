@@ -133,6 +133,8 @@ private struct EntryView: View {
     @State private var visible = false
 
     private var setup: Bool { model.phase == .firstSetup }
+    /// The password goes to the address the fields name, or nowhere.
+    private var target: String? { ServerEndpoint.signInOrigin(host, port, saved: model.origin) }
 
     var body: some View {
         ZStack {
@@ -176,14 +178,17 @@ private struct EntryView: View {
                             Button { visible.toggle() } label: { Image(systemName: visible ? "eye.slash" : "eye").foregroundColor(Forge.dim) }.accessibilityLabel(visible ? model.tr("Ocultar") : model.tr("Mostrar"))
                         }
                         if !setup { Toggle(model.tr("Recordarme en este teléfono"), isOn: $remember).foregroundColor(Forge.text) }
+                        if !host.isEmpty && target == nil && !ServerEndpoint.needsSecureConnection(host) {
+                            Text(model.tr("La dirección del servidor no es válida (use una dirección de la red local o https://).")).font(.caption).foregroundColor(Forge.orange)
+                        }
                         Button {
                             if setup { model.firstSetup(code: code, name: name, password: password) }
-                            else { model.signIn(origin: ServerEndpoint.fromHostAndPort(host, port)?.origin ?? model.origin, name: name, password: password, remember: remember) }
+                            else if let target { model.signIn(origin: target, name: name, password: password, remember: remember) }
                         } label: {
                             HStack { if model.busy { ProgressView().tint(.black) } else { Image(systemName: "arrow.right.circle") }; Text(setup ? model.tr("Crear administrador") : model.tr("Entrar")).fontWeight(.bold) }.frame(maxWidth: .infinity).frame(height: 40)
                         }
                         .buttonStyle(.borderedProminent)
-                        .disabled(name.isEmpty || password.count < (setup ? 8 : 1) || (setup && code.isEmpty) || model.busy)
+                        .disabled(name.isEmpty || password.count < (setup ? 8 : 1) || (setup && code.isEmpty) || model.busy || target == nil || (setup && target != model.origin))
                         if setup { Text(model.tr("La contraseña tiene de 8 a 128 caracteres.")).font(.caption).foregroundColor(Forge.dim) }
                         if let m = model.message {
                             HStack(spacing: 8) {
@@ -203,9 +208,9 @@ private struct EntryView: View {
             }
         }
         .onAppear {
-            let o = model.origin
-            host = o.replacingOccurrences(of: "http://", with: "").replacingOccurrences(of: "https://", with: "").split(separator: ":").first.map(String.init) ?? ""
-            if let p = o.split(separator: ":").last, p.allSatisfy({ $0.isNumber }), !p.isEmpty { port = String(p) }
+            let shown = ServerEndpoint.entryFields(model.origin)
+            host = shown.host
+            port = shown.port
             name = ""; password = ""; remember = model.rememberMe
         }
     }
