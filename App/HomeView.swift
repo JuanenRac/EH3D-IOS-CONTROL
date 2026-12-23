@@ -40,8 +40,8 @@ struct HomeView: View {
                     Tile(value: "\(fleet.busy)", name: model.tr("Trabajando"), color: Forge.amber)
                     Tile(value: "\(fleet.waiting)", name: model.tr("Esperan"), color: Forge.orange)
                 }
-                if fleet.busy + fleet.waiting > 0 {
-                    Button { askAll = true } label: { Text(model.tr("PARADA DE EMERGENCIA DE TODAS")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 10) }
+                if !fleet.machines.isEmpty || !model.workMachines.isEmpty {
+                    Button { askAll = true } label: { Text(model.tr("PARAR TODAS LAS MÁQUINAS")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 10) }
                         .buttonStyle(.borderedProminent).tint(Forge.danger).disabled(!model.canOperate)
                     if !model.canOperate { Text(model.tr("Su usuario solo puede ver: no puede hacer esto.")).font(.caption).foregroundColor(Forge.dim) }
                 }
@@ -63,7 +63,7 @@ struct HomeView: View {
         .confirmationDialog(model.tr("PARADA DE EMERGENCIA"), isPresented: $askAll, titleVisibility: .visible) {
             Button(model.tr("PARAR AHORA"), role: .destructive) { model.emergencyStopAll() }
             Button(model.tr("No parar"), role: .cancel) {}
-        } message: { Text(model.tr("¿Parar todas las máquinas que trabajan?") + "\n" + model.tr("La máquina se detiene, el husillo y los motores se apagan y el trabajo se cancela.") + model.offlineStopWarning()) }
+        } message: { Text(model.tr("¿Parar todas las máquinas?") + "\n" + model.tr("Se pide al servidor que pare cada máquina que maneja: CNC, láser, impresoras y las demás. Es una parada por programa, no una parada de emergencia física.") + model.offlineStopWarning()) }
     }
 }
 

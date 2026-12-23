@@ -873,4 +873,31 @@ final class ApiConnectionTests: XCTestCase {
             XCTAssertEqual(seen.count, 1, "a refused start is sent once")
         }
     }
+    // ---- the stop of every machine (against the stand-in server; nothing here has run against a machine)
+
+    func testOneRequestStopsEverythingAndTheReportSaysHowEachMachineEnded() async throws {
+        answer(#"{"machines":[{"id":"c1","name":"Router","outcome":"stopped","evidence":"controller","detail":null},{"id":"l1","name":"Laser","outcome":"not_reached","evidence":"none","detail":"no link"},{"id":"p1","name":"","outcome":"something_new"}]}"#)
+        let report = try await api(token: "t").stopEverything()
+        XCTAssertEqual(seen.map { "\($0.method) \($0.path)" }, ["POST /api/v1/stop-all"])
+        XCTAssertGreaterThanOrEqual(seen[0].timeout, 75)
+        XCTAssertEqual(report.machines.map { $0.outcome }, ["stopped", "not_reached", "error"])
+        XCTAssertEqual(report.machines[2].name, "p1")
+        XCTAssertTrue(report.needsAttention)
+        XCTAssertEqual(stopWord(report.machines[0]) { $0 }, "Detenida (confirmado)")
+        XCTAssertEqual(stopWord(report.machines[1]) { $0 }, "La orden NO ha llegado a la máquina")
+    }
+
+    func testAnAnswerThatIsNotAReportIsNeverReadAsAStop() async {
+        XCTAssertNil(parseStopAll("{}"))
+        XCTAssertNil(parseStopAll("<html>"))
+        XCTAssertEqual(parseStopAll(#"{"machines":[{"id":"c1","outcome":"stopped","evidence":"simulator"}]}"#)?.needsAttention, false)
+        for (text, status) in [("{}", 200), (#"{"error":"not_found"}"#, 404)] {
+            StandIn.reset()
+            answer(text, status: status)
+            let client = api(token: "t")
+            let error = await refusal { _ = try await client.stopEverything() }
+            XCTAssertEqual(error?.status, status)
+            XCTAssertEqual(seen.count, 1)
+        }
+    }
 }

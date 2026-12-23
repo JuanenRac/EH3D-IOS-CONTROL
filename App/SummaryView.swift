@@ -87,6 +87,7 @@ struct LinkBanner: View {
 struct StopNotes: View {
     @ObservedObject var model: AppModel
     var body: some View {
+        StopAllResult(model: model)
         // a stop that did not reach the controller stays first and in red until it is closed
         ForEach(model.stopLost.keys.sorted(), id: \.self) { machine in
             HStack {
@@ -102,6 +103,39 @@ struct StopNotes: View {
                 Spacer()
                 Button(model.tr("Cerrar")) { model.dismissStopNote(note.machineId) }.font(.caption)
             }.padding(8).frame(maxWidth: .infinity).background(color.opacity(0.2))
+        }
+    }
+}
+
+/// How every machine ended after the stop of all: kept above the page until the person closes it, red when a machine needs a look.
+struct StopAllResult: View {
+    @ObservedObject var model: AppModel
+    var body: some View {
+        if model.stopAllWaiting {
+            Text(model.tr("Parada de todas enviada: esperando el resultado de cada máquina.")).font(.callout).foregroundColor(Forge.orange).padding(8).frame(maxWidth: .infinity)
+        }
+        if model.stopAll != nil || model.stopAllFailed {
+            let bad = model.stopAllFailed || model.stopAll?.needsAttention == true
+            VStack(alignment: .leading, spacing: 4) {
+                Text(model.tr("Resultado de la parada de todas")).font(.subheadline.weight(.semibold)).foregroundColor(Forge.text)
+                if model.stopAllFailed {
+                    Text(model.tr("El servidor no ha dado el resultado de la parada de todas. Se ha pedido la parada máquina por máquina y nada está confirmado: mire cada máquina y use su parada física.")).font(.callout.weight(.semibold)).foregroundColor(Forge.danger)
+                }
+                if let report = model.stopAll {
+                    if report.machines.isEmpty { Text(model.tr("El servidor no tiene ninguna máquina que pueda parar.")).font(.caption).foregroundColor(Forge.text) }
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 4) {
+                            ForEach(report.machines) { m in
+                                Text("\(m.name): \(stopWord(m, model.tr))" + (!m.fine && !m.detail.isEmpty ? " (\(m.detail))" : "")).font(.caption)
+                                    .foregroundColor(m.outcome == "stopped" ? Forge.green : m.outcome == "idle" ? Forge.dim : m.outcome == "asked" ? Forge.orange : Forge.danger)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        }
+                    }.frame(maxHeight: min(CGFloat(report.machines.count) * 34, 200))
+                    Text(model.tr("Es una parada por programa, no una parada de emergencia física. Mire las máquinas.")).font(.caption).foregroundColor(Forge.dim)
+                }
+                Button(model.tr("Cerrar")) { model.dismissStopAll() }.font(.caption)
+            }.padding(8).frame(maxWidth: .infinity, alignment: .leading).background((bad ? Forge.danger : Forge.green).opacity(0.2))
         }
     }
 }
