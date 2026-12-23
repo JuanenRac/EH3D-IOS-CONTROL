@@ -46,6 +46,9 @@ struct SettingNote: Equatable {
 
 enum Phase { case booting, signedOut, firstSetup, signedIn }
 
+/// An order that waits for the person to confirm it on a phone with no passcode.
+struct PendingWithoutLock { let action: () -> Void }
+
 @MainActor
 final class AppModel: ObservableObject {
     @Published var phase: Phase = .booting
@@ -74,8 +77,9 @@ final class AppModel: ObservableObject {
     @Published var confirmStart = true
     /// The steps and feed of a jog and the power and length of a test fire from this phone (settings of the app; the server keeps its own tops).
     @Published var holdSettings = HoldSettings()
-    /// Whether the unlock of the iPhone (passcode, or Face ID / Touch ID when the person uses them) is asked before Resume, Confirm and the orders to a Bambu printer (on by default).
+    /// Whether the unlock of the iPhone (passcode, or Face ID / Touch ID when the person uses them) is asked before a release, a move by hand, a test fire, a change of safety and the orders to a Bambu printer (on by default).
     @Published var askPhoneLock = PhoneLock.askByDefault
+    @Published var handUnlocked: Set<String> = []
     /// Whether the key of the certificate of the server is pinned (on by default); off, the system's authorities alone judge a secure connection.
     @Published var pinServerKey = true
     /// The machine whose hold-to-run button is held now, or nil.
@@ -432,7 +436,7 @@ final class AppModel: ObservableObject {
     }
 
     /// Releases the latch of a machine of a plugin (an administrator; the screen has asked twice).
-    func releaseWork(_ machine: WorkMachine) { act { if try await self.api.releaseWork(machine) { self.message = self.tr("Se ha soltado el enclavamiento.") } } }
+    func releaseWork(_ machine: WorkMachine) { withPhoneLock { self.act { if try await self.api.releaseWork(machine) { self.message = self.tr("Se ha soltado el enclavamiento.") } } } }
 
     /// One order to a Bambu printer, sent once; the screen has asked twice for the ones that heat, pause or stop.
     func bambuOrder(_ machine: WorkMachine, _ name: String, _ body: String) {
@@ -511,6 +515,10 @@ final class AppModel: ObservableObject {
     /// Sends one change of a setting by the route its entry of the contract names (the screen has asked a second time when the risk is high). A value looser than recommended makes the server ask for
     /// `confirm_weak`: `onWeak` is called so the screen asks again, and nothing is sent twice by itself.
     func changeSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, onWeak: @escaping () -> Void) {
+        withPhoneLock { self.sendSetting(setting, value: value, confirmWeak: confirmWeak, onWeak: onWeak) }
+    }
+
+    private func sendSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, onWeak: @escaping () -> Void) {
         if settingsBusy != nil { return }
         settingsBusy = setting.key
         settingsNotes[setting.key] = nil
@@ -536,14 +544,19 @@ final class AppModel: ObservableObject {
     }
 
     func dismissMessage() { message = nil }
-    func setConfirmStart(_ value: Bool) { confirmStart = value; prefs.put("confirm_start", value ? "1" : "0") }
-    func setHoldSettings(_ value: HoldSettings) {
+    /// Switching a protection off asks for the unlock; switching it on does not.
+    private func loosen(_ on: Bool, _ apply: @escaping () -> Void) { if on { apply() } else { withPhoneLock(apply) } }
+    func setConfirmStart(_ value: Bool) { loosen(value) { self.confirmStart = value; self.prefs.put("confirm_start", value ? "1" : "0") } }
+    func setHoldSettings(_ value: HoldSettings, done: @escaping () -> Void) {
         guard value.valid() else { return }
-        holdSettings = value
-        for (key, text) in HoldSettings.pairs(value) { prefs.put(key, text) }
+        withPhoneLock {
+            self.holdSettings = value
+            for (key, text) in HoldSettings.pairs(value) { self.prefs.put(key, text) }
+            done()
+        }
     }
-    func setAskPhoneLock(_ value: Bool) { askPhoneLock = value; prefs.put(PhoneLock.switchKey, value ? "1" : "0") }
-    func setPinServerKey(_ value: Bool) { pinServerKey = value; trust.pinning = value; prefs.put(TrustDelegate.pinSwitch, value ? "1" : "0") }
+    func setAskPhoneLock(_ value: Bool) { loosen(value) { self.askPhoneLock = value; self.prefs.put(PhoneLock.switchKey, value ? "1" : "0") } }
+    func setPinServerKey(_ value: Bool) { loosen(value) { self.pinServerKey = value; self.trust.pinning = value; self.prefs.put(TrustDelegate.pinSwitch, value ? "1" : "0") } }
 
     /// The host of the address of the server, or "" when there is none.
     var serverHost: String { URL(string: origin.trimmingCharacters(in: .whitespaces))?.host ?? "" }
@@ -559,14 +572,28 @@ final class AppModel: ObservableObject {
         objectWillChange.send()
         return store.pins(for: host).contains(parsed.pin)
     }
-    func forgetPairing() { PinStore(prefs).clear(for: serverHost); objectWillChange.send() }
+    func forgetPairing() { withPhoneLock { PinStore(self.prefs).clear(for: self.serverHost); self.objectWillChange.send() } }
 
-    /// Runs `action` after the unlock of the iPhone when the switch asks for it; a cancelled unlock sends nothing and says so.
-    private func withPhoneLock(_ action: @escaping () -> Void) {
-        PhoneUnlock.ask(enabled: askPhoneLock, reason: tr("Confirme la orden con el desbloqueo del iPhone.")) { ok in
-            if ok { action() } else { self.message = self.tr("No se ha confirmado el desbloqueo: la orden no se ha enviado.") }
+    /// Runs `action` after the unlock of the iPhone when the switch asks for it; a cancelled unlock does nothing and says so; a phone with no passcode is warned and asked to confirm.
+    func withPhoneLock(_ action: @escaping () -> Void) {
+        PhoneUnlock.ask(enabled: askPhoneLock, reason: tr("Confirme con el desbloqueo del móvil.")) { gate in
+            switch gate {
+            case .run: action()
+            case .ask: self.message = self.tr("No se ha confirmado el desbloqueo: no se ha hecho nada.")
+            case .confirm:
+                // the dialog of the order that was just answered has to be gone before another one can show
+                Task { try? await Task.sleep(nanoseconds: 500_000_000); self.withoutLock = PendingWithoutLock(action: action) }
+            }
         }
     }
+
+    /// The order that waits for a confirmation on a phone with no passcode, or nil.
+    @Published var withoutLock: PendingWithoutLock?
+
+    /// The machines whose move by hand or test fire was confirmed and unlocked; forgotten when the app goes to the background.
+    func unlockHand(_ machineId: String) { withPhoneLock { self.handUnlocked.insert(machineId) } }
+    func lockHand(_ machineId: String) { handUnlocked.remove(machineId) }
+    func lockAllHands() { handUnlocked = []; withoutLock = nil }
 
     // ---- the hold-to-run button of a jog or a test fire: the person confirmed apart before the button is shown
     /// The finger is on the button: a hold is asked for, beaten twice in each window of the server while the finger stays (for the longest time the server allows at the most), and the order
@@ -1184,7 +1211,9 @@ final class AppModel: ObservableObject {
     func inspectCalibrate(_ machineId: String) { act { try await self.api.inspectCalibrate(machineId); self.quality = nil; self.qualityLooked = true } }
 
     /// Chooses the spindle of the machine (`original`, `vfd` or empty for none) and/or what the server does with a job that asks for more (`reject` or `warn`).
-    func setSpindle(_ machineId: String, spindle: String?, guardMode: String?) { act { self.spindle = try await self.api.setSpindle(machineId, spindle: spindle, guardMode: guardMode) } }
+    func setSpindle(_ machineId: String, spindle: String?, guardMode: String?) {
+        withPhoneLock { self.act { self.spindle = try await self.api.setSpindle(machineId, spindle: spindle, guardMode: guardMode) } }
+    }
 
     func choose(language code: String) { translator.select(code); language = translator.language; prefs.put("language", code) }
 

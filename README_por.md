@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.2.8` |
 | Maturidade | Estrutura inicial |
-| Testes | 647 testes do pacote Swift |
+| Testes | 648 testes do pacote Swift |
 | Tecnologias | Swift, SwiftUI |
 | Em hardware real | Ainda não: a aplicação não foi executada num iPhone, contra um servidor real nem com uma máquina; o primeiro a experimentar é entrar no EH3D-SERVER da oficina. |
 

@@ -112,8 +112,9 @@ struct MoreView: View {
                     HStack { Text(model.tr("Tema")).foregroundColor(Forge.text); Spacer(); Text("Forge").foregroundColor(Forge.amber) }
                     Toggle(model.tr("Mostrar el resumen antes de enviar un trabajo"), isOn: Binding(get: { model.confirmStart }, set: { model.setConfirmStart($0) })).foregroundColor(Forge.text)
                     Text(model.tr("Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.")).font(.caption).foregroundColor(Forge.dim)
-                    Toggle(model.tr("Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu"), isOn: Binding(get: { model.askPhoneLock }, set: { model.setAskPhoneLock($0) })).foregroundColor(Forge.text)
-                    Text(model.tr("Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.")).font(.caption).foregroundColor(Forge.dim)
+                    Toggle(model.tr("Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu"), isOn: Binding(get: { model.askPhoneLock }, set: { model.setAskPhoneLock($0) })).foregroundColor(Forge.text)
+                    Text(model.tr("Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.")).font(.caption).foregroundColor(Forge.dim)
+                    if !PhoneUnlock.deviceSecure { Text(model.tr("Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.")).font(.caption).foregroundColor(Forge.orange) }
                     Button(model.tr("Avisos")) { model.requestNotices() }.buttonStyle(.bordered)
                 }
                 PairingCard(model: model)

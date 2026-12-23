@@ -31,6 +31,11 @@ struct RootView: View {
         .alert(model.tr("Aviso"), isPresented: Binding(get: { model.message != nil && model.phase == .signedIn }, set: { if !$0 { model.dismissMessage() } })) {
             Button(model.tr("Cerrar")) { model.dismissMessage() }
         } message: { Text(model.message ?? "") }
+        // a phone with no passcode: the order waits for this confirmation instead of the unlock (on its own view, so it does not replace the alert above)
+        .background(EmptyView().alert(model.tr("Sin bloqueo de pantalla"), isPresented: Binding(get: { model.withoutLock != nil }, set: { if !$0 { model.withoutLock = nil } }), presenting: model.withoutLock) { pending in
+            Button(model.tr("CONFIRMAR"), role: .destructive) { pending.action() }
+            Button(model.tr("Cancelar"), role: .cancel) {}
+        } message: { _ in Text(model.tr("Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?")) })
     }
 }
 

@@ -557,10 +557,6 @@
  "Emparejado: se aceptará el certificado con esa clave.": "Paired: the certificate with that key will be accepted.",
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "That text is not an EH3D pairing code for this server.",
  "Olvidar el emparejamiento": "Forget the pairing",
- "Confirme la orden con el desbloqueo del iPhone.": "Confirm the order with the unlock of the iPhone.",
- "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "The unlock was not confirmed: the order was not sent.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "Ask for the unlock of the iPhone (passcode, or Face ID / Touch ID if you use them) before Resume, Confirm and the Bambu orders",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "On by default. If the phone has no lock, nothing is asked.",
  "Mover a mano y disparo de prueba": "Jog and test fire",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "The server holds every move and every fire to its own limits.",
  "Pasos del movimiento a mano (mm, tres valores)": "Jog steps (mm, three values)",
@@ -590,7 +586,6 @@
  "Revise antes de enviar": "Check before sending",
  "Mostrar el resumen antes de enviar un trabajo": "Show the summary before sending a job",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "On by default: what the job does, how long it takes, how far the axes go and what looks wrong, and a button to send it. Off: it is sent without asking.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Ask for the unlock of the iPhone (passcode, or Face ID / Touch ID if you use them) before the Bambu orders",
  "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "The server remembers the certificate of this printer and refuses any other. Forget it only if you changed or reset the printer on purpose: the next certificate it shows is trusted.",
  "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "The server remembers the certificate of this printer. Only an administrator can make it forget it.",
  "Olvidar el certificado": "Forget the certificate",
@@ -680,5 +675,12 @@
  "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "The machine does not have both travels set: the program was not checked to fit on both axes.",
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Passed only by the rules of the request, which ask less than the ones of the machine: %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "The request put rules that ask less than the ones of the machine: %s",
- "Última comprobación: %s": "Last check: %s"
+ "Última comprobación: %s": "Last check: %s",
+ "No se ha confirmado el desbloqueo: no se ha hecho nada.": "The unlock was not confirmed: nothing was done.",
+ "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "Ask for the unlock of the phone (fingerprint, face or PIN) before releasing a stop latch, moving by hand, testing the laser, changing safety settings and the Bambu orders",
+ "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "On by default. Stopping never asks for the unlock. Switching it off asks for it too.",
+ "Confirme con el desbloqueo del móvil.": "Confirm with the unlock of the phone.",
+ "Sin bloqueo de pantalla": "No screen lock",
+ "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "This phone has no screen lock (PIN, pattern, fingerprint or face): anyone who picks it up can do this. Setting one in the settings of the phone is recommended. Go on anyway?",
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "This phone has no screen lock: instead of the unlock only a confirmation on the screen is asked. Setting one in the settings of the phone is recommended."
 }

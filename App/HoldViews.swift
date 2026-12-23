@@ -36,7 +36,6 @@ struct HeldButton: View {
 struct HoldBlock: View {
     @ObservedObject var model: AppModel
     let w: WorkMachine
-    @State private var confirmed = false
     @State private var asking = false
     @State private var step: Double? = nil
 
@@ -47,6 +46,7 @@ struct HoldBlock: View {
             let hs = model.holdSettings
             let current = step.flatMap { hs.stepsMm.contains($0) ? $0 : nil } ?? hs.stepsMm[1]
             let held = model.holding == w.id
+            let confirmed = model.handUnlocked.contains(w.id)
             let free = model.holding == nil && model.canOrder
             let title = jog ? model.tr("Mover a mano") : model.tr("Disparo de prueba")
             VStack(alignment: .leading, spacing: 8) {
@@ -77,11 +77,12 @@ struct HoldBlock: View {
                                    down: { model.holdDown(w, route: HoldToRun.fireRoute) { HoldToRun.fireBody(powerPct: hs.firePct, seconds: hs.fireSeconds, hold: $0) } },
                                    up: { model.holdUp() })
                     }
-                    Button(model.tr("Terminar")) { model.holdUp(); confirmed = false }
+                    Button(model.tr("Terminar")) { model.holdUp(); model.lockHand(w.id) }
                 }
             }
+            .onDisappear { model.lockHand(w.id) }
             .confirmationDialog(title, isPresented: $asking, titleVisibility: .visible) {
-                Button(model.tr("CONFIRMAR"), role: .destructive) { confirmed = true }
+                Button(model.tr("CONFIRMAR"), role: .destructive) { model.unlockHand(w.id) }
                 Button(model.tr("Cancelar"), role: .cancel) {}
             } message: {
                 Text(jog ? model.tr("¿Mover la máquina a mano desde el móvil? Compruebe que nadie está en la zona de trabajo y que ve la máquina.") : model.tr("¿Disparar el láser desde el móvil? Compruebe que la tapa está cerrada, que el aire funciona y que ve la máquina."))
@@ -113,10 +114,10 @@ struct HoldSettingsCard: View {
             TextField(model.tr("Duración del disparo de prueba (s)"), text: $seconds).keyboardType(.decimalPad)
             HStack {
                 Button(model.tr("Guardar los ajustes")) {
-                    if let next = HoldSettings.of(steps: steps, feed: feed, firePct: pct, fireSeconds: seconds) { model.setHoldSettings(next); said = model.tr("Ajustes guardados.") }
+                    if let next = HoldSettings.of(steps: steps, feed: feed, firePct: pct, fireSeconds: seconds) { model.setHoldSettings(next) { said = model.tr("Ajustes guardados.") } }
                     else { said = model.tr("Algún valor no es válido: tres pasos de 0,001 a 1000 mm, avance de 1 a 30000 mm/min, duración de 0,01 a 10 s y potencia de 0,1 a 100 %.") }
                 }.buttonStyle(.bordered)
-                Button(model.tr("Valores por defecto")) { model.setHoldSettings(HoldSettings()); fill(HoldSettings()); said = model.tr("Ajustes guardados.") }
+                Button(model.tr("Valores por defecto")) { model.setHoldSettings(HoldSettings()) { fill(HoldSettings()); said = model.tr("Ajustes guardados.") } }
             }
             if !said.isEmpty { Text(said).font(.caption).foregroundColor(Forge.amber) }
         }
@@ -184,8 +185,10 @@ struct PairingCard: View {
                 }.buttonStyle(.bordered)
                 TextField(model.tr("Texto del código QR"), text: $text).textInputAutocapitalization(.never).autocorrectionDisabled(true)
                 Button(model.tr("Emparejar")) {
-                    if model.pairServer(text) { said = model.tr("Emparejado: se aceptará el certificado con esa clave."); text = "" }
-                    else { said = model.tr("Ese texto no es un código de emparejamiento de EH3D para este servidor.") }
+                    model.withPhoneLock {
+                        if model.pairServer(text) { said = model.tr("Emparejado: se aceptará el certificado con esa clave."); text = "" }
+                        else { said = model.tr("Ese texto no es un código de emparejamiento de EH3D para este servidor.") }
+                    }
                 }.buttonStyle(.bordered).disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
                 if !said.isEmpty { Text(said).font(.caption).foregroundColor(Forge.amber) }
                 ForEach(model.serverPins, id: \.self) { pin in Text(pin).font(.caption).foregroundColor(Forge.dim) }

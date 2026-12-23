@@ -557,10 +557,6 @@
  "Emparejado: se aceptará el certificado con esa clave.": "Abbinato: sarà accettato il certificato con quella chiave.",
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "Quel testo non è un codice di abbinamento EH3D per questo server.",
  "Olvidar el emparejamiento": "Dimentica l'abbinamento",
- "Confirme la orden con el desbloqueo del iPhone.": "Conferma l'ordine con lo sblocco dell'iPhone.",
- "No se ha confirmado el desbloqueo: la orden no se ha enviado.": "Lo sblocco non è stato confermato: l'ordine non è stato inviato.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de Reanudar, Confirmar y las órdenes Bambu": "Chiedi lo sblocco dell'iPhone (codice, o Face ID / Touch ID se li usi) prima di Riprendi, Conferma e degli ordini Bambu",
- "Activado por defecto. Si el móvil no tiene bloqueo, no se pregunta nada.": "Attivo per impostazione predefinita. Se il telefono non ha un blocco, non viene chiesto nulla.",
  "Mover a mano y disparo de prueba": "Movimento manuale e sparo di prova",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "Il server limita ogni movimento e ogni sparo con i propri limiti.",
  "Pasos del movimiento a mano (mm, tres valores)": "Passi del movimento manuale (mm, tre valori)",
@@ -590,7 +586,6 @@
  "Revise antes de enviar": "Controlla prima di inviare",
  "Mostrar el resumen antes de enviar un trabajo": "Mostra il riepilogo prima di inviare un lavoro",
  "Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.": "Attivo per impostazione predefinita: cosa fa il lavoro, quanto dura, fin dove arrivano gli assi e cosa sembra sbagliato, con un pulsante per inviarlo. Disattivo: viene inviato senza chiedere.",
- "Pedir el desbloqueo del iPhone (código, o Face ID / Touch ID si los usa) antes de las órdenes Bambu": "Chiedi lo sblocco dell'iPhone (codice, o Face ID / Touch ID se li usi) prima dei comandi Bambu",
  "El servidor recuerda el certificado de esta impresora y rechaza cualquier otro. Olvídalo solo si has cambiado o restablecido la impresora a propósito: se confiará en el siguiente certificado que muestre.": "Il server ricorda il certificato di questa stampante e rifiuta qualsiasi altro. Dimenticalo solo se hai cambiato o ripristinato la stampante di proposito: il prossimo certificato che mostra sarà accettato.",
  "El servidor recuerda el certificado de esta impresora. Solo un administrador puede hacer que lo olvide.": "Il server ricorda il certificato di questa stampante. Solo un amministratore può farglielo dimenticare.",
  "Olvidar el certificado": "Dimentica il certificato",
@@ -680,5 +675,12 @@
  "La máquina no tiene configurados los dos recorridos: no se ha comprobado que el programa quepa en los dos ejes.": "La macchina non ha impostate entrambe le corse: non è stato verificato che il programma rientri su entrambi gli assi.",
  "Aprobada solo según las reglas de la petición, menos exigentes que las de la máquina: %s": "Approvata solo secondo le regole della richiesta, meno esigenti di quelle della macchina: %s",
  "La petición puso reglas menos exigentes que las de la máquina: %s": "La richiesta ha posto regole meno esigenti di quelle della macchina: %s",
- "Última comprobación: %s": "Ultima verifica: %s"
+ "Última comprobación: %s": "Ultima verifica: %s",
+ "No se ha confirmado el desbloqueo: no se ha hecho nada.": "Lo sblocco non è stato confermato: non è stato fatto nulla.",
+ "Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu": "Chiedere lo sblocco del telefono (impronta, volto o PIN) prima di togliere un blocco di arresto, muovere a mano, provare il laser, cambiare le impostazioni di sicurezza e per gli ordini Bambu",
+ "Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.": "Attivo per impostazione predefinita. L'arresto non chiede mai lo sblocco. Anche disattivarlo lo richiede.",
+ "Confirme con el desbloqueo del móvil.": "Confermi con lo sblocco del telefono.",
+ "Sin bloqueo de pantalla": "Nessun blocco schermo",
+ "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "Questo telefono non ha il blocco schermo (PIN, sequenza, impronta o volto): chiunque lo prenda può fare questo. Si consiglia di impostarne uno nelle impostazioni del telefono. Continuare comunque?",
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Questo telefono non ha il blocco schermo: al posto dello sblocco si chiede solo una conferma sullo schermo. Si consiglia di impostarne uno nelle impostazioni del telefono."
 }
