@@ -522,6 +522,61 @@ public final class Eh3dApi: @unchecked Sendable {
 
     /// The address of the camera of the head, as the server hands it on; the token is in the address because a picture cannot carry a header.
     /// The address of the camera without any credential: `withTicket` adds a one-use ticket just before it is opened.
+    /// Listens to one stream of events until it ends; `onMessage` is called for every message. Cancelling the task closes it. The token goes in the header, never in the address, and a refusal never
+    /// forgets it: the ordinary requests decide that.
+    public func listen(_ kind: LiveKind, onMessage: @escaping () async -> Void) async throws {
+        var asked = try request(kind.path, method: "GET", body: nil)
+        asked.timeoutInterval = LiveRules.silenceS
+        asked.cachePolicy = .reloadIgnoringLocalCacheData
+        if kind == .feed { try await listenToFeed(asked, onMessage: onMessage) } else { try await listenToJobs(asked, onMessage: onMessage) }
+    }
+
+    private func listenToFeed(_ request: URLRequest, onMessage: @escaping () async -> Void) async throws {
+        var asked = request
+        asked.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        let (bytes, response) = try await urlSession.bytes(for: asked)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status != 200 { bytes.task.cancel(); throw ApiError(status: status, code: "http_\(status)", detail: "no stream") }
+        defer { bytes.task.cancel() }
+        var parser = SseParser()
+        var line = Data()
+        // not `bytes.lines`: it leaves out the blank lines, and a blank line is what closes an event
+        for try await byte in bytes {
+            if byte == 0x0a {
+                let text = String(decoding: line, as: UTF8.self)
+                line.removeAll(keepingCapacity: true)
+                if parser.feed(text) != nil { await onMessage() }
+            } else {
+                if line.count >= 1024 * 1024 { throw ApiError(status: status, code: "download_too_big", detail: "a line that is too long") }
+                line.append(byte)
+            }
+        }
+    }
+
+    private func listenToJobs(_ request: URLRequest, onMessage: @escaping () async -> Void) async throws {
+        var asked = request
+        if let url = asked.url, var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+            parts.scheme = parts.scheme?.lowercased() == "https" ? "wss" : "ws"
+            asked.url = parts.url
+        }
+        let socket = urlSession.webSocketTask(with: asked)
+        socket.maximumMessageSize = Eh3dApi.apiMaxBytes
+        socket.resume()
+        defer { socket.cancel(with: .goingAway, reason: nil) }
+        do {
+            try await withTaskCancellationHandler {
+                while true {
+                    _ = try await socket.receive()   // the system answers the pings of the server while this waits
+                    await onMessage()
+                }
+            } onCancel: { socket.cancel(with: .goingAway, reason: nil) }
+        } catch {
+            let status = (socket.response as? HTTPURLResponse)?.statusCode ?? 0
+            if status != 0 && status != 101 { throw ApiError(status: status, code: "http_\(status)", detail: "no stream") }
+            throw error
+        }
+    }
+
     public func streamURL(_ machine: String) -> URL? { URL(string: origin + "/api/v1/machines/\(q(machine))/head/stream") }
 
     /// `url` with a new ticket in it (good for one use within half a minute): the token of the session never goes in an address.

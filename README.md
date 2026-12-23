@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.9` |
 | Maturity | Scaffolding |
-| Tests | 648 tests of the Swift package |
+| Tests | 651 tests of the Swift package |
 | Stack | Swift, SwiftUI |
 | On real hardware | Not yet: the app has not been run on a iPhone, against a real server or with a machine; the first thing to try is signing in to the EH3D-SERVER of the workshop. |
 
@@ -53,7 +53,7 @@ Each line is one part of this repository and the light says how far it is today.
 |---|---|---|
 | Software | 🟠 | The screens and the rules of the app are written for iPhone; the rules build and are tested without a phone. |
 | Tests | 🟡 | tests of the Swift package: what the server says about the fleet, the jobs and the head, the position of the head, the 2D and isometric geometry, the languages and the address and version checks. |
-| Monitoring | 🟠 | Each machine of the workshop with its state, its job, the progress, the steps done and the time left, read from the server every second and a half; a notice when a machine waits for the operator or stops. Written, not run against a real server. |
+| Monitoring | 🟠 | Each machine of the workshop with its state, its job, the progress, the steps done and the time left, read from the server every second and a half, or at once when a live event of the server says that something changed (every three seconds while both streams of events are up); a notice when a machine waits for the operator or stops. Written, not run against a real server. |
 | Connection | 🟠 | The login is renewed by itself in the last quarter of its life, the open logins can be listed and closed, the refusals of the server are told in eight languages from the same table as Studio, and the time-out, the retries and an optional search for the server on the local network (off by default) are settings. Written and tested against a simulated server; not run against a real one or on an iPhone. |
 | Emergency stop | 🟠 | A red button that asks twice and cancels the running job through the server (one machine, or all of them). Only operators and administrators. It has never stopped a real machine and does not replace its physical stop. |
 | Preparing jobs | 🟠 | Choose drilling, routing, both or a G-code program and the file from the phone; the tools of the file with their count (and diameter when the file declares it), tools switched off, start at one tool; pause, cancel and continue a stopped job (any kind) from where it stopped, with the file kept by the server; read the switch of the `$` lines of GRBL of the machine. The server has no list of files, so the file is sent from the phone. A job is sent held: this app never starts, resumes or confirms it; that is done in EH3D-STUDIO or on the panel of the machine. Written, never run against a real server or machine. |
@@ -70,7 +70,7 @@ Each line is one part of this repository and the light says how far it is today.
 
 ## 🎯 Overview
 
-* Each machine of the workshop with its state, its job, the progress, the steps done and the time left, read from the server every second and a half; a notice when a machine waits for the operator or stops. Written, not run against a real server.
+* Each machine of the workshop with its state, its job, the progress, the steps done and the time left, read from the server every second and a half, or at once when a live event of the server says that something changed (every three seconds while both streams of events are up); a notice when a machine waits for the operator or stops. Written, not run against a real server.
 * A red button that asks twice and cancels the running job through the server (one machine, or all of them). Only operators and administrators. It has never stopped a real machine and does not replace its physical stop.
 * No job is started from the phone, neither from its page, nor from Prepare, nor from the queue of a machine (CNC, laser, 3D printer and the others): it waits until a person starts it in EH3D-STUDIO or on the panel of the machine. The server decides in the end; the stop, the pause and the cancel stay on the phone.
 * Before a job is sent, a summary shows what it does, how long it takes, how far each axis goes (the dry run of the exact plan the server made) and what looks wrong, with Send held and Cancel; a setting turns it off (on by default). Written, never run against a real server.

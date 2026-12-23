@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.2.9` |
 | Maturidade | Estrutura inicial |
-| Testes | 648 testes do pacote Swift |
+| Testes | 651 testes do pacote Swift |
 | Tecnologias | Swift, SwiftUI |
 | Em hardware real | Ainda não: a aplicação não foi executada num iPhone, contra um servidor real nem com uma máquina; o primeiro a experimentar é entrar no EH3D-SERVER da oficina. |
 
@@ -53,7 +53,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 |---|---|---|
 | Software | 🟠 | Os ecrãs e as regras da aplicação estão escritos para iPhone; as regras compilam-se e testam-se sem telemóvel. |
 | Testes | 🟡 | testes do pacote Swift: o que o servidor diz da frota, dos trabalhos e do cabeçote, a posição do cabeçote, a geometria 2D e isométrica, os idiomas e as verificações de endereço e versão. |
-| Monitorização | 🟠 | Cada máquina da oficina com o seu estado, trabalho, progresso, passos feitos e tempo que falta, lido do servidor a cada segundo e meio; um aviso quando uma máquina espera pelo operador ou para. Escrito, não executado contra um servidor real. |
+| Monitorização | 🟠 | Cada máquina da oficina com o seu estado, trabalho, progresso, passos feitos e tempo que falta, lido do servidor a cada segundo e meio, ou de imediato quando um evento em direto do servidor diz que algo mudou (a cada três segundos enquanto os dois fluxos de eventos estiverem abertos); um aviso quando uma máquina espera pelo operador ou para. Escrito, não executado contra um servidor real. |
 | Ligação | 🟠 | A sessão renova-se sozinha no último quarto da sua duração, as sessões abertas podem ser listadas e fechadas, as recusas do servidor são ditas em oito idiomas a partir da mesma tabela do Studio, e o tempo limite, as repetições e uma pesquisa opcional do servidor na rede local (desligada por omissão) são definições. Escrito e testado contra um servidor simulado; não executado contra um real nem num iPhone. |
 | Paragem de emergência | 🟠 | Um botão vermelho que pergunta duas vezes e cancela o trabalho em curso através do servidor (uma máquina ou todas). Só operadores e administradores. Nunca parou uma máquina real e não substitui a sua paragem física. |
 | Preparar trabalhos | 🟠 | Escolher furação, fresagem, ambas ou um programa de G-code e o ficheiro do telemóvel; as ferramentas do ficheiro com a sua contagem (e o diâmetro, quando o ficheiro o declara), desligar ferramentas, começar por uma; pausar, cancelar e retomar um trabalho parado (de qualquer tipo) de onde parou, com o ficheiro guardado pelo servidor; ler o interruptor das linhas `$` do GRBL da máquina. O servidor não tem lista de ficheiros, por isso o ficheiro é enviado a partir do telemóvel. O trabalho é enviado retido: esta aplicação nunca o inicia, retoma ou confirma; isso faz-se no EH3D-STUDIO ou no painel da máquina. Escrito, nunca executado contra um servidor ou uma máquina reais. |
@@ -70,7 +70,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 
 ## 🎯 Visão geral
 
-* Cada máquina da oficina com o seu estado, trabalho, progresso, passos feitos e tempo que falta, lido do servidor a cada segundo e meio; um aviso quando uma máquina espera pelo operador ou para. Escrito, não executado contra um servidor real.
+* Cada máquina da oficina com o seu estado, trabalho, progresso, passos feitos e tempo que falta, lido do servidor a cada segundo e meio, ou de imediato quando um evento em direto do servidor diz que algo mudou (a cada três segundos enquanto os dois fluxos de eventos estiverem abertos); um aviso quando uma máquina espera pelo operador ou para. Escrito, não executado contra um servidor real.
 * Um botão vermelho que pergunta duas vezes e cancela o trabalho em curso através do servidor (uma máquina ou todas). Só operadores e administradores. Nunca parou uma máquina real e não substitui a sua paragem física.
 * Nenhum trabalho é iniciado a partir do telemóvel, nem da sua página, nem de Preparar, nem da fila de uma máquina (CNC, laser, impressora 3D e as outras): fica à espera de que uma pessoa o inicie no EH3D-STUDIO ou no painel da máquina. No fim decide o servidor; a paragem, a pausa e o cancelamento ficam no telemóvel.
 * Antes de enviar um trabalho, um resumo mostra o que faz, quanto demora, até onde vai cada eixo (a simulação em seco do plano exato feito pelo servidor) e o que parece errado, com Enviar retido e Cancelar; uma definição desliga-o (ativado por defeito). Escrito, nunca executado com um servidor real.

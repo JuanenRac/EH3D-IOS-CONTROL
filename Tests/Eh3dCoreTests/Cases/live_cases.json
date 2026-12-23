@@ -1,0 +1,186 @@
+{
+  "sse": [
+    {
+      "name": "one event",
+      "lines": [
+        "id: 3",
+        "event: job.state",
+        "data: {\"id\":3}",
+        ""
+      ],
+      "events": [
+        [
+          "job.state",
+          "{\"id\":3}"
+        ]
+      ]
+    },
+    {
+      "name": "a comment keeps the line alive and says nothing",
+      "lines": [
+        ": ping",
+        "",
+        "event: hello",
+        "data: {}",
+        ""
+      ],
+      "events": [
+        [
+          "hello",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "data of two lines, no space after the colon",
+      "lines": [
+        "data:a",
+        "data: b",
+        ""
+      ],
+      "events": [
+        [
+          "message",
+          "a\nb"
+        ]
+      ]
+    },
+    {
+      "name": "an event with no data is not told, and its name is not kept",
+      "lines": [
+        "event: resync",
+        "",
+        "data: x",
+        ""
+      ],
+      "events": [
+        [
+          "message",
+          "x"
+        ]
+      ]
+    },
+    {
+      "name": "an event not closed is not told",
+      "lines": [
+        "event: job.done",
+        "data: {}"
+      ],
+      "events": []
+    },
+    {
+      "name": "a line ending with a carriage return",
+      "lines": [
+        "event: resync\r",
+        "data: 1\r",
+        "\r"
+      ],
+      "events": [
+        [
+          "resync",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "wait": [
+    {
+      "failures": 1,
+      "status": 0,
+      "ms": 1000
+    },
+    {
+      "failures": 2,
+      "status": 0,
+      "ms": 2000
+    },
+    {
+      "failures": 3,
+      "status": 401,
+      "ms": 5000
+    },
+    {
+      "failures": 4,
+      "status": 503,
+      "ms": 10000
+    },
+    {
+      "failures": 5,
+      "status": 0,
+      "ms": 30000
+    },
+    {
+      "failures": 50,
+      "status": 0,
+      "ms": 30000
+    },
+    {
+      "failures": 1,
+      "status": 429,
+      "ms": 30000
+    },
+    {
+      "failures": 1,
+      "status": 404,
+      "ms": null
+    },
+    {
+      "failures": 1,
+      "status": 405,
+      "ms": null
+    },
+    {
+      "failures": 1,
+      "status": 501,
+      "ms": null
+    }
+  ],
+  "pace": [
+    {
+      "up": 2,
+      "normal_ms": 1500,
+      "ms": 3000
+    },
+    {
+      "up": 1,
+      "normal_ms": 1500,
+      "ms": 1500
+    },
+    {
+      "up": 0,
+      "normal_ms": 1500,
+      "ms": 1500
+    },
+    {
+      "up": 2,
+      "normal_ms": 10000,
+      "ms": 10000
+    }
+  ],
+  "due": [
+    {
+      "waited_ms": 250,
+      "pace_ms": 3000,
+      "changed": true,
+      "due": false
+    },
+    {
+      "waited_ms": 500,
+      "pace_ms": 3000,
+      "changed": true,
+      "due": true
+    },
+    {
+      "waited_ms": 500,
+      "pace_ms": 3000,
+      "changed": false,
+      "due": false
+    },
+    {
+      "waited_ms": 3000,
+      "pace_ms": 3000,
+      "changed": false,
+      "due": true
+    }
+  ]
+}
