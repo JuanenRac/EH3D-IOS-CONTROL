@@ -42,7 +42,7 @@ struct HomeView: View {
                 }
                 if !fleet.machines.isEmpty || !model.workMachines.isEmpty {
                     Button { askAll = true } label: { Text(model.tr("PARAR TODAS LAS MÁQUINAS")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 10) }
-                        .buttonStyle(.borderedProminent).tint(Forge.danger).disabled(!model.canOperate)
+                        .prominent(danger: true).tint(Forge.danger).disabled(!model.canOperate)
                     if !model.canOperate { Text(model.tr("Su usuario solo puede ver: no puede hacer esto.")).font(.caption).foregroundColor(Forge.dim) }
                 }
                 if fleet.machines.isEmpty { Card { Text(model.offline ? model.tr("Sin conexión con el servidor.") : model.tr("El servidor no tiene máquinas todavía. Se añaden desde EH3D-STUDIO.")).foregroundColor(Forge.dim) } }
@@ -180,7 +180,7 @@ struct MachineView: View {
                 Text([machine.model, machine.station, machine.connection].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundColor(Forge.dim)
                 if let a = active, JobStates.active(a.state) {
                     Button { askStop = true } label: { Text(model.tr("PARADA DE EMERGENCIA")).font(.headline).frame(maxWidth: .infinity).frame(height: 44) }
-                        .buttonStyle(.borderedProminent).tint(Forge.danger).disabled(!model.canOperate)
+                        .prominent(danger: true).tint(Forge.danger).disabled(!model.canOperate)
                     if !model.canOperate { Text(model.tr("Su usuario solo puede ver: no puede hacer esto.")).font(.caption).foregroundColor(Forge.dim) }
                 }
                 if let a = active {
@@ -210,7 +210,7 @@ struct MachineView: View {
                     Card {
                         Text(model.tr("La máquina está libre.")).foregroundColor(Forge.text)
                         Text(model.tr("Los trabajos retenidos se inician en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim)
-                        Button(model.tr("Preparar trabajo")) { model.openPrepare(id) }.buttonStyle(.borderedProminent).disabled(!model.canOperate)
+                        Button(model.tr("Preparar trabajo")) { model.openPrepare(id) }.prominent().disabled(!model.canOperate)
                     }
                 }
                 if model.spindle != nil { SpindleCard(model: model, machineId: id) }
@@ -355,7 +355,7 @@ struct JobDetailView: View {
                         }
                     }
                     HStack(spacing: 8) {
-                        if JobStates.active(s.state) { Button(model.tr("PARAR")) { askStop = true }.buttonStyle(.borderedProminent).tint(Forge.danger).disabled(!model.canOperate) }
+                        if JobStates.active(s.state) { Button(model.tr("PARAR")) { askStop = true }.prominent(danger: true).tint(Forge.danger).disabled(!model.canOperate) }
                         if s.state == "running" { Button(model.tr("Pausar")) { model.pause(s.id) }.buttonStyle(.bordered).disabled(!model.canOperate) }
                         if JobStates.canGoOn(s.state) { Button(model.tr("Seguir desde donde se detuvo")) { model.goOn(s) }.buttonStyle(.bordered).disabled(!model.canOrder) }
                         if !JobStates.active(s.state) { Button(model.tr("Borrar")) { askDelete = true }.buttonStyle(.bordered).disabled(!model.canOperate) }

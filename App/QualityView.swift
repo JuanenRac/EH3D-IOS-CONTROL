@@ -24,7 +24,7 @@ struct Choice: View {
     let action: () -> Void
     var body: some View {
         Group {
-            if selected { Button(action: action) { Text(label).lineLimit(1).frame(maxWidth: .infinity) }.buttonStyle(.borderedProminent) }
+            if selected { Button(action: action) { Text(label).lineLimit(1).frame(maxWidth: .infinity) }.prominent() }
             else { Button(action: action) { Text(label).lineLimit(1).frame(maxWidth: .infinity) }.buttonStyle(.bordered) }
         }.disabled(!enabled)
     }
@@ -98,7 +98,7 @@ private struct VerdictBadge: View {
         ZStack {
             RoundedRectangle(cornerRadius: 14).fill(color)
             if busy { ProgressView().tint(Forge.amber) }
-            else { Text(word).font(.system(size: word.count > 12 ? 22 : 32, weight: .black)).multilineTextAlignment(.center).foregroundColor(quality == nil ? Forge.dim : .white) }
+            else { Text(word).font(.system(size: word.count > 12 ? 22 : 32, weight: .black)).multilineTextAlignment(.center).foregroundColor(quality == nil ? Forge.dim : Forge.onSignal) }
         }.frame(maxWidth: .infinity).frame(height: 96)
     }
 }
@@ -142,7 +142,7 @@ struct QualityCard: View {
             }
             Button { model.inspect(machineId, light: lightLevels[light], holeMm: holeWidths[hole]) } label: {
                 Text(busy ? model.tr("Verificando…") : model.tr("Verificar ahora")).fontWeight(.bold).frame(maxWidth: .infinity).frame(height: 40)
-            }.buttonStyle(.borderedProminent).disabled(!model.canOperate || busy)
+            }.prominent().disabled(!model.canOperate || busy)
             Button { model.inspectCalibrate(machineId) } label: { Text(model.tr("Calibrar con este agujero")).frame(maxWidth: .infinity) }
                 .buttonStyle(.bordered).disabled(!model.canOperate || busy || q == nil || (q?.holesTotal ?? 0) == 0)
         }

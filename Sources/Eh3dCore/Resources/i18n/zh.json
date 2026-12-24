@@ -702,5 +702,9 @@
  "Confirmar el código": "确认代码",
  "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "恢复代码：请现在保存，之后不会再次显示。每个只能使用一次。",
  "Ya los he guardado": "我已保存",
- "Códigos de recuperación nuevos": "新的恢复代码"
+ "Códigos de recuperación nuevos": "新的恢复代码",
+  "Forge (como BUNGARD-GUI)": "Forge（同 BUNGARD-GUI）",
+  "Papel (claro)": "纸张（浅色）",
+  "Neón": "霓虹",
+  "Medianoche": "午夜"
 }

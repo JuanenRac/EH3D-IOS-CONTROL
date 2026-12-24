@@ -92,7 +92,7 @@ struct AttachmentsView: View {
     private var chooser: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(model.tr("Elija un archivo .eh3d guardado en el teléfono para ver lo que lleva adjunto. No se envía a ningún sitio ni se ejecuta nada: se muestran los textos y las imágenes, y de lo demás se puede guardar una copia.")).font(.caption).foregroundColor(Forge.dim)
-            Button(model.tr("Elegir el archivo .eh3d")) { choosing = true }.buttonStyle(.borderedProminent).disabled(busy)
+            Button(model.tr("Elegir el archivo .eh3d")) { choosing = true }.prominent().disabled(busy)
         }
         .fileImporter(isPresented: $choosing, allowedContentTypes: [.data]) { result in
             switch result {

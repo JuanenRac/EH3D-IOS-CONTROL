@@ -181,11 +181,11 @@ struct SendSummarySheet: View {
             HStack {
                 Button(model.tr("Cancelar")) { onCancel() }.buttonStyle(.bordered)
                 Spacer()
-                Button(model.tr("Enviar retenido")) { onSend() }.buttonStyle(.borderedProminent)
+                Button(model.tr("Enviar retenido")) { onSend() }.prominent()
             }
         }
         .padding(16)
         .background(Forge.background.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(Forge.theme.light ? .light : .dark)
     }
 }

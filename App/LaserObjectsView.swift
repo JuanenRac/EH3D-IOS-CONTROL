@@ -58,7 +58,7 @@ struct LaserObjectsView: View {
                     Text(model.lo("lo_drawing_hint")).font(.caption).foregroundColor(Forge.dim)
                     HStack(spacing: 8) {
                         Button { model.useObjectsExample() } label: { Text(model.lo("lo_example")).frame(maxWidth: .infinity) }.buttonStyle(.bordered).disabled(ui.busy || !model.canOperate)
-                        Button { model.listLaserObjects() } label: { Text(model.lo("lo_load")).frame(maxWidth: .infinity) }.buttonStyle(.borderedProminent).tint(Forge.amber).disabled(ui.busy || !model.canOperate)
+                        Button { model.listLaserObjects() } label: { Text(model.lo("lo_load")).frame(maxWidth: .infinity) }.prominent().tint(Forge.amber).disabled(ui.busy || !model.canOperate)
                     }
                     if !ui.problem.isEmpty { Text(ui.problem).foregroundColor(Forge.orange) }
                 }
@@ -169,7 +169,7 @@ private struct PreviewCard: View {
             else { Pill(text: model.lo("lo_preview_ok"), color: Forge.green) }
             notes(preview.notes.map { (id: $0.objectId, code: $0.code) })
             Button { model.checkLaserObjects() } label: { Text(model.lo("lo_check")).frame(maxWidth: .infinity).frame(height: 40) }
-                .buttonStyle(.borderedProminent).tint(Forge.amber).disabled(!(canCheck && model.canOrder))
+                .prominent().tint(Forge.amber).disabled(!(canCheck && model.canOrder))
             if let checked {
                 Pill(text: model.lo("lo_accepted", ["n": checked.count]), color: Forge.green)
                 notes(checked.notes.map { (id: $0.objectId, code: $0.code) })

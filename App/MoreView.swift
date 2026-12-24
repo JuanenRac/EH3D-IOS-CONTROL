@@ -110,7 +110,7 @@ struct MoreView: View {
                     Title(model.tr("Ajustes"))
                     Button { model.open(.languages) } label: { HStack { Text(model.tr("Idioma")).foregroundColor(Forge.text); Spacer(); Text(Translator.languages.first { $0.code == model.language }?.name ?? "").foregroundColor(Forge.amber) } }
                     Button { model.open(.serverSettings) } label: { HStack { Text(SettingsTexts.text("ssc_title", language: model.language)).foregroundColor(Forge.text); Spacer(); Text(model.canAdmin ? "›" : SettingsTexts.text("ssc_readonly_short", language: model.language)).foregroundColor(Forge.amber) } }
-                    HStack { Text(model.tr("Tema")).foregroundColor(Forge.text); Spacer(); Text("Forge").foregroundColor(Forge.amber) }
+                    Button { model.open(.themes) } label: { HStack { Text(model.tr("Tema")).foregroundColor(Forge.text); Spacer(); Text(themeName(model.theme, { model.tr($0) })).foregroundColor(Forge.amber) } }
                     Toggle(model.tr("Mostrar el resumen antes de enviar un trabajo"), isOn: Binding(get: { model.confirmStart }, set: { model.setConfirmStart($0) })).foregroundColor(Forge.text)
                     Text(model.tr("Activado por defecto: qué hace el trabajo, cuánto tarda, hasta dónde llegan los ejes y qué parece mal, con un botón para enviarlo. Desactivado: se envía sin preguntar.")).font(.caption).foregroundColor(Forge.dim)
                     Toggle(model.tr("Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu"), isOn: Binding(get: { model.askPhoneLock }, set: { model.setAskPhoneLock($0) })).foregroundColor(Forge.text)
@@ -171,6 +171,21 @@ struct LanguageView: View {
                 Text(model.tr("Idioma")).font(.title2.weight(.bold)).foregroundColor(Forge.text)
                 ForEach(Translator.languages, id: \.code) { l in
                     Button { model.choose(language: l.code) } label: { HStack { Image(systemName: model.language == l.code ? "largecircle.fill.circle" : "circle").foregroundColor(Forge.amber); Text(l.name).foregroundColor(Forge.text); Spacer() } }.padding(.vertical, 4)
+                }
+            }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+struct ThemeView: View {
+    @ObservedObject var model: AppModel
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+                Button("‹ " + model.tr("Volver")) { model.back() }
+                Text(model.tr("Tema")).font(.title2.weight(.bold)).foregroundColor(Forge.text)
+                ForEach(ThemeId.allCases, id: \.self) { theme in
+                    Button { model.choose(theme: theme) } label: { HStack { Image(systemName: model.theme == theme ? "largecircle.fill.circle" : "circle").foregroundColor(Forge.amber); Text(themeName(theme, { model.tr($0) })).foregroundColor(Forge.text); Spacer() } }.padding(.vertical, 4)
                 }
             }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
         }
