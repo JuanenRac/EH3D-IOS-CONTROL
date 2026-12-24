@@ -166,6 +166,9 @@ struct QRScannerView: UIViewControllerRepresentable {
 /// The pairing with the server by the QR code of Studio, and the switch of the pinning (on by default).
 struct PairingCard: View {
     @ObservedObject var model: AppModel
+    /// The server to pair, on the first screen; nil: the one the app is using.
+    var server: String? = nil
+    private var host: String { server ?? model.serverHost }
     @State private var text = ""
     @State private var said = ""
     @State private var scanning = false
@@ -175,7 +178,7 @@ struct PairingCard: View {
             Title(model.tr("Emparejar con el servidor"))
             Toggle(model.tr("Anclar el certificado del servidor"), isOn: Binding(get: { model.pinServerKey }, set: { model.setPinServerKey($0) })).foregroundColor(Forge.text)
             Text(model.tr("Activado por defecto. Apagado, el móvil confía en las autoridades del sistema y no guarda la clave del servidor.")).font(.caption).foregroundColor(Forge.dim)
-            if model.serverHost.isEmpty {
+            if host.isEmpty {
                 Text(model.tr("Primero indique la dirección del servidor.")).font(.caption).foregroundColor(Forge.dim)
             } else {
                 Text(model.tr("Escanee el código QR de Studio con la cámara o pegue su texto (eh3d-pin:...). El móvil solo aceptará el certificado del servidor con esa clave.")).font(.caption).foregroundColor(Forge.dim)
@@ -186,13 +189,13 @@ struct PairingCard: View {
                 TextField(model.tr("Texto del código QR"), text: $text).textInputAutocapitalization(.never).autocorrectionDisabled(true)
                 Button(model.tr("Emparejar")) {
                     model.withPhoneLock {
-                        if model.pairServer(text) { said = model.tr("Emparejado: se aceptará el certificado con esa clave."); text = "" }
+                        if model.pairServer(text, host: host) { said = model.tr("Emparejado: se aceptará el certificado con esa clave."); text = "" }
                         else { said = model.tr("Ese texto no es un código de emparejamiento de EH3D para este servidor.") }
                     }
                 }.buttonStyle(.bordered).disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
                 if !said.isEmpty { Text(said).font(.caption).foregroundColor(Forge.amber) }
-                ForEach(model.serverPins, id: \.self) { pin in Text(pin).font(.caption).foregroundColor(Forge.dim) }
-                if !model.serverPins.isEmpty { Button(model.tr("Olvidar el emparejamiento")) { model.forgetPairing() } }
+                ForEach(model.serverPins(for: host), id: \.self) { pin in Text(pin).font(.caption).foregroundColor(Forge.dim) }
+                if !model.serverPins(for: host).isEmpty { Button(model.tr("Olvidar el emparejamiento")) { model.forgetPairing(host: host) } }
             }
         }
         .sheet(isPresented: $scanning) {

@@ -67,6 +67,9 @@ public struct ServerEndpoint: Equatable, Sendable {
         return octets(host) != nil && !isPrivateLanHost(host)
     }
 
+    /// True when the address is plain HTTP: the password would cross the network in clear text, so the person is told and asked before it is sent.
+    public static func isPlain(_ origin: String) -> Bool { origin.lowercased().hasPrefix("http://") }
+
     /// The four numbers of an IPv4 literal; nil for anything else and for a number with a leading zero (some resolvers read "010.0.0.1" as octal).
     static func octets(_ host: String) -> [Int]? {
         let parts = host.split(separator: ".", omittingEmptySubsequences: false)

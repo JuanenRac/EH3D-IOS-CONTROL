@@ -161,6 +161,14 @@ final class ConnectionTests: XCTestCase {
         for last in 6..<30 { found = addCandidate(found, host: "192.168.0.\(last)", port: 18200) }
         XCTAssertEqual(found.count, maxCandidates)
         XCTAssertEqual(maxCandidates, 8)
+
+        // a server that announces HTTPS is written with its scheme, and plain HTTP is told apart
+        let secure = addCandidate([], host: "10.20.30.40", port: 443, secure: true)[0]
+        XCTAssertEqual(secure.label, "https://10.20.30.40:443")
+        XCTAssertEqual(secure.address, "https://10.20.30.40")
+        XCTAssertEqual(ServerEndpoint.signInOrigin(secure.address, String(secure.port), saved: ""), "https://10.20.30.40:443")
+        XCTAssertFalse(ServerEndpoint.isPlain("https://cm5.local"))
+        XCTAssertTrue(ServerEndpoint.isPlain("HTTP://10.20.30.40:18200"))
     }
 
     func testAnAnswerThatIsNotAHostAndAPortIsNotListed() {

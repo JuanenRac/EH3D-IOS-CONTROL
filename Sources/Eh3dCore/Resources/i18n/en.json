@@ -1,4 +1,7 @@
 {
+ "Conexión sin cifrar (http://): la contraseña viajará en claro por la red local.": "Unencrypted connection (http://): the password will cross the local network in clear text.",
+ "¿Enviar la contraseña sin cifrar?": "Send the password unencrypted?",
+ "Enviar sin cifrar": "Send unencrypted",
  "El servidor no acepta el programa: una línea no se puede enviar a la máquina o no se puede juzgar con certeza. Corrija esa línea en el programa.": "The server does not accept the program: a line cannot be sent to the machine or cannot be judged for certain. Correct that line in the program.",
  "El servidor no respondió: la orden puede haber llegado y la máquina puede estar moviéndose. Mire la máquina antes de repetirla.": "The server did not answer: the order may have arrived and the machine may be moving. Look at the machine before you repeat it.",
  "La dirección del servidor no es válida (use una dirección de la red local o https://).": "The server address is not valid (use an address of the local network or https://).",
