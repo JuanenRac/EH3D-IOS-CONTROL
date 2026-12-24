@@ -354,10 +354,10 @@ final class AppModel: ObservableObject {
         candidates = []
         searchEnded = false
         searching = true
-        let found = ServerDiscovery { [weak self] host, port in
+        let found = ServerDiscovery { [weak self] host, port, secure in
             Task { @MainActor in
                 guard let self else { return }
-                self.candidates = addCandidate(self.candidates, host: host, port: port)
+                self.candidates = addCandidate(self.candidates, host: host, port: port, secure: secure)
             }
         }
         discovery = found
@@ -567,10 +567,9 @@ final class AppModel: ObservableObject {
     /// The host of the address of the server, or "" when there is none.
     var serverHost: String { URL(string: origin.trimmingCharacters(in: .whitespaces))?.host ?? "" }
     /// The keys kept for the server.
-    var serverPins: [String] { PinStore(prefs).pins(for: serverHost) }
+    func serverPins(for host: String) -> [String] { PinStore(prefs).pins(for: host) }
     /// Pairs the server with the key of a QR code of Studio (`eh3d-pin:...`); false when the text is not a pin or names another host.
-    func pairServer(_ qrText: String) -> Bool {
-        let host = serverHost
+    func pairServer(_ qrText: String, host: String) -> Bool {
         guard !host.isEmpty, let parsed = PinStore.parseQr(qrText) else { return false }
         if let named = parsed.host, named.lowercased() != host.lowercased() { return false }
         let store = PinStore(prefs)
@@ -578,7 +577,7 @@ final class AppModel: ObservableObject {
         objectWillChange.send()
         return store.pins(for: host).contains(parsed.pin)
     }
-    func forgetPairing() { withPhoneLock { PinStore(self.prefs).clear(for: self.serverHost); self.objectWillChange.send() } }
+    func forgetPairing(host: String) { withPhoneLock { PinStore(self.prefs).clear(for: host); self.objectWillChange.send() } }
 
     /// Runs `action` after the unlock of the iPhone when the switch asks for it; a cancelled unlock does nothing and says so; a phone with no passcode is warned and asked to confirm.
     func withPhoneLock(_ action: @escaping () -> Void) {

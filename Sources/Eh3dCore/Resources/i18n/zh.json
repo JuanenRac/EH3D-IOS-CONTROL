@@ -1,4 +1,7 @@
 {
+ "Conexión sin cifrar (http://): la contraseña viajará en claro por la red local.": "未加密的连接 (http://)：密码将以明文在本地网络上传输。",
+ "¿Enviar la contraseña sin cifrar?": "以未加密方式发送密码？",
+ "Enviar sin cifrar": "不加密发送",
  "El servidor no acepta el programa: una línea no se puede enviar a la máquina o no se puede juzgar con certeza. Corrija esa línea en el programa.": "服务器不接受该程序：某一行无法发送给机器，或无法可靠判断。请在程序中修改该行。",
  "El servidor no respondió: la orden puede haber llegado y la máquina puede estar moviéndose. Mire la máquina antes de repetirla.": "服务器没有响应：指令可能已经到达，机器可能正在运动。重复发送前请先查看机器。",
  "La dirección del servidor no es válida (use una dirección de la red local o https://).": "服务器地址无效（请使用本地网络地址或 https://）。",

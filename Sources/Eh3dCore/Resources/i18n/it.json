@@ -1,4 +1,7 @@
 {
+ "Conexión sin cifrar (http://): la contraseña viajará en claro por la red local.": "Connessione non cifrata (http://): la password viaggerà in chiaro sulla rete locale.",
+ "¿Enviar la contraseña sin cifrar?": "Inviare la password senza cifratura?",
+ "Enviar sin cifrar": "Invia senza cifratura",
  "El servidor no acepta el programa: una línea no se puede enviar a la máquina o no se puede juzgar con certeza. Corrija esa línea en el programa.": "Il server non accetta il programma: una riga non può essere inviata alla macchina o non può essere valutata con certezza. Correggere quella riga nel programma.",
  "El servidor no respondió: la orden puede haber llegado y la máquina puede estar moviéndose. Mire la máquina antes de repetirla.": "Il server non ha risposto: l'ordine può essere arrivato e la macchina può essere in movimento. Guardare la macchina prima di ripeterlo.",
  "La dirección del servidor no es válida (use una dirección de la red local o https://).": "L'indirizzo del server non è valido (usare un indirizzo della rete locale o https://).",

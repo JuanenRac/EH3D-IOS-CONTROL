@@ -136,10 +136,20 @@ private struct EntryView: View {
     @State private var code = ""
     @State private var remember = false
     @State private var visible = false
+    @State private var askPlain = false
 
     private var setup: Bool { model.phase == .firstSetup }
     /// The password goes to the address the fields name, or nowhere.
     private var target: String? { ServerEndpoint.signInOrigin(host, port, saved: model.origin) }
+    private var plain: Bool { target.map { ServerEndpoint.isPlain($0) } ?? false }
+    private var secureHost: String? {
+        guard let target, !ServerEndpoint.isPlain(target) else { return nil }
+        return URL(string: target)?.host
+    }
+    private func send() {
+        if setup { model.firstSetup(code: code, name: name, password: password) }
+        else if let target { model.signIn(origin: target, name: name, password: password, remember: remember) }
+    }
 
     var body: some View {
         ZStack {
@@ -166,7 +176,7 @@ private struct EntryView: View {
                                 Spacer()
                             }
                             ForEach(model.candidates, id: \.label) { found in
-                                Button(found.label) { host = found.host; port = String(found.port) }.buttonStyle(.bordered)
+                                Button(found.label) { host = found.address; port = String(found.port) }.buttonStyle(.bordered)
                             }
                             if model.searchEnded && model.candidates.isEmpty { Text(model.tr("No se ha encontrado ningún servidor.")).font(.caption).foregroundColor(Forge.dim) }
                         }
@@ -186,14 +196,20 @@ private struct EntryView: View {
                         if !host.isEmpty && target == nil && !ServerEndpoint.needsSecureConnection(host) {
                             Text(model.tr("La dirección del servidor no es válida (use una dirección de la red local o https://).")).font(.caption).foregroundColor(Forge.orange)
                         }
+                        if plain { Text(model.tr("Conexión sin cifrar (http://): la contraseña viajará en claro por la red local.")).font(.caption).foregroundColor(Forge.orange) }
                         Button {
-                            if setup { model.firstSetup(code: code, name: name, password: password) }
-                            else if let target { model.signIn(origin: target, name: name, password: password, remember: remember) }
+                            if plain { askPlain = true } else { send() }
                         } label: {
                             HStack { if model.busy { ProgressView().tint(.black) } else { Image(systemName: "arrow.right.circle") }; Text(setup ? model.tr("Crear administrador") : model.tr("Entrar")).fontWeight(.bold) }.frame(maxWidth: .infinity).frame(height: 40)
                         }
                         .buttonStyle(.borderedProminent)
                         .disabled(name.isEmpty || password.count < (setup ? 8 : 1) || (setup && code.isEmpty) || model.busy || target == nil || (setup && target != model.origin))
+                        .confirmationDialog(model.tr("¿Enviar la contraseña sin cifrar?"), isPresented: $askPlain, titleVisibility: .visible) {
+                            Button(model.tr("Enviar sin cifrar"), role: .destructive) { send() }
+                            Button(model.tr("Cancelar"), role: .cancel) {}
+                        } message: {
+                            Text(model.tr("Conexión sin cifrar (http://): la contraseña viajará en claro por la red local."))
+                        }
                         if setup { Text(model.tr("La contraseña tiene de 8 a 128 caracteres.")).font(.caption).foregroundColor(Forge.dim) }
                         if let m = model.message {
                             HStack(spacing: 8) {
@@ -204,6 +220,8 @@ private struct EntryView: View {
                             }
                         }
                     }.padding(.top, 20)
+                    // a server with a certificate of its own has to be paired before the first sign-in: the card is here too, once the address is a secure one
+                    if let secureHost { PairingCard(model: model, server: secureHost).padding(.top, 14) }
                     if !setup {
                         Text(remember ? model.tr("Con «Recordarme» solo se guarda, cifrado en este teléfono, el pase de sesión de este servidor (nunca el usuario ni la contraseña); caduca a los 30 días y se revoca al cerrar sesión.")
                                       : model.tr("No se guarda nada en el teléfono: al cerrar la app tendrás que entrar de nuevo. Marca «Recordarme» para conservar el pase de sesión, cifrado, durante 30 días."))

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The app warns before a password travels unencrypted (security; not tried on an iPhone):** with an `http://` address the sign-in says so and asks for a confirmation each time. A server found on the network that announces HTTPS is written with `https://`.
+- **The copy of the settings contract has the 154 settings of the server** (with `mdns_https_port`, set only in `server.cfg`).
+- **Pairing from the first screen:** with an `https://` address the pairing card is on the entry screen too, so a server with a certificate of its own can be paired before the first sign-in (before, the card was only reachable once signed in).
+
 - **The workflows are checked by zizmor, as advice:** `.github/workflows/zizmor.yml` calls the shared reusable workflow, pinned by its full commit; only a finding of high severity fails the run, and everything from low severity up is listed in the summary of the run.
 - **The app now listens to the live events of the server (tested against simulated answers only, not tried on a phone):** while it is on screen it keeps the two streams open (`/api/v1/events` for the jobs of the machines and `/api/v1/events/stream` for the work queue, the machines, the projects and the notifications) and asks the server again as soon as something changes. A lost stream is opened again after 1, 2, 5, 10 and then 30 seconds. Asking on a timer goes on as the fallback: every 1.5 s as before when a stream is down or the server has none, every 3 s while both are up. The token goes in the header, and the rules for plain HTTP and for the key of the server are the same as for every other request.
 - **The copy of the settings contract has the 148 settings of the server** (`printer_public_addresses`, off by default, and `motion_unlock_s`, both set only in `server.cfg`), the newest catalog of warnings, and the refusals `motion_locked` and `wrong_password` with the new sentence of `hold_required`, in the eight languages. The phones ask for no password to move by hand: nothing changes in how they do it.

@@ -258,19 +258,22 @@ public func parsePnpNodes(_ body: String) throws -> [PnpNode] {
 public struct Candidate: Equatable, Sendable {
     public let host: String
     public let port: Int
-    public init(host: String, port: Int) { self.host = host; self.port = port }
-    public var label: String { "\(host):\(port)" }
+    public let secure: Bool
+    public init(host: String, port: Int, secure: Bool = false) { self.host = host; self.port = port; self.secure = secure }
+    public var label: String { secure ? "https://\(host):\(port)" : "\(host):\(port)" }
+    /// What the address field gets: written with its https:// when the server announced HTTPS, so the password goes encrypted.
+    public var address: String { secure ? "https://\(host)" : host }
 }
 
 /// The most servers found on the network that are listed (any device of the network can answer, so the list is short).
 public let maxCandidates = 8
 
 /// The candidates found so far with one more: no repeats, no more than `maxCandidates`, and nothing that is not a host and a port.
-public func addCandidate(_ found: [Candidate], host: String?, port: Int) -> [Candidate] {
+public func addCandidate(_ found: [Candidate], host: String?, port: Int, secure: Bool = false) -> [Candidate] {
     var clean = (host ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     while clean.hasSuffix(".") { clean.removeLast() }
     if clean.isEmpty || !(1...65535).contains(port) || clean.contains(where: { $0.isWhitespace || $0 == "/" }) { return found }
-    let item = Candidate(host: clean, port: port)
+    let item = Candidate(host: clean, port: port, secure: secure)
     return found.contains(item) || found.count >= maxCandidates ? found : found + [item]
 }
 
