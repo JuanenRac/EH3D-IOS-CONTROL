@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - **The app warns before a password travels unencrypted (security; not tried on an iPhone):** with an `http://` address the sign-in says so and asks for a confirmation each time. A server found on the network that announces HTTPS is written with `https://`.
+- **The copy of the settings contract has the 149 settings of the server** (`mdns_https_port`, set only in `server.cfg`).
 - **Pairing from the first screen:** with an `https://` address the pairing card is on the entry screen too, so a server with a certificate of its own can be paired before the first sign-in (before, the card was only reachable once signed in).
 
 - **The workflows are checked by zizmor, as advice:** `.github/workflows/zizmor.yml` calls the shared reusable workflow, pinned by its full commit; only a finding of high severity fails the run, and everything from low severity up is listed in the summary of the run.
