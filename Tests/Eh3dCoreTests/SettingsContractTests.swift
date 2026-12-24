@@ -297,7 +297,7 @@ final class SettingsContractTests: XCTestCase {
     func testTwentySevenLimitsOfTheCopyCanOnlyBeMadeStricter() throws {
         let contract = try contractCopy()
         let limits = contract.settings.filter { isTightenOnly($0) }
-        XCTAssertEqual(limits.count, 32)
+        XCTAssertEqual(limits.count, 33)
         XCTAssertEqual(limits, contract.settings.filter { $0.write.mode == "tighten_only" })
         XCTAssertTrue(limits.allSatisfy { $0.write.via == "api" && $0.write.stricter == "lower" && $0.min != nil && $0.max != nil && controlKind($0) == .number })
         XCTAssertTrue(contract.settings.allSatisfy { $0.write.mode == nil || $0.write.mode == "tighten_only" || $0.write.mode == "any" })
