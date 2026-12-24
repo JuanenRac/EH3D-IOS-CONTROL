@@ -685,5 +685,22 @@
  "Confirme con el desbloqueo del móvil.": "電話のロック解除で確認してください。",
  "Sin bloqueo de pantalla": "画面ロックがありません",
  "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "この電話には画面ロック（PIN、パターン、指紋、顔）がありません。手に取った人は誰でもこの操作ができます。電話の設定で画面ロックを設定することをおすすめします。このまま続けますか？",
- "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "この電話には画面ロックがありません。ロック解除の代わりに画面での確認のみを求めます。電話の設定で画面ロックを設定することをおすすめします。"
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "この電話には画面ロックがありません。ロック解除の代わりに画面での確認のみを求めます。電話の設定で画面ロックを設定することをおすすめします。",
+ "Código de la app de autenticación o código de recuperación": "認証アプリのコードまたはリカバリーコード",
+ "Introduzca el código de su aplicación de autenticación.": "認証アプリのコードを入力してください。",
+ "Ese código no es correcto.": "コードが正しくありません。",
+ "Ese código ya se usó: espere al siguiente.": "このコードは使用済みです。次のコードをお待ちください。",
+ "Inicio de sesión en dos pasos": "2段階サインイン",
+ "Activado: al iniciar sesión se pide, además de la contraseña, un código de la app de autenticación. Códigos de recuperación sin usar: %d.": "オン：サインインにはパスワードに加えて認証アプリのコードが必要です。未使用のリカバリーコード：%d。",
+ "Apagado. Si lo activa, al iniciar sesión se pedirá además un código de una app de autenticación.": "オフです。オンにすると、サインイン時に認証アプリのコードも必要になります。",
+ "Activar": "オンにする",
+ "Desactivar": "オフにする",
+ "Abrir en la app de autenticación": "認証アプリで開く",
+ "No hay ninguna app de autenticación en este teléfono: escriba la clave en la de otro aparato.": "この電話には認証アプリがありません。別の端末の認証アプリにキーを入力してください。",
+ "O escriba esta clave en la app de autenticación:": "または、このキーを認証アプリに入力してください：",
+ "Código de 6 cifras de la app": "アプリの6桁のコード",
+ "Confirmar el código": "コードを確認",
+ "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "リカバリーコード：今すぐ保管してください。二度と表示されません。各コードは一度だけ使えます。",
+ "Ya los he guardado": "保管しました",
+ "Códigos de recuperación nuevos": "新しいリカバリーコード"
 }

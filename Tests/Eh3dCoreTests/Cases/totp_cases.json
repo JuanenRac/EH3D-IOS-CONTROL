@@ -1,0 +1,86 @@
+{
+ "refusals": [
+  {
+   "asking": false,
+   "status": 401,
+   "code": "totp_required",
+   "asks": true
+  },
+  {
+   "asking": true,
+   "status": 401,
+   "code": "totp_invalid",
+   "asks": true
+  },
+  {
+   "asking": true,
+   "status": 401,
+   "code": "totp_used",
+   "asks": true
+  },
+  {
+   "asking": true,
+   "status": 429,
+   "code": "throttled",
+   "asks": true
+  },
+  {
+   "asking": true,
+   "status": 0,
+   "code": "unreachable",
+   "asks": true
+  },
+  {
+   "asking": true,
+   "status": 503,
+   "code": "http_503",
+   "asks": true
+  },
+  {
+   "asking": false,
+   "status": 429,
+   "code": "throttled",
+   "asks": false
+  },
+  {
+   "asking": false,
+   "status": 401,
+   "code": "bad_credentials",
+   "asks": false
+  },
+  {
+   "asking": true,
+   "status": 401,
+   "code": "bad_credentials",
+   "asks": false
+  },
+  {
+   "asking": false,
+   "status": 0,
+   "code": "unreachable",
+   "asks": false
+  }
+ ],
+ "codes": [
+  {
+   "typed": "123456",
+   "sent": "123456"
+  },
+  {
+   "typed": " 123 456 ",
+   "sent": "123456"
+  },
+  {
+   "typed": "abcd-efgh-ijkl-mnop",
+   "sent": "abcd-efgh-ijkl-mnop"
+  },
+  {
+   "typed": "  ABCD efgh ijkl mnop  ",
+   "sent": "ABCD efgh ijkl mnop"
+  },
+  {
+   "typed": "   ",
+   "sent": ""
+  }
+ ]
+}

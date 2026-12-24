@@ -212,14 +212,37 @@ public final class Eh3dApi: @unchecked Sendable {
 
     public func setup(code: String, name: String, password: String) async throws { _ = try await call("/setup", method: "POST", body: json(["code": code, "name": name, "password": password])) }
 
-    public func login(name: String, password: String) async throws -> Login {
-        // The single login of the server: the application it is for is kept with the login and in the audit.
-        let j = try JSONSerialization.jsonObject(with: Data(try await call("/auth/login", method: "POST", body: json(["name": name, "password": password, "app": loginApp])).utf8)) as? [String: Any]
+    public func login(name: String, password: String, code: String = "") async throws -> Login {
+        // The single login of the server: the application it is for is kept with the login and in the audit. `code` is the second step, sent only when the person typed one.
+        var fields = ["name": name, "password": password, "app": loginApp]
+        if !code.isEmpty { fields["code"] = code }
+        let j = try JSONSerialization.jsonObject(with: Data(try await call("/auth/login", method: "POST", body: json(fields)).utf8)) as? [String: Any]
         let expires = (j?["expires_s"] as? NSNumber)?.intValue ?? 0
         let result = Login(token: (j?["token"] as? String) ?? "", name: (j?["name"] as? String) ?? name, role: (j?["role"] as? String) ?? "viewer", sessionId: (j?["session_id"] as? String) ?? "", expiresS: expires)
         token = result.token
         adoptLife(expires)
         return result
+    }
+
+    // ---- two-step sign-in of the own account (`/auth/totp`)
+    private func read<T>(_ value: T?) throws -> T {
+        guard let value else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not what the route gives") }
+        return value
+    }
+
+    public func totpStatus() async throws -> TwoStepStatus { try read(TwoStep.parseStatus(try await call("/auth/totp"))) }
+
+    /// A secret for an authenticator app, after the password; nothing changes until a code of it is sent to `totpEnable`.
+    public func totpSetup(password: String) async throws -> TwoStepSetup { try read(TwoStep.parseSetup(try await call("/auth/totp/setup", method: "POST", body: json(["password": password])))) }
+
+    /// Turns the second step on with the first code of the app: the other logins of the person are closed; answers the recovery codes.
+    public func totpEnable(code: String) async throws -> [String] { try read(TwoStep.parseRecovery(try await call("/auth/totp/enable", method: "POST", body: json(["code": code])))) }
+
+    public func totpDisable(password: String, code: String) async throws { _ = try await call("/auth/totp/disable", method: "POST", body: json(["password": password, "code": code])) }
+
+    /// New recovery codes; the earlier ones stop working.
+    public func totpRecoveryCodes(password: String, code: String) async throws -> [String] {
+        try read(TwoStep.parseRecovery(try await call("/auth/totp/recovery-codes", method: "POST", body: json(["password": password, "code": code]))))
     }
 
     /// Makes the login last again (`POST /auth/refresh`): the token stays the same; answers the seconds that are left.

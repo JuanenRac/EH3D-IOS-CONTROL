@@ -29,6 +29,26 @@
 "此服务器要求作业在启动前获得授权，而该作业的当前内容尚未获得授权。",
 "このサーバーはジョブの開始前に承認を求めますが、現在の内容に対する承認がありません。"
 ],
+"backup_busy":[
+"Another backup or restore is in progress.",
+"Hay otra copia o restauración en marcha.",
+"È in corso un'altra copia o un altro ripristino.",
+"Eine andere Sicherung oder Wiederherstellung läuft.",
+"Une autre sauvegarde ou restauration est en cours.",
+"Há outra cópia ou reposição em curso.",
+"另一个备份或恢复正在进行。",
+"別のバックアップまたは復元が進行中です。"
+],
+"backup_off":[
+"Backups are off on this server (the setting backup_enabled).",
+"Las copias están desactivadas en este servidor (ajuste backup_enabled).",
+"Le copie sono disattivate su questo server (impostazione backup_enabled).",
+"Sicherungen sind auf diesem Server ausgeschaltet (Einstellung backup_enabled).",
+"Les sauvegardes sont désactivées sur ce serveur (réglage backup_enabled).",
+"As cópias estão desativadas neste servidor (definição backup_enabled).",
+"此服务器已关闭备份（设置 backup_enabled）。",
+"このサーバーではバックアップがオフです (設定 backup_enabled)。"
+],
 "bad_address":[
 "A node needs its address (host:port).",
 "Un nodo necesita su dirección (host:puerto).",
@@ -68,6 +88,26 @@
 "O eixo do movimento manual tem de ser x, y ou z.",
 "手动移动的轴必须是 x、y 或 z。",
 "ジョグの軸は x、y、z のいずれかにしてください。"
+],
+"bad_backup":[
+"The backup was not opened: wrong password, damaged file or made by a newer server.",
+"La copia no se ha abierto: contraseña incorrecta, fichero dañado o hecha por un servidor más nuevo.",
+"La copia non è stata aperta: password errata, file danneggiato o creata da un server più recente.",
+"Die Sicherung wurde nicht geöffnet: falsches Passwort, beschädigte Datei oder von einem neueren Server.",
+"La sauvegarde n'a pas été ouverte : mot de passe erroné, fichier endommagé ou créée par un serveur plus récent.",
+"A cópia não abriu: palavra-passe errada, ficheiro danificado ou criada por um servidor mais recente.",
+"无法打开备份：密码错误、文件损坏或由更新版本的服务器制作。",
+"バックアップを開けません。パスワードの誤り、ファイルの破損、または新しいサーバーで作成されています。"
+],
+"bad_backup_password":[
+"The password of a backup needs at least 12 characters.",
+"La contraseña de una copia necesita al menos 12 caracteres.",
+"La password di una copia richiede almeno 12 caratteri.",
+"Das Passwort einer Sicherung braucht mindestens 12 Zeichen.",
+"Le mot de passe d'une sauvegarde doit compter au moins 12 caractères.",
+"A palavra-passe de uma cópia precisa de pelo menos 12 caracteres.",
+"备份密码至少需要 12 个字符。",
+"バックアップのパスワードは 12 文字以上必要です。"
 ],
 "bad_bgcode":[
 "The binary G-code file (.bgcode) cannot be read: it is cut, its checksum is wrong or it is too big.",
@@ -699,6 +739,16 @@
 "Moonraker 和 OctoPrint 的写入路由已关闭：请在安全页面开启 compat_write。",
 "Moonraker と OctoPrint の書き込みルートはオフです。セキュリティページで compat_write をオンにしてください。"
 ],
+"confirm_required":[
+"The order needs its confirmation.",
+"La orden necesita su confirmación.",
+"L'ordine richiede la conferma.",
+"Der Auftrag braucht seine Bestätigung.",
+"La demande exige sa confirmation.",
+"O pedido precisa da sua confirmação.",
+"该请求需要确认。",
+"この操作には確認が必要です。"
+],
 "cutter_does_not_fit":[
 "The cutter set for the machine does not fit in one of the paths, so the whole job is refused. Check the drawing and the cutter diameter.",
 "La fresa indicada en la máquina no cabe en una de las trayectorias: se rechaza el trabajo entero. Revise el dibujo y el diámetro de la fresa.",
@@ -1058,6 +1108,16 @@
 "O servidor não disponibiliza nenhuma aplicação Android (interruptor app_update_offer e uma aplicação instalada a partir de um carregamento).",
 "服务器没有提供 Android 应用（开关 app_update_offer，以及通过上传安装的应用）。",
 "サーバーは Android アプリを配布していません（app_update_offer スイッチと、アップロードからインストールしたアプリが必要です）。"
+],
+"no_backup_upload":[
+"No backup was uploaded: send the file first.",
+"No se ha subido ninguna copia: envía antes el fichero.",
+"Nessuna copia caricata: invia prima il file.",
+"Es wurde keine Sicherung hochgeladen: zuerst die Datei senden.",
+"Aucune sauvegarde envoyée : envoyez d'abord le fichier.",
+"Não foi carregada nenhuma cópia: envie primeiro o ficheiro.",
+"尚未上传备份：请先发送文件。",
+"バックアップがアップロードされていません。先にファイルを送ってください。"
 ],
 "no_head":[
 "This machine has no node of the drill head: set head_address in its configuration.",
@@ -1748,6 +1808,66 @@
 "Há mais furos do que uma inspeção aceita.",
 "孔的数量超过一次检测的上限。",
 "1 回の検査で扱える数より穴が多いです。"
+],
+"totp_already_enabled":[
+"Two-step sign-in is already on.",
+"El acceso en dos pasos ya está activado.",
+"L'accesso in due passaggi è già attivo.",
+"Die Anmeldung in zwei Schritten ist schon eingeschaltet.",
+"La connexion en deux étapes est déjà activée.",
+"O início de sessão em dois passos já está ativado.",
+"两步登录已开启。",
+"2段階サインインはすでにオンです。"
+],
+"totp_invalid":[
+"That code is not right.",
+"Ese código no es correcto.",
+"Il codice non è corretto.",
+"Dieser Code ist nicht richtig.",
+"Ce code n'est pas correct.",
+"Esse código não está correto.",
+"代码不正确。",
+"コードが正しくありません。"
+],
+"totp_no_setup":[
+"The set-up ran out: start again.",
+"La configuración ha caducado: empieza de nuevo.",
+"La configurazione è scaduta: ricomincia.",
+"Die Einrichtung ist abgelaufen: neu beginnen.",
+"La configuration a expiré : recommencez.",
+"A configuração expirou: comece de novo.",
+"设置已过期：请重新开始。",
+"設定の有効時間が切れました。やり直してください。"
+],
+"totp_not_enabled":[
+"Two-step sign-in is not on.",
+"El acceso en dos pasos no está activado.",
+"L'accesso in due passaggi non è attivo.",
+"Die Anmeldung in zwei Schritten ist nicht eingeschaltet.",
+"La connexion en deux étapes n'est pas activée.",
+"O início de sessão em dois passos não está ativado.",
+"两步登录未开启。",
+"2段階サインインはオンになっていません。"
+],
+"totp_required":[
+"Enter the code of your authenticator app.",
+"Introduce el código de tu aplicación de autenticación.",
+"Inserisci il codice della tua app di autenticazione.",
+"Geben Sie den Code Ihrer Authentifizierungs-App ein.",
+"Saisissez le code de votre application d'authentification.",
+"Introduza o código da sua aplicação de autenticação.",
+"请输入身份验证器应用中的代码。",
+"認証アプリのコードを入力してください。"
+],
+"totp_used":[
+"That code was used already: wait for the next one.",
+"Ese código ya se usó: espera al siguiente.",
+"Il codice è già stato usato: attendi il prossimo.",
+"Dieser Code wurde schon benutzt: auf den nächsten warten.",
+"Ce code a déjà servi : attendez le suivant.",
+"Esse código já foi usado: aguarde o seguinte.",
+"该代码已使用过：请等待下一个。",
+"このコードは使用済みです。次のコードをお待ちください。"
 ],
 "unauthorized":[
 "The name or the password is not right, or the login has ended.",

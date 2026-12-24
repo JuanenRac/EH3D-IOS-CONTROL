@@ -87,6 +87,54 @@ private final class StandIn: URLProtocol {
 final class ApiClientTests: XCTestCase {
     private let origin = "http://stub.test:18200"
 
+    private func sent(_ body: String) -> [String: String] { ((try? JSONSerialization.jsonObject(with: Data(body.utf8))) as? [String: String]) ?? [:] }
+
+    func testALoginCarriesTheCodeOnlyWhenThereIsOne() async throws {
+        StandIn.reset()
+        StandIn.reply = { _ in (200, #"{"token":"t_1"}"#) }
+        let api = Eh3dApi(origin: origin, session: StandIn.session())
+        _ = try await api.login(name: "ana", password: "secret phrase")
+        _ = try await api.login(name: "ana", password: "secret phrase", code: "123456")
+        XCTAssertNil(sent(StandIn.seen[0].body)["code"])
+        XCTAssertEqual(sent(StandIn.seen[1].body)["code"], "123456")
+    }
+
+    func testARefusalForTheCodeKeepsItsOwnWordAndIsNotSentTwice() async {
+        for (status, code) in [(401, "totp_required"), (401, "totp_invalid"), (401, "totp_used"), (429, "throttled")] {
+            StandIn.reset()
+            StandIn.reply = { _ in (status, "{\"error\":\"\(code)\"}") }
+            let api = Eh3dApi(origin: origin, session: StandIn.session())
+            do { _ = try await api.login(name: "ana", password: "secret phrase", code: "000000"); XCTFail("refused") }
+            catch let e as ApiError { XCTAssertEqual(e.code, code); XCTAssertEqual(e.status, status) }
+            catch { XCTFail("\(error)") }
+            XCTAssertEqual(StandIn.seen.count, 1)
+        }
+    }
+
+    func testTheRoutesOfTheAccountSendTheirFieldsAndReadTheirAnswers() async throws {
+        StandIn.reset()
+        StandIn.reply = { seen in
+            if seen.path.hasSuffix("/totp") { return (200, #"{"enabled":true,"recovery_left":7}"#) }
+            if seen.path.hasSuffix("/setup") { return (200, #"{"secret":"ABCDEFGH","uri":"otpauth://totp/x"}"#) }
+            if seen.path.hasSuffix("/disable") { return (200, #"{"ok":true}"#) }
+            return (200, #"{"recovery_codes":["aaaa-bbbb-cccc-dddd"]}"#)
+        }
+        let api = Eh3dApi(origin: origin, session: StandIn.session())
+        let status = try await api.totpStatus()
+        XCTAssertEqual(status.recoveryLeft, 7)
+        let setup = try await api.totpSetup(password: "pw")
+        XCTAssertEqual(setup.secret, "ABCDEFGH")
+        let codes = try await api.totpEnable(code: "123456")
+        XCTAssertEqual(codes, ["aaaa-bbbb-cccc-dddd"])
+        try await api.totpDisable(password: "pw", code: "123456")
+        let renewed = try await api.totpRecoveryCodes(password: "pw", code: "123456")
+        XCTAssertEqual(renewed.count, 1)
+        XCTAssertEqual(StandIn.seen.map { $0.path }, ["", "/setup", "/enable", "/disable", "/recovery-codes"].map { "/api/v1/auth/totp" + $0 })
+        XCTAssertEqual(Set(sent(StandIn.seen[1].body).keys), ["password"])
+        XCTAssertEqual(Set(sent(StandIn.seen[2].body).keys), ["code"])
+        XCTAssertEqual(Set(sent(StandIn.seen[3].body).keys), ["password", "code"])
+    }
+
     override func setUp() {
         super.setUp()
         StandIn.reset()

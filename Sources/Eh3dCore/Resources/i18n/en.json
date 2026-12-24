@@ -685,5 +685,22 @@
  "Confirme con el desbloqueo del móvil.": "Confirm with the unlock of the phone.",
  "Sin bloqueo de pantalla": "No screen lock",
  "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "This phone has no screen lock (PIN, pattern, fingerprint or face): anyone who picks it up can do this. Setting one in the settings of the phone is recommended. Go on anyway?",
- "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "This phone has no screen lock: instead of the unlock only a confirmation on the screen is asked. Setting one in the settings of the phone is recommended."
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "This phone has no screen lock: instead of the unlock only a confirmation on the screen is asked. Setting one in the settings of the phone is recommended.",
+ "Código de la app de autenticación o código de recuperación": "Authenticator app code or recovery code",
+ "Introduzca el código de su aplicación de autenticación.": "Enter the code of your authenticator app.",
+ "Ese código no es correcto.": "That code is not right.",
+ "Ese código ya se usó: espere al siguiente.": "That code was used already: wait for the next one.",
+ "Inicio de sesión en dos pasos": "Two-step sign-in",
+ "Activado: al iniciar sesión se pide, además de la contraseña, un código de la app de autenticación. Códigos de recuperación sin usar: %d.": "On: signing in asks for a code of the authenticator app besides the password. Recovery codes left: %d.",
+ "Apagado. Si lo activa, al iniciar sesión se pedirá además un código de una app de autenticación.": "Off. When you turn it on, signing in will also ask for a code of an authenticator app.",
+ "Activar": "Turn on",
+ "Desactivar": "Turn off",
+ "Abrir en la app de autenticación": "Open in the authenticator app",
+ "No hay ninguna app de autenticación en este teléfono: escriba la clave en la de otro aparato.": "There is no authenticator app on this phone: type the key into one on another device.",
+ "O escriba esta clave en la app de autenticación:": "Or type this key into the authenticator app:",
+ "Código de 6 cifras de la app": "6-digit code of the app",
+ "Confirmar el código": "Confirm the code",
+ "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "Recovery codes: keep them now, they will not be shown again. Each works once.",
+ "Ya los he guardado": "I have kept them",
+ "Códigos de recuperación nuevos": "New recovery codes"
 }

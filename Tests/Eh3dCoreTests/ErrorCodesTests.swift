@@ -38,6 +38,8 @@ final class ErrorCodesTests: XCTestCase {
         "task_active", "tasks_off", "unknown_artifact", "unknown_kind", "unknown_project", "unknown_task", "unknown_upload", "upload_conflict", "upload_incomplete",
         // the files of a project, the catalogs, the plugins, the design program and the switches of security: the phone has no page for them
         "bad_app", "bad_catalog", "bad_container", "bad_design_request", "bad_filename", "bad_plugin_request", "catalog_readonly", "design_run_unavailable", "file_too_big", "locked", "not_locked", "precondition_failed", "precondition_required", "project_quota", "unknown_catalog", "unknown_file", "unknown_item", "unknown_plugin", "unknown_session", "unknown_version",
+        // the encrypted backup of the data folder is made and restored from EH3D-STUDIO only
+        "backup_busy", "backup_off", "bad_backup", "bad_backup_password", "confirm_required", "no_backup_upload",
     ]
 
     /// The codes the server added after the first copy of the catalog: the app tells them from the table of eight languages (Resources/server-errors.json), which ServerErrorsContractTests checks against the server.
@@ -56,6 +58,7 @@ final class ErrorCodesTests: XCTestCase {
         "phone_file_off", "phone_file_refused", "phone_start_refused",
         "bad_update_file", "hold_required", "https_required", "station_limit", "unknown_station", "update_upload_off", "no_app_release", "voice_off", "voice_failed", "update_pending", "project_folder_off", "project_folder_unreadable",
         "motion_locked", "wrong_password",
+        "totp_already_enabled", "totp_no_setup", "totp_not_enabled",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {
