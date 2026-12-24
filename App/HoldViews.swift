@@ -22,7 +22,7 @@ struct HeldButton: View {
         Text(label)
             .frame(maxWidth: .infinity).frame(height: 44)
             .background(RoundedRectangle(cornerRadius: 10).fill(!enabled ? Forge.dim : active ? Forge.danger : Forge.amber))
-            .foregroundColor(.black)
+            .foregroundColor(enabled && active ? Forge.onHeld : Forge.onAccent)
             .gesture(DragGesture(minimumDistance: 0).updating($touching) { _, state, _ in state = true })
             .onChange(of: touching) { now in
                 if now { if enabled && !pressed { pressed = true; down() } }

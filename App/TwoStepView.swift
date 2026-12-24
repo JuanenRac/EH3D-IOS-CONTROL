@@ -23,7 +23,7 @@ struct TwoStepCard: View {
                 if !model.twoStep.recovery.isEmpty {
                     Text(model.tr("Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.")).foregroundColor(Forge.orange)
                     Text(model.twoStep.recovery.joined(separator: "\n")).font(.body.monospaced()).foregroundColor(Forge.text).textSelection(.enabled)
-                    Button(model.tr("Ya los he guardado")) { model.twoStepSaved() }.buttonStyle(.borderedProminent)
+                    Button(model.tr("Ya los he guardado")) { model.twoStepSaved() }.prominent()
                 } else if let setup = model.twoStep.setup {
                     enrolment(setup)
                 } else {
@@ -36,7 +36,7 @@ struct TwoStepCard: View {
 
     @ViewBuilder private func enrolment(_ setup: TwoStepSetup) -> some View {
         if let url = URL(string: setup.uri), !setup.uri.isEmpty {
-            Button(model.tr("Abrir en la app de autenticación")) { UIApplication.shared.open(url, options: [:]) { opened in noApp = !opened } }.buttonStyle(.borderedProminent)
+            Button(model.tr("Abrir en la app de autenticación")) { UIApplication.shared.open(url, options: [:]) { opened in noApp = !opened } }.prominent()
         }
         if noApp { Text(model.tr("No hay ninguna app de autenticación en este teléfono: escriba la clave en la de otro aparato.")).font(.caption).foregroundColor(Forge.orange) }
         Text(model.tr("O escriba esta clave en la app de autenticación:")).font(.caption).foregroundColor(Forge.dim)

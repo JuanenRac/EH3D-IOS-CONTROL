@@ -702,5 +702,9 @@
  "Confirmar el código": "コードを確認",
  "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "リカバリーコード：今すぐ保管してください。二度と表示されません。各コードは一度だけ使えます。",
  "Ya los he guardado": "保管しました",
- "Códigos de recuperación nuevos": "新しいリカバリーコード"
+ "Códigos de recuperación nuevos": "新しいリカバリーコード",
+  "Forge (como BUNGARD-GUI)": "Forge（BUNGARD-GUI と同じ）",
+  "Papel (claro)": "ペーパー（明るい）",
+  "Neón": "ネオン",
+  "Medianoche": "ミッドナイト"
 }

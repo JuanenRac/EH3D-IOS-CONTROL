@@ -113,7 +113,7 @@ struct JobView3D: View {
         for i in 0..<4 {
             let a = corners[i], b = corners[(i + 1) % 4]
             var side = Path(); side.move(to: p(a.0, a.1)); side.addLine(to: p(b.0, b.1)); side.addLine(to: p(b.0, b.1, thick)); side.addLine(to: p(a.0, a.1, thick)); side.closeSubpath()
-            ctx.fill(side, with: .color(Color(red: 0.055, green: 0.09, blue: 0.063)))
+            ctx.fill(side, with: .color(Forge.boardSide))
             ctx.stroke(side, with: .color(Forge.amber.opacity(0.25)), lineWidth: 1)
         }
         var top = Path()
@@ -145,7 +145,7 @@ struct JobView3D: View {
         if let spot = headSpot(view, itemsDone: itemsDone, itemsTotal: itemsTotal) {
             let foot = p(spot.x, spot.y, thick), tip = p(spot.x, spot.y, zMax), top2 = p(spot.x, spot.y, zMax + 18)
             var l = Path(); l.move(to: foot); l.addLine(to: tip); ctx.stroke(l, with: .color(Forge.green.opacity(0.9)), lineWidth: 4)
-            var s = Path(); s.move(to: tip); s.addLine(to: top2); ctx.stroke(s, with: .color(Color(red: 0.56, green: 0.51, blue: 0.45)), lineWidth: 9)
+            var s = Path(); s.move(to: tip); s.addLine(to: top2); ctx.stroke(s, with: .color(Forge.shaft), lineWidth: 9)
             ctx.fill(Path(ellipseIn: CGRect(x: foot.x - 6, y: foot.y - 6, width: 12, height: 12)), with: .color(Forge.green))
             if live { let r = 8 + 26 * ripple; ctx.stroke(Path(ellipseIn: CGRect(x: foot.x - r, y: foot.y - r, width: r * 2, height: r * 2)), with: .color(Forge.green.opacity(0.6 * (1 - ripple))), lineWidth: 1.6) }
         }

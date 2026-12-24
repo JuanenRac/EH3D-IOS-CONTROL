@@ -19,14 +19,16 @@ struct RootView: View {
             if splash {
                 SplashView(model: model) { splash = false }
             } else {
+                Group {
                 switch model.phase {
                 case .booting: RestoringView(model: model)
                 case .signedOut, .firstSetup: EntryView(model: model)
                 case .signedIn: Frame(model: model)
                 }
+                }.id(model.theme)   // a change of theme makes the screens again: they read its colours as they are drawn
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(model.theme.light ? .light : .dark)
         .tint(Forge.amber)
         .alert(model.tr("Aviso"), isPresented: Binding(get: { model.message != nil && model.phase == .signedIn }, set: { if !$0 { model.dismissMessage() } })) {
             Button(model.tr("Cerrar")) { model.dismissMessage() }
@@ -54,6 +56,7 @@ private struct Frame: View {
                 case .help: HelpView(model: model)
                 case .about: AboutView(model: model)
                 case .languages: LanguageView(model: model)
+                case .themes: ThemeView(model: model)
                 case .attachments: AttachmentsView(model: model)
                 case .serverSettings: ServerSettingsView(model: model)
                 case .machine(let id): MachineView(model: model, id: id)
@@ -95,7 +98,7 @@ private struct SplashView: View {
 
     var body: some View {
         ZStack {
-            RadialGradient(colors: [Color(red: 0.227, green: 0.165, blue: 0.031), Forge.background], center: .center, startRadius: 0, endRadius: 450).ignoresSafeArea()
+            RadialGradient(colors: [Forge.splashGlow, Forge.background], center: .center, startRadius: 0, endRadius: 450).ignoresSafeArea()
             VStack(spacing: 6) {
                 Eh3dLogo(size: 112)
                 Text("EH3D").font(.system(size: 30, weight: .black)).tracking(6).foregroundColor(Forge.text).padding(.top, 14)
@@ -155,7 +158,7 @@ private struct EntryView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(red: 0.165, green: 0.118, blue: 0.031), Forge.background, Forge.background], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            LinearGradient(colors: [Forge.signInGlow, Forge.background, Forge.background], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             ScrollView {
                 VStack(spacing: 6) {
                     Eh3dLogo(size: 84).padding(.top, 24)
@@ -208,9 +211,9 @@ private struct EntryView: View {
                         Button {
                             if plain { askPlain = true } else { send() }
                         } label: {
-                            HStack { if model.busy { ProgressView().tint(.black) } else { Image(systemName: "arrow.right.circle") }; Text(setup ? model.tr("Crear administrador") : model.tr("Entrar")).fontWeight(.bold) }.frame(maxWidth: .infinity).frame(height: 40)
+                            HStack { if model.busy { ProgressView().tint(Forge.theme == .forge ? .black : Forge.onAccent) } else { Image(systemName: "arrow.right.circle") }; Text(setup ? model.tr("Crear administrador") : model.tr("Entrar")).fontWeight(.bold) }.frame(maxWidth: .infinity).frame(height: 40)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .prominent()
                         .disabled(name.isEmpty || password.count < (setup ? 8 : 1) || (setup && code.isEmpty) || (!setup && model.codeAsked && otp.isEmpty) || model.busy || target == nil || (setup && target != model.origin))
                         .confirmationDialog(model.tr("¿Enviar la contraseña sin cifrar?"), isPresented: $askPlain, titleVisibility: .visible) {
                             Button(model.tr("Enviar sin cifrar"), role: .destructive) { send() }

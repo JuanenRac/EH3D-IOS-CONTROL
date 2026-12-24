@@ -11,7 +11,7 @@ import UserNotifications
 import Eh3dCore
 
 enum Page: Hashable {
-    case home, jobs, more, help, about, languages
+    case home, jobs, more, help, about, languages, themes
     /// The attachments of an `.eh3d` file of the phone.
     case attachments
     /// Every setting and switch of the server, drawn from its contract.
@@ -118,6 +118,7 @@ final class AppModel: ObservableObject {
     private var previewing: Task<Void, Never>?
     @Published var stack: [Page] = []
     @Published var language: String
+    @Published var theme: ThemeId
     /// The time-out, the retries and the search on the local network (off unless the person turns it on), as the settings of the connection keep them.
     @Published var connection = ConnectionSettings()
     /// The servers found on the local network, for the person to choose one; nothing connects by itself.
@@ -184,6 +185,9 @@ final class AppModel: ObservableObject {
         let saved = prefs.get("language")
         let chosen = Translator.pick(saved: saved, phone: Translator.phoneCode(tag: Locale.preferredLanguages.first ?? "en"))
         translator = Translator(language: chosen)
+        let look = ThemeId.pick(prefs.get("theme"))
+        theme = look
+        Forge.theme = look
         language = chosen
         origin = prefs.get("origin") ?? ""
         confirmStart = prefs.get("confirm_start") != "0"
@@ -1338,6 +1342,7 @@ final class AppModel: ObservableObject {
     }
 
     func choose(language code: String) { translator.select(code); language = translator.language; prefs.put("language", code) }
+    func choose(theme chosen: ThemeId) { Forge.theme = chosen; theme = chosen; prefs.put("theme", chosen.rawValue) }
 
     func requestNotices() { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in } }
 

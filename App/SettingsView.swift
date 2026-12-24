@@ -247,9 +247,9 @@ struct ServerSettingsView: View {
                     .keyboardType(kind == .number ? .numbersAndPunctuation : .default)
                     .autocorrectionDisabled()
                 if let value = saveValue(typed, current) {
-                    Button(st("ssc_save")) { ask(s, value) }.buttonStyle(.borderedProminent).disabled(busy)
+                    Button(st("ssc_save")) { ask(s, value) }.prominent().disabled(busy)
                 } else {
-                    Button(st("ssc_save")) {}.buttonStyle(.borderedProminent).disabled(true)
+                    Button(st("ssc_save")) {}.prominent().disabled(true)
                 }
             }
         case .select:
@@ -263,9 +263,9 @@ struct ServerSettingsView: View {
                     }
                 }
                 if let value = saveValue(typed, current) {
-                    Button(st("ssc_save")) { ask(s, value) }.buttonStyle(.borderedProminent).disabled(busy)
+                    Button(st("ssc_save")) { ask(s, value) }.prominent().disabled(busy)
                 } else {
-                    Button(st("ssc_save")) {}.buttonStyle(.borderedProminent).disabled(true)
+                    Button(st("ssc_save")) {}.prominent().disabled(true)
                 }
             }
         case .generic:

@@ -143,7 +143,7 @@ struct WorkMachineCard: View {
             }
             if MachineSafety.canStop(isOperator: model.canOperate, w) {
                 Button { model.emergencyStopWork(w) } label: { Text(model.tr("PARADA DE EMERGENCIA")).font(.headline).frame(maxWidth: .infinity).frame(height: 44) }
-                    .buttonStyle(.borderedProminent).tint(Forge.danger)
+                    .prominent(danger: true).tint(Forge.danger)
             }
             if MachineSafety.canRelease(isAdmin: model.canAdmin, w) {
                 Button { pending = .release } label: { Text(model.tr("Soltar el enclavamiento")).frame(maxWidth: .infinity) }.buttonStyle(.bordered).disabled(!model.canOrder)

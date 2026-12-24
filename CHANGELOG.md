@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The four themes of EH3D-STUDIO (tested without a phone; no screen of any theme has been looked at on an iPhone):** *More* > *Theme* offers Forge, Paper (light), Neon and Midnight, with the names Studio gives them and the colours of its own definitions (what Studio has no variable for, such as the blue of the third tool and the fills of the viewers, is derived from them). Forge stays the default and looks as before. The choice is kept on the phone. A test measures the contrast of every theme: in Paper the colours of the states are those of Studio and reach 3:1, not 4.5:1; in Forge the white verdict on green of the check of quality is left as it was. The texts are in the eight languages (translations not reviewed by a native speaker).
+
 ## [0.3.1] - Two-step sign-in (tried against simulated answers only, not on an iPhone)
 
 - **Two-step sign-in (tested against simulated answers only, not tried on an iPhone or an installation):** when the server answers `totp_required` the sign-in asks for the code of the authenticator app, or a recovery code, and sends the login again with it; a wrong or used code and the limit of attempts are told. A code is never stored. A card in *More* turns two-step sign-in on (opening the authenticator app or typing the key, no QR code), shows the recovery codes once, makes new ones and turns it off (with the unlock of the phone). Taking it off another person is done in EH3D-STUDIO. The texts are in the eight languages (translations not reviewed by a native speaker).

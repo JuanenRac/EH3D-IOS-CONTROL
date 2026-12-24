@@ -3,27 +3,75 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// EH3D-IOS-CONTROL - the Forge look of the EH3D programs: warm black, amber for what matters, orange for attention, green for what is well (the same as the Android app and the programs on the computer).
+// EH3D-IOS-CONTROL - the look of the app in the chosen theme (Forge, the look of the EH3D programs, unless another is chosen; the same as the Android app) and the pieces every screen shares.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import SwiftUI
+import Eh3dCore
 
+/// The colours of the chosen theme; the names are those of Forge, the first one. The model sets `theme`, and the screens are made again when it changes.
 enum Forge {
-    static let background = Color(red: 0.059, green: 0.051, blue: 0.043)
-    static let panel = Color(red: 0.090, green: 0.075, blue: 0.063)
-    static let raised = Color(red: 0.133, green: 0.110, blue: 0.090)
-    static let amber = Color(red: 1.0, green: 0.690, blue: 0.0)
-    static let orange = Color(red: 1.0, green: 0.353, blue: 0.122)
-    static let green = Color(red: 0.608, green: 0.890, blue: 0.290)
-    static let blue = Color(red: 0.298, green: 0.788, blue: 0.941)
-    static let danger = Color(red: 1.0, green: 0.329, blue: 0.439)
-    static let text = Color(red: 0.957, green: 0.925, blue: 0.878)
-    static let dim = Color(red: 0.612, green: 0.553, blue: 0.478)
-    static let grid = Color(red: 0.169, green: 0.141, blue: 0.114)
-    static let board = Color(red: 0.114, green: 0.169, blue: 0.122)
-    static let table = Color(red: 0.078, green: 0.067, blue: 0.055)
+    static var theme: ThemeId = .forge
+    static func color(_ rgb: UInt32) -> Color { Color(red: Double((rgb >> 16) & 0xFF) / 255, green: Double((rgb >> 8) & 0xFF) / 255, blue: Double(rgb & 0xFF) / 255) }
+
+    static var background: Color { color(theme.palette.background) }
+    static var panel: Color { color(theme.palette.panel) }
+    static var raised: Color { color(theme.palette.raised) }
+    static var amber: Color { color(theme.palette.accent) }
+    static var orange: Color { color(theme.palette.orange) }
+    static var green: Color { color(theme.palette.green) }
+    static var blue: Color { color(theme.palette.blue) }
+    static var danger: Color { color(theme.palette.danger) }
+    static var text: Color { color(theme.palette.text) }
+    static var dim: Color { color(theme.palette.dim) }
+    static var grid: Color { color(theme.palette.grid) }
+    static var board: Color { color(theme.palette.board) }
+    static var table: Color { color(theme.palette.table) }
+    static var boardSide: Color { color(theme.palette.boardSide) }
+    static var shaft: Color { color(theme.palette.shaft) }
+    static var onAccent: Color { color(theme.palette.onAccent) }
+    static var onSignal: Color { color(theme.palette.onSignal) }
+    static var onHeld: Color { color(theme.palette.onHeld) }
+    static var splashGlow: Color { color(theme.palette.splashGlow) }
+    static var signInGlow: Color { color(theme.palette.signInGlow) }
     /// The colours of the tools, as the programs on the computer paint them.
-    static let tools = [amber, green, blue, orange]
+    static var tools: [Color] { [amber, green, blue, orange] }
     static func tool(_ number: Int) -> Color { tools[((number - 1) % 4 + 4) % 4] }
+}
+
+/// The filled button of the system in Forge, as it has always been; in the other themes the same shape with a label that can be read on its fill.
+private struct ThemedProminentStyle: ButtonStyle {
+    let danger: Bool
+    func makeBody(configuration: Configuration) -> some View { Face(danger: danger, configuration: configuration) }
+
+    private struct Face: View {
+        let danger: Bool
+        let configuration: ButtonStyleConfiguration
+        @Environment(\.isEnabled) private var enabled
+        var body: some View {
+            configuration.label
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .foregroundColor(!enabled ? Forge.dim : danger ? Forge.onSignal : Forge.onAccent)
+                .background(!enabled ? Forge.raised : danger ? Forge.danger : Forge.amber, in: RoundedRectangle(cornerRadius: 8))
+                .opacity(configuration.isPressed ? 0.7 : 1)
+        }
+    }
+}
+
+extension View {
+    /// `.borderedProminent`, readable in every theme; `danger` for the buttons that stop.
+    @ViewBuilder func prominent(danger: Bool = false) -> some View {
+        if Forge.theme == .forge { buttonStyle(.borderedProminent) } else { buttonStyle(ThemedProminentStyle(danger: danger)) }
+    }
+}
+
+/// The name of a theme, the one EH3D-STUDIO gives it, in the language of the app.
+func themeName(_ theme: ThemeId, _ tr: (String) -> String) -> String {
+    switch theme {
+    case .forge: return tr("Forge (como BUNGARD-GUI)")
+    case .paper: return tr("Papel (claro)")
+    case .neon: return tr("Neón")
+    case .midnight: return tr("Medianoche")
+    }
 }
 
 struct Card<Content: View>: View {

@@ -70,7 +70,7 @@ struct PrepareView: View {
                 if p.work == .route || p.work == .both { sideCard(.route, p.route) }
                 if p.work == .gcode { gcodeCard(p) }
                 Button { if model.confirmStart && !planned(p).isEmpty { askSend = true } else { model.sendPrepared(machineId) } } label: { Text(p.busy ? model.tr("Enviando…") : model.tr("Enviar retenido")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8) }
-                    .buttonStyle(.borderedProminent).disabled(!model.canOrder || !prepareReady(p))
+                    .prominent().disabled(!model.canOrder || !prepareReady(p))
                 Text(model.tr("Desde el móvil no se puede iniciar. El trabajo queda retenido hasta que se inicie en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim)
             }.padding(.horizontal, 16)
         }
@@ -106,7 +106,7 @@ struct PrepareView: View {
             Title(side == .drill ? model.tr("Archivo de taladrado") : model.tr("Archivo de fresado"))
             Text(st.fileName.isEmpty ? model.tr("Ningún archivo") : st.fileName).font(.headline).foregroundColor(Forge.text)
             HStack(spacing: 8) {
-                Button(model.tr("Elegir archivo")) { pick(.file(side)) }.buttonStyle(.borderedProminent).disabled(!model.canOperate)
+                Button(model.tr("Elegir archivo")) { pick(.file(side)) }.prominent().disabled(!model.canOperate)
                 Button(model.tr("Tabla de herramientas")) { pick(.table(side)) }.buttonStyle(.bordered).disabled(!model.canOperate)
             }
             if !st.tableName.isEmpty { Text(model.trf("Tabla: %s", st.tableName)).font(.caption).foregroundColor(Forge.dim) }
@@ -171,7 +171,7 @@ struct PrepareView: View {
         Card {
             Title(model.tr("Programa G-code"))
             Text(p.gcodeName.isEmpty ? model.tr("Ningún archivo") : p.gcodeName).font(.headline).foregroundColor(Forge.text)
-            Button(model.tr("Elegir archivo")) { pick(.program) }.buttonStyle(.borderedProminent).disabled(!model.canOperate)
+            Button(model.tr("Elegir archivo")) { pick(.program) }.prominent().disabled(!model.canOperate)
             if !p.gcodeError.isEmpty { Text(p.gcodeError).foregroundColor(Forge.orange) }
             if !p.gcode.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {

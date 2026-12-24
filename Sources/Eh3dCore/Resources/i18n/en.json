@@ -702,5 +702,9 @@
  "Confirmar el código": "Confirm the code",
  "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "Recovery codes: keep them now, they will not be shown again. Each works once.",
  "Ya los he guardado": "I have kept them",
- "Códigos de recuperación nuevos": "New recovery codes"
+ "Códigos de recuperación nuevos": "New recovery codes",
+  "Forge (como BUNGARD-GUI)": "Forge (as BUNGARD-GUI)",
+  "Papel (claro)": "Paper (light)",
+  "Neón": "Neon",
+  "Medianoche": "Midnight"
 }
