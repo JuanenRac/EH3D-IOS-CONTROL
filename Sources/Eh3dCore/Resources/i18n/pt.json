@@ -685,5 +685,22 @@
  "Confirme con el desbloqueo del móvil.": "Confirme com o desbloqueio do telemóvel.",
  "Sin bloqueo de pantalla": "Sem bloqueio de ecrã",
  "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "Este telemóvel não tem bloqueio de ecrã (PIN, padrão, impressão digital ou rosto): quem o apanhar pode fazer isto. Recomenda-se definir um nas definições do telemóvel. Continuar mesmo assim?",
- "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Este telemóvel não tem bloqueio de ecrã: em vez do desbloqueio pede-se apenas uma confirmação no ecrã. Recomenda-se definir um nas definições do telemóvel."
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Este telemóvel não tem bloqueio de ecrã: em vez do desbloqueio pede-se apenas uma confirmação no ecrã. Recomenda-se definir um nas definições do telemóvel.",
+ "Código de la app de autenticación o código de recuperación": "Código da aplicação de autenticação ou código de recuperação",
+ "Introduzca el código de su aplicación de autenticación.": "Introduza o código da sua aplicação de autenticação.",
+ "Ese código no es correcto.": "Esse código não está correto.",
+ "Ese código ya se usó: espere al siguiente.": "Esse código já foi usado: aguarde o seguinte.",
+ "Inicio de sesión en dos pasos": "Início de sessão em dois passos",
+ "Activado: al iniciar sesión se pide, además de la contraseña, un código de la app de autenticación. Códigos de recuperación sin usar: %d.": "Ativado: ao iniciar sessão é pedido, além da palavra-passe, um código da aplicação de autenticação. Códigos de recuperação por usar: %d.",
+ "Apagado. Si lo activa, al iniciar sesión se pedirá además un código de una app de autenticación.": "Desligado. Se o ativar, ao iniciar sessão será pedido também um código de uma aplicação de autenticação.",
+ "Activar": "Ativar",
+ "Desactivar": "Desativar",
+ "Abrir en la app de autenticación": "Abrir na aplicação de autenticação",
+ "No hay ninguna app de autenticación en este teléfono: escriba la clave en la de otro aparato.": "Não há nenhuma aplicação de autenticação neste telemóvel: escreva a chave na de outro aparelho.",
+ "O escriba esta clave en la app de autenticación:": "Ou escreva esta chave na aplicação de autenticação:",
+ "Código de 6 cifras de la app": "Código de 6 algarismos da aplicação",
+ "Confirmar el código": "Confirmar o código",
+ "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "Códigos de recuperação: guarde-os agora, não voltam a ser mostrados. Cada um serve uma vez.",
+ "Ya los he guardado": "Já os guardei",
+ "Códigos de recuperación nuevos": "Novos códigos de recuperação"
 }

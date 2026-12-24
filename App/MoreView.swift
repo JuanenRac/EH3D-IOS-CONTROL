@@ -79,6 +79,7 @@ struct MoreView: View {
                     Button(model.tr("Cerrar sesión")) { model.signOut() }.buttonStyle(.bordered)
                     Button(model.tr("Cerrar la sesión en todos los aparatos")) { model.signOut(everywhere: true) }.buttonStyle(.bordered)
                 }
+                TwoStepCard(model: model)
                 if !model.sessionList.isEmpty {
                     Card {
                         Title(model.tr("Sesiones abiertas"))
@@ -147,7 +148,7 @@ struct MoreView: View {
                 }
             }.padding(.horizontal, 16)
         }
-        .onAppear { model.loadSessions(); model.loadSwitches() }
+        .onAppear { model.loadSessions(); model.loadSwitches(); model.loadTwoStep() }
     }
 
     /// Looks at the newest release of this project on GitHub (public, no sign-in); iPhones cannot be updated from outside the store, so the app only tells and links to it.

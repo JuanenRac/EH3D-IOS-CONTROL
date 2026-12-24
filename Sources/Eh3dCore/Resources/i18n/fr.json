@@ -685,5 +685,22 @@
  "Confirme con el desbloqueo del móvil.": "Confirmez avec le déverrouillage du téléphone.",
  "Sin bloqueo de pantalla": "Pas de verrouillage d'écran",
  "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "Ce téléphone n'a pas de verrouillage d'écran (code PIN, schéma, empreinte ou visage) : quiconque le prend peut faire ceci. Il est recommandé d'en définir un dans les réglages du téléphone. Continuer quand même ?",
- "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Ce téléphone n'a pas de verrouillage d'écran : au lieu du déverrouillage, seule une confirmation à l'écran est demandée. Il est recommandé d'en définir un dans les réglages du téléphone."
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Ce téléphone n'a pas de verrouillage d'écran : au lieu du déverrouillage, seule une confirmation à l'écran est demandée. Il est recommandé d'en définir un dans les réglages du téléphone.",
+ "Código de la app de autenticación o código de recuperación": "Code de l'application d'authentification ou code de récupération",
+ "Introduzca el código de su aplicación de autenticación.": "Saisissez le code de votre application d'authentification.",
+ "Ese código no es correcto.": "Ce code n'est pas correct.",
+ "Ese código ya se usó: espere al siguiente.": "Ce code a déjà servi : attendez le suivant.",
+ "Inicio de sesión en dos pasos": "Connexion en deux étapes",
+ "Activado: al iniciar sesión se pide, además de la contraseña, un código de la app de autenticación. Códigos de recuperación sin usar: %d.": "Activée : la connexion demande, en plus du mot de passe, un code de l'application d'authentification. Codes de récupération restants : %d.",
+ "Apagado. Si lo activa, al iniciar sesión se pedirá además un código de una app de autenticación.": "Désactivée. Si vous l'activez, la connexion demandera aussi un code d'une application d'authentification.",
+ "Activar": "Activer",
+ "Desactivar": "Désactiver",
+ "Abrir en la app de autenticación": "Ouvrir dans l'application d'authentification",
+ "No hay ninguna app de autenticación en este teléfono: escriba la clave en la de otro aparato.": "Aucune application d'authentification sur ce téléphone : saisissez la clé dans celle d'un autre appareil.",
+ "O escriba esta clave en la app de autenticación:": "Ou saisissez cette clé dans l'application d'authentification :",
+ "Código de 6 cifras de la app": "Code à 6 chiffres de l'application",
+ "Confirmar el código": "Confirmer le code",
+ "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "Codes de récupération : conservez-les maintenant, ils ne seront plus affichés. Chacun sert une fois.",
+ "Ya los he guardado": "Je les ai conservés",
+ "Códigos de recuperación nuevos": "Nouveaux codes de récupération"
 }

@@ -55,6 +55,10 @@ final class AppModel: ObservableObject {
     @Published var busy = false
     @Published var origin: String
     @Published var login: Login?
+    /// Whether the sign-in asks for the code of the second step. The code itself is never kept here or on the phone.
+    @Published var codeAsked = false
+    /// The card of two-step sign-in of the account: in memory only, with the secret and the recovery codes while they are shown.
+    @Published var twoStep = TwoStepState()
     @Published var fleet: Fleet = .empty
     /// How the link to the server is: the failures in a row and when the last good answer came. What is on the screen is the last that was known.
     @Published var link = ServerLink()
@@ -248,6 +252,7 @@ final class AppModel: ObservableObject {
                 let probe = Eh3dApi(origin: endpoint.origin, settings: connection, session: pinnedSession)
                 let needed = try await probe.setupNeeded()
                 api = probe; origin = endpoint.origin; prefs.put("origin", origin)
+                codeAsked = false
                 phase = needed ? .firstSetup : .signedOut
                 message = nil
             } catch let e as ApiError { message = text(e) } catch { message = error.localizedDescription }
@@ -262,18 +267,23 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func signIn(origin address: String, name: String, password: String, remember: Bool) {
+    func signIn(origin address: String, name: String, password: String, remember: Bool, code: String = "") {
         Task {
             busy = true; defer { busy = false }
-            do { _ = try await doSignIn(origin: address, name: name, password: password, remember: remember) }
-            catch let e as ApiError { message = text(e) } catch { message = error.localizedDescription }
+            do { _ = try await doSignIn(origin: address, name: name, password: password, remember: remember, code: TwoStep.clean(code)) }
+            catch let e as ApiError { codeAsked = TwoStep.asksCode(asking: codeAsked, status: e.status, code: e.code); message = text(e) }
+            catch { message = error.localizedDescription }
         }
     }
 
-    private func doSignIn(origin address: String, name: String, password: String, remember: Bool) async throws -> Login {
+    /// The name, the password or the address changed: the code that was asked belonged to the sign-in before.
+    func forgetCodeAsked() { if codeAsked { codeAsked = false } }
+
+    private func doSignIn(origin address: String, name: String, password: String, remember: Bool, code: String = "") async throws -> Login {
         // signing in happens only while signed out: another address is another server, also while a kept session of the old one still waits to be tried
         if origin != address { api = Eh3dApi(origin: address, settings: connection, session: pinnedSession); origin = address }
-        let result = try await api.login(name: name.trimmingCharacters(in: .whitespaces), password: password)
+        let result = try await api.login(name: name.trimmingCharacters(in: .whitespaces), password: password, code: code)
+        codeAsked = false
         api.token = result.token
         login = result
         if remember { vault.saveSession(SessionCookie(name: "token", value: result.token), origin: origin) } else { vault.dropSession() }   // only the token of the session is ever kept, and only when asked
@@ -302,6 +312,7 @@ final class AppModel: ObservableObject {
         rememberMe = false
         api.token = ""
         login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
+        codeAsked = false; twoStep = TwoStepState()
         sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
         laserObjects = LaserObjectsState()
         phase = .signedOut
@@ -399,6 +410,72 @@ final class AppModel: ObservableObject {
             catch { message = error.localizedDescription }
         }
     }
+
+    // ---- two-step sign-in of the own account
+    /// Reads whether the account has the second step. A server without it (404), or a login that may not ask (403), shows no card.
+    func loadTwoStep() {
+        Task {
+            do {
+                let status = try await api.totpStatus()
+                if login != nil { twoStep.status = status }
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else if e.status == 403 || e.status == 404 { twoStep = TwoStepState() }
+            } catch { message = error.localizedDescription }
+        }
+    }
+
+    private func twoStepAsk(_ work: @escaping @MainActor () async throws -> Void) {
+        if twoStep.busy { return }
+        twoStep.busy = true
+        twoStep.message = nil
+        Task {
+            defer { twoStep.busy = false }
+            do { try await work() }
+            catch let e as ApiError {
+                if e.unauthorized { signOut(); return }
+                twoStep.message = text(e)
+                switch e.code {
+                case "totp_no_setup": twoStep.setup = nil
+                case "totp_already_enabled", "totp_not_enabled": twoStep.setup = nil; loadTwoStep()
+                case "unreachable": loadTwoStep()   // the answer was lost: ask the server what it did
+                default: break
+                }
+            } catch { twoStep.message = error.localizedDescription }
+        }
+    }
+
+    func twoStepBegin(password: String) { twoStepAsk { self.twoStep.setup = try await self.api.totpSetup(password: password) } }
+
+    func twoStepEnable(code: String) {
+        twoStepAsk {
+            let codes = try await self.api.totpEnable(code: TwoStep.clean(code))
+            self.twoStep.status = TwoStepStatus(enabled: true, recoveryLeft: codes.count)
+            self.twoStep.setup = nil
+            self.twoStep.recovery = codes
+            self.loadSessions()   // the server closed the other logins
+        }
+    }
+
+    func twoStepDisable(password: String, code: String) {
+        twoStepAsk {
+            try await self.api.totpDisable(password: password, code: TwoStep.clean(code))
+            self.twoStep.status = TwoStepStatus(enabled: false, recoveryLeft: 0)
+            self.twoStep.recovery = []
+        }
+    }
+
+    func twoStepNewCodes(password: String, code: String) {
+        twoStepAsk {
+            let codes = try await self.api.totpRecoveryCodes(password: password, code: TwoStep.clean(code))
+            self.twoStep.status = TwoStepStatus(enabled: true, recoveryLeft: codes.count)
+            self.twoStep.recovery = codes
+        }
+    }
+
+    func twoStepCancel() { twoStep.setup = nil; twoStep.message = nil }
+
+    /// The person says the recovery codes are kept: they are not shown again.
+    func twoStepSaved() { twoStep.recovery = [] }
 
     // ---- the open logins
     func loadSessions() {
@@ -786,7 +863,7 @@ final class AppModel: ObservableObject {
             }
             link = link.succeeded(nowMs: clock())
         } catch let e as ApiError {
-            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; printers = .hidden; printerWords = [:]; folder = .idle; phase = .signedOut; poller?.cancel(); stopListening() }
+            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; twoStep = TwoStepState(); printers = .hidden; printerWords = [:]; folder = .idle; phase = .signedOut; poller?.cancel(); stopListening() }
             else if let why = classifyFailure(status: e.status, code: e.code) { link = link.failed(why, nowMs: clock()) }
             else { link = link.succeeded(nowMs: clock()) }   // an answer of the server itself (a job that is gone) is a link that works
         } catch { link = link.failed(.unreachable, nowMs: clock()) }
@@ -1273,6 +1350,9 @@ final class AppModel: ObservableObject {
     private func text(_ e: ApiError) -> String {
         if e.status == 0 && trust.takeMismatch() { return tr("El certificado del servidor no es el que se guardó la primera vez: no se conecta.") }
         if e.status == 0 { return tr("No se alcanza el servidor. Compruebe la dirección y que el teléfono está en la misma red.") }
+        if e.code == "totp_required" { return tr("Introduzca el código de su aplicación de autenticación.") }
+        if e.code == "totp_invalid" { return tr("Ese código no es correcto.") }
+        if e.code == "totp_used" { return tr("Ese código ya se usó: espere al siguiente.") }
         if e.code == "bad_credentials" || e.code == "invalid_credentials" || e.status == 401 { return tr("Usuario o contraseña incorrectos.") }
         if e.code == "bad_setup" { return tr("El código de alta no es correcto.") }
         if e.code == "weak_password" { return tr("La contraseña debe tener de 8 a 128 caracteres.") }

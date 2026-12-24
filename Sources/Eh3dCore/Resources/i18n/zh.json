@@ -685,5 +685,22 @@
  "Confirme con el desbloqueo del móvil.": "请用手机解锁进行确认。",
  "Sin bloqueo de pantalla": "没有屏幕锁",
  "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "此手机没有屏幕锁（PIN、图案、指纹或面容）：任何拿到它的人都可以执行此操作。建议在手机设置中设置屏幕锁。仍要继续吗？",
- "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "此手机没有屏幕锁：只要求在屏幕上确认，而不是解锁。建议在手机设置中设置屏幕锁。"
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "此手机没有屏幕锁：只要求在屏幕上确认，而不是解锁。建议在手机设置中设置屏幕锁。",
+ "Código de la app de autenticación o código de recuperación": "身份验证器应用代码或恢复代码",
+ "Introduzca el código de su aplicación de autenticación.": "请输入身份验证器应用中的代码。",
+ "Ese código no es correcto.": "代码不正确。",
+ "Ese código ya se usó: espere al siguiente.": "该代码已使用过：请等待下一个。",
+ "Inicio de sesión en dos pasos": "两步登录",
+ "Activado: al iniciar sesión se pide, además de la contraseña, un código de la app de autenticación. Códigos de recuperación sin usar: %d.": "已开启：登录时除密码外还需要身份验证器应用的代码。未使用的恢复代码：%d。",
+ "Apagado. Si lo activa, al iniciar sesión se pedirá además un código de una app de autenticación.": "已关闭。开启后，登录时还需要身份验证器应用的代码。",
+ "Activar": "开启",
+ "Desactivar": "关闭",
+ "Abrir en la app de autenticación": "在身份验证器应用中打开",
+ "No hay ninguna app de autenticación en este teléfono: escriba la clave en la de otro aparato.": "此手机上没有身份验证器应用：请在其他设备的应用中输入密钥。",
+ "O escriba esta clave en la app de autenticación:": "或在身份验证器应用中输入此密钥：",
+ "Código de 6 cifras de la app": "应用中的 6 位代码",
+ "Confirmar el código": "确认代码",
+ "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "恢复代码：请现在保存，之后不会再次显示。每个只能使用一次。",
+ "Ya los he guardado": "我已保存",
+ "Códigos de recuperación nuevos": "新的恢复代码"
 }

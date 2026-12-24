@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Two-step sign-in (tested against simulated answers only, not tried on an iPhone or an installation):** when the server answers `totp_required` the sign-in asks for the code of the authenticator app, or a recovery code, and sends the login again with it; a wrong or used code and the limit of attempts are told. A code is never stored. A card in *More* turns two-step sign-in on (opening the authenticator app or typing the key, no QR code), shows the recovery codes once, makes new ones and turns it off (with the unlock of the phone). Taking it off another person is done in EH3D-STUDIO. The texts are in the eight languages (translations not reviewed by a native speaker).
+- **The copy of the settings contract and the table of refusals follow the server:** `backup_enabled` is now changed while the server runs, and the six refusals of two-step sign-in have their sentence.
+
 ## [0.3.0] - Stable server certificate: pairing by code or QR and a warning before plain HTTP (not tried on a phone or an installation)
 
 - **The app warns before a password travels unencrypted (security; not tried on an iPhone):** with an `http://` address the sign-in says so and asks for a confirmation each time. A server found on the network that announces HTTPS is written with `https://`.

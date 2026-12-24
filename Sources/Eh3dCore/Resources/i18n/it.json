@@ -685,5 +685,22 @@
  "Confirme con el desbloqueo del móvil.": "Confermi con lo sblocco del telefono.",
  "Sin bloqueo de pantalla": "Nessun blocco schermo",
  "Este móvil no tiene bloqueo de pantalla (PIN, patrón, huella o cara): cualquiera que lo coja puede hacer esto. Se recomienda poner uno en los ajustes del móvil. ¿Continuar de todos modos?": "Questo telefono non ha il blocco schermo (PIN, sequenza, impronta o volto): chiunque lo prenda può fare questo. Si consiglia di impostarne uno nelle impostazioni del telefono. Continuare comunque?",
- "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Questo telefono non ha il blocco schermo: al posto dello sblocco si chiede solo una conferma sullo schermo. Si consiglia di impostarne uno nelle impostazioni del telefono."
+ "Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.": "Questo telefono non ha il blocco schermo: al posto dello sblocco si chiede solo una conferma sullo schermo. Si consiglia di impostarne uno nelle impostazioni del telefono.",
+ "Código de la app de autenticación o código de recuperación": "Codice dell'app di autenticazione o codice di recupero",
+ "Introduzca el código de su aplicación de autenticación.": "Inserisca il codice della sua app di autenticazione.",
+ "Ese código no es correcto.": "Il codice non è corretto.",
+ "Ese código ya se usó: espere al siguiente.": "Il codice è già stato usato: attenda il prossimo.",
+ "Inicio de sesión en dos pasos": "Accesso in due passaggi",
+ "Activado: al iniciar sesión se pide, además de la contraseña, un código de la app de autenticación. Códigos de recuperación sin usar: %d.": "Attivo: per accedere si chiede, oltre alla password, un codice dell'app di autenticazione. Codici di recupero non usati: %d.",
+ "Apagado. Si lo activa, al iniciar sesión se pedirá además un código de una app de autenticación.": "Disattivato. Se lo attiva, per accedere si chiederà anche un codice di un'app di autenticazione.",
+ "Activar": "Attiva",
+ "Desactivar": "Disattiva",
+ "Abrir en la app de autenticación": "Apri nell'app di autenticazione",
+ "No hay ninguna app de autenticación en este teléfono: escriba la clave en la de otro aparato.": "Su questo telefono non c'è un'app di autenticazione: scriva la chiave in quella di un altro dispositivo.",
+ "O escriba esta clave en la app de autenticación:": "Oppure scriva questa chiave nell'app di autenticazione:",
+ "Código de 6 cifras de la app": "Codice a 6 cifre dell'app",
+ "Confirmar el código": "Conferma il codice",
+ "Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.": "Codici di recupero: li conservi ora, non saranno mostrati di nuovo. Ognuno vale una volta.",
+ "Ya los he guardado": "Li ho conservati",
+ "Códigos de recuperación nuevos": "Nuovi codici di recupero"
 }

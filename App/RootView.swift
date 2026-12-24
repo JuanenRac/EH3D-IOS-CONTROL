@@ -137,6 +137,8 @@ private struct EntryView: View {
     @State private var remember = false
     @State private var visible = false
     @State private var askPlain = false
+    /// The code of the second step: only in the memory of this screen, emptied at every send.
+    @State private var otp = ""
 
     private var setup: Bool { model.phase == .firstSetup }
     /// The password goes to the address the fields name, or nowhere.
@@ -148,7 +150,7 @@ private struct EntryView: View {
     }
     private func send() {
         if setup { model.firstSetup(code: code, name: name, password: password) }
-        else if let target { model.signIn(origin: target, name: name, password: password, remember: remember) }
+        else if let target { model.signIn(origin: target, name: name, password: password, remember: remember, code: model.codeAsked ? otp : ""); otp = "" }
     }
 
     var body: some View {
@@ -192,6 +194,12 @@ private struct EntryView: View {
                             Group { if visible { TextField(model.tr("Contraseña"), text: $password) } else { SecureField(model.tr("Contraseña"), text: $password) } }.textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true)
                             Button { visible.toggle() } label: { Image(systemName: visible ? "eye.slash" : "eye").foregroundColor(Forge.dim) }.accessibilityLabel(visible ? model.tr("Ocultar") : model.tr("Mostrar"))
                         }
+                        if !setup && model.codeAsked {
+                            HStack(spacing: 10) {
+                                Image(systemName: "lock").foregroundColor(Forge.amber)
+                                TextField(model.tr("Código de la app de autenticación o código de recuperación"), text: $otp).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true).textContentType(.oneTimeCode)
+                            }
+                        }
                         if !setup { Toggle(model.tr("Recordarme en este teléfono"), isOn: $remember).foregroundColor(Forge.text) }
                         if !host.isEmpty && target == nil && !ServerEndpoint.needsSecureConnection(host) {
                             Text(model.tr("La dirección del servidor no es válida (use una dirección de la red local o https://).")).font(.caption).foregroundColor(Forge.orange)
@@ -203,7 +211,7 @@ private struct EntryView: View {
                             HStack { if model.busy { ProgressView().tint(.black) } else { Image(systemName: "arrow.right.circle") }; Text(setup ? model.tr("Crear administrador") : model.tr("Entrar")).fontWeight(.bold) }.frame(maxWidth: .infinity).frame(height: 40)
                         }
                         .buttonStyle(.borderedProminent)
-                        .disabled(name.isEmpty || password.count < (setup ? 8 : 1) || (setup && code.isEmpty) || model.busy || target == nil || (setup && target != model.origin))
+                        .disabled(name.isEmpty || password.count < (setup ? 8 : 1) || (setup && code.isEmpty) || (!setup && model.codeAsked && otp.isEmpty) || model.busy || target == nil || (setup && target != model.origin))
                         .confirmationDialog(model.tr("¿Enviar la contraseña sin cifrar?"), isPresented: $askPlain, titleVisibility: .visible) {
                             Button(model.tr("Enviar sin cifrar"), role: .destructive) { send() }
                             Button(model.tr("Cancelar"), role: .cancel) {}
@@ -230,6 +238,10 @@ private struct EntryView: View {
                 }.padding(24)
             }
         }
+        .onChange(of: host) { _ in model.forgetCodeAsked() }
+        .onChange(of: port) { _ in model.forgetCodeAsked() }
+        .onChange(of: name) { _ in model.forgetCodeAsked() }
+        .onChange(of: password) { _ in model.forgetCodeAsked() }
         .onAppear {
             let shown = ServerEndpoint.entryFields(model.origin)
             host = shown.host
