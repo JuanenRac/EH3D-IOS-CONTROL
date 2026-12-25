@@ -175,8 +175,8 @@ final class SettingsContractTests: XCTestCase {
         let contract = try contractCopy()
         let policy = contract.settings.filter { $0.write.via == "policy" }
         let file = contract.settings.filter { $0.write.via == "file" }
-        XCTAssertEqual(policy.count, 38)
-        XCTAssertEqual(file.count, 81)
+        XCTAssertEqual(policy.count, 40)
+        XCTAssertEqual(file.count, 89)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 44)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" && $0.write.mode == "any" }.count, 11)
         XCTAssertTrue(policy.allSatisfy { $0.write.method == "PUT" && writePath($0) == "/auth/policy" && $0.role == "admin" })
