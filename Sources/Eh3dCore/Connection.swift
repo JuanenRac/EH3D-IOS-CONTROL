@@ -185,6 +185,30 @@ private func numberText(_ number: NSNumber) -> String {
     return "\(value)"
 }
 
+/// The version of the firmware of one node as `GET /nodes/versions` lists it, read only: there is no order that updates a node. What the server does not know stays nil.
+/// `kind` is `feeder`, `head` or `drill_head`; `state` is `unchecked`, `unknown`, `behind`, `current` or `ahead`.
+public struct NodeVersion: Equatable, Sendable {
+    public let kind: String
+    public let id: String
+    public let name: String
+    public let version: String?
+    public let expected: String?
+    public let state: String
+    public let notice: Bool
+}
+
+/// The nodes of the answer `{"nodes": [...]}`; a node without an id or of a kind this app does not know is left out, and a state it does not know is one that cannot be read, never a good one.
+public func parseNodeVersions(_ body: String) throws -> [NodeVersion] {
+    guard let root = try JSONSerialization.jsonObject(with: Data(body.utf8)) as? [String: Any] else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not an object") }
+    let list = root["nodes"] as? [Any] ?? []
+    return list.compactMap { item -> NodeVersion? in
+        guard let n = item as? [String: Any], let id = n["id"] as? String, !id.isEmpty, let kind = n["kind"] as? String, ["feeder", "head", "drill_head"].contains(kind) else { return nil }
+        let text = { (key: String) -> String? in (n[key] as? String).flatMap { $0.isEmpty ? nil : $0 } }
+        let state = text("state").flatMap { ["unchecked", "unknown", "behind", "current", "ahead"].contains($0) ? $0 : nil } ?? "unknown"
+        return NodeVersion(kind: kind, id: id, name: text("name") ?? id, version: text("version"), expected: text("expected"), state: state, notice: n["notice"] as? Bool ?? false)
+    }
+}
+
 /// A feeder or head node of a pick-and-place machine as `GET /pnp/nodes` lists it. The phone only reads them (EH3D-STUDIO registers, changes and removes them). `ready` is the verdict of the server:
 /// only the healths `ok` and `warn` are ready and every other one is not, so an answer that does not say is not ready. The token of a node never comes in the answer (the server sends `********`) and is
 /// not read here. `facts` are the few numbers the node said last, as lines of text. `slow` is the warning of the server when it asks the node too slowly to keep it out of its safe state.

@@ -139,6 +139,8 @@ final class AppModel: ObservableObject {
     @Published var positions: [String: CncPosition] = [:]
     /// The feeder and head nodes of the pick-and-place machines, read only; empty while the server has none or has the nodes switched off.
     @Published var pnpNodes: [PnpNode] = []
+    /// The firmware versions of the nodes, read only; empty while the server does not read them or does not have the route.
+    @Published var nodeVersions: [NodeVersion] = []
     /// The 3D printers the server watches, read only; hidden while the server has the list switched off or does not have it.
     @Published var printers = PrinterListing.hidden
     /// What each printer of the list says in plain words and how its last prints went, by the key of the printer; empty while the server does not give them (an older server) or the list is hidden. Read only.
@@ -321,7 +323,7 @@ final class AppModel: ObservableObject {
         api.token = ""
         login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
         codeAsked = false; twoStep = TwoStepState()
-        notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
+        notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; nodeVersions = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
         laserObjects = LaserObjectsState()
         phase = .signedOut
     }
@@ -884,6 +886,10 @@ final class AppModel: ObservableObject {
                     do { pnpNodes = try await api.pnpNodes() }
                     catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { pnpNodes = [] } }
                 } else { pnpNodes = [] }
+                if !workMachines.isEmpty {
+                    do { nodeVersions = try await api.nodeVersions() }
+                    catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { nodeVersions = [] } }
+                } else { nodeVersions = [] }
                 if !workMachines.isEmpty {
                     do { workJobs = try await api.workJobs() }
                     catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { workJobs = [] } }

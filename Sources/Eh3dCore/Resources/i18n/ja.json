@@ -713,5 +713,19 @@
  "Su servidor no ofrece la lista de avisos.": "お使いのサーバーには通知の一覧がありません。",
  "No hay avisos.": "通知はありません。",
  "Marcar todos como leídos": "すべて既読にする",
- "Marcar como leído": "既読にする"
+ "Marcar como leído": "既読にする",
+ "Versiones de los nodos": "ノードのバージョン",
+ "Nodo de alimentadores": "フィーダーノード",
+ "Nodo de cabezal": "ヘッドノード",
+ "Nodo del cabezal de taladrado": "ドリルヘッドのノード",
+ "Versión %s, esperada %s": "バージョン %s、想定 %s",
+ "desconocida": "不明",
+ "sin juzgar": "未判定",
+ "no se puede leer": "読み取れない",
+ "antigua": "古い",
+ "la esperada": "想定どおり",
+ "más nueva que la esperada": "想定より新しい",
+ "Nodos que hay que revisar: %d": "確認が必要なノード: %d",
+ "Revisa este nodo": "このノードを確認してください",
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "ノードは管理者がノード自身のパネルで更新します。サーバーは更新しません。"
 }

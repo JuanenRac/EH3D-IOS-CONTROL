@@ -292,6 +292,9 @@ public final class Eh3dApi: @unchecked Sendable {
     /// The feeder and head nodes of the pick-and-place machines, with their health as the server last saw it (read only; a server where the nodes are switched off answers 501).
     public func pnpNodes() async throws -> [PnpNode] { try parsePnpNodes(try await call("/pnp/nodes")) }
 
+    /// The firmware version of each node next to the one the server expects (read only; `501 node_versions_off` while the server does not read them).
+    public func nodeVersions() async throws -> [NodeVersion] { try parseNodeVersions(try await call("/nodes/versions")) }
+
     /// The 3D printers the server watches, read only: this GET is the only thing the phone asks about them (a server with the list switched off answers 501). An answer that is not the contract
     /// is `bad_json`, never an empty list.
     public func printers() async throws -> [Printer] {

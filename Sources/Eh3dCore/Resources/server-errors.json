@@ -1169,6 +1169,16 @@
 "没有可做的内容：程序没有可发送的行，或者全部已完成或已关闭。",
 "やることが残っていません。送る行がないか、すべて完了済みまたはオフです。"
 ],
+"node_versions_off":[
+"The versions of the nodes are not read on this server (node_versions_enabled).",
+"En este servidor no se leen las versiones de los nodos (node_versions_enabled).",
+"Su questo server non si leggono le versioni dei nodi (node_versions_enabled).",
+"Auf diesem Server werden die Versionen der Knoten nicht gelesen (node_versions_enabled).",
+"Les versions des nœuds ne sont pas lues sur ce serveur (node_versions_enabled).",
+"Neste servidor não se leem as versões dos nós (node_versions_enabled).",
+"此服务器不读取节点版本（node_versions_enabled）。",
+"このサーバーではノードのバージョンを読み取りません（node_versions_enabled）。"
+],
 "not_cancellable":[
 "The job cannot be cancelled in its present state.",
 "El trabajo no se puede cancelar en su estado actual.",

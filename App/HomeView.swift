@@ -56,6 +56,13 @@ struct HomeView: View {
                     ForEach(model.pnpNodes, id: \.id) { n in PnpNodeCard(model: model, n: n) }
                     Text(model.tr("Se registran y se cambian en EH3D-STUDIO.")).font(.caption).foregroundColor(Forge.dim)
                 }
+                if !model.nodeVersions.isEmpty {
+                    Title(model.tr("Versiones de los nodos"))
+                    let notices = model.nodeVersions.filter { $0.notice }.count
+                    if notices > 0 { Text(model.trf("Nodos que hay que revisar: %d", notices)).font(.body).foregroundColor(Forge.orange) }
+                    ForEach(model.nodeVersions, id: \.listKey) { n in NodeVersionCard(model: model, n: n) }
+                    Text(model.tr("Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.")).font(.caption).foregroundColor(Forge.dim)
+                }
                 PrintersSection(model: model)
                 FolderSection(model: model)
             }.padding(.horizontal, 16).padding(.top, 12)
