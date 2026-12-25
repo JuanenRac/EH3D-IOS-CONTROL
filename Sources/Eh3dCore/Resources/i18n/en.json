@@ -713,5 +713,19 @@
  "Su servidor no ofrece la lista de avisos.": "Your server does not offer the list of notices.",
  "No hay avisos.": "No notices.",
  "Marcar todos como leídos": "Mark all as read",
- "Marcar como leído": "Mark as read"
+ "Marcar como leído": "Mark as read",
+ "Versiones de los nodos": "Node versions",
+ "Nodo de alimentadores": "Feeder node",
+ "Nodo de cabezal": "Head node",
+ "Nodo del cabezal de taladrado": "Drill head node",
+ "Versión %s, esperada %s": "Version %s, expected %s",
+ "desconocida": "not known",
+ "sin juzgar": "not judged",
+ "no se puede leer": "cannot be read",
+ "antigua": "old",
+ "la esperada": "as expected",
+ "más nueva que la esperada": "newer than expected",
+ "Nodos que hay que revisar: %d": "Nodes that need a look: %d",
+ "Revisa este nodo": "Look at this node",
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "A node is updated at its own panel, by its administrator. The server never updates it."
 }

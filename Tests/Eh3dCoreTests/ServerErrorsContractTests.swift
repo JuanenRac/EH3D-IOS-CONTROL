@@ -28,6 +28,7 @@ final class ServerErrorsContractTests: XCTestCase {
         "cutter_does_not_fit", "paths_changed", "bad_setting", "setting_not_writable", "settings_file", "settings_write_off", "setting_not_stricter", "machine_limit_looser",
         "phone_file_off", "phone_file_refused", "phone_start_refused", "laser_adjust_limit", "laser_adjust_off", "voice_off", "voice_failed", "update_pending", "project_folder_off", "project_folder_unreadable",
         "totp_already_enabled", "totp_no_setup", "totp_not_enabled", "totp_required", "totp_invalid", "totp_used",
+        "node_versions_off",
     ]
 
     override func setUpWithError() throws {
@@ -55,7 +56,7 @@ final class ServerErrorsContractTests: XCTestCase {
     func testTheCodesAddedAfterTheCopyOfTheCatalogHaveTheirEightTexts() {
         let without = addedLater.filter { code in ServerErrors.languages.contains { ServerErrors.text(code, language: $0) == nil } }
         XCTAssertEqual(without, [])
-        XCTAssertEqual(addedLater.count, 87)
+        XCTAssertEqual(addedLater.count, 88)
         XCTAssertEqual(addedLater.count, Set(addedLater).count)
     }
 

@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.3.1` |
 | Maturité | Échafaudage |
-| Tests | 651 tests du paquet Swift |
+| Tests | 653 tests du paquet Swift |
 | Pile technique | Swift, SwiftUI |
 | Sur du matériel réel | Pas encore : l'application n'a pas été exécutée sur un iPhone, contre un vrai serveur ni avec une machine ; la première chose à essayer est de se connecter au EH3D-SERVER de l'atelier. |
 

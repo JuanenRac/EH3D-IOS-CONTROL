@@ -713,5 +713,19 @@
  "Su servidor no ofrece la lista de avisos.": "Ihr Server bietet keine Liste der Meldungen.",
  "No hay avisos.": "Keine Meldungen.",
  "Marcar todos como leídos": "Alle als gelesen markieren",
- "Marcar como leído": "Als gelesen markieren"
+ "Marcar como leído": "Als gelesen markieren",
+ "Versiones de los nodos": "Knotenversionen",
+ "Nodo de alimentadores": "Zuführerknoten",
+ "Nodo de cabezal": "Kopfknoten",
+ "Nodo del cabezal de taladrado": "Bohrkopfknoten",
+ "Versión %s, esperada %s": "Version %s, erwartet %s",
+ "desconocida": "unbekannt",
+ "sin juzgar": "nicht bewertet",
+ "no se puede leer": "nicht lesbar",
+ "antigua": "veraltet",
+ "la esperada": "wie erwartet",
+ "más nueva que la esperada": "neuer als erwartet",
+ "Nodos que hay que revisar: %d": "Zu prüfende Knoten: %d",
+ "Revisa este nodo": "Diesen Knoten prüfen",
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Ein Knoten wird an seinem eigenen Bedienfeld von seinem Administrator aktualisiert. Der Server aktualisiert ihn nie."
 }

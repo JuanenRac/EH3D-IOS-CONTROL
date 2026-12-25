@@ -79,6 +79,42 @@ struct PnpNodeCard: View {
     }
 }
 
+extension NodeVersion {
+    var listKey: String { kind + "-" + id }
+}
+
+/// The firmware version of one node, the one the server expects and how they compare. Read only: a node is updated at its own panel.
+struct NodeVersionCard: View {
+    @ObservedObject var model: AppModel
+    let n: NodeVersion
+
+    var body: some View {
+        let color: Color
+        let state: String
+        switch n.state {
+        case "current": color = Forge.green; state = model.tr("la esperada")
+        case "behind": color = Forge.danger; state = model.tr("antigua")
+        case "unchecked": color = Forge.dim; state = model.tr("sin juzgar")
+        case "ahead": color = Forge.dim; state = model.tr("más nueva que la esperada")
+        default: color = Forge.orange; state = model.tr("no se puede leer")
+        }
+        let kind = n.kind == "feeder" ? model.tr("Nodo de alimentadores") : n.kind == "head" ? model.tr("Nodo de cabezal") : model.tr("Nodo del cabezal de taladrado")
+        let unknown = model.tr("desconocida")
+        return Card(accent: color) {
+            HStack(spacing: 10) {
+                VStack(alignment: .leading) {
+                    Text(n.name).font(.headline).foregroundColor(Forge.text)
+                    Text(kind).font(.caption).foregroundColor(Forge.dim)
+                }
+                Spacer()
+                Pill(text: state, color: color)
+            }
+            Text(model.trf("Versión %s, esperada %s", n.version ?? unknown, n.expected ?? unknown)).font(.caption).foregroundColor(Forge.text)
+            if n.notice { Text(model.tr("Revisa este nodo")).font(.caption).foregroundColor(Forge.orange) }
+        }
+    }
+}
+
 /// What a button of the card asks a second time before it does anything.
 private enum Pending: Equatable {
     case release

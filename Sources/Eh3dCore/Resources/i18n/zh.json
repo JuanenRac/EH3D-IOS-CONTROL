@@ -713,5 +713,19 @@
  "Su servidor no ofrece la lista de avisos.": "您的服务器不提供通知列表。",
  "No hay avisos.": "没有通知。",
  "Marcar todos como leídos": "全部标记为已读",
- "Marcar como leído": "标记为已读"
+ "Marcar como leído": "标记为已读",
+ "Versiones de los nodos": "节点版本",
+ "Nodo de alimentadores": "供料器节点",
+ "Nodo de cabezal": "贴装头节点",
+ "Nodo del cabezal de taladrado": "钻孔头节点",
+ "Versión %s, esperada %s": "版本 %s，期望 %s",
+ "desconocida": "未知",
+ "sin juzgar": "未判断",
+ "no se puede leer": "无法读取",
+ "antigua": "过旧",
+ "la esperada": "符合期望",
+ "más nueva que la esperada": "比期望新",
+ "Nodos que hay que revisar: %d": "需要查看的节点：%d",
+ "Revisa este nodo": "请查看此节点",
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "节点由其管理员在节点自己的面板上更新。服务器从不更新节点。"
 }

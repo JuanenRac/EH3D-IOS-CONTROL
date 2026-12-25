@@ -713,5 +713,19 @@
  "Su servidor no ofrece la lista de avisos.": "O seu servidor não disponibiliza a lista de avisos.",
  "No hay avisos.": "Não há avisos.",
  "Marcar todos como leídos": "Marcar todos como lidos",
- "Marcar como leído": "Marcar como lido"
+ "Marcar como leído": "Marcar como lido",
+ "Versiones de los nodos": "Versões dos nós",
+ "Nodo de alimentadores": "Nó de alimentadores",
+ "Nodo de cabezal": "Nó de cabeça",
+ "Nodo del cabezal de taladrado": "Nó da cabeça de furação",
+ "Versión %s, esperada %s": "Versão %s, esperada %s",
+ "desconocida": "desconhecida",
+ "sin juzgar": "não avaliada",
+ "no se puede leer": "não se consegue ler",
+ "antigua": "antiga",
+ "la esperada": "a esperada",
+ "más nueva que la esperada": "mais recente do que a esperada",
+ "Nodos que hay que revisar: %d": "Nós a verificar: %d",
+ "Revisa este nodo": "Verifique este nó",
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Um nó atualiza-se no seu próprio painel, pelo seu administrador. O servidor nunca o atualiza."
 }

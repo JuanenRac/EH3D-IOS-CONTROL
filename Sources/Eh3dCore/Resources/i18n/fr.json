@@ -713,5 +713,19 @@
  "Su servidor no ofrece la lista de avisos.": "Votre serveur ne propose pas la liste des avis.",
  "No hay avisos.": "Aucun avis.",
  "Marcar todos como leídos": "Tout marquer comme lu",
- "Marcar como leído": "Marquer comme lu"
+ "Marcar como leído": "Marquer comme lu",
+ "Versiones de los nodos": "Versions des nœuds",
+ "Nodo de alimentadores": "Nœud d'alimentateurs",
+ "Nodo de cabezal": "Nœud de tête",
+ "Nodo del cabezal de taladrado": "Nœud de la tête de perçage",
+ "Versión %s, esperada %s": "Version %s, attendue %s",
+ "desconocida": "inconnue",
+ "sin juzgar": "non jugée",
+ "no se puede leer": "illisible",
+ "antigua": "ancienne",
+ "la esperada": "celle attendue",
+ "más nueva que la esperada": "plus récente qu'attendu",
+ "Nodos que hay que revisar: %d": "Nœuds à vérifier : %d",
+ "Revisa este nodo": "Vérifiez ce nœud",
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Un nœud se met à jour sur son propre panneau, par son administrateur. Le serveur ne le met jamais à jour."
 }
