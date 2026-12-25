@@ -115,7 +115,7 @@ final class SettingsContractTests: XCTestCase {
     func testTheCopyIsTheContractOfTheServerWith160SettingsInEighteenGroups() throws {
         let contract = try contractCopy()
         XCTAssertEqual(contract.schema, "eh3d.settings.contract/1")
-        XCTAssertEqual(contract.settings.count, 163)
+        XCTAssertEqual(contract.settings.count, 173)
         XCTAssertEqual(contract.groups.count, 18)
         XCTAssertEqual(contract.languages, contractLanguages)
         XCTAssertEqual(Set(contract.settings.map { $0.key }).count, contract.settings.count)
