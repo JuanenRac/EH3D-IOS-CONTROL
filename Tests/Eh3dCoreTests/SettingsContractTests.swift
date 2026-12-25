@@ -112,10 +112,10 @@ final class SettingsContractTests: XCTestCase {
 
     // ---- the copy of the app
 
-    func testTheCopyIsTheContractOfTheServerWith154SettingsInEighteenGroups() throws {
+    func testTheCopyIsTheContractOfTheServerWith156SettingsInEighteenGroups() throws {
         let contract = try contractCopy()
         XCTAssertEqual(contract.schema, "eh3d.settings.contract/1")
-        XCTAssertEqual(contract.settings.count, 154)
+        XCTAssertEqual(contract.settings.count, 156)
         XCTAssertEqual(contract.groups.count, 18)
         XCTAssertEqual(contract.languages, contractLanguages)
         XCTAssertEqual(Set(contract.settings.map { $0.key }).count, contract.settings.count)
@@ -125,7 +125,7 @@ final class SettingsContractTests: XCTestCase {
         let contract = try contractCopy()
         let keys = Set(contract.settings.map { $0.key })
         for key in ["grbl_stop_wait_s", "resume_safe_z_mm", "resume_spindle_wait_s", "resume_plunge_feed_mm_min", "resume_position_tolerance_um"] { XCTAssertTrue(keys.contains(key), key) }
-        let written: Set<String> = ["", "days", "gigabytes", "hours", "kilobytes", "lines", "megabytes", "mm", "\u{00b5}m", "mm/min", "places", "seconds"]
+        let written: Set<String> = ["", "days", "gigabytes", "hours", "kilobytes", "lines", "megabytes", "minutes", "mm", "\u{00b5}m", "mm/min", "places", "seconds"]
         for s in contract.settings { XCTAssertTrue(written.contains(unitText(s.unit)), "\(s.key) \(s.unit ?? "")") }
         XCTAssertEqual(unitText("millimetres"), "mm")
         XCTAssertEqual(unitText("micrometres"), "\u{00b5}m")
@@ -138,6 +138,27 @@ final class SettingsContractTests: XCTestCase {
         XCTAssertNil(resumeRefusal(status: 422, code: "bad_request", detail: "bad_request"))
         XCTAssertNil(resumeRefusal(status: 422, code: "no_work", detail: "every hole is done"))
         XCTAssertNil(resumeRefusal(status: 409, code: "not_stopped", detail: "the job is running"))
+    }
+
+    func testTheHeatersOfAnIdlePrinterAreASwitchAndANumberOfMinutesOfTheSecurityPage() throws {
+        let contract = try contractCopy()
+        let off = try XCTUnwrap(contract.settings.first { $0.key == "printer_idle_heat_off" })
+        let minutes = try XCTUnwrap(contract.settings.first { $0.key == "printer_idle_heat_off_min" })
+        XCTAssertEqual(controlKind(off), .toggle)
+        XCTAssertEqual(controlKind(minutes), .number)
+        XCTAssertEqual(off.defaultValue, .bool(true))
+        XCTAssertEqual(minutes.defaultValue, .int(30))
+        XCTAssertEqual(minutes.min, 1); XCTAssertEqual(minutes.max, 1440); XCTAssertEqual(minutes.unit, "minutes")
+        for s in [off, minutes] {
+            XCTAssertEqual(s.group, "machines")
+            XCTAssertEqual(writePath(s), "/auth/policy")
+            XCTAssertTrue(s.confirmWhenLooser)
+            XCTAssertTrue(canWriteSetting(role: "admin", s))
+            XCTAssertFalse(canWriteSetting(role: "operator", s))
+        }
+        XCTAssertEqual(parseTyped(minutes, "45"), .ok(.int(45)))
+        XCTAssertEqual(parseTyped(minutes, "0"), .bad(.number))
+        XCTAssertEqual(parseTyped(minutes, "1441"), .bad(.number))
     }
 
     func testEveryTextOfTheCopyIsInTheEightLanguages() throws {
@@ -154,7 +175,7 @@ final class SettingsContractTests: XCTestCase {
         let contract = try contractCopy()
         let policy = contract.settings.filter { $0.write.via == "policy" }
         let file = contract.settings.filter { $0.write.via == "file" }
-        XCTAssertEqual(policy.count, 33)
+        XCTAssertEqual(policy.count, 35)
         XCTAssertEqual(file.count, 77)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 44)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" && $0.write.mode == "any" }.count, 11)
@@ -181,7 +202,7 @@ final class SettingsContractTests: XCTestCase {
         SettingsTexts.ensureBundled()
         XCTAssertTrue(EmbeddedContract.loaded)
         XCTAssertTrue(SettingsTexts.loaded)
-        XCTAssertEqual(EmbeddedContract.get().settings.count, 154)
+        XCTAssertEqual(EmbeddedContract.get().settings.count, 156)
     }
 
     // ---- the groups
