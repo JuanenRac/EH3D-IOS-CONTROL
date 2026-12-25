@@ -4,8 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.3] - Notices without details unless asked for (source only, not compiled or tried on a phone)
+
 - **The copy of the settings contract follows the server:** it has its 173 settings, with those of the node firmware updates and of the state over MQTT (the phones add no new function for them).
 - **Change of behaviour: the notices of the app no longer name the machine or the job (not compiled, not tried on a phone):** a new switch, *Show the details in the notices*, off by default, decides it; off, a notice only says that a machine needs attention, also with the phone unlocked, and the details are in the app. It does not change the notices that the push service sends with the app closed. The texts are in the eight languages (translations not reviewed by a native speaker).
+
 ## [0.3.2] - Node firmware versions, server notices, four themes and the server switch for moving by hand (not compiled, not tried on an iPhone)
 
 - **A source-only release:** there is no app archive or binary for macOS or iOS. This version has not been compiled and has not been tried on an iPhone; only the Python checks of the repository were run. The package has 666 test methods (`func test...` in `Tests/`, counted in the source, not run for this version). The README in eight languages lists the new pages and the current counts of the settings page (163 settings in 18 groups), and `docs/PLATFORM_DIFFERENCES.md` follows them.
