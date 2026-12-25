@@ -45,6 +45,14 @@ ANDROID_ONLY.update({phrase: _UPDATE for phrase in (
     "El lanzamiento no publica la huella SHA-256 del APK: no se puede comprobar y no se instala.", "No se pudo leer quién firmó el APK descargado: no se instala.",
 )})
 
+_RECORD = "the iPhone app does not download its own updates, so the checks of the signed record of a release are Android's"
+ANDROID_ONLY.update({phrase: _RECORD for phrase in (
+    "El lanzamiento no publica su registro firmado (eh3d-release.json y eh3d-release.json.sig): no se instala.",
+    "La firma del registro del lanzamiento no es válida: no se instala.",
+    "El registro firmado no es de esta aplicación o de esta versión: no se instala.",
+    "El APK descargado no coincide con el registro firmado: no se instala.",
+)})
+
 _SERVER_APP = "an iPhone cannot install an app by itself, so only the Android app takes its new version from the server"
 ANDROID_ONLY.update({phrase: _SERVER_APP for phrase in (
     "El APK descargado no es la versión que anunció el servidor.", "El archivo descargado no coincide con la huella SHA-256 que dio el servidor: no se instala.",

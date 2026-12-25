@@ -706,5 +706,12 @@
   "Forge (como BUNGARD-GUI)": "Forge（同 BUNGARD-GUI）",
   "Papel (claro)": "纸张（浅色）",
   "Neón": "霓虹",
-  "Medianoche": "午夜"
+  "Medianoche": "午夜",
+ "La máquina ha detenido un trabajo.": "机器停止了一个作业。",
+ "Un trabajo está en pausa.": "有作业已暂停。",
+ "El servidor tiene un aviso.": "服务器有一条通知。",
+ "Su servidor no ofrece la lista de avisos.": "您的服务器不提供通知列表。",
+ "No hay avisos.": "没有通知。",
+ "Marcar todos como leídos": "全部标记为已读",
+ "Marcar como leído": "标记为已读"
 }

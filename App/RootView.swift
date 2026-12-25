@@ -57,6 +57,7 @@ private struct Frame: View {
                 case .about: AboutView(model: model)
                 case .languages: LanguageView(model: model)
                 case .themes: ThemeView(model: model)
+                case .notices: NoticesView(model: model)
                 case .attachments: AttachmentsView(model: model)
                 case .serverSettings: ServerSettingsView(model: model)
                 case .machine(let id): MachineView(model: model, id: id)

@@ -12,6 +12,8 @@ import Eh3dCore
 
 enum Page: Hashable {
     case home, jobs, more, help, about, languages, themes
+    /// The notices of the server.
+    case notices
     /// The attachments of an `.eh3d` file of the phone.
     case attachments
     /// Every setting and switch of the server, drawn from its contract.
@@ -130,6 +132,8 @@ final class AppModel: ObservableObject {
     private var searchTimer: Task<Void, Never>?
     /// The open logins of the person (this phone, Studio, the others) and the machines of the plugins of the server.
     @Published var sessionList: [AuthSession] = []
+    /// The notices of the server; nothing is marked as read until the person says so.
+    @Published var notices = NoticeList()
     @Published var workMachines: [WorkMachine] = []
     /// The last position read of each CNC machine, by id of the machine; read only and only when the person asks (nothing is polled).
     @Published var positions: [String: CncPosition] = [:]
@@ -317,7 +321,7 @@ final class AppModel: ObservableObject {
         api.token = ""
         login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
         codeAsked = false; twoStep = TwoStepState()
-        sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
+        notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
         laserObjects = LaserObjectsState()
         phase = .signedOut
     }
@@ -480,6 +484,30 @@ final class AppModel: ObservableObject {
 
     /// The person says the recovery codes are kept: they are not shown again.
     func twoStepSaved() { twoStep.recovery = [] }
+
+    // ---- the notices of the server
+    /// The list, or "not offered" for a server without it (404) and a login that may not read it (403). Anything else is for the caller.
+    private func readNotices() async throws -> NoticeList {
+        do { return NoticeList(items: try await api.notifications(), loaded: true) }
+        catch let e as ApiError where e.status == 403 || e.status == 404 { return NoticeList(loaded: true, absent: true) }
+    }
+
+    func loadNotices() {
+        Task {
+            do { notices = try await readNotices() }
+            catch let e as ApiError { if e.unauthorized { signOut() } else if e.status != 0 { message = text(e) } }
+            catch { message = error.localizedDescription }
+        }
+    }
+
+    func markNotices(_ ids: [Int]) {
+        if ids.isEmpty { return }
+        Task {
+            do { try await api.markNotificationsRead(ids); notices = notices.markedRead(ids) }
+            catch let e as ApiError { if e.unauthorized { signOut() } else { message = text(e) } }
+            catch { message = error.localizedDescription }
+        }
+    }
 
     // ---- the open logins
     func loadSessions() {
@@ -846,6 +874,7 @@ final class AppModel: ObservableObject {
                 if page == here { jobs = list }
             case .job(let id): job = try await api.job(id)
             case .jobs: jobs = try await api.jobs()
+            case .notices: notices = try await readNotices()
             case .home:
                 // a server without plugins has none
                 do { workMachines = try await api.workMachines() }
@@ -867,7 +896,7 @@ final class AppModel: ObservableObject {
             }
             link = link.succeeded(nowMs: clock())
         } catch let e as ApiError {
-            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; twoStep = TwoStepState(); printers = .hidden; printerWords = [:]; folder = .idle; phase = .signedOut; poller?.cancel(); stopListening() }
+            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; twoStep = TwoStepState(); notices = NoticeList(); printers = .hidden; printerWords = [:]; folder = .idle; phase = .signedOut; poller?.cancel(); stopListening() }
             else if let why = classifyFailure(status: e.status, code: e.code) { link = link.failed(why, nowMs: clock()) }
             else { link = link.succeeded(nowMs: clock()) }   // an answer of the server itself (a job that is gone) is a link that works
         } catch { link = link.failed(.unreachable, nowMs: clock()) }

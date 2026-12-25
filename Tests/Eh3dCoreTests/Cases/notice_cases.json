@@ -1,0 +1,36 @@
+[
+  {
+    "name": "every kind, read and unread, with the sentence of each",
+    "answer": {
+      "notifications": [
+        { "id": 7, "at": 1700000600, "kind": "job.waiting", "title": "A job waits for the operator", "data": { "machine": "bungard1", "name": "board" }, "read": false },
+        { "id": 6, "at": 1700000500, "kind": "job.done", "title": "A job finished", "data": {}, "read": true },
+        { "id": 5, "at": 1700000400, "kind": "job.failed", "title": "A job failed", "read": false },
+        { "id": 4, "at": 1700000300, "kind": "job.cancelled", "title": "A job was stopped by the machine", "read": false },
+        { "id": 3, "at": 1700000200, "kind": "job.paused", "title": "A job is held", "read": true },
+        { "id": 2, "at": 1700000100, "kind": "something.new", "title": "?", "read": false }
+      ]
+    },
+    "list": [
+      { "id": 7, "name": "board", "machine": "bungard1", "sentence": "Un trabajo espera al operario.", "read": false },
+      { "id": 6, "name": "", "machine": "", "sentence": "Un trabajo ha terminado.", "read": true },
+      { "id": 5, "name": "", "machine": "", "sentence": "Un trabajo ha fallado.", "read": false },
+      { "id": 4, "name": "", "machine": "", "sentence": "La máquina ha detenido un trabajo.", "read": false },
+      { "id": 3, "name": "", "machine": "", "sentence": "Un trabajo está en pausa.", "read": true },
+      { "id": 2, "name": "", "machine": "", "sentence": "El servidor tiene un aviso.", "read": false }
+    ],
+    "unread": [7, 5, 4, 2]
+  },
+  {
+    "name": "a notice without an id cannot be marked and is left out",
+    "answer": { "notifications": [ { "kind": "job.done", "title": "x", "read": false } ] },
+    "list": [],
+    "unread": []
+  },
+  {
+    "name": "an answer that is not the list",
+    "answer": { "error": "not_found" },
+    "list": null,
+    "unread": []
+  }
+]

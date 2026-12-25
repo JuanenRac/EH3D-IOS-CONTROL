@@ -706,5 +706,12 @@
   "Forge (como BUNGARD-GUI)": "Forge (wie BUNGARD-GUI)",
   "Papel (claro)": "Papier (hell)",
   "Neón": "Neon",
-  "Medianoche": "Mitternacht"
+  "Medianoche": "Mitternacht",
+ "La máquina ha detenido un trabajo.": "Die Maschine hat einen Auftrag angehalten.",
+ "Un trabajo está en pausa.": "Ein Auftrag ist angehalten.",
+ "El servidor tiene un aviso.": "Der Server hat eine Meldung.",
+ "Su servidor no ofrece la lista de avisos.": "Ihr Server bietet keine Liste der Meldungen.",
+ "No hay avisos.": "Keine Meldungen.",
+ "Marcar todos como leídos": "Alle als gelesen markieren",
+ "Marcar como leído": "Als gelesen markieren"
 }

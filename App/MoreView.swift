@@ -79,6 +79,11 @@ struct MoreView: View {
                     Button(model.tr("Cerrar sesión")) { model.signOut() }.buttonStyle(.bordered)
                     Button(model.tr("Cerrar la sesión en todos los aparatos")) { model.signOut(everywhere: true) }.buttonStyle(.bordered)
                 }
+                if !model.notices.absent {
+                    Card {
+                        Button { model.open(.notices) } label: { HStack { Text(model.tr("Avisos")).foregroundColor(Forge.text); Spacer(); Text(model.notices.unread.isEmpty ? "›" : "\(model.notices.unread.count)").foregroundColor(Forge.amber) } }
+                    }
+                }
                 TwoStepCard(model: model)
                 if !model.sessionList.isEmpty {
                     Card {
@@ -148,7 +153,7 @@ struct MoreView: View {
                 }
             }.padding(.horizontal, 16)
         }
-        .onAppear { model.loadSessions(); model.loadSwitches(); model.loadTwoStep() }
+        .onAppear { model.loadNotices(); model.loadSessions(); model.loadSwitches(); model.loadTwoStep() }
     }
 
     /// Looks at the newest release of this project on GitHub (public, no sign-in); iPhones cannot be updated from outside the store, so the app only tells and links to it.
