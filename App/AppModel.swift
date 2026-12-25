@@ -85,6 +85,8 @@ final class AppModel: ObservableObject {
     @Published var holdSettings = HoldSettings()
     /// Whether the unlock of the iPhone (passcode, or Face ID / Touch ID when the person uses them) is asked before a release, a move by hand, a test fire, a change of safety and the orders to a Bambu printer (on by default).
     @Published var askPhoneLock = PhoneLock.askByDefault
+    /// Whether a notice names the machine and what happened; off, which is the default, it only says that a machine needs attention.
+    @Published var noticeDetails = false
     @Published var handUnlocked: Set<String> = []
     /// Whether the server has moving by hand and the test fire switched off (`hand_motion_enabled`, off by default there), as last read or as a refusal said.
     @Published var handMotionOff = false
@@ -199,6 +201,7 @@ final class AppModel: ObservableObject {
         language = chosen
         origin = prefs.get("origin") ?? ""
         confirmStart = prefs.get("confirm_start") != "0"
+        noticeDetails = prefs.get("notice_details") == "1"
         let holdStore = prefs
         holdSettings = HoldSettings.read { holdStore.get($0) }
         askPhoneLock = prefs.get(PhoneLock.switchKey).map { $0 != "0" } ?? PhoneLock.askByDefault
@@ -674,6 +677,7 @@ final class AppModel: ObservableObject {
             done()
         }
     }
+    func setNoticeDetails(_ value: Bool) { noticeDetails = value; prefs.put("notice_details", value ? "1" : "0") }
     func setAskPhoneLock(_ value: Bool) { loosen(value) { self.askPhoneLock = value; self.prefs.put(PhoneLock.switchKey, value ? "1" : "0") } }
     func setPinServerKey(_ value: Bool) { loosen(value) { self.pinServerKey = value; self.trust.pinning = value; self.prefs.put(TrustDelegate.pinSwitch, value ? "1" : "0") } }
 
@@ -946,7 +950,9 @@ final class AppModel: ObservableObject {
 
     private func notify(_ title: String, _ body: String) {
         let content = UNMutableNotificationContent()
-        content.title = title; content.body = body; content.sound = .default
+        content.title = noticeDetails ? title : "EH3D"
+        content.body = noticeDetails ? body : tr("Una máquina necesita atención.")
+        content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
     }
 

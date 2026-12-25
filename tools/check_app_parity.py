@@ -27,7 +27,7 @@ APPS = {
 CATALOG_FILE = "error-codes.json"
 # the files that both apps carry byte for byte as data: the copy of the contract of the server, the sentences of the settings page in eight languages, the catalog of warnings of the server and the texts of the page of the objects of a laser job
 ASSET_FILES = ("settings-contract.json", "settings-texts.json", "warning-codes.json", "laser-objects-texts.json")
-# the phrases that only the iPhone app has, with the reason (the system makes the difference); none at the moment
+# the phrases that only the iPhone app has, with the reason (the system makes the difference)
 IOS_ONLY: dict = {}
 
 # the phrases that only the Android app has, with the reason (the system makes the difference)
@@ -73,7 +73,11 @@ ANDROID_ONLY.update({phrase: _LOCK for phrase in ("Confirmar la orden",)})
 _LOCKED_SCREEN = "on the iPhone what a notice shows on the locked screen is chosen in the settings of the system, not by the app"
 ANDROID_ONLY.update({phrase: _LOCKED_SCREEN for phrase in (
     "Mostrar los avisos en la pantalla bloqueada",
-    "Apagado por defecto: los avisos de las máquinas no aparecen en la pantalla bloqueada; se ven al desbloquear el móvil.",
+    "Apagado por defecto: la pantalla bloqueada solo dice que una máquina necesita atención; los detalles se ven al desbloquear el móvil.",
+)})
+IOS_ONLY.update({phrase: _LOCKED_SCREEN for phrase in (
+    "Mostrar los detalles en los avisos",
+    "Apagado por defecto: los avisos solo dicen que una máquina necesita atención, también con el móvil desbloqueado; los detalles se ven en la app.",
 )})
 
 
