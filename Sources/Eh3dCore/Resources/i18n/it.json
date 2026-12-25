@@ -706,5 +706,12 @@
   "Forge (como BUNGARD-GUI)": "Forge (come BUNGARD-GUI)",
   "Papel (claro)": "Carta (chiaro)",
   "Neón": "Neon",
-  "Medianoche": "Mezzanotte"
+  "Medianoche": "Mezzanotte",
+ "La máquina ha detenido un trabajo.": "La macchina ha fermato un lavoro.",
+ "Un trabajo está en pausa.": "Un lavoro è in pausa.",
+ "El servidor tiene un aviso.": "Il server ha un avviso.",
+ "Su servidor no ofrece la lista de avisos.": "Il tuo server non offre l'elenco degli avvisi.",
+ "No hay avisos.": "Nessun avviso.",
+ "Marcar todos como leídos": "Segna tutti come letti",
+ "Marcar como leído": "Segna come letto"
 }

@@ -255,6 +255,11 @@ public final class Eh3dApi: @unchecked Sendable {
     }
 
     /// The open logins of the person who asks (`GET /auth/sessions`), the newest first.
+    public func notifications() async throws -> [ServerNotice] { try read(parseNotices(try await call("/notifications?limit=100"))) }
+
+    /// Marks as read the notices that are named, for this person only.
+    public func markNotificationsRead(_ ids: [Int]) async throws { _ = try await call("/notifications/read", method: "POST", body: readNoticesBody(ids)) }
+
     public func sessions() async throws -> [AuthSession] { try parseSessions(try await call("/auth/sessions")) }
 
     /// Closes one login of the list (a phone that was lost): its token stops working at once.

@@ -706,5 +706,12 @@
   "Forge (como BUNGARD-GUI)": "Forge (as BUNGARD-GUI)",
   "Papel (claro)": "Paper (light)",
   "Neón": "Neon",
-  "Medianoche": "Midnight"
+  "Medianoche": "Midnight",
+ "La máquina ha detenido un trabajo.": "The machine stopped a job.",
+ "Un trabajo está en pausa.": "A job is held.",
+ "El servidor tiene un aviso.": "The server has a notice.",
+ "Su servidor no ofrece la lista de avisos.": "Your server does not offer the list of notices.",
+ "No hay avisos.": "No notices.",
+ "Marcar todos como leídos": "Mark all as read",
+ "Marcar como leído": "Mark as read"
 }
