@@ -459,6 +459,16 @@
 "采样数超出范围。",
 "サンプル数が範囲外です。"
 ],
+"bad_schedule_time":[
+"That time cannot be used: it must exist, be in the future and at most a year ahead.",
+"Esa hora no sirve: debe existir, ser futura y como mucho dentro de un año.",
+"Quell'ora non va bene: deve esistere, essere futura e al massimo tra un anno.",
+"Diese Zeit geht nicht: Sie muss existieren, in der Zukunft und höchstens ein Jahr entfernt sein.",
+"Cette heure ne convient pas : elle doit exister, être future et au plus dans un an.",
+"Essa hora não serve: tem de existir, ser futura e no máximo daqui a um ano.",
+"该时间不可用：必须存在、在将来且最多一年之内。",
+"その日時は使えません。実在する未来の日時で、1 年以内にしてください。"
+],
 "bad_scope":[
 "One of the scopes of the token is not one the server knows.",
 "Uno de los ámbitos del token no es de los que conoce el servidor.",
@@ -838,6 +848,16 @@
 "O token não tem o âmbito necessário, ou o pedido daria mais do que o token tem (ou duraria mais do que ele).",
 "该令牌缺少所需的权限范围，或该请求授予的内容超出令牌本身（或有效期更长）。",
 "トークンに必要なスコープがないか、この要求はトークンが持つ以上の権限を与える（またはトークンより長く有効になる）ものです。"
+],
+"hand_motion_off":[
+"Moving by hand and the test fire are off on this server (the setting hand_motion_enabled).",
+"El movimiento a mano y el disparo de prueba están apagados en este servidor (ajuste hand_motion_enabled).",
+"Il movimento manuale e lo sparo di prova sono spenti su questo server (impostazione hand_motion_enabled).",
+"Handbetrieb und Testschuss sind auf diesem Server ausgeschaltet (Einstellung hand_motion_enabled).",
+"Le déplacement manuel et le tir d'essai sont désactivés sur ce serveur (réglage hand_motion_enabled).",
+"O movimento à mão e o disparo de teste estão desligados neste servidor (definição hand_motion_enabled).",
+"此服务器已关闭手动移动和试射（设置 hand_motion_enabled）。",
+"このサーバーでは手動移動とテスト照射がオフです (設定 hand_motion_enabled)。"
 ],
 "hash_mismatch":[
 "The bytes of the upload do not have the declared SHA-256: the upload was discarded.",
@@ -1569,6 +1589,16 @@
 "您等待或运行的任务数已达单个用户的上限。",
 "待機中・実行中のタスク数が、1 人のユーザーに許される上限に達しています。"
 ],
+"schedule_off":[
+"Scheduled jobs are off on this server (the setting job_schedule_enabled).",
+"Los trabajos programados están desactivados en este servidor (ajuste job_schedule_enabled).",
+"I lavori programmati sono disattivati su questo server (impostazione job_schedule_enabled).",
+"Geplante Aufträge sind auf diesem Server ausgeschaltet (Einstellung job_schedule_enabled).",
+"Les travaux programmés sont désactivés sur ce serveur (réglage job_schedule_enabled).",
+"Os trabalhos programados estão desativados neste servidor (definição job_schedule_enabled).",
+"此服务器已关闭定时作业（设置 job_schedule_enabled）。",
+"このサーバーでは予約ジョブがオフです (設定 job_schedule_enabled)。"
+],
 "sensor_fault":[
 "A heater reads below the minimum temperature, which means a broken sensor: the printer was stopped and latched.",
 "Un calentador marca por debajo de la temperatura mínima, señal de un sensor roto: la impresora se detuvo y quedó bloqueada.",
@@ -2008,6 +2038,16 @@
 "Não há nenhum projeto com este id, ou pertence a outra pessoa.",
 "没有此 ID 的项目，或它属于别人。",
 "この ID のプロジェクトはないか、他の人のものです。"
+],
+"unknown_schedule":[
+"That scheduled job is not there.",
+"Ese trabajo programado no existe.",
+"Quel lavoro programmato non esiste.",
+"Diesen geplanten Auftrag gibt es nicht.",
+"Ce travail programmé n'existe pas.",
+"Esse trabalho programado não existe.",
+"该定时作业不存在。",
+"その予約ジョブはありません。"
 ],
 "unknown_session":[
 "That login does not exist or has ended.",

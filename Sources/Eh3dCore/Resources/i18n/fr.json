@@ -561,6 +561,7 @@
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "Ce texte n'est pas un code d'appairage EH3D pour ce serveur.",
  "Olvidar el emparejamiento": "Oublier l'appairage",
  "Mover a mano y disparo de prueba": "Déplacement manuel et tir d'essai",
+ "El movimiento a mano y el disparo de prueba están apagados en este servidor. Un administrador puede activarlos en los ajustes de seguridad (hand_motion_enabled).": "Le déplacement manuel et le tir d'essai sont désactivés sur ce serveur. Un administrateur peut les activer dans les réglages de sécurité (hand_motion_enabled).",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "Le serveur limite chaque déplacement et chaque tir avec ses propres plafonds.",
  "Pasos del movimiento a mano (mm, tres valores)": "Pas du déplacement manuel (mm, trois valeurs)",
  "Avance del movimiento a mano (mm/min)": "Avance du déplacement manuel (mm/min)",

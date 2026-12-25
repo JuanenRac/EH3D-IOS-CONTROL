@@ -60,6 +60,7 @@ final class ErrorCodesTests: XCTestCase {
         "motion_locked", "wrong_password",
         "totp_already_enabled", "totp_no_setup", "totp_not_enabled",
         "node_versions_off",
+        "bad_schedule_time", "schedule_off", "unknown_schedule",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {

@@ -561,6 +561,7 @@
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "That text is not an EH3D pairing code for this server.",
  "Olvidar el emparejamiento": "Forget the pairing",
  "Mover a mano y disparo de prueba": "Jog and test fire",
+ "El movimiento a mano y el disparo de prueba están apagados en este servidor. Un administrador puede activarlos en los ajustes de seguridad (hand_motion_enabled).": "Moving by hand and the test fire are off on this server. An administrator can switch them on in the security settings (hand_motion_enabled).",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "The server holds every move and every fire to its own limits.",
  "Pasos del movimiento a mano (mm, tres valores)": "Jog steps (mm, three values)",
  "Avance del movimiento a mano (mm/min)": "Jog feed (mm/min)",

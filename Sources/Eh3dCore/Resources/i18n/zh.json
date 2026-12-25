@@ -561,6 +561,7 @@
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "该文本不是此服务器的 EH3D 配对码。",
  "Olvidar el emparejamiento": "忘记配对",
  "Mover a mano y disparo de prueba": "手动移动与试射",
+ "El movimiento a mano y el disparo de prueba están apagados en este servidor. Un administrador puede activarlos en los ajustes de seguridad (hand_motion_enabled).": "此服务器已关闭手动移动和试射。管理员可在安全设置中开启（hand_motion_enabled）。",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "服务器会用自己的上限限制每次移动和每次射击。",
  "Pasos del movimiento a mano (mm, tres valores)": "手动移动步长（毫米，三个值）",
  "Avance del movimiento a mano (mm/min)": "手动移动进给（毫米/分钟）",

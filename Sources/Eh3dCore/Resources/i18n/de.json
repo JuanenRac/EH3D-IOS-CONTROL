@@ -561,6 +561,7 @@
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "Dieser Text ist kein EH3D-Kopplungscode für diesen Server.",
  "Olvidar el emparejamiento": "Kopplung vergessen",
  "Mover a mano y disparo de prueba": "Manuelles Verfahren und Testschuss",
+ "El movimiento a mano y el disparo de prueba están apagados en este servidor. Un administrador puede activarlos en los ajustes de seguridad (hand_motion_enabled).": "Handbetrieb und Testschuss sind auf diesem Server ausgeschaltet. Ein Administrator kann sie in den Sicherheitseinstellungen einschalten (hand_motion_enabled).",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "Der Server begrenzt jede Bewegung und jeden Schuss mit seinen eigenen Grenzen.",
  "Pasos del movimiento a mano (mm, tres valores)": "Schritte des manuellen Verfahrens (mm, drei Werte)",
  "Avance del movimiento a mano (mm/min)": "Vorschub des manuellen Verfahrens (mm/min)",
