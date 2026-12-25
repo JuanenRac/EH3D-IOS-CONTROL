@@ -121,6 +121,8 @@ struct MoreView: View {
                     Toggle(model.tr("Pedir el desbloqueo del móvil (huella, cara o PIN) antes de quitar un bloqueo de parada, mover a mano, probar el láser, cambiar ajustes de seguridad y las órdenes Bambu"), isOn: Binding(get: { model.askPhoneLock }, set: { model.setAskPhoneLock($0) })).foregroundColor(Forge.text)
                     Text(model.tr("Activado por defecto. Parar nunca pide desbloqueo. Desactivarlo también lo pide.")).font(.caption).foregroundColor(Forge.dim)
                     if !PhoneUnlock.deviceSecure { Text(model.tr("Este móvil no tiene bloqueo de pantalla: en lugar del desbloqueo solo se pide confirmar en la pantalla. Se recomienda poner uno en los ajustes del móvil.")).font(.caption).foregroundColor(Forge.orange) }
+                    Toggle(model.tr("Mostrar los detalles en los avisos"), isOn: Binding(get: { model.noticeDetails }, set: { model.setNoticeDetails($0) })).foregroundColor(Forge.text)
+                    Text(model.tr("Apagado por defecto: los avisos solo dicen que una máquina necesita atención, también con el móvil desbloqueado; los detalles se ven en la app.")).font(.caption).foregroundColor(Forge.dim)
                     Button(model.tr("Avisos")) { model.requestNotices() }.buttonStyle(.bordered)
                 }
                 PairingCard(model: model)
