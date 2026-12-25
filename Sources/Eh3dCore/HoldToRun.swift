@@ -117,6 +117,12 @@ public enum HoldToRun {
         (try? JSONSerialization.data(withJSONObject: pairs, options: [.sortedKeys])).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
 
+    /// The answer of `GET /auth/motion-unlock`: false only when the server says that moving by hand is switched off (`hand_motion_enabled`); a server that does not say has no such switch.
+    public static func parseEnabled(_ text: String) -> Bool {
+        let o = text.data(using: .utf8).flatMap { (try? JSONSerialization.jsonObject(with: $0)) as? [String: Any] }
+        return (o?["enabled"] as? Bool) ?? true
+    }
+
     public static func askBody() -> String { body(["confirm": true]) }
     public static func jogBody(axis: String, distanceMm: Double, feed: Double, hold: String) -> String { body(["axis": axis, "distance_mm": distanceMm, "feed": feed, "hold": hold]) }
     public static func fireBody(powerPct: Double, seconds: Double, hold: String) -> String { body(["power_pct": powerPct, "seconds": seconds, "hold": hold]) }

@@ -5,6 +5,14 @@ import XCTest
 @testable import Eh3dCore
 
 final class HoldToRunTests: XCTestCase {
+    func testOnlyAServerThatSaysItIsOffSwitchesMovingByHandOff() {
+        XCTAssertFalse(HoldToRun.parseEnabled(#"{"enabled":false,"required":false}"#))
+        XCTAssertTrue(HoldToRun.parseEnabled(#"{"enabled":true}"#))
+        // a server from before the switch does not say, and an answer that cannot be read decides nothing: the server still refuses by itself
+        XCTAssertTrue(HoldToRun.parseEnabled(#"{"required":false}"#))
+        XCTAssertTrue(HoldToRun.parseEnabled("not json"))
+    }
+
     func testTheAnswerOfTheServerGivesTheHoldWithinItsBounds() {
         XCTAssertEqual(HoldToRun.parseTicket(#"{"hold":"h1","beat_ms":500,"max_s":60}"#), HoldTicket(hold: "h1", beatMs: 500, maxS: 60))
         XCTAssertEqual(HoldToRun.parseTicket(#"{"hold":"h2","beat_ms":99999,"max_s":1}"#), HoldTicket(hold: "h2", beatMs: 2000, maxS: 5))

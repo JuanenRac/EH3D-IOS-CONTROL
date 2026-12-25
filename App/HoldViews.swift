@@ -32,7 +32,8 @@ struct HeldButton: View {
     }
 }
 
-/// The block of a machine that moves by hand (CNC) or fires a test pulse (laser), for an operator, with no latch. Nothing is shown before the person confirms apart.
+/// The block of a machine that moves by hand (CNC) or fires a test pulse (laser), for an operator, with no latch. Nothing is shown before the person confirms apart, every time the control is armed.
+/// With the switch of the server off the block only says so.
 struct HoldBlock: View {
     @ObservedObject var model: AppModel
     let w: WorkMachine
@@ -51,7 +52,9 @@ struct HoldBlock: View {
             let title = jog ? model.tr("Mover a mano") : model.tr("Disparo de prueba")
             VStack(alignment: .leading, spacing: 8) {
                 Title(title)
-                if !confirmed {
+                if model.handMotionOff {
+                    Text(model.tr("El movimiento a mano y el disparo de prueba están apagados en este servidor. Un administrador puede activarlos en los ajustes de seguridad (hand_motion_enabled).")).font(.caption).foregroundColor(Forge.amber)
+                } else if !confirmed {
                     Button { asking = true } label: { Text(title).frame(maxWidth: .infinity) }.buttonStyle(.bordered).disabled(!model.canOrder)
                 } else {
                     Text(model.tr("Mantenga pulsado el botón: la máquina solo se mueve mientras lo pulsa y se para al soltarlo.")).font(.caption).foregroundColor(Forge.dim)
@@ -80,6 +83,7 @@ struct HoldBlock: View {
                     Button(model.tr("Terminar")) { model.holdUp(); model.lockHand(w.id) }
                 }
             }
+            .onAppear { model.readHandMotion() }
             .onDisappear { model.lockHand(w.id) }
             .confirmationDialog(title, isPresented: $asking, titleVisibility: .visible) {
                 Button(model.tr("CONFIRMAR"), role: .destructive) { model.unlockHand(w.id) }

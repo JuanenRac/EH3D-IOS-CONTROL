@@ -8395,6 +8395,164 @@
       }
     },
     {
+      "key": "job_schedule_enabled",
+      "group": "machines",
+      "type": "boolean",
+      "default": false,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "job_schedule_enabled",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "security",
+      "label": {
+        "en": "Scheduled jobs",
+        "es": "Trabajos programados",
+        "de": "Zeitgesteuerte Aufträge",
+        "fr": "Travaux programmés",
+        "it": "Lavori programmati",
+        "ja": "ジョブの時刻指定",
+        "zh": "定时作业",
+        "pt": "Trabalhos programados"
+      },
+      "help": {
+        "en": "A job can be scheduled for a time of day. At that time it is only put in the queue, held, and its owner is told: nothing is started and no machine moves.",
+        "es": "Se puede programar un trabajo para una hora. A esa hora solo se pone en la cola, retenido, y se avisa a su dueño: no arranca nada ni se mueve ninguna máquina.",
+        "de": "Ein Auftrag lässt sich für eine Uhrzeit planen. Dann wird er nur zurückgehalten in die Warteschlange gestellt und sein Besitzer benachrichtigt: Nichts startet, keine Maschine bewegt sich.",
+        "fr": "Un travail peut être programmé pour une heure. À cette heure, il est seulement mis dans la file, retenu, et son propriétaire est averti : rien ne démarre et aucune machine ne bouge.",
+        "it": "Un lavoro si può programmare per un'ora. A quell'ora viene solo messo in coda, trattenuto, e il proprietario viene avvisato: nulla si avvia e nessuna macchina si muove.",
+        "ja": "時刻を指定してジョブを予約できます。その時刻にはジョブを保留状態でキューに入れて持ち主に知らせるだけで、何も開始せず、どの機械も動きません。",
+        "zh": "可以为作业指定时间。到时只会将其以保留状态放入队列并通知所有者：不会启动任何东西，也不会移动任何机器。",
+        "pt": "Pode programar-se um trabalho para uma hora. A essa hora só é posto na fila, retido, e o dono é avisado: nada arranca e nenhuma máquina se move."
+      },
+      "warning": {
+        "en": "Takes effect at once. A looser value weakens the protection of the server.",
+        "es": "Se aplica al instante. Un valor más laxo debilita la protección del servidor.",
+        "de": "Wirkt sofort. Ein lockererer Wert schwächt den Schutz des Servers.",
+        "fr": "Prend effet immédiatement. Une valeur plus souple affaiblit la protection du serveur.",
+        "it": "Ha effetto subito. Un valore meno rigido indebolisce la protezione del server.",
+        "ja": "すぐに反映されます。緩い値にするとサーバーの保護が弱まります。",
+        "zh": "立即生效。较宽松的值会削弱服务器的保护。",
+        "pt": "Aplica-se de imediato. Um valor mais permissivo enfraquece a proteção do servidor."
+      }
+    },
+    {
+      "key": "job_schedule_grace_min",
+      "group": "machines",
+      "type": "integer",
+      "min": 1,
+      "max": 60,
+      "default": 5,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "job_schedule_grace_min",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "security",
+      "label": {
+        "en": "Latest a scheduled job may be queued",
+        "es": "Retraso máximo de un trabajo programado",
+        "de": "Höchste Verspätung eines geplanten Auftrags",
+        "fr": "Retard maximal d'un travail programmé",
+        "it": "Ritardo massimo di un lavoro programmato",
+        "ja": "予約ジョブの許容遅延",
+        "zh": "定时作业的最大延迟",
+        "pt": "Atraso máximo de um trabalho programado"
+      },
+      "help": {
+        "en": "Minutes of delay with which a scheduled job is still queued, when the server was off or the clock jumped (1 to 60; 5 by default). Later it is missed and nothing is queued.",
+        "es": "Minutos de retraso con los que un trabajo programado aún se pone en la cola, si el servidor estaba apagado o el reloj saltó (1 a 60; 5 por defecto). Más tarde se da por perdido y no se pone nada.",
+        "de": "Minuten Verspätung, mit denen ein geplanter Auftrag noch eingereiht wird, wenn der Server aus war oder die Uhr sprang (1 bis 60; Vorgabe 5). Später gilt er als verpasst und nichts wird eingereiht.",
+        "fr": "Minutes de retard avec lesquelles un travail programmé est encore mis en file, si le serveur était arrêté ou l'horloge a sauté (1 à 60 ; 5 par défaut). Au-delà il est manqué et rien n'est mis en file.",
+        "it": "Minuti di ritardo con cui un lavoro programmato viene ancora messo in coda, se il server era spento o l'orologio è saltato (da 1 a 60; 5 predefinito). Oltre risulta mancato e non si accoda nulla.",
+        "ja": "サーバーが停止していた場合や時計が飛んだ場合に、予約ジョブをキューに入れられる遅れの分数 (1〜60、既定は 5)。それを過ぎると見送りとなり、何もキューに入りません。",
+        "zh": "当服务器关闭或时钟跳变时，定时作业仍可入队的延迟分钟数（1 至 60；默认 5）。超过则视为错过，不会入队。",
+        "pt": "Minutos de atraso com que um trabalho programado ainda é posto na fila, se o servidor esteve desligado ou o relógio saltou (1 a 60; 5 por omissão). Depois disso é perdido e nada é posto na fila."
+      },
+      "warning": {
+        "en": "Takes effect at once. A looser value weakens the protection of the server.",
+        "es": "Se aplica al instante. Un valor más laxo debilita la protección del servidor.",
+        "de": "Wirkt sofort. Ein lockererer Wert schwächt den Schutz des Servers.",
+        "fr": "Prend effet immédiatement. Une valeur plus souple affaiblit la protection du serveur.",
+        "it": "Ha effetto subito. Un valore meno rigido indebolisce la protezione del server.",
+        "ja": "すぐに反映されます。緩い値にするとサーバーの保護が弱まります。",
+        "zh": "立即生效。较宽松的值会削弱服务器的保护。",
+        "pt": "Aplica-se de imediato. Um valor mais permissivo enfraquece a proteção do servidor."
+      }
+    },
+    {
+      "key": "hand_motion_enabled",
+      "group": "machines",
+      "type": "boolean",
+      "default": false,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "hand_motion_enabled",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "machine",
+      "label": {
+        "en": "Move by hand and test fire",
+        "es": "Mover a mano y disparo de prueba",
+        "de": "Von Hand bewegen und Testschuss",
+        "fr": "Déplacement manuel et tir d'essai",
+        "it": "Movimento manuale e sparo di prova",
+        "ja": "手動移動とテスト照射",
+        "zh": "手动移动与试射",
+        "pt": "Mover à mão e disparo de teste"
+      },
+      "help": {
+        "en": "A CNC machine can be moved by hand and a laser test-fired. Off, both are refused to everybody: Studio, phones, panels and programs.",
+        "es": "Se puede mover a mano una máquina CNC y disparar de prueba un láser. Apagado, ambas cosas se rechazan a todos: Studio, móviles, paneles y programas.",
+        "de": "Eine CNC-Maschine lässt sich von Hand bewegen und ein Laser zur Probe auslösen. Aus: Beides wird allen verweigert, also Studio, Telefonen, Bedienfeldern und Programmen.",
+        "fr": "Une machine CNC peut être déplacée à la main et un laser tiré pour essai. Désactivé, les deux sont refusés à tous : Studio, téléphones, panneaux et programmes.",
+        "it": "Si può muovere a mano una macchina CNC e far sparare di prova un laser. Spento, entrambe le cose sono rifiutate a tutti: Studio, telefoni, pannelli e programmi.",
+        "ja": "CNC 機を手動で動かし、レーザーをテスト照射できます。オフの場合、Studio、スマートフォン、パネル、プログラムのすべてが拒否されます。",
+        "zh": "可以手动移动 CNC 机床并对激光器试射。关闭时，对所有来源一律拒绝：Studio、手机、面板和程序。",
+        "pt": "Pode mover-se à mão uma máquina CNC e fazer um disparo de teste de um laser. Desligado, ambos são recusados a todos: Studio, telemóveis, painéis e programas."
+      },
+      "warning": {
+        "en": "Takes effect at once. A wrong value can stop a job on a real machine or leave it held; try it on the simulator first.",
+        "es": "Se aplica al instante. Un valor erróneo puede detener un trabajo en una máquina real o dejarla retenida; probar antes en el simulador.",
+        "de": "Wirkt sofort. Ein falscher Wert kann einen Auftrag an einer echten Maschine stoppen oder sie angehalten lassen; zuerst im Simulator testen.",
+        "fr": "Prend effet immédiatement. Une mauvaise valeur peut arrêter un travail sur une vraie machine ou la laisser retenue ; essayer d'abord sur le simulateur.",
+        "it": "Ha effetto subito. Un valore sbagliato può fermare un lavoro su una macchina reale o lasciarla bloccata; provare prima sul simulatore.",
+        "ja": "すぐに反映されます。誤った値は実機のジョブを止めたり機械を保留状態にしたりします。先にシミュレーターで試してください。",
+        "zh": "立即生效。错误的值可能使真实机床上的作业中止或停在保持状态；请先在模拟器上试用。",
+        "pt": "Aplica-se de imediato. Um valor errado pode parar um trabalho numa máquina real ou deixá-la retida; experimentar primeiro no simulador."
+      }
+    },
+    {
       "key": "backup_enabled",
       "group": "system",
       "type": "boolean",

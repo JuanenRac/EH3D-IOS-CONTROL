@@ -86,6 +86,8 @@ final class AppModel: ObservableObject {
     /// Whether the unlock of the iPhone (passcode, or Face ID / Touch ID when the person uses them) is asked before a release, a move by hand, a test fire, a change of safety and the orders to a Bambu printer (on by default).
     @Published var askPhoneLock = PhoneLock.askByDefault
     @Published var handUnlocked: Set<String> = []
+    /// Whether the server has moving by hand and the test fire switched off (`hand_motion_enabled`, off by default there), as last read or as a refusal said.
+    @Published var handMotionOff = false
     /// Whether the key of the certificate of the server is pinned (on by default); off, the system's authorities alone judge a secure connection.
     @Published var pinServerKey = true
     /// The machine whose hold-to-run button is held now, or nil.
@@ -711,6 +713,16 @@ final class AppModel: ObservableObject {
     func lockHand(_ machineId: String) { handUnlocked.remove(machineId) }
     func lockAllHands() { handUnlocked = []; withoutLock = nil }
 
+    /// Asks the server whether it takes a jog or a test fire at all; when it cannot be asked, what is known stays and the server still refuses by itself.
+    func readHandMotion() {
+        Task {
+            do { takeHandMotion(try await api.handMotionEnabled()) } catch let e as ApiError { if e.unauthorized { signOut() } } catch { }
+        }
+    }
+
+    /// Switched off, no confirmation stays: the control has to be armed again.
+    private func takeHandMotion(_ on: Bool) { handMotionOff = !on; if !on { handUnlocked = [] } }
+
     // ---- the hold-to-run button of a jog or a test fire: the person confirmed apart before the button is shown
     /// The finger is on the button: a hold is asked for, beaten twice in each window of the server while the finger stays (for the longest time the server allows at the most), and the order
     /// goes once with it. When the finger leaves, `holdUp` ends it and the hold is let go: the server stops a move it allowed that may still be going.
@@ -727,7 +739,11 @@ final class AppModel: ObservableObject {
                     while !Task.isCancelled && !HoldToRun.overdue(t, startedMs: started, nowMs: self.clock()) {
                         try? await Task.sleep(nanoseconds: UInt64(HoldToRun.beatEveryMs(t)) * 1_000_000)
                         if Task.isCancelled { break }
-                        do { try await self.api.holdBeat(machine.id, hold: t.hold) } catch let e as ApiError { if !Task.isCancelled { self.message = self.text(e) }; break } catch { break }
+                        do { try await self.api.holdBeat(machine.id, hold: t.hold) } catch let e as ApiError {
+                            if e.code == "hand_motion_off" { self.takeHandMotion(false) }
+                            if !Task.isCancelled { self.message = self.text(e) }
+                            break
+                        } catch { break }
                     }
                     if HoldToRun.overdue(t, startedMs: started, nowMs: self.clock()) { self.message = self.tr("Se acabó el tiempo máximo del botón mantenido: suéltelo y vuelva a pulsarlo.") }
                 }
@@ -738,6 +754,7 @@ final class AppModel: ObservableObject {
                 } onCancel: { beats.cancel() }
             } catch let e as ApiError {
                 // a request cut short because the finger left is not an order without an answer: the hold is let go just below
+                if e.code == "hand_motion_off" { takeHandMotion(false) }
                 if e.unauthorized { signOut() } else if !Task.isCancelled { message = orderText(e) }
             } catch { }
             if let t = ticket { try? await api.holdRelease(machine.id, hold: t.hold) }

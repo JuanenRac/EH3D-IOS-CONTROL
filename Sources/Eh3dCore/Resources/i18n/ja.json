@@ -561,6 +561,7 @@
  "Ese texto no es un código de emparejamiento de EH3D para este servidor.": "そのテキストはこのサーバー用の EH3D ペアリングコードではありません。",
  "Olvidar el emparejamiento": "ペアリングを忘れる",
  "Mover a mano y disparo de prueba": "手動移動と試し照射",
+ "El movimiento a mano y el disparo de prueba están apagados en este servidor. Un administrador puede activarlos en los ajustes de seguridad (hand_motion_enabled).": "このサーバーでは手動移動とテスト照射がオフです。管理者がセキュリティ設定でオンにできます (hand_motion_enabled)。",
  "El servidor limita cada movimiento y cada disparo con sus propios topes.": "サーバーは移動と照射のたびに自身の上限で制限します。",
  "Pasos del movimiento a mano (mm, tres valores)": "手動移動のステップ（mm、3 つの値）",
  "Avance del movimiento a mano (mm/min)": "手動移動の送り速度（mm/min）",

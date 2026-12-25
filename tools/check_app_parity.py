@@ -73,7 +73,7 @@ ANDROID_ONLY.update({phrase: _LOCK for phrase in ("Confirmar la orden",)})
 _LOCKED_SCREEN = "on the iPhone what a notice shows on the locked screen is chosen in the settings of the system, not by the app"
 ANDROID_ONLY.update({phrase: _LOCKED_SCREEN for phrase in (
     "Mostrar los avisos en la pantalla bloqueada",
-    "Activado por defecto. Apagado, en la pantalla bloqueada solo se ve que una máquina necesita atención.", "Una máquina necesita atención.",
+    "Apagado por defecto: los avisos de las máquinas no aparecen en la pantalla bloqueada; se ven al desbloquear el móvil.",
 )})
 
 

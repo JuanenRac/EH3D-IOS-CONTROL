@@ -422,6 +422,9 @@ public final class Eh3dApi: @unchecked Sendable {
         try await call("/work/machines/\(q(machine))/bambu/forget-certificate", method: "POST", body: BambuCertificate.forgetBody())
     }
 
+    /// Whether the server takes a jog or a test fire at all (`GET /auth/motion-unlock`, its field `enabled`: the switch `hand_motion_enabled`, off by default there).
+    public func handMotionEnabled() async throws -> Bool { HoldToRun.parseEnabled(try await call("/auth/motion-unlock")) }
+
     /// Asks for a hold-to-run of a machine after the person confirmed apart: a phone jogs or test-fires only while it beats the hold.
     public func holdArm(_ machine: String) async throws -> HoldTicket {
         let text = try await call("/work/machines/\(q(machine))/hold", method: "POST", body: HoldToRun.askBody())
