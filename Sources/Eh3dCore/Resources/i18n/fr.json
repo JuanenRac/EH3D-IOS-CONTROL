@@ -752,5 +752,6 @@
  "Cantidad pedida: %s · unidades: %s · no superadas: %s": "Quantité commandée : %s · unités : %s · non conformes : %s",
  "Versión fabricada: %s": "Version fabriquée : %s",
  "No superadas: %s": "Non conformes : %s",
- "Incidencias: %s": "Incidents : %s"
+ "Incidencias: %s": "Incidents : %s",
+ "Para activar las copias de seguridad el servidor pide otra vez la contraseña y, si tiene el segundo paso, un código.": "Pour activer les sauvegardes, le serveur redemande le mot de passe et, si vous avez la deuxième étape, un code."
 }

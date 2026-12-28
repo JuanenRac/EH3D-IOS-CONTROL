@@ -167,6 +167,32 @@ class HashTests(unittest.TestCase):
             S.HASH_FILE, S.ROOT = original, root
 
 
+class BehindTests(unittest.TestCase):
+    """The server here is made from the copies of the repository, so no network and no sibling is needed."""
+
+    def server(self, **changed):
+        copies = {p.name: p for p in (S.COPY, S.WARNINGS_COPY, S.ERRORS_COPY)}
+        return lambda name: changed[name.split(".")[0].replace("-", "_")] if name.split(".")[0].replace("-", "_") in changed else S.normalised(copies[name])
+
+    def test_copies_that_say_what_the_server_says_are_not_behind(self):
+        self.assertEqual(S.behind_problems(self.server()), [])
+
+    def test_a_setting_a_warning_or_a_code_that_the_server_adds_is_found(self):
+        for stem, path in (("settings_contract", S.COPY), ("warning_codes", S.WARNINGS_COPY), ("error_codes", S.ERRORS_COPY)):
+            doc = json.loads(S.normalised(path))
+            rows = doc["settings"] if stem == "settings_contract" else doc
+            rows.append(dict(rows[-1], key="new_key", code="new_code"))
+            found = S.behind_problems(self.server(**{stem: json.dumps(doc)}))
+            self.assertEqual(len(found), 1, found)
+            self.assertIn(f"{path.name} is behind", found[0])
+
+    def test_a_server_that_cannot_be_read_is_a_failure(self):
+        def read(name):
+            raise OSError("no answer")
+
+        self.assertEqual(len(S.behind_problems(read)), 3)
+
+
 class FilesTests(unittest.TestCase):
     def test_the_check_passes_on_this_repository(self):
         self.assertEqual(S.check(), 0)

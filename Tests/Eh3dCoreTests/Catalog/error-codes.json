@@ -1,5 +1,15 @@
 [
   {
+    "code": "account_code_required",
+    "description": "This action asks again for the second step of the person of the login: send code.",
+    "status": 403
+  },
+  {
+    "code": "account_password_required",
+    "description": "This action asks again for the password of the login: send account_password.",
+    "status": 403
+  },
+  {
     "code": "air_assist_off",
     "description": "The air assist input of the laser machine says off and the machine requires it on.",
     "status": 409
@@ -445,6 +455,11 @@
     "status": 422
   },
   {
+    "code": "fabrication_results_unverified",
+    "description": "No signature of the return of a factory verifies against a given key: send the key of the factory in pubkey; only an administrator may take it without one (accept_unsigned=true).",
+    "status": 422
+  },
+  {
     "code": "farm_no_free_printer",
     "description": "No printer of the list is free, unlatched and able to take the job.",
     "status": 409
@@ -517,6 +532,11 @@
   {
     "code": "https_required",
     "description": "The client is not on this computer nor on a private network and came over plain HTTP: it has to come through the HTTPS address of the server (plain_http_private_only).",
+    "status": 403
+  },
+  {
+    "code": "https_required_for_passwords",
+    "description": "The passwords of the branches of a package are taken only through HTTPS or from the computer of the server.",
     "status": 403
   },
   {
@@ -933,6 +953,11 @@
     "code": "slice_off",
     "description": "Slicing on the server is off: the switch slice of the security page is not on.",
     "status": 404
+  },
+  {
+    "code": "sources_admin_only",
+    "description": "The file holds source code: only an administrator downloads it.",
+    "status": 403
   },
   {
     "code": "spindle_limit",

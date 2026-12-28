@@ -752,5 +752,6 @@
  "Cantidad pedida: %s · unidades: %s · no superadas: %s": "订购数量：%s · 单元：%s · 未通过：%s",
  "Versión fabricada: %s": "生产版本：%s",
  "No superadas: %s": "未通过：%s",
- "Incidencias: %s": "问题：%s"
+ "Incidencias: %s": "问题：%s",
+ "Para activar las copias de seguridad el servidor pide otra vez la contraseña y, si tiene el segundo paso, un código.": "要开启备份，服务器会再次要求输入密码；如果启用了两步验证，还需要验证码。"
 }

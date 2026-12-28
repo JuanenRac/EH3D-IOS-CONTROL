@@ -752,5 +752,6 @@
  "Cantidad pedida: %s · unidades: %s · no superadas: %s": "Ordered: %s · units: %s · not passed: %s",
  "Versión fabricada: %s": "Version built: %s",
  "No superadas: %s": "Not passed: %s",
- "Incidencias: %s": "Issues: %s"
+ "Incidencias: %s": "Issues: %s",
+ "Para activar las copias de seguridad el servidor pide otra vez la contraseña y, si tiene el segundo paso, un código.": "To switch the backups on, the server asks again for the password and, if you have the second step, a code."
 }
