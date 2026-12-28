@@ -199,6 +199,26 @@
 "运行设计程序的请求不合适：请检查电路板文件和选项。",
 "設計プログラムの実行リクエストが合っていません。基板ファイルとオプションを確認してください。"
 ],
+"bad_fabrication_file":[
+"The name is not an .eh3d file of the project.",
+"El nombre no es un fichero .eh3d del proyecto.",
+"Il nome non è un file .eh3d del progetto.",
+"Der Name ist keine .eh3d-Datei des Projekts.",
+"Le nom n'est pas un fichier .eh3d du projet.",
+"O nome não é um ficheiro .eh3d do projeto.",
+"该名称不是项目中的 .eh3d 文件。",
+"その名前はプロジェクトの .eh3d ファイルではありません。"
+],
+"bad_fabrication_signature":[
+"The signature of the package or of the lot does not verify with the public key.",
+"La firma del paquete o del lote no se verifica con la clave pública.",
+"La firma del pacchetto o del lotto non è verificata con la chiave pubblica.",
+"Die Signatur des Pakets oder des Loses passt nicht zum öffentlichen Schlüssel.",
+"La signature du paquet ou du lot ne se vérifie pas avec la clé publique.",
+"A assinatura do pacote ou do lote não se verifica com a chave pública.",
+"软件包或批次的签名无法用公钥验证。",
+"パッケージまたはロットの署名を公開鍵で検証できません。"
+],
 "bad_feed":[
 "The feed of the jog must be a number above 0 and up to the limit of the machine.",
 "El avance del movimiento manual debe ser un número mayor que 0 y no superar el límite de la máquina.",
@@ -218,6 +238,16 @@
 "O nome de um ficheiro não é seguro (vazio, absoluto, com .. ou unidade, reservado ou demasiado longo).",
 "文件名不安全（为空、绝对路径、含 .. 或盘符、保留名或过长）。",
 "ファイル名が安全ではありません（空、絶対パス、.. やドライブを含む、予約名、長すぎるなど）。"
+],
+"bad_firmware_image":[
+"That file is not a firmware image of a node.",
+"Ese fichero no es una imagen de firmware de un nodo.",
+"Quel file non è un'immagine firmware di un nodo.",
+"Diese Datei ist kein Firmware-Abbild eines Knotens.",
+"Ce fichier n'est pas une image de micrologiciel d'un nœud.",
+"Esse ficheiro não é uma imagem de firmware de um nó.",
+"该文件不是节点固件映像。",
+"そのファイルはノードのファームウェアイメージではありません。"
 ],
 "bad_gcode":[
 "The server does not accept the program: a line cannot be sent to the machine or cannot be judged for certain. Correct that line in the program.",
@@ -569,6 +599,16 @@
 "该文件不属于适用于此服务器的发布版本、未完整到达，或另一版本的文件仍在等待。",
 "このサーバー向けリリースのファイルではないか、完全に届かなかったか、別のリリースのファイルが待機中です。"
 ],
+"bad_update_node":[
+"The details of the node are not valid.",
+"Los datos del nodo no son válidos.",
+"I dati del nodo non sono validi.",
+"Die Angaben zum Knoten sind ungültig.",
+"Les données du nœud ne sont pas valides.",
+"Os dados do nó não são válidos.",
+"节点信息无效。",
+"ノードの情報が正しくありません。"
+],
 "bad_upload":[
 "The declaration of the upload or one of its parts is not valid (hash, empty part or a part past the declared size).",
 "La declaración de la subida o de una de sus partes no es válida (hash, parte vacía o parte que pasa del tamaño declarado).",
@@ -799,6 +839,56 @@
 "该任务类型是已知的，但此版本的服务器没有对应的引擎。",
 "このタスクの種類は既知ですが、このサーバーのビルドには対応するエンジンがありません。"
 ],
+"fabrication_file_exists":[
+"The project already has that .eh3d file.",
+"El proyecto ya tiene ese fichero .eh3d.",
+"Il progetto ha già quel file .eh3d.",
+"Das Projekt hat diese .eh3d-Datei bereits.",
+"Le projet possède déjà ce fichier .eh3d.",
+"O projeto já tem esse ficheiro .eh3d.",
+"项目中已有该 .eh3d 文件。",
+"プロジェクトにはその .eh3d ファイルが既にあります。"
+],
+"fabrication_lot_conflict":[
+"The project holds a lot of that return with other content.",
+"El proyecto tiene un lote de ese retorno con otro contenido.",
+"Il progetto ha un lotto di quel ritorno con un contenuto diverso.",
+"Das Projekt enthält ein Los dieser Rücklieferung mit anderem Inhalt.",
+"Le projet contient un lot de ce retour avec un autre contenu.",
+"O projeto tem um lote desse retorno com outro conteúdo.",
+"项目中该回传批次的内容不同。",
+"プロジェクトには、この返送のロットが別の内容で存在します。"
+],
+"fabrication_off":[
+"Fabrication is off on this server (fabrication_enabled).",
+"La fabricación está apagada en este servidor (fabrication_enabled).",
+"La fabbricazione è disattivata su questo server (fabrication_enabled).",
+"Die Fertigung ist auf diesem Server aus (fabrication_enabled).",
+"La fabrication est désactivée sur ce serveur (fabrication_enabled).",
+"O fabrico está desligado neste servidor (fabrication_enabled).",
+"此服务器已关闭制造功能（fabrication_enabled）。",
+"このサーバーでは製造機能がオフです（fabrication_enabled）。"
+],
+"fabrication_other_project":[
+"The return of the factory belongs to another project and is never imported.",
+"El retorno de la fábrica es de otro proyecto y nunca se importa.",
+"Il ritorno della fabbrica è di un altro progetto e non viene mai importato.",
+"Die Rücklieferung der Fabrik gehört zu einem anderen Projekt und wird nie importiert.",
+"Le retour de l'usine concerne un autre projet et n'est jamais importé.",
+"O retorno da fábrica é de outro projeto e nunca é importado.",
+"工厂回传属于另一个项目，绝不会导入。",
+"工場からの返送は別のプロジェクトのもので、取り込まれることはありません。"
+],
+"fabrication_refused":[
+"The file or the change was refused by the rules of the .eh3d format.",
+"El fichero o el cambio fue rechazado por las reglas del formato .eh3d.",
+"Il file o la modifica è stato rifiutato dalle regole del formato .eh3d.",
+"Die Datei oder Änderung wurde von den Regeln des .eh3d-Formats abgelehnt.",
+"Le fichier ou la modification a été refusé par les règles du format .eh3d.",
+"O ficheiro ou a alteração foi recusado pelas regras do formato .eh3d.",
+"文件或更改被 .eh3d 格式规则拒绝。",
+"ファイルまたは変更は .eh3d 形式の規則により拒否されました。"
+],
 "farm_no_free_printer":[
 "No printer on the list is free, unlatched and able to take the job.",
 "Ninguna impresora de la lista está libre, sin bloqueo y en condiciones de aceptar el trabajo.",
@@ -818,6 +908,36 @@
 "O ficheiro é maior do que o servidor aceita.",
 "文件超过服务器允许的大小。",
 "ファイルがサーバーの受け付ける大きさを超えています。"
+],
+"firmware_not_newer":[
+"The image is not newer than the firmware the node runs.",
+"La imagen no es más nueva que el firmware que tiene el nodo.",
+"L'immagine non è più recente del firmware del nodo.",
+"Das Abbild ist nicht neuer als die Firmware des Knotens.",
+"L'image n'est pas plus récente que le micrologiciel du nœud.",
+"A imagem não é mais recente do que o firmware do nó.",
+"映像并不比节点当前固件新。",
+"イメージはノードのファームウェアより新しくありません。"
+],
+"firmware_unsigned":[
+"The image does not have a good signature of the releases.",
+"La imagen no tiene una firma válida de las versiones publicadas.",
+"L'immagine non ha una firma valida delle versioni pubblicate.",
+"Das Abbild hat keine gültige Signatur der Veröffentlichungen.",
+"L'image n'a pas de signature valide des versions publiées.",
+"A imagem não tem uma assinatura válida das versões publicadas.",
+"映像没有有效的发布签名。",
+"イメージに正しいリリース署名がありません。"
+],
+"firmware_wrong_node":[
+"The image or the node does not match what was registered.",
+"La imagen o el nodo no coinciden con lo dado de alta.",
+"L'immagine o il nodo non corrispondono a quanto registrato.",
+"Abbild oder Knoten passen nicht zur Anlage.",
+"L'image ou le nœud ne correspondent pas à l'inscription.",
+"A imagem ou o nó não correspondem ao que foi registado.",
+"映像或节点与登记信息不符。",
+"イメージまたはノードが登録内容と一致しません。"
 ],
 "focus_not_checked":[
 "The focus input says the laser head is not focused and the machine requires it to be.",
@@ -1189,6 +1309,46 @@
 "没有可做的内容：程序没有可发送的行，或者全部已完成或已关闭。",
 "やることが残っていません。送る行がないか、すべて完了済みまたはオフです。"
 ],
+"node_unreachable":[
+"The node did not answer or the connection was cut.",
+"El nodo no respondió o se cortó la conexión.",
+"Il nodo non ha risposto o la connessione si è interrotta.",
+"Der Knoten hat nicht geantwortet oder die Verbindung wurde unterbrochen.",
+"Le nœud n'a pas répondu ou la connexion a été coupée.",
+"O nó não respondeu ou a ligação foi cortada.",
+"节点没有应答或连接中断。",
+"ノードが応答しないか、接続が切れました。"
+],
+"node_update_disabled":[
+"The node does not take updates from the server: switch it on at its panel and paste its key.",
+"El nodo no admite actualizaciones desde el servidor: actívalas en su panel y pega su clave.",
+"Il nodo non accetta aggiornamenti dal server: attivali nel suo pannello e incolla la chiave.",
+"Der Knoten nimmt keine Aktualisierungen vom Server an: in seiner Oberfläche einschalten und den Schlüssel einfügen.",
+"Le nœud n'accepte pas les mises à jour du serveur : activez-les dans son panneau et collez sa clé.",
+"O nó não aceita atualizações do servidor: ative-as no painel do nó e cole a chave.",
+"节点不接受来自服务器的更新：请在节点面板启用并粘贴密钥。",
+"ノードがサーバーからの更新を受け付けません。ノードのパネルで有効にして鍵を貼り付けてください。"
+],
+"node_update_off":[
+"Updating the firmware of the nodes is off on this server (node_update_enabled).",
+"La actualización del firmware de los nodos está desactivada en este servidor (node_update_enabled).",
+"L'aggiornamento del firmware dei nodi è disattivato su questo server (node_update_enabled).",
+"Die Firmware-Aktualisierung der Knoten ist auf diesem Server ausgeschaltet (node_update_enabled).",
+"La mise à jour du micrologiciel des nœuds est désactivée sur ce serveur (node_update_enabled).",
+"A atualização do firmware dos nós está desativada neste servidor (node_update_enabled).",
+"此服务器已关闭节点固件更新（node_update_enabled）。",
+"このサーバーではノードのファームウェア更新が無効です（node_update_enabled）。"
+],
+"node_update_refused":[
+"The node refused the update and keeps its firmware.",
+"El nodo rechazó la actualización y conserva su firmware.",
+"Il nodo ha rifiutato l'aggiornamento e mantiene il suo firmware.",
+"Der Knoten hat die Aktualisierung abgelehnt und behält seine Firmware.",
+"Le nœud a refusé la mise à jour et garde son micrologiciel.",
+"O nó recusou a atualização e mantém o firmware.",
+"节点拒绝了更新并保留原固件。",
+"ノードは更新を拒否し、現在のファームウェアを維持します。"
+],
 "node_versions_off":[
 "The versions of the nodes are not read on this server (node_versions_enabled).",
 "En este servidor no se leen las versiones de los nodos (node_versions_enabled).",
@@ -1278,6 +1438,16 @@
 "Esta máquina não consegue fazer isso.",
 "此机床无法执行该操作。",
 "このマシンではその操作はできません。"
+],
+"nothing_staged":[
+"No checked image waits for this confirmation: check the image again.",
+"No hay ninguna imagen comprobada esperando esta confirmación: vuelve a comprobarla.",
+"Nessuna immagine controllata attende questa conferma: controllala di nuovo.",
+"Kein geprüftes Abbild wartet auf diese Bestätigung: erneut prüfen.",
+"Aucune image vérifiée n'attend cette confirmation : vérifiez-la de nouveau.",
+"Nenhuma imagem verificada aguarda esta confirmação: verifique-a de novo.",
+"没有等待此确认的已检查映像：请重新检查。",
+"この確定を待つ確認済みイメージはありません。もう一度確認してください。"
 ],
 "out_of_table":[
 "The work goes outside the table of the machine.",
@@ -1508,6 +1678,16 @@
 "A lista de impressoras está desligada neste servidor.",
 "此服务器上已关闭打印机列表。",
 "このサーバーではプリンター一覧がオフになっています。"
+],
+"production_by_import":[
+"The production branch is written only by importing the return of a factory.",
+"La rama de producción solo se escribe importando el retorno de una fábrica.",
+"Il ramo di produzione si scrive solo importando il ritorno di una fabbrica.",
+"Der Produktionszweig wird nur durch den Import der Rücklieferung einer Fabrik geschrieben.",
+"La branche de production n'est écrite qu'en important le retour d'une usine.",
+"O ramo de produção só se escreve importando o retorno de uma fábrica.",
+"生产分支只能通过导入工厂回传来写入。",
+"生産ブランチは工場からの返送を取り込むことでのみ書き込まれます。"
 ],
 "program_over_limit":[
 "The program asks for a temperature or a feed above a limit of the machine, so all of it is refused.",
@@ -1949,6 +2129,26 @@
 "没有此名称的目录。",
 "この名前のカタログはありません。"
 ],
+"unknown_fabrication_branch":[
+"That is not one of the branches of manufacture.",
+"No es una de las ramas de fabricación.",
+"Non è uno dei rami di fabbricazione.",
+"Das ist keiner der Fertigungszweige.",
+"Ce n'est pas l'une des branches de fabrication.",
+"Não é um dos ramos de fabrico.",
+"它不是制造分支之一。",
+"それは製造ブランチではありません。"
+],
+"unknown_fabrication_export":[
+"No package is waiting for a signature with that identifier.",
+"No hay ningún paquete esperando firma con ese identificador.",
+"Nessun pacchetto in attesa di firma con quell'identificatore.",
+"Mit dieser Kennung wartet kein Paket auf eine Signatur.",
+"Aucun paquet n'attend de signature avec cet identifiant.",
+"Não há nenhum pacote à espera de assinatura com esse identificador.",
+"没有该标识的待签名软件包。",
+"その識別子で署名を待っているパッケージはありません。"
+],
 "unknown_file":[
 "The project has no such file.",
 "El proyecto no tiene ese archivo.",
@@ -2099,6 +2299,16 @@
 "作业使用了未描述的刀具。",
 "ジョブが記述していない工具を使っています。"
 ],
+"unknown_update_node":[
+"That node is not registered for updates.",
+"Ese nodo no está dado de alta para actualizaciones.",
+"Quel nodo non è registrato per gli aggiornamenti.",
+"Dieser Knoten ist nicht für Aktualisierungen angelegt.",
+"Ce nœud n'est pas inscrit pour les mises à jour.",
+"Esse nó não está registado para atualizações.",
+"该节点未登记用于更新。",
+"そのノードは更新用に登録されていません。"
+],
 "unknown_upload":[
 "There is no upload with this id, or it belongs to somebody else.",
 "No hay ninguna subida con este id, o es de otra persona.",
@@ -2128,6 +2338,16 @@
 "O ficheiro não tem essa versão (pode ter sido descartada).",
 "文件没有该版本（可能已被丢弃）。",
 "ファイルにそのバージョンはありません（破棄された可能性があります）。"
+],
+"update_node_exists":[
+"A node with that identifier or address is already registered, or the list is full.",
+"Ya hay un nodo con ese identificador o dirección, o la lista está llena.",
+"Esiste già un nodo con quell'identificatore o indirizzo, o l'elenco è pieno.",
+"Ein Knoten mit dieser Kennung oder Adresse ist bereits angelegt, oder die Liste ist voll.",
+"Un nœud avec cet identifiant ou cette adresse existe déjà, ou la liste est pleine.",
+"Já existe um nó com esse identificador ou endereço, ou a lista está cheia.",
+"已登记相同标识或地址的节点，或列表已满。",
+"同じ識別子かアドレスのノードが登録済みか、一覧が上限です。"
 ],
 "update_pending":[
 "An update that restarts the server is waiting or running: no job is prepared, resumed or started until it ends, because the restart would stop it.",

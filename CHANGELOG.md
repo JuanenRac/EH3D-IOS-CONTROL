@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The results of the production lots, read only (needs a server with the fabrication API; NOT COMPILED or run: there is no Mac, only the Python checks were run):** *More* > *Lot results* reads the projects of Studio, PCB or CAD kept on the server, their `.eh3d` files and, for each lot, the units ordered, built and not passed, the failed serial numbers and the issues. The phone imports, signs and changes nothing. The ten refusals of fabrication have their sentence in the eight languages.
+
+- **The firmware updates of the drilling nodes, read only (needs the server with them; NOT COMPILED or run: there is no Mac, only the Python checks were run; not tried on a phone or a real node):** *More* shows an administrator, while `node_update_enabled` is on in the server, the nodes registered for updates and, when asked, the version one of them runs and whether it takes updates from the server. The phone registers, sends and revokes nothing. The twelve refusals of that route have their sentence in the eight languages. The nine settings of the state over MQTT are on the settings page, where only their switch can be changed.
+
 ## [0.3.3] - Notices without details unless asked for (source only, not compiled or tried on a phone)
 
 - **The copy of the settings contract follows the server:** it has its 173 settings, with those of the node firmware updates and of the state over MQTT (the phones add no new function for them).

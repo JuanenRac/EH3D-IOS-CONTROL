@@ -60,6 +60,7 @@ private struct Frame: View {
                 case .notices: NoticesView(model: model)
                 case .attachments: AttachmentsView(model: model)
                 case .serverSettings: ServerSettingsView(model: model)
+                case .lotResults: LotResultsView(model: model)
                 case .machine(let id): MachineView(model: model, id: id)
                 case .job(let id): JobDetailView(model: model, id: id)
                 case .prepare(let id): PrepareView(model: model, machineId: id)
