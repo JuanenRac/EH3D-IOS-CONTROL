@@ -731,5 +731,14 @@
  "más nueva que la esperada": "neuer als erwartet",
  "Nodos que hay que revisar: %d": "Zu prüfende Knoten: %d",
  "Revisa este nodo": "Diesen Knoten prüfen",
- "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Ein Knoten wird an seinem eigenen Bedienfeld von seinem Administrator aktualisiert. Der Server aktualisiert ihn nie."
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Ein Knoten wird an seinem eigenen Bedienfeld von seinem Administrator aktualisiert. Der Server aktualisiert ihn nie.",
+ "Firmware de los nodos de taladrado": "Firmware der Bohrknoten",
+ "Solo lectura: el teléfono no envía ni instala firmware. Se actualiza desde EH3D-STUDIO o en el panel del nodo.": "Nur Lesen: Das Telefon sendet und installiert keine Firmware. Aktualisiert wird in EH3D-STUDIO oder am Bedienfeld des Knotens.",
+ "No hay ningún nodo registrado para actualizaciones.": "Für Aktualisierungen ist kein Knoten registriert.",
+ "Nodo de taladrado": "Bohrknoten",
+ "Nodo auxiliar de taladrado": "Zusatz-Bohrknoten",
+ "Placa %s · máquina %s": "Platine %s · Maschine %s",
+ "Leer la versión": "Version lesen",
+ "El nodo admite actualizaciones desde el servidor.": "Der Knoten nimmt Aktualisierungen vom Server an.",
+ "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "Der Knoten nimmt keine Aktualisierungen vom Server an: Schalten Sie sie an seinem Bedienfeld ein."
 }

@@ -731,5 +731,14 @@
  "más nueva que la esperada": "plus récente qu'attendu",
  "Nodos que hay que revisar: %d": "Nœuds à vérifier : %d",
  "Revisa este nodo": "Vérifiez ce nœud",
- "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Un nœud se met à jour sur son propre panneau, par son administrateur. Le serveur ne le met jamais à jour."
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Un nœud se met à jour sur son propre panneau, par son administrateur. Le serveur ne le met jamais à jour.",
+ "Firmware de los nodos de taladrado": "Micrologiciel des nœuds de perçage",
+ "Solo lectura: el teléfono no envía ni instala firmware. Se actualiza desde EH3D-STUDIO o en el panel del nodo.": "Lecture seule : le téléphone n'envoie et n'installe aucun micrologiciel. La mise à jour se fait depuis EH3D-STUDIO ou sur le panneau du nœud.",
+ "No hay ningún nodo registrado para actualizaciones.": "Aucun nœud n'est enregistré pour les mises à jour.",
+ "Nodo de taladrado": "Nœud de perçage",
+ "Nodo auxiliar de taladrado": "Nœud de perçage auxiliaire",
+ "Placa %s · máquina %s": "Carte %s · machine %s",
+ "Leer la versión": "Lire la version",
+ "El nodo admite actualizaciones desde el servidor.": "Le nœud accepte les mises à jour depuis le serveur.",
+ "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "Le nœud n'accepte pas les mises à jour depuis le serveur : activez-les sur son panneau."
 }

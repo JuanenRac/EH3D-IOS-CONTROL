@@ -219,6 +219,16 @@
 "文件名不安全（为空、绝对路径、含 .. 或盘符、保留名或过长）。",
 "ファイル名が安全ではありません（空、絶対パス、.. やドライブを含む、予約名、長すぎるなど）。"
 ],
+"bad_firmware_image":[
+"That file is not a firmware image of a node.",
+"Ese fichero no es una imagen de firmware de un nodo.",
+"Quel file non è un'immagine firmware di un nodo.",
+"Diese Datei ist kein Firmware-Abbild eines Knotens.",
+"Ce fichier n'est pas une image de micrologiciel d'un nœud.",
+"Esse ficheiro não é uma imagem de firmware de um nó.",
+"该文件不是节点固件映像。",
+"そのファイルはノードのファームウェアイメージではありません。"
+],
 "bad_gcode":[
 "The server does not accept the program: a line cannot be sent to the machine or cannot be judged for certain. Correct that line in the program.",
 "El servidor no acepta el programa: una línea no se puede enviar a la máquina o no se puede juzgar con certeza. Corrija esa línea en el programa.",
@@ -569,6 +579,16 @@
 "该文件不属于适用于此服务器的发布版本、未完整到达，或另一版本的文件仍在等待。",
 "このサーバー向けリリースのファイルではないか、完全に届かなかったか、別のリリースのファイルが待機中です。"
 ],
+"bad_update_node":[
+"The details of the node are not valid.",
+"Los datos del nodo no son válidos.",
+"I dati del nodo non sono validi.",
+"Die Angaben zum Knoten sind ungültig.",
+"Les données du nœud ne sont pas valides.",
+"Os dados do nó não são válidos.",
+"节点信息无效。",
+"ノードの情報が正しくありません。"
+],
 "bad_upload":[
 "The declaration of the upload or one of its parts is not valid (hash, empty part or a part past the declared size).",
 "La declaración de la subida o de una de sus partes no es válida (hash, parte vacía o parte que pasa del tamaño declarado).",
@@ -818,6 +838,36 @@
 "O ficheiro é maior do que o servidor aceita.",
 "文件超过服务器允许的大小。",
 "ファイルがサーバーの受け付ける大きさを超えています。"
+],
+"firmware_not_newer":[
+"The image is not newer than the firmware the node runs.",
+"La imagen no es más nueva que el firmware que tiene el nodo.",
+"L'immagine non è più recente del firmware del nodo.",
+"Das Abbild ist nicht neuer als die Firmware des Knotens.",
+"L'image n'est pas plus récente que le micrologiciel du nœud.",
+"A imagem não é mais recente do que o firmware do nó.",
+"映像并不比节点当前固件新。",
+"イメージはノードのファームウェアより新しくありません。"
+],
+"firmware_unsigned":[
+"The image does not have a good signature of the releases.",
+"La imagen no tiene una firma válida de las versiones publicadas.",
+"L'immagine non ha una firma valida delle versioni pubblicate.",
+"Das Abbild hat keine gültige Signatur der Veröffentlichungen.",
+"L'image n'a pas de signature valide des versions publiées.",
+"A imagem não tem uma assinatura válida das versões publicadas.",
+"映像没有有效的发布签名。",
+"イメージに正しいリリース署名がありません。"
+],
+"firmware_wrong_node":[
+"The image or the node does not match what was registered.",
+"La imagen o el nodo no coinciden con lo dado de alta.",
+"L'immagine o il nodo non corrispondono a quanto registrato.",
+"Abbild oder Knoten passen nicht zur Anlage.",
+"L'image ou le nœud ne correspondent pas à l'inscription.",
+"A imagem ou o nó não correspondem ao que foi registado.",
+"映像或节点与登记信息不符。",
+"イメージまたはノードが登録内容と一致しません。"
 ],
 "focus_not_checked":[
 "The focus input says the laser head is not focused and the machine requires it to be.",
@@ -1189,6 +1239,46 @@
 "没有可做的内容：程序没有可发送的行，或者全部已完成或已关闭。",
 "やることが残っていません。送る行がないか、すべて完了済みまたはオフです。"
 ],
+"node_unreachable":[
+"The node did not answer or the connection was cut.",
+"El nodo no respondió o se cortó la conexión.",
+"Il nodo non ha risposto o la connessione si è interrotta.",
+"Der Knoten hat nicht geantwortet oder die Verbindung wurde unterbrochen.",
+"Le nœud n'a pas répondu ou la connexion a été coupée.",
+"O nó não respondeu ou a ligação foi cortada.",
+"节点没有应答或连接中断。",
+"ノードが応答しないか、接続が切れました。"
+],
+"node_update_disabled":[
+"The node does not take updates from the server: switch it on at its panel and paste its key.",
+"El nodo no admite actualizaciones desde el servidor: actívalas en su panel y pega su clave.",
+"Il nodo non accetta aggiornamenti dal server: attivali nel suo pannello e incolla la chiave.",
+"Der Knoten nimmt keine Aktualisierungen vom Server an: in seiner Oberfläche einschalten und den Schlüssel einfügen.",
+"Le nœud n'accepte pas les mises à jour du serveur : activez-les dans son panneau et collez sa clé.",
+"O nó não aceita atualizações do servidor: ative-as no painel do nó e cole a chave.",
+"节点不接受来自服务器的更新：请在节点面板启用并粘贴密钥。",
+"ノードがサーバーからの更新を受け付けません。ノードのパネルで有効にして鍵を貼り付けてください。"
+],
+"node_update_off":[
+"Updating the firmware of the nodes is off on this server (node_update_enabled).",
+"La actualización del firmware de los nodos está desactivada en este servidor (node_update_enabled).",
+"L'aggiornamento del firmware dei nodi è disattivato su questo server (node_update_enabled).",
+"Die Firmware-Aktualisierung der Knoten ist auf diesem Server ausgeschaltet (node_update_enabled).",
+"La mise à jour du micrologiciel des nœuds est désactivée sur ce serveur (node_update_enabled).",
+"A atualização do firmware dos nós está desativada neste servidor (node_update_enabled).",
+"此服务器已关闭节点固件更新（node_update_enabled）。",
+"このサーバーではノードのファームウェア更新が無効です（node_update_enabled）。"
+],
+"node_update_refused":[
+"The node refused the update and keeps its firmware.",
+"El nodo rechazó la actualización y conserva su firmware.",
+"Il nodo ha rifiutato l'aggiornamento e mantiene il suo firmware.",
+"Der Knoten hat die Aktualisierung abgelehnt und behält seine Firmware.",
+"Le nœud a refusé la mise à jour et garde son micrologiciel.",
+"O nó recusou a atualização e mantém o firmware.",
+"节点拒绝了更新并保留原固件。",
+"ノードは更新を拒否し、現在のファームウェアを維持します。"
+],
 "node_versions_off":[
 "The versions of the nodes are not read on this server (node_versions_enabled).",
 "En este servidor no se leen las versiones de los nodos (node_versions_enabled).",
@@ -1278,6 +1368,16 @@
 "Esta máquina não consegue fazer isso.",
 "此机床无法执行该操作。",
 "このマシンではその操作はできません。"
+],
+"nothing_staged":[
+"No checked image waits for this confirmation: check the image again.",
+"No hay ninguna imagen comprobada esperando esta confirmación: vuelve a comprobarla.",
+"Nessuna immagine controllata attende questa conferma: controllala di nuovo.",
+"Kein geprüftes Abbild wartet auf diese Bestätigung: erneut prüfen.",
+"Aucune image vérifiée n'attend cette confirmation : vérifiez-la de nouveau.",
+"Nenhuma imagem verificada aguarda esta confirmação: verifique-a de novo.",
+"没有等待此确认的已检查映像：请重新检查。",
+"この確定を待つ確認済みイメージはありません。もう一度確認してください。"
 ],
 "out_of_table":[
 "The work goes outside the table of the machine.",
@@ -2099,6 +2199,16 @@
 "作业使用了未描述的刀具。",
 "ジョブが記述していない工具を使っています。"
 ],
+"unknown_update_node":[
+"That node is not registered for updates.",
+"Ese nodo no está dado de alta para actualizaciones.",
+"Quel nodo non è registrato per gli aggiornamenti.",
+"Dieser Knoten ist nicht für Aktualisierungen angelegt.",
+"Ce nœud n'est pas inscrit pour les mises à jour.",
+"Esse nó não está registado para atualizações.",
+"该节点未登记用于更新。",
+"そのノードは更新用に登録されていません。"
+],
 "unknown_upload":[
 "There is no upload with this id, or it belongs to somebody else.",
 "No hay ninguna subida con este id, o es de otra persona.",
@@ -2128,6 +2238,16 @@
 "O ficheiro não tem essa versão (pode ter sido descartada).",
 "文件没有该版本（可能已被丢弃）。",
 "ファイルにそのバージョンはありません（破棄された可能性があります）。"
+],
+"update_node_exists":[
+"A node with that identifier or address is already registered, or the list is full.",
+"Ya hay un nodo con ese identificador o dirección, o la lista está llena.",
+"Esiste già un nodo con quell'identificatore o indirizzo, o l'elenco è pieno.",
+"Ein Knoten mit dieser Kennung oder Adresse ist bereits angelegt, oder die Liste ist voll.",
+"Un nœud avec cet identifiant ou cette adresse existe déjà, ou la liste est pleine.",
+"Já existe um nó com esse identificador ou endereço, ou a lista está cheia.",
+"已登记相同标识或地址的节点，或列表已满。",
+"同じ識別子かアドレスのノードが登録済みか、一覧が上限です。"
 ],
 "update_pending":[
 "An update that restarts the server is waiting or running: no job is prepared, resumed or started until it ends, because the restart would stop it.",

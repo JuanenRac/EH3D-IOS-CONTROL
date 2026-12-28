@@ -731,5 +731,14 @@
  "más nueva que la esperada": "比期望新",
  "Nodos que hay que revisar: %d": "需要查看的节点：%d",
  "Revisa este nodo": "请查看此节点",
- "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "节点由其管理员在节点自己的面板上更新。服务器从不更新节点。"
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "节点由其管理员在节点自己的面板上更新。服务器从不更新节点。",
+ "Firmware de los nodos de taladrado": "钻孔节点固件",
+ "Solo lectura: el teléfono no envía ni instala firmware. Se actualiza desde EH3D-STUDIO o en el panel del nodo.": "只读：手机不发送也不安装固件。请在 EH3D-STUDIO 或节点面板上更新。",
+ "No hay ningún nodo registrado para actualizaciones.": "没有登记用于更新的节点。",
+ "Nodo de taladrado": "钻孔节点",
+ "Nodo auxiliar de taladrado": "钻孔辅助节点",
+ "Placa %s · máquina %s": "电路板 %s · 机器 %s",
+ "Leer la versión": "读取版本",
+ "El nodo admite actualizaciones desde el servidor.": "该节点接受来自服务器的更新。",
+ "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "该节点不接受来自服务器的更新：请在其面板上启用。"
 }

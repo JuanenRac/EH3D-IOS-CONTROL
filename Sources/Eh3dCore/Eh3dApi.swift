@@ -295,6 +295,18 @@ public final class Eh3dApi: @unchecked Sendable {
     /// The firmware version of each node next to the one the server expects (read only; `501 node_versions_off` while the server does not read them).
     public func nodeVersions() async throws -> [NodeVersion] { try parseNodeVersions(try await call("/nodes/versions")) }
 
+    /// The drilling nodes registered for firmware updates and whether the updates are on (read only, administrator; the phone has no order for them).
+    public func nodeUpdates() async throws -> NodeUpdateList {
+        guard let list = parseNodeUpdates(try await call("/node-updates")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of the nodes") }
+        return list
+    }
+
+    /// What one node says now: the server asks it and nothing is written on it (read only).
+    public func updateNodeInfo(_ id: String) async throws -> UpdateNodeInfo {
+        guard let info = parseUpdateNodeInfo(try await call("/node-updates/\(q(id))/info")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer has no version") }
+        return info
+    }
+
     /// The 3D printers the server watches, read only: this GET is the only thing the phone asks about them (a server with the list switched off answers 501). An answer that is not the contract
     /// is `bad_json`, never an empty list.
     public func printers() async throws -> [Printer] {

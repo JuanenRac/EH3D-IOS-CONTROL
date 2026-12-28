@@ -731,5 +731,14 @@
  "más nueva que la esperada": "mais recente do que a esperada",
  "Nodos que hay que revisar: %d": "Nós a verificar: %d",
  "Revisa este nodo": "Verifique este nó",
- "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Um nó atualiza-se no seu próprio painel, pelo seu administrador. O servidor nunca o atualiza."
+ "Un nodo se actualiza en su propio panel, por su administrador. El servidor nunca lo actualiza.": "Um nó atualiza-se no seu próprio painel, pelo seu administrador. O servidor nunca o atualiza.",
+ "Firmware de los nodos de taladrado": "Firmware dos nós de furação",
+ "Solo lectura: el teléfono no envía ni instala firmware. Se actualiza desde EH3D-STUDIO o en el panel del nodo.": "Só de leitura: o telemóvel não envia nem instala firmware. Atualiza-se no EH3D-STUDIO ou no painel do nó.",
+ "No hay ningún nodo registrado para actualizaciones.": "Não há nenhum nó registado para atualizações.",
+ "Nodo de taladrado": "Nó de furação",
+ "Nodo auxiliar de taladrado": "Nó auxiliar de furação",
+ "Placa %s · máquina %s": "Placa %s · máquina %s",
+ "Leer la versión": "Ler a versão",
+ "El nodo admite actualizaciones desde el servidor.": "O nó aceita atualizações a partir do servidor.",
+ "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "O nó não aceita atualizações a partir do servidor: ative-as no painel do nó."
 }

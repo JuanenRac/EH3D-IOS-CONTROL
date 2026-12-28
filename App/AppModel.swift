@@ -145,6 +145,12 @@ final class AppModel: ObservableObject {
     @Published var pnpNodes: [PnpNode] = []
     /// The firmware versions of the nodes, read only; empty while the server does not read them or does not have the route.
     @Published var nodeVersions: [NodeVersion] = []
+    /// The firmware updates of the drilling nodes, read only; nil while the page has nothing to show (not an administrator, or a server without them).
+    @Published var nodeUpdates: NodeUpdateList?
+    /// What each node said when it was last asked, and the ones being asked now or that did not answer, by id of the node.
+    @Published var updateNodeInfos: [String: UpdateNodeInfo] = [:]
+    @Published var updateNodeReading: Set<String> = []
+    @Published var updateNodeErrors: [String: String] = [:]
     /// The 3D printers the server watches, read only; hidden while the server has the list switched off or does not have it.
     @Published var printers = PrinterListing.hidden
     /// What each printer of the list says in plain words and how its last prints went, by the key of the printer; empty while the server does not give them (an older server) or the list is hidden. Read only.
@@ -329,6 +335,7 @@ final class AppModel: ObservableObject {
         login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
         codeAsked = false; twoStep = TwoStepState()
         notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; nodeVersions = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
+        forgetNodeUpdates()
         laserObjects = LaserObjectsState()
         phase = .signedOut
     }
@@ -603,6 +610,36 @@ final class AppModel: ObservableObject {
     }
 
     func cancelWorkJob(_ id: String) { act { try await self.api.cancelWorkJob(id) } }
+
+    private func forgetNodeUpdates() { nodeUpdates = nil; updateNodeInfos = [:]; updateNodeReading = []; updateNodeErrors = [:] }
+
+    /// Reads the nodes registered for firmware updates; only an administrator is allowed to, and a server without the route shows nothing.
+    func loadNodeUpdates() {
+        if !canAdmin { forgetNodeUpdates(); return }
+        Task {
+            do {
+                let list = try await api.nodeUpdates()
+                if login != nil { nodeUpdates = list; updateNodeInfos = [:]; updateNodeErrors = [:] }
+            } catch let e as ApiError { if e.unauthorized { signOut() } else if e.status != 0 { forgetNodeUpdates() } }
+            catch {}
+        }
+    }
+
+    /// Asks one node, through the server, which version it runs. Nothing is written on the node.
+    func readUpdateNode(_ id: String) {
+        if !canAdmin || updateNodeReading.contains(id) { return }
+        updateNodeReading.insert(id)
+        updateNodeInfos[id] = nil
+        updateNodeErrors[id] = nil
+        Task {
+            defer { updateNodeReading.remove(id) }
+            do {
+                let info = try await api.updateNodeInfo(id)
+                if login != nil { updateNodeInfos[id] = info }
+            } catch let e as ApiError { if e.unauthorized { signOut() } else if login != nil { updateNodeErrors[id] = text(e) } }
+            catch { if login != nil { updateNodeErrors[id] = error.localizedDescription } }
+        }
+    }
 
     /// Reads the switches of security of the server that the app explains; only an administrator is allowed to, and a server that does not have them shows none.
     func loadSwitches() {
