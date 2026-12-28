@@ -34,10 +34,10 @@ final class ErrorCodesTests: XCTestCase {
     /// The codes of the artifacts, projects, tasks and uploads of the design programs: the control app never asks for any of them.
     private let neverAskedByThePhone: Set<String> = [
         "artifact_in_use", "bad_artifact", "bad_params", "bad_scope", "bad_share", "bad_template", "bad_upload", "blob_damaged", "engine_missing",
-        "hash_mismatch", "idempotency_conflict", "no_project", "queue_full", "quota", "shares_off", "stale_parent", "store_full",
-        "task_active", "tasks_off", "unknown_artifact", "unknown_kind", "unknown_project", "unknown_task", "unknown_upload", "upload_conflict", "upload_incomplete",
+        "hash_mismatch", "idempotency_conflict", "no_project", "quota", "shares_off", "stale_parent", "store_full",
+        "task_active", "tasks_off", "unknown_artifact", "unknown_kind", "unknown_task", "unknown_upload", "upload_conflict", "upload_incomplete",
         // the files of a project, the catalogs, the plugins, the design program and the switches of security: the phone has no page for them
-        "bad_app", "bad_catalog", "bad_container", "bad_design_request", "bad_filename", "bad_plugin_request", "catalog_readonly", "design_run_unavailable", "file_too_big", "locked", "not_locked", "precondition_failed", "precondition_required", "project_quota", "unknown_catalog", "unknown_file", "unknown_item", "unknown_plugin", "unknown_session", "unknown_version",
+        "bad_app", "bad_catalog", "bad_container", "bad_design_request", "bad_filename", "bad_plugin_request", "catalog_readonly", "design_run_unavailable", "file_too_big", "locked", "not_locked", "precondition_failed", "precondition_required", "project_quota", "unknown_catalog", "unknown_item", "unknown_plugin", "unknown_session", "unknown_version",
         // the encrypted backup of the data folder is made and restored from EH3D-STUDIO only
         "backup_busy", "backup_off", "bad_backup", "bad_backup_password", "confirm_required", "no_backup_upload",
     ]
@@ -61,6 +61,8 @@ final class ErrorCodesTests: XCTestCase {
         "totp_already_enabled", "totp_no_setup", "totp_not_enabled",
         "node_versions_off",
         "bad_schedule_time", "schedule_off", "unknown_schedule",
+        // the firmware updates of the nodes and the lots of production, both read only on the phone; the refusals of the store that reading them can get
+        "bad_firmware_image", "bad_update_node", "firmware_not_newer", "firmware_unsigned", "firmware_wrong_node", "node_unreachable", "node_update_disabled", "node_update_off", "node_update_refused", "nothing_staged", "unknown_update_node", "update_node_exists", "bad_fabrication_file", "bad_fabrication_signature", "fabrication_file_exists", "fabrication_lot_conflict", "fabrication_off", "fabrication_other_project", "fabrication_refused", "production_by_import", "unknown_fabrication_branch", "unknown_fabrication_export", "queue_full", "unknown_project", "unknown_file",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {
