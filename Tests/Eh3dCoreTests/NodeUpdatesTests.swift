@@ -35,6 +35,42 @@ final class NodeUpdatesTests: XCTestCase {
         XCTAssertNil(parseUpdateNodeInfo(#"{"enabled":true}"#))
     }
 
+    private let checkedBody = #"{"node":"n1","sha256":"\#(String(repeating: "a", count: 64))","version":"0.2.0","from_version":"0.1.0","board":"s3-eth","bytes":3,"expires_in_s":600}"#
+
+    func testOnlyAWholeCheckOfAnImageCanBeConfirmed() throws {
+        XCTAssertEqual(try XCTUnwrap(parseCheckedImage(checkedBody)).fromVersion, "0.1.0")
+        XCTAssertNil(parseCheckedImage("{}"))
+        XCTAssertNil(parseCheckedImage(checkedBody.replacingOccurrences(of: String(repeating: "a", count: 64), with: "a1")))
+        XCTAssertNil(parseCheckedImage(checkedBody.replacingOccurrences(of: #""from_version":"0.1.0","#, with: "")))
+        XCTAssertTrue(parseRestarting(#"{"ok":true,"state":"restarting"}"#))
+        XCTAssertFalse(parseRestarting(#"{"ok":true}"#))
+        XCTAssertFalse(parseRestarting(#"{"ok":"true","state":"restarting"}"#))
+    }
+
+    func testTheBodiesOfTheUpdateAreTheOnesOfTheContract() {
+        XCTAssertEqual(imageBody(Data([1, 2, 3]), signature: "SIG"), #"{"image":"AQID","signature":"SIG"}"#)
+        XCTAssertEqual(sendBody("ab", identity: Identity(password: "pw", code: " 123 456 ")), #"{"account_password":"pw","code":"123456","confirm":true,"sha256":"ab"}"#)
+        XCTAssertEqual(sendBody("ab", identity: Identity(password: "pw", code: "  ")), #"{"account_password":"pw","confirm":true,"sha256":"ab"}"#)
+    }
+
+    func testOnlyARefusalOfTheIdentityKeepsTheCheckedImage() {
+        for code in ["account_password_required", "account_code_required", "wrong_password", "totp_invalid", "totp_used", "throttled"] { XCTAssertTrue(keepsCheckedImage(code), code) }
+        for code in ["nothing_staged", "machine_busy", "node_update_refused", "unreachable"] { XCTAssertFalse(keepsCheckedImage(code), code) }
+        XCTAssertTrue(updateMayBeRunning(status: 0, neverSent: false))
+        XCTAssertFalse(updateMayBeRunning(status: 0, neverSent: true))
+        XCTAssertFalse(updateMayBeRunning(status: 403, neverSent: false))
+    }
+
+    func testAnHttpsNodeNeedsItsCertificateConfirmedBeforeAnUpdate() throws {
+        let hash = String(repeating: "b", count: 64)
+        let list = try XCTUnwrap(parseNodeUpdates(#"{"enabled":true,"nodes":[{"id":"a","scheme":"https","certificate_sha256":null},{"id":"b","scheme":"https","certificate_sha256":"\#(hash)","certificate_changed":"cc"},{"id":"c"}]}"#))
+        XCTAssertEqual(list.nodes.map(\.needsCertificate), [true, false, false])
+        XCTAssertEqual(list.nodes.map(\.changed), ["", "cc", ""])
+        XCTAssertEqual(parseShownCertificate(#"{"shown_sha256":"\#(hash)"}"#), hash)
+        XCTAssertNil(parseShownCertificate(#"{"shown_sha256":"bb"}"#))
+        XCTAssertNil(parseShownCertificate("{}"))
+    }
+
     func testTheSettingsOfMqttAreShownAndOnlyTheirSwitchIsWritten() throws {
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Sources/Eh3dCore/Resources/settings-contract.json")

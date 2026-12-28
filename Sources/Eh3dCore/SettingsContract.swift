@@ -423,8 +423,8 @@ public struct Identity: Equatable, Sendable {
     public init(password: String, code: String) { self.password = password; self.code = code }
 }
 
-/// Whether the server asks for the password (and the code) again before it takes this change: switching the backup on (docs/AUTH.md of EH3D-SERVER, "Asked again").
-public func asksIdentity(_ s: Setting, _ value: SettingValue) -> Bool { s.key == "backup_enabled" && value == .bool(true) }
+/// Whether the server asks for the password (and the code) again before it takes this change: switching the backup or the accounts of the programs on (docs/AUTH.md of EH3D-SERVER, "Asked again").
+public func asksIdentity(_ s: Setting, _ value: SettingValue) -> Bool { (s.key == "backup_enabled" || s.key == "tokens_manage_accounts") && value == .bool(true) }
 
 /// The body of the write of a setting; a value of the security page that is looser than recommended is sent with `confirm_weak`. The members are in alphabetical order.
 public func writeBody(_ s: Setting, _ value: SettingValue, confirmWeak: Bool, identity: Identity? = nil) -> String {

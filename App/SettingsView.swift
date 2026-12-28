@@ -21,26 +21,34 @@ private struct PendingChange: Identifiable {
 }
 
 /// The question of a change that the server only takes from a person who types the password again (and a code when the second step is on). Both are forgotten with the question.
-private struct IdentitySheet: View {
+struct IdentitySheet: View {
     @ObservedObject var model: AppModel
     let title: String
     let words: String
     let confirm: String
     let cancel: String
+    /// Whether the account has the second step; nil while the app does not know, and then the code is offered but not required.
+    let secondStep: Bool?
     let onConfirm: (Identity) -> Void
     let onCancel: () -> Void
     @State private var password = ""
     @State private var code = ""
+
+    // written out: the memberwise one would be private to this file, and the page of the node updates asks with this sheet too
+    init(model: AppModel, title: String, words: String, confirm: String, cancel: String, secondStep: Bool? = nil, onConfirm: @escaping (Identity) -> Void, onCancel: @escaping () -> Void) {
+        self.model = model; self.title = title; self.words = words; self.confirm = confirm; self.cancel = cancel
+        self.secondStep = secondStep; self.onConfirm = onConfirm; self.onCancel = onCancel
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 Text(title).font(.headline).foregroundColor(Forge.danger)
                 Text(words).foregroundColor(Forge.text)
-                Text(model.tr("Para activar las copias de seguridad el servidor pide otra vez la contraseña y, si tiene el segundo paso, un código.")).font(.caption).foregroundColor(Forge.dim)
+                Text(model.tr("El servidor pide otra vez la contraseña y, si tiene el segundo paso, un código.")).font(.caption).foregroundColor(Forge.dim)
                 SecureField(model.tr("Contraseña"), text: $password).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true)
-                TextField(model.tr("Código de la app de autenticación o código de recuperación"), text: $code).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true).textContentType(.oneTimeCode)
-                Button(confirm) { onConfirm(Identity(password: password, code: code)) }.buttonStyle(.borderedProminent).disabled(password.isEmpty)
+                if secondStep != false { TextField(model.tr("Código de la app de autenticación o código de recuperación"), text: $code).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true).textContentType(.oneTimeCode) }
+                Button(confirm) { onConfirm(Identity(password: password, code: code)) }.buttonStyle(.borderedProminent).disabled(password.isEmpty || (secondStep == true && code.trimmingCharacters(in: .whitespaces).isEmpty))
                 Button(cancel) { onCancel() }.buttonStyle(.bordered)
             }.padding(16)
         }

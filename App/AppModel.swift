@@ -165,6 +165,8 @@ final class AppModel: ObservableObject {
     @Published var updateNodeInfos: [String: UpdateNodeInfo] = [:]
     @Published var updateNodeReading: Set<String> = []
     @Published var updateNodeErrors: [String: String] = [:]
+    /// The update being prepared, of one node at a time: the two files, what the server said of them and what became of the confirmation.
+    @Published var nodeFlash: NodeFlash?
     @Published var lots = LotBrowse()
     private var lotAsk = 0
     /// The 3D printers the server watches, read only; hidden while the server has the list switched off or does not have it.
@@ -628,9 +630,110 @@ final class AppModel: ObservableObject {
 
     func cancelWorkJob(_ id: String) { act { try await self.api.cancelWorkJob(id) } }
 
+    /// Opens the update of one node, or closes it with nil. Nothing is opened while an image is on its way.
+    func chooseNodeUpdate(_ id: String?) {
+        if !canAdmin || nodeFlash?.busy == true { return }
+        nodeFlash = id.map { NodeFlash(node: $0) }
+    }
+
+    func pickNodeImage(_ url: URL) { pickNodeFile(url, limit: maxFirmwareBytes) { flash, name, data in flash.imageName = name; flash.image = data } }
+
+    func pickNodeSignature(_ url: URL) { pickNodeFile(url, limit: maxSignatureBytes) { flash, name, data in flash.signatureName = name; flash.signature = String(decoding: data, as: UTF8.self) } }
+
+    /// Reads a file of the phone into the update that is open; a new file drops the check of the old ones.
+    private func pickNodeFile(_ url: URL, limit: Int, _ put: (inout NodeFlash, String, Data) -> Void) {
+        guard var flash = nodeFlash, !flash.busy else { return }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        do {
+            let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            if size > limit { flash.error = tr("El archivo es demasiado grande."); nodeFlash = flash; return }
+            let data = try Data(contentsOf: url)
+            if data.count > limit { flash.error = tr("El archivo es demasiado grande."); nodeFlash = flash; return }
+            put(&flash, url.lastPathComponent, data)
+            flash.checked = nil; flash.done = false; flash.error = nil
+        } catch { flash.error = tr("No se pudo leer el archivo.") }
+        nodeFlash = flash
+    }
+
+    /// Sends the two files to the server to be checked. Nothing is written on the node.
+    func checkNodeImage() {
+        guard canAdmin, var flash = nodeFlash, !flash.busy, let image = flash.image, !flash.signature.isEmpty else { return }
+        flash.busy = true; flash.checked = nil; flash.done = false; flash.error = nil
+        nodeFlash = flash
+        Task {
+            var after = flash
+            after.busy = false
+            do { after.checked = try await api.checkNodeImage(flash.node, image: image, signature: flash.signature) }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; after.error = text(e) }
+            catch { after.error = error.localizedDescription }
+            if login != nil && nodeFlash?.node == flash.node { nodeFlash = after }
+        }
+    }
+
+    /// Asks the server which certificate the node shows, for the person to compare it with the one of the panel of the node.
+    func readNodeCertificate() {
+        guard canAdmin, var flash = nodeFlash, !flash.busy else { return }
+        flash.busy = true; flash.certificate = nil; flash.error = nil
+        nodeFlash = flash
+        Task {
+            var after = flash
+            after.busy = false
+            do { after.certificate = try await api.nodeCertificate(flash.node) }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; after.error = text(e) }
+            catch { after.error = error.localizedDescription }
+            if login != nil && nodeFlash?.node == flash.node { nodeFlash = after }
+        }
+    }
+
+    /// Trusts the certificate that is on screen, with the password (and the code) typed for this one request. The list is read again afterwards.
+    func confirmNodeCertificate(_ identity: Identity) {
+        guard canAdmin, var flash = nodeFlash, !flash.busy, let shown = flash.certificate else { return }
+        flash.busy = true; flash.error = nil
+        nodeFlash = flash
+        Task {
+            var after = flash
+            after.busy = false
+            do {
+                try await api.confirmNodeCertificate(flash.node, sha256: shown, identity: identity)
+                after = NodeFlash(node: flash.node)
+                loadNodeUpdates()
+            } catch let e as ApiError {
+                if e.unauthorized { signOut(); return }
+                if !keepsCheckedImage(e.code) { after.certificate = nil }
+                after.error = text(e)
+                if e.code == "node_certificate_changed" { loadNodeUpdates() }
+            } catch { after.certificate = nil; after.error = error.localizedDescription }
+            if login != nil { nodeFlash = after }
+        }
+    }
+
+    /// Confirms the checked image with the password (and the code) typed for this one request and dropped. Sent once: without an answer the screen says the node may be
+    /// updating and asks to read its version, it never sends it again by itself.
+    func sendNodeImage(_ identity: Identity) {
+        guard canAdmin, var flash = nodeFlash, !flash.busy, let checked = flash.checked else { return }
+        flash.busy = true; flash.error = nil
+        nodeFlash = flash
+        Task {
+            var after = flash
+            after.busy = false
+            do {
+                try await api.sendNodeImage(flash.node, sha256: checked.sha256, identity: identity)
+                updateNodeInfos[flash.node] = nil
+                after = NodeFlash(node: flash.node)
+                after.done = true
+            } catch let e as ApiError {
+                if e.unauthorized { signOut(); return }
+                if !keepsCheckedImage(e.code) { after.checked = nil }
+                after.error = updateMayBeRunning(status: e.status, neverSent: e.neverSent) ? tr("No ha llegado respuesta: puede que el nodo se esté actualizando. Lea su versión antes de volver a enviar.") : text(e)
+            } catch { after.checked = nil; after.error = error.localizedDescription }
+            if login != nil { nodeFlash = after }
+        }
+    }
+
     private func forgetLots() { lotAsk += 1; lots = LotBrowse() }
 
-    private func forgetNodeUpdates() { nodeUpdates = nil; updateNodeInfos = [:]; updateNodeReading = []; updateNodeErrors = [:] }
+    private func forgetNodeUpdates() { nodeUpdates = nil; updateNodeInfos = [:]; updateNodeReading = []; updateNodeErrors = [:]; nodeFlash = nil }
 
     /// Reads the nodes registered for firmware updates; only an administrator is allowed to, and a server without the route shows nothing.
     func loadNodeUpdates() {
@@ -1513,6 +1616,8 @@ final class AppModel: ObservableObject {
         if e.status == 0 && trust.takeMismatch() { return tr("El certificado del servidor no es el que se guardó la primera vez: no se conecta.") }
         if e.status == 0 { return tr("No se alcanza el servidor. Compruebe la dirección y que el teléfono está en la misma red.") }
         if e.code == "totp_required" { return tr("Introduzca el código de su aplicación de autenticación.") }
+        if e.code == "node_certificate_unconfirmed" { return tr("El certificado del nodo aún no está confirmado: compruébelo antes de actualizar.") }
+        if e.code == "node_certificate_changed" { return tr("El nodo muestra otro certificado que el confirmado y no se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.") }
         if e.code == "totp_invalid" { return tr("Ese código no es correcto.") }
         if e.code == "totp_used" { return tr("Ese código ya se usó: espere al siguiente.") }
         if e.code == "bad_credentials" || e.code == "invalid_credentials" || e.status == 401 { return tr("Usuario o contraseña incorrectos.") }

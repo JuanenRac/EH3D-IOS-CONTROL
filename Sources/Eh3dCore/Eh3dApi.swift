@@ -307,6 +307,38 @@ public final class Eh3dApi: @unchecked Sendable {
         return info
     }
 
+    /// The fingerprint of the certificate a node reached over HTTPS shows now (`GET .../certificate`): only the handshake, nothing is sent to the node.
+    public func nodeCertificate(_ id: String) async throws -> String {
+        guard let shown = parseShownCertificate(try await call("/node-updates/\(q(id))/certificate")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer has no fingerprint") }
+        return shown
+    }
+
+    /// Trusts that certificate, after the person compared it, with the password typed again (`POST .../certificate`). The server never replaces a confirmed one.
+    public func confirmNodeCertificate(_ id: String, sha256: String, identity: Identity) async throws {
+        _ = try await call("/node-updates/\(q(id))/certificate", method: "POST", body: certificateBody(sha256, identity: identity))
+    }
+
+    /// Has the server check an image and its signature for a node (`POST .../image`): nothing is written on the node.
+    public func checkNodeImage(_ id: String, image: Data, signature: String) async throws -> CheckedImage {
+        let path = "/node-updates/\(q(id))/image"
+        await renewIfDue(path)
+        // the image goes up with the check, and the server asks the node before it answers: longer than the other requests
+        let answer = try await once(path, method: "POST", body: imageBody(image, signature: signature), timeoutS: max(settings.timeoutS, 60))
+        guard let checked = parseCheckedImage(answer) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the check of an image") }
+        return checked
+    }
+
+    /// Longer than the server takes to ask a node and send it an image (120 s for the upload alone).
+    static let nodeSendWaitS = 150
+
+    /// Confirms that very image with the password typed again (`POST .../send`): one request, sent once, and the node restarts. The upload to the node may take minutes.
+    public func sendNodeImage(_ id: String, sha256: String, identity: Identity) async throws {
+        let path = "/node-updates/\(q(id))/send"
+        await renewIfDue(path)
+        let answer = try await once(path, method: "POST", body: sendBody(sha256, identity: identity), timeoutS: max(settings.timeoutS, Eh3dApi.nodeSendWaitS))
+        if !parseRestarting(answer) { throw ApiError(status: 200, code: "bad_json", detail: "the answer does not say the node is restarting") }
+    }
+
     /// The projects one application keeps in the store of the server (read only).
     public func storeProjects(_ app: String) async throws -> [StoreProject] {
         guard let list = parseStoreProjects(try await call("/apps/\(q(app))/projects?limit=200")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of projects") }
