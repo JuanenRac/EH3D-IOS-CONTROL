@@ -199,6 +199,26 @@
 "运行设计程序的请求不合适：请检查电路板文件和选项。",
 "設計プログラムの実行リクエストが合っていません。基板ファイルとオプションを確認してください。"
 ],
+"bad_fabrication_file":[
+"The name is not an .eh3d file of the project.",
+"El nombre no es un fichero .eh3d del proyecto.",
+"Il nome non è un file .eh3d del progetto.",
+"Der Name ist keine .eh3d-Datei des Projekts.",
+"Le nom n'est pas un fichier .eh3d du projet.",
+"O nome não é um ficheiro .eh3d do projeto.",
+"该名称不是项目中的 .eh3d 文件。",
+"その名前はプロジェクトの .eh3d ファイルではありません。"
+],
+"bad_fabrication_signature":[
+"The signature of the package or of the lot does not verify with the public key.",
+"La firma del paquete o del lote no se verifica con la clave pública.",
+"La firma del pacchetto o del lotto non è verificata con la chiave pubblica.",
+"Die Signatur des Pakets oder des Loses passt nicht zum öffentlichen Schlüssel.",
+"La signature du paquet ou du lot ne se vérifie pas avec la clé publique.",
+"A assinatura do pacote ou do lote não se verifica com a chave pública.",
+"软件包或批次的签名无法用公钥验证。",
+"パッケージまたはロットの署名を公開鍵で検証できません。"
+],
 "bad_feed":[
 "The feed of the jog must be a number above 0 and up to the limit of the machine.",
 "El avance del movimiento manual debe ser un número mayor que 0 y no superar el límite de la máquina.",
@@ -818,6 +838,56 @@
 "Este tipo de tarefa é conhecido, mas esta versão do servidor não tem motor para ela.",
 "该任务类型是已知的，但此版本的服务器没有对应的引擎。",
 "このタスクの種類は既知ですが、このサーバーのビルドには対応するエンジンがありません。"
+],
+"fabrication_file_exists":[
+"The project already has that .eh3d file.",
+"El proyecto ya tiene ese fichero .eh3d.",
+"Il progetto ha già quel file .eh3d.",
+"Das Projekt hat diese .eh3d-Datei bereits.",
+"Le projet possède déjà ce fichier .eh3d.",
+"O projeto já tem esse ficheiro .eh3d.",
+"项目中已有该 .eh3d 文件。",
+"プロジェクトにはその .eh3d ファイルが既にあります。"
+],
+"fabrication_lot_conflict":[
+"The project holds a lot of that return with other content.",
+"El proyecto tiene un lote de ese retorno con otro contenido.",
+"Il progetto ha un lotto di quel ritorno con un contenuto diverso.",
+"Das Projekt enthält ein Los dieser Rücklieferung mit anderem Inhalt.",
+"Le projet contient un lot de ce retour avec un autre contenu.",
+"O projeto tem um lote desse retorno com outro conteúdo.",
+"项目中该回传批次的内容不同。",
+"プロジェクトには、この返送のロットが別の内容で存在します。"
+],
+"fabrication_off":[
+"Fabrication is off on this server (fabrication_enabled).",
+"La fabricación está apagada en este servidor (fabrication_enabled).",
+"La fabbricazione è disattivata su questo server (fabrication_enabled).",
+"Die Fertigung ist auf diesem Server aus (fabrication_enabled).",
+"La fabrication est désactivée sur ce serveur (fabrication_enabled).",
+"O fabrico está desligado neste servidor (fabrication_enabled).",
+"此服务器已关闭制造功能（fabrication_enabled）。",
+"このサーバーでは製造機能がオフです（fabrication_enabled）。"
+],
+"fabrication_other_project":[
+"The return of the factory belongs to another project and is never imported.",
+"El retorno de la fábrica es de otro proyecto y nunca se importa.",
+"Il ritorno della fabbrica è di un altro progetto e non viene mai importato.",
+"Die Rücklieferung der Fabrik gehört zu einem anderen Projekt und wird nie importiert.",
+"Le retour de l'usine concerne un autre projet et n'est jamais importé.",
+"O retorno da fábrica é de outro projeto e nunca é importado.",
+"工厂回传属于另一个项目，绝不会导入。",
+"工場からの返送は別のプロジェクトのもので、取り込まれることはありません。"
+],
+"fabrication_refused":[
+"The file or the change was refused by the rules of the .eh3d format.",
+"El fichero o el cambio fue rechazado por las reglas del formato .eh3d.",
+"Il file o la modifica è stato rifiutato dalle regole del formato .eh3d.",
+"Die Datei oder Änderung wurde von den Regeln des .eh3d-Formats abgelehnt.",
+"Le fichier ou la modification a été refusé par les règles du format .eh3d.",
+"O ficheiro ou a alteração foi recusado pelas regras do formato .eh3d.",
+"文件或更改被 .eh3d 格式规则拒绝。",
+"ファイルまたは変更は .eh3d 形式の規則により拒否されました。"
 ],
 "farm_no_free_printer":[
 "No printer on the list is free, unlatched and able to take the job.",
@@ -1609,6 +1679,16 @@
 "此服务器上已关闭打印机列表。",
 "このサーバーではプリンター一覧がオフになっています。"
 ],
+"production_by_import":[
+"The production branch is written only by importing the return of a factory.",
+"La rama de producción solo se escribe importando el retorno de una fábrica.",
+"Il ramo di produzione si scrive solo importando il ritorno di una fabbrica.",
+"Der Produktionszweig wird nur durch den Import der Rücklieferung einer Fabrik geschrieben.",
+"La branche de production n'est écrite qu'en important le retour d'une usine.",
+"O ramo de produção só se escreve importando o retorno de uma fábrica.",
+"生产分支只能通过导入工厂回传来写入。",
+"生産ブランチは工場からの返送を取り込むことでのみ書き込まれます。"
+],
 "program_over_limit":[
 "The program asks for a temperature or a feed above a limit of the machine, so all of it is refused.",
 "El programa pide una temperatura o un avance por encima de un límite de la máquina, así que se rechaza entero.",
@@ -2048,6 +2128,26 @@
 "Não existe nenhum catálogo com este nome.",
 "没有此名称的目录。",
 "この名前のカタログはありません。"
+],
+"unknown_fabrication_branch":[
+"That is not one of the branches of manufacture.",
+"No es una de las ramas de fabricación.",
+"Non è uno dei rami di fabbricazione.",
+"Das ist keiner der Fertigungszweige.",
+"Ce n'est pas l'une des branches de fabrication.",
+"Não é um dos ramos de fabrico.",
+"它不是制造分支之一。",
+"それは製造ブランチではありません。"
+],
+"unknown_fabrication_export":[
+"No package is waiting for a signature with that identifier.",
+"No hay ningún paquete esperando firma con ese identificador.",
+"Nessun pacchetto in attesa di firma con quell'identificatore.",
+"Mit dieser Kennung wartet kein Paket auf eine Signatur.",
+"Aucun paquet n'attend de signature avec cet identifiant.",
+"Não há nenhum pacote à espera de assinatura com esse identificador.",
+"没有该标识的待签名软件包。",
+"その識別子で署名を待っているパッケージはありません。"
 ],
 "unknown_file":[
 "The project has no such file.",

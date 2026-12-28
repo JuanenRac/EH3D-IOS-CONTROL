@@ -740,5 +740,17 @@
  "Placa %s · máquina %s": "Board %s · machine %s",
  "Leer la versión": "Read the version",
  "El nodo admite actualizaciones desde el servidor.": "The node takes updates from the server.",
- "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "The node does not take updates from the server: switch them on at its panel."
+ "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "The node does not take updates from the server: switch them on at its panel.",
+ "Resultados de lote": "Lot results",
+ "Solo lectura: el teléfono no importa ni cambia nada.": "Read only: the phone imports and changes nothing.",
+ "Aplicación que guarda el proyecto": "Application that keeps the project",
+ "No hay proyectos de esta aplicación en el servidor.": "The server has no projects of this application.",
+ "Este proyecto no tiene ficheros .eh3d.": "This project has no .eh3d files.",
+ "Este fichero no tiene lotes de producción.": "This file has no production lots.",
+ "La rama de producción está cifrada: no se puede leer.": "The production branch is encrypted: it cannot be read.",
+ "Lote %s": "Lot %s",
+ "Cantidad pedida: %s · unidades: %s · no superadas: %s": "Ordered: %s · units: %s · not passed: %s",
+ "Versión fabricada: %s": "Version built: %s",
+ "No superadas: %s": "Not passed: %s",
+ "Incidencias: %s": "Issues: %s"
 }

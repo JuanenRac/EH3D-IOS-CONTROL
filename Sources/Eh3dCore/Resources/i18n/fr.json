@@ -740,5 +740,17 @@
  "Placa %s · máquina %s": "Carte %s · machine %s",
  "Leer la versión": "Lire la version",
  "El nodo admite actualizaciones desde el servidor.": "Le nœud accepte les mises à jour depuis le serveur.",
- "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "Le nœud n'accepte pas les mises à jour depuis le serveur : activez-les sur son panneau."
+ "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "Le nœud n'accepte pas les mises à jour depuis le serveur : activez-les sur son panneau.",
+ "Resultados de lote": "Résultats des lots",
+ "Solo lectura: el teléfono no importa ni cambia nada.": "Lecture seule : le téléphone n'importe et ne modifie rien.",
+ "Aplicación que guarda el proyecto": "Application qui conserve le projet",
+ "No hay proyectos de esta aplicación en el servidor.": "Le serveur n'a aucun projet de cette application.",
+ "Este proyecto no tiene ficheros .eh3d.": "Ce projet n'a aucun fichier .eh3d.",
+ "Este fichero no tiene lotes de producción.": "Ce fichier n'a aucun lot de production.",
+ "La rama de producción está cifrada: no se puede leer.": "La branche de production est chiffrée : impossible de la lire.",
+ "Lote %s": "Lot %s",
+ "Cantidad pedida: %s · unidades: %s · no superadas: %s": "Quantité commandée : %s · unités : %s · non conformes : %s",
+ "Versión fabricada: %s": "Version fabriquée : %s",
+ "No superadas: %s": "Non conformes : %s",
+ "Incidencias: %s": "Incidents : %s"
 }

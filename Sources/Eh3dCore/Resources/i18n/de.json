@@ -740,5 +740,17 @@
  "Placa %s · máquina %s": "Platine %s · Maschine %s",
  "Leer la versión": "Version lesen",
  "El nodo admite actualizaciones desde el servidor.": "Der Knoten nimmt Aktualisierungen vom Server an.",
- "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "Der Knoten nimmt keine Aktualisierungen vom Server an: Schalten Sie sie an seinem Bedienfeld ein."
+ "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "Der Knoten nimmt keine Aktualisierungen vom Server an: Schalten Sie sie an seinem Bedienfeld ein.",
+ "Resultados de lote": "Losergebnisse",
+ "Solo lectura: el teléfono no importa ni cambia nada.": "Nur Lesen: Das Telefon importiert und ändert nichts.",
+ "Aplicación que guarda el proyecto": "Anwendung, die das Projekt speichert",
+ "No hay proyectos de esta aplicación en el servidor.": "Der Server hat keine Projekte dieser Anwendung.",
+ "Este proyecto no tiene ficheros .eh3d.": "Dieses Projekt hat keine .eh3d-Dateien.",
+ "Este fichero no tiene lotes de producción.": "Diese Datei hat keine Fertigungslose.",
+ "La rama de producción está cifrada: no se puede leer.": "Der Produktionszweig ist verschlüsselt und kann nicht gelesen werden.",
+ "Lote %s": "Los %s",
+ "Cantidad pedida: %s · unidades: %s · no superadas: %s": "Bestellt: %s · Einheiten: %s · nicht bestanden: %s",
+ "Versión fabricada: %s": "Gefertigte Version: %s",
+ "No superadas: %s": "Nicht bestanden: %s",
+ "Incidencias: %s": "Vorfälle: %s"
 }

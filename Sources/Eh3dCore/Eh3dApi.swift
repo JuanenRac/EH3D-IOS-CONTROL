@@ -307,6 +307,26 @@ public final class Eh3dApi: @unchecked Sendable {
         return info
     }
 
+    /// The projects one application keeps in the store of the server (read only).
+    public func storeProjects(_ app: String) async throws -> [StoreProject] {
+        guard let list = parseStoreProjects(try await call("/apps/\(q(app))/projects?limit=200")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of projects") }
+        return list
+    }
+
+    /// The `.eh3d` files of one project of the store (read only).
+    public func storeEh3dFiles(_ app: String, _ id: String) async throws -> [String] {
+        guard let list = parseStoreEh3dFiles(try await call("/apps/\(q(app))/projects/\(q(id))/files")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of files") }
+        return list
+    }
+
+    /// The production lots of one `.eh3d` file (read only; `409 fabrication_off` while the switch is off).
+    public func lotResults(_ app: String, _ id: String, _ file: String) async throws -> LotResults {
+        guard let results = parseLotResults(try await call("/apps/\(q(app))/projects/\(q(id))/fabrication/branches/production?file=\(q(file))")) else {
+            throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the lots of the file")
+        }
+        return results
+    }
+
     /// The 3D printers the server watches, read only: this GET is the only thing the phone asks about them (a server with the list switched off answers 501). An answer that is not the contract
     /// is `bad_json`, never an empty list.
     public func printers() async throws -> [Printer] {

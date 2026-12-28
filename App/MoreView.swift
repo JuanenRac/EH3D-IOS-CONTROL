@@ -84,6 +84,9 @@ struct MoreView: View {
                         Button { model.open(.notices) } label: { HStack { Text(model.tr("Avisos")).foregroundColor(Forge.text); Spacer(); Text(model.notices.unread.isEmpty ? "›" : "\(model.notices.unread.count)").foregroundColor(Forge.amber) } }
                     }
                 }
+                Card {
+                    Button { model.open(.lotResults) } label: { HStack { Text(model.tr("Resultados de lote")).foregroundColor(Forge.text); Spacer(); Text("›").foregroundColor(Forge.amber) } }
+                }
                 TwoStepCard(model: model)
                 if !model.sessionList.isEmpty {
                     Card {

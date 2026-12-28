@@ -100,6 +100,16 @@
     "status": 422
   },
   {
+    "code": "bad_fabrication_file",
+    "description": "The name in ?file= of a fabrication route is not an .eh3d file of the project.",
+    "status": 422
+  },
+  {
+    "code": "bad_fabrication_signature",
+    "description": "The signature of a package or of a lot does not verify with the public key.",
+    "status": 422
+  },
+  {
     "code": "bad_feed",
     "description": "The feed of a jog is not a number above 0 and up to jog_max_feed of the machine.",
     "status": 422
@@ -107,6 +117,11 @@
   {
     "code": "bad_filename",
     "description": "The name of a file is not safe: empty, absolute, with .. or a drive, with control characters, a reserved name of Windows, too long, or the same as another in other letter case.",
+    "status": 422
+  },
+  {
+    "code": "bad_firmware_image",
+    "description": "The file is not the application image of a node: no description, no version or not one board it is for.",
     "status": 422
   },
   {
@@ -285,6 +300,11 @@
     "status": 422
   },
   {
+    "code": "bad_update_node",
+    "description": "The registration of a node to update is not valid (id, name, kind, board, address or machine).",
+    "status": 422
+  },
+  {
     "code": "bad_upload",
     "description": "The declaration of an upload or one of its parts does not fit (hash, empty part, a part past the declared size).",
     "status": 422
@@ -400,6 +420,31 @@
     "status": 422
   },
   {
+    "code": "fabrication_file_exists",
+    "description": "The project of the store has that .eh3d file already, so it is not made anew.",
+    "status": 409
+  },
+  {
+    "code": "fabrication_lot_conflict",
+    "description": "The project holds a lot of the return with other content: it is replaced only with replace=true.",
+    "status": 409
+  },
+  {
+    "code": "fabrication_off",
+    "description": "Fabrication is off: the switch fabrication_enabled (the security page or server.cfg).",
+    "status": 409
+  },
+  {
+    "code": "fabrication_other_project",
+    "description": "The return of a factory is of another project and is never imported.",
+    "status": 422
+  },
+  {
+    "code": "fabrication_refused",
+    "description": "The .eh3d file or what was to be written in it was refused by the rules of the format: the detail starts with the EH3D-PKG code.",
+    "status": 422
+  },
+  {
     "code": "farm_no_free_printer",
     "description": "No printer of the list is free, unlatched and able to take the job.",
     "status": 409
@@ -408,6 +453,21 @@
     "code": "file_too_big",
     "description": "The file is bigger than project_max_file_mb.",
     "status": 413
+  },
+  {
+    "code": "firmware_not_newer",
+    "description": "The image is not newer than the firmware the node runs.",
+    "status": 409
+  },
+  {
+    "code": "firmware_unsigned",
+    "description": "The image has no good signature of the releases.",
+    "status": 422
+  },
+  {
+    "code": "firmware_wrong_node",
+    "description": "The image or the node at the address is of another firmware or board than the node that was registered.",
+    "status": 422
   },
   {
     "code": "focus_not_checked",
@@ -595,6 +655,26 @@
     "status": 422
   },
   {
+    "code": "node_unreachable",
+    "description": "The node did not answer or the connection was cut while the image was sent; the node keeps the firmware it runs.",
+    "status": 502
+  },
+  {
+    "code": "node_update_disabled",
+    "description": "The node does not take updates from the server: its panel has it off, or its firmware has no such thing.",
+    "status": 409
+  },
+  {
+    "code": "node_update_off",
+    "description": "Updating the firmware of the nodes is off: the switch node_update_enabled (the security page or server.cfg).",
+    "status": 409
+  },
+  {
+    "code": "node_update_refused",
+    "description": "The node refused the update and keeps the firmware it runs.",
+    "status": 502
+  },
+  {
     "code": "node_versions_off",
     "description": "The versions of the firmware of the nodes are not read on this server (node_versions_enabled).",
     "status": 501
@@ -638,6 +718,11 @@
     "code": "not_supported",
     "description": "The plugin of the machine does not support this operation (for example, holding a drilling job), or its machines are made elsewhere.",
     "status": 501
+  },
+  {
+    "code": "nothing_staged",
+    "description": "There is no checked image of this person waiting for this confirmation.",
+    "status": 409
   },
   {
     "code": "out_of_table",
@@ -753,6 +838,11 @@
     "code": "printers_off",
     "description": "The list of the printers is switched off on this server (printers_enabled).",
     "status": 501
+  },
+  {
+    "code": "production_by_import",
+    "description": "The branch production is written only by importing the return of a factory.",
+    "status": 422
   },
   {
     "code": "program_over_limit",
@@ -975,6 +1065,16 @@
     "status": 404
   },
   {
+    "code": "unknown_fabrication_branch",
+    "description": "The name is not one of the six branches of manufacture.",
+    "status": 404
+  },
+  {
+    "code": "unknown_fabrication_export",
+    "description": "No package waits for its signature with this identifier (it expired, or is of somebody else).",
+    "status": 404
+  },
+  {
     "code": "unknown_file",
     "description": "The project has no such file.",
     "status": 404
@@ -1050,6 +1150,11 @@
     "status": 422
   },
   {
+    "code": "unknown_update_node",
+    "description": "There is no node to update with this id.",
+    "status": 404
+  },
+  {
     "code": "unknown_upload",
     "description": "There is no upload with this id, or it belongs to somebody else.",
     "status": 404
@@ -1063,6 +1168,11 @@
     "code": "unknown_version",
     "description": "The file has no such version (or it was dropped past project_versions_kept).",
     "status": 404
+  },
+  {
+    "code": "update_node_exists",
+    "description": "A node with this id or address is already registered, or the list of nodes to update is full.",
+    "status": 409
   },
   {
     "code": "update_pending",

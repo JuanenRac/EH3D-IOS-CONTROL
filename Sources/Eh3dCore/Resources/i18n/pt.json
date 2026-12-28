@@ -740,5 +740,17 @@
  "Placa %s · máquina %s": "Placa %s · máquina %s",
  "Leer la versión": "Ler a versão",
  "El nodo admite actualizaciones desde el servidor.": "O nó aceita atualizações a partir do servidor.",
- "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "O nó não aceita atualizações a partir do servidor: ative-as no painel do nó."
+ "El nodo no admite actualizaciones desde el servidor: actívelas en su panel.": "O nó não aceita atualizações a partir do servidor: ative-as no painel do nó.",
+ "Resultados de lote": "Resultados de lote",
+ "Solo lectura: el teléfono no importa ni cambia nada.": "Só de leitura: o telemóvel não importa nem altera nada.",
+ "Aplicación que guarda el proyecto": "Aplicação que guarda o projeto",
+ "No hay proyectos de esta aplicación en el servidor.": "O servidor não tem projetos desta aplicação.",
+ "Este proyecto no tiene ficheros .eh3d.": "Este projeto não tem ficheiros .eh3d.",
+ "Este fichero no tiene lotes de producción.": "Este ficheiro não tem lotes de produção.",
+ "La rama de producción está cifrada: no se puede leer.": "O ramo de produção está cifrado: não se pode ler.",
+ "Lote %s": "Lote %s",
+ "Cantidad pedida: %s · unidades: %s · no superadas: %s": "Quantidade pedida: %s · unidades: %s · não aprovadas: %s",
+ "Versión fabricada: %s": "Versão fabricada: %s",
+ "No superadas: %s": "Não aprovadas: %s",
+ "Incidencias: %s": "Incidências: %s"
 }

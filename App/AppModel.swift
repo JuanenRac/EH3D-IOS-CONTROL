@@ -18,12 +18,26 @@ enum Page: Hashable {
     case attachments
     /// Every setting and switch of the server, drawn from its contract.
     case serverSettings
+    /// The results of the production lots, read only.
+    case lotResults
     case machine(String)
     case job(String)
     /// The page that prepares a job on a machine: what to do, the file, its tools and where to start.
     case prepare(String)
     /// The settings of single objects of a laser job: the objects of a vector job, the changes to each one and the check of the server.
     case laserObjects(String)
+}
+
+/// What the page of the lot results has read so far: each step is nil until the server answered it.
+struct LotBrowse {
+    var app = "studio"
+    var projects: [StoreProject]?
+    var project: StoreProject?
+    var files: [String]?
+    var file: String?
+    var results: LotResults?
+    var loading = false
+    var error: String?
 }
 
 /// What the page that prepares a job holds: the work chosen, the file of each side with what the server planned from it, and the free G-code program.
@@ -151,6 +165,8 @@ final class AppModel: ObservableObject {
     @Published var updateNodeInfos: [String: UpdateNodeInfo] = [:]
     @Published var updateNodeReading: Set<String> = []
     @Published var updateNodeErrors: [String: String] = [:]
+    @Published var lots = LotBrowse()
+    private var lotAsk = 0
     /// The 3D printers the server watches, read only; hidden while the server has the list switched off or does not have it.
     @Published var printers = PrinterListing.hidden
     /// What each printer of the list says in plain words and how its last prints went, by the key of the printer; empty while the server does not give them (an older server) or the list is hidden. Read only.
@@ -336,6 +352,7 @@ final class AppModel: ObservableObject {
         codeAsked = false; twoStep = TwoStepState()
         notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; nodeVersions = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
         forgetNodeUpdates()
+        forgetLots()
         laserObjects = LaserObjectsState()
         phase = .signedOut
     }
@@ -611,6 +628,8 @@ final class AppModel: ObservableObject {
 
     func cancelWorkJob(_ id: String) { act { try await self.api.cancelWorkJob(id) } }
 
+    private func forgetLots() { lotAsk += 1; lots = LotBrowse() }
+
     private func forgetNodeUpdates() { nodeUpdates = nil; updateNodeInfos = [:]; updateNodeReading = []; updateNodeErrors = [:] }
 
     /// Reads the nodes registered for firmware updates; only an administrator is allowed to, and a server without the route shows nothing.
@@ -639,6 +658,49 @@ final class AppModel: ObservableObject {
             } catch let e as ApiError { if e.unauthorized { signOut() } else if login != nil { updateNodeErrors[id] = text(e) } }
             catch { if login != nil { updateNodeErrors[id] = error.localizedDescription } }
         }
+    }
+
+    /// One step of the page of the lot results. An answer that arrives after another step was asked for is dropped.
+    private func lotStep(_ next: LotBrowse, _ work: @escaping (LotBrowse) async throws -> LotBrowse) {
+        lotAsk += 1
+        let ask = lotAsk
+        var waiting = next
+        waiting.loading = true
+        waiting.error = nil
+        lots = waiting
+        Task {
+            var failed = next
+            failed.loading = false
+            do {
+                var done = try await work(next)
+                done.loading = false
+                done.error = nil
+                if ask == lotAsk && login != nil { lots = done }
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else if ask == lotAsk && login != nil { failed.error = text(e); lots = failed }
+            } catch {
+                if ask == lotAsk && login != nil { failed.error = error.localizedDescription; lots = failed }
+            }
+        }
+    }
+
+    func lotOpenApp(_ app: String) {
+        var next = LotBrowse()
+        next.app = app
+        lotStep(next) { step in var out = step; out.projects = try await self.api.storeProjects(app); return out }
+    }
+
+    func lotOpenProject(_ project: StoreProject) {
+        var next = lots
+        next.project = project; next.files = nil; next.file = nil; next.results = nil
+        lotStep(next) { step in var out = step; out.files = try await self.api.storeEh3dFiles(step.app, project.id); return out }
+    }
+
+    func lotOpenFile(_ file: String) {
+        guard let project = lots.project else { return }
+        var next = lots
+        next.file = file; next.results = nil
+        lotStep(next) { step in var out = step; out.results = try await self.api.lotResults(step.app, project.id, file); return out }
     }
 
     /// Reads the switches of security of the server that the app explains; only an administrator is allowed to, and a server that does not have them shows none.
