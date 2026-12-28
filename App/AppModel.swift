@@ -735,18 +735,18 @@ final class AppModel: ObservableObject {
 
     /// Sends one change of a setting by the route its entry of the contract names (the screen has asked a second time when the risk is high). A value looser than recommended makes the server ask for
     /// `confirm_weak`: `onWeak` is called so the screen asks again, and nothing is sent twice by itself.
-    func changeSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, onWeak: @escaping () -> Void) {
-        withPhoneLock { self.sendSetting(setting, value: value, confirmWeak: confirmWeak, onWeak: onWeak) }
+    func changeSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, identity: Identity? = nil, onWeak: @escaping () -> Void) {
+        withPhoneLock { self.sendSetting(setting, value: value, confirmWeak: confirmWeak, identity: identity, onWeak: onWeak) }
     }
 
-    private func sendSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, onWeak: @escaping () -> Void) {
+    private func sendSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, identity: Identity?, onWeak: @escaping () -> Void) {
         if settingsBusy != nil { return }
         settingsBusy = setting.key
         settingsNotes[setting.key] = nil
         Task {
             defer { settingsBusy = nil }
             do {
-                let result = try await saveSetting(send: { method, path, body in try await self.api.writeSetting(method: method, path: path, body: body) }, setting, value: value, confirmWeak: confirmWeak)
+                let result = try await saveSetting(send: { method, path, body in try await self.api.writeSetting(method: method, path: path, body: body) }, setting, value: value, confirmWeak: confirmWeak, identity: identity)
                 switch result {
                 case .saved(let restart):
                     settingsNotes[setting.key] = SettingNote(ok: true, text: SettingsTexts.text(restart ? "ssc_saved_restart" : "ssc_saved", language: language))

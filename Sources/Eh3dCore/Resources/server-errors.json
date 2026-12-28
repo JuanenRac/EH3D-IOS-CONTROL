@@ -1,4 +1,24 @@
 {
+"account_code_required":[
+"Type a new code of the second step: the server asks for it again for this action.",
+"Escribe un código nuevo del segundo paso: el servidor lo pide otra vez para esta acción.",
+"Inserisci un nuovo codice del secondo passaggio: il server lo richiede per questa azione.",
+"Gib einen neuen Code des zweiten Schritts ein: Der Server verlangt ihn für diese Aktion erneut.",
+"Saisissez un nouveau code de la seconde étape : le serveur le redemande pour cette action.",
+"Escreva um código novo do segundo passo: o servidor pede-o outra vez para esta ação.",
+"请输入新的两步验证码：此操作服务器要求再次验证。",
+"この操作ではサーバーが再確認します。2 段階目の新しいコードを入力してください。"
+],
+"account_password_required":[
+"Type your password again: the server asks for it for this action.",
+"Escribe otra vez tu contraseña: el servidor la pide para esta acción.",
+"Digita di nuovo la password: il server la richiede per questa azione.",
+"Gib dein Kennwort erneut ein: Der Server verlangt es für diese Aktion.",
+"Saisissez de nouveau votre mot de passe : le serveur le demande pour cette action.",
+"Escreva outra vez a sua palavra-passe: o servidor pede-a para esta ação.",
+"请再次输入密码：此操作服务器要求验证。",
+"この操作にはサーバーがパスワードの再入力を求めます。"
+],
 "air_assist_off":[
 "The air assist of the laser is off and the machine requires it on.",
 "La asistencia de aire del láser está apagada y la máquina exige que esté encendida.",
@@ -200,24 +220,24 @@
 "設計プログラムの実行リクエストが合っていません。基板ファイルとオプションを確認してください。"
 ],
 "bad_fabrication_file":[
-"The name is not an .eh3d file of the project.",
-"El nombre no es un fichero .eh3d del proyecto.",
-"Il nome non è un file .eh3d del progetto.",
-"Der Name ist keine .eh3d-Datei des Projekts.",
-"Le nom n'est pas un fichier .eh3d du projet.",
-"O nome não é um ficheiro .eh3d do projeto.",
-"该名称不是项目中的 .eh3d 文件。",
-"その名前はプロジェクトの .eh3d ファイルではありません。"
+"That is not an .eh3d file of the project.",
+"Ese no es un fichero .eh3d del proyecto.",
+"Non è un file .eh3d del progetto.",
+"Das ist keine .eh3d-Datei des Projekts.",
+"Ce n'est pas un fichier .eh3d du projet.",
+"Esse não é um ficheiro .eh3d do projeto.",
+"这不是项目的 .eh3d 文件。",
+"プロジェクトの .eh3d ファイルではありません。"
 ],
 "bad_fabrication_signature":[
-"The signature of the package or of the lot does not verify with the public key.",
-"La firma del paquete o del lote no se verifica con la clave pública.",
-"La firma del pacchetto o del lotto non è verificata con la chiave pubblica.",
-"Die Signatur des Pakets oder des Loses passt nicht zum öffentlichen Schlüssel.",
-"La signature du paquet ou du lot ne se vérifie pas avec la clé publique.",
-"A assinatura do pacote ou do lote não se verifica com a chave pública.",
-"软件包或批次的签名无法用公钥验证。",
-"パッケージまたはロットの署名を公開鍵で検証できません。"
+"The signature does not verify with the public key.",
+"La firma no se verifica con la clave pública.",
+"La firma non si verifica con la chiave pubblica.",
+"Die Signatur lässt sich mit dem öffentlichen Schlüssel nicht prüfen.",
+"La signature ne se vérifie pas avec la clé publique.",
+"A assinatura não é válida com a chave pública.",
+"签名无法用该公钥验证通过。",
+"公開鍵で署名を検証できません。"
 ],
 "bad_feed":[
 "The feed of the jog must be a number above 0 and up to the limit of the machine.",
@@ -840,54 +860,64 @@
 "このタスクの種類は既知ですが、このサーバーのビルドには対応するエンジンがありません。"
 ],
 "fabrication_file_exists":[
-"The project already has that .eh3d file.",
-"El proyecto ya tiene ese fichero .eh3d.",
-"Il progetto ha già quel file .eh3d.",
-"Das Projekt hat diese .eh3d-Datei bereits.",
-"Le projet possède déjà ce fichier .eh3d.",
-"O projeto já tem esse ficheiro .eh3d.",
-"项目中已有该 .eh3d 文件。",
-"プロジェクトにはその .eh3d ファイルが既にあります。"
+"The project has a file with that name already.",
+"El proyecto ya tiene un fichero con ese nombre.",
+"Il progetto ha già un file con quel nome.",
+"Das Projekt hat bereits eine Datei mit diesem Namen.",
+"Le projet a déjà un fichier de ce nom.",
+"O projeto já tem um ficheiro com esse nome.",
+"项目中已有同名文件。",
+"同じ名前のファイルがプロジェクトにあります。"
 ],
 "fabrication_lot_conflict":[
-"The project holds a lot of that return with other content.",
-"El proyecto tiene un lote de ese retorno con otro contenido.",
-"Il progetto ha un lotto di quel ritorno con un contenuto diverso.",
+"The project has a lot of that return with other content.",
+"El proyecto ya tiene un lote de esa devolución con otro contenido.",
+"Il progetto ha già un lotto di quel reso con contenuto diverso.",
 "Das Projekt enthält ein Los dieser Rücklieferung mit anderem Inhalt.",
-"Le projet contient un lot de ce retour avec un autre contenu.",
-"O projeto tem um lote desse retorno com outro conteúdo.",
-"项目中该回传批次的内容不同。",
-"プロジェクトには、この返送のロットが別の内容で存在します。"
+"Le projet a déjà un lot de ce retour avec un autre contenu.",
+"O projeto já tem um lote dessa devolução com outro conteúdo.",
+"项目中已有该回传批次，但内容不同。",
+"この返却のロットが別の内容でプロジェクトにあります。"
 ],
 "fabrication_off":[
-"Fabrication is off on this server (fabrication_enabled).",
-"La fabricación está apagada en este servidor (fabrication_enabled).",
-"La fabbricazione è disattivata su questo server (fabrication_enabled).",
-"Die Fertigung ist auf diesem Server aus (fabrication_enabled).",
-"La fabrication est désactivée sur ce serveur (fabrication_enabled).",
-"O fabrico está desligado neste servidor (fabrication_enabled).",
-"此服务器已关闭制造功能（fabrication_enabled）。",
-"このサーバーでは製造機能がオフです（fabrication_enabled）。"
+"Fabrication is off on this server: an administrator switches it on (fabrication_enabled).",
+"La fabricación está apagada en este servidor: la enciende un administrador (fabrication_enabled).",
+"La fabbricazione è disattivata su questo server: la attiva un amministratore (fabrication_enabled).",
+"Die Fertigung ist auf diesem Server ausgeschaltet: Ein Administrator schaltet sie ein (fabrication_enabled).",
+"La fabrication est désactivée sur ce serveur : un administrateur l'active (fabrication_enabled).",
+"O fabrico está desligado neste servidor: um administrador liga-o (fabrication_enabled).",
+"此服务器已关闭生产制造功能：由管理员开启（fabrication_enabled）。",
+"このサーバーでは製造機能がオフです。管理者が有効にします（fabrication_enabled）。"
 ],
 "fabrication_other_project":[
-"The return of the factory belongs to another project and is never imported.",
-"El retorno de la fábrica es de otro proyecto y nunca se importa.",
-"Il ritorno della fabbrica è di un altro progetto e non viene mai importato.",
-"Die Rücklieferung der Fabrik gehört zu einem anderen Projekt und wird nie importiert.",
-"Le retour de l'usine concerne un autre projet et n'est jamais importé.",
-"O retorno da fábrica é de outro projeto e nunca é importado.",
-"工厂回传属于另一个项目，绝不会导入。",
-"工場からの返送は別のプロジェクトのもので、取り込まれることはありません。"
+"That return is of another project and is never imported.",
+"Esa devolución es de otro proyecto y nunca se importa.",
+"Quel reso è di un altro progetto e non viene mai importato.",
+"Diese Rücklieferung gehört zu einem anderen Projekt und wird nie importiert.",
+"Ce retour appartient à un autre projet et n'est jamais importé.",
+"Essa devolução é de outro projeto e nunca é importada.",
+"该回传属于其他项目，永远不会导入。",
+"この返却は別のプロジェクトのもので、取り込まれません。"
 ],
 "fabrication_refused":[
-"The file or the change was refused by the rules of the .eh3d format.",
-"El fichero o el cambio fue rechazado por las reglas del formato .eh3d.",
-"Il file o la modifica è stato rifiutato dalle regole del formato .eh3d.",
-"Die Datei oder Änderung wurde von den Regeln des .eh3d-Formats abgelehnt.",
-"Le fichier ou la modification a été refusé par les règles du format .eh3d.",
-"O ficheiro ou a alteração foi recusado pelas regras do formato .eh3d.",
-"文件或更改被 .eh3d 格式规则拒绝。",
-"ファイルまたは変更は .eh3d 形式の規則により拒否されました。"
+"The rules of the format refuse this file or this change.",
+"Las reglas del formato rechazan este fichero o este cambio.",
+"Le regole del formato rifiutano questo file o questa modifica.",
+"Die Formatregeln lehnen diese Datei oder Änderung ab.",
+"Les règles du format refusent ce fichier ou ce changement.",
+"As regras do formato recusam este ficheiro ou esta alteração.",
+"格式规则拒绝了此文件或此更改。",
+"形式の規則により、このファイルまたは変更は拒否されました。"
+],
+"fabrication_results_unverified":[
+"No signature of the return verifies with a key that was given.",
+"Ninguna firma de la devolución se verifica con una clave dada.",
+"Nessuna firma del reso si verifica con una chiave fornita.",
+"Keine Signatur der Rücklieferung lässt sich mit einem angegebenen Schlüssel prüfen.",
+"Aucune signature du retour ne se vérifie avec une clé fournie.",
+"Nenhuma assinatura da devolução é válida com uma chave indicada.",
+"回传中没有任何签名能用所给密钥验证。",
+"返却の署名は、指定された鍵ではどれも検証できません。"
 ],
 "farm_no_free_printer":[
 "No printer on the list is free, unlatched and able to take the job.",
@@ -1038,6 +1068,16 @@
 "O servidor só responde por HTTP sem cifra no próprio computador e em endereços privados: ligue-se com https.",
 "服务器只在本机和私有地址上响应未加密的 HTTP：请使用 https 连接。",
 "サーバーは自分のコンピューターとプライベートアドレスでだけ暗号化なしの HTTP に応答します。https で接続してください。"
+],
+"https_required_for_passwords":[
+"Passwords of a package are taken only over HTTPS or on the computer of the server: use the https:// address or make the package without encryption.",
+"Las contraseñas de un paquete solo se aceptan por HTTPS o en el ordenador del servidor: usa la dirección https:// o haz el paquete sin cifrar.",
+"Le password di un pacchetto si accettano solo via HTTPS o sul computer del server: usa l'indirizzo https:// o crea il pacchetto senza cifratura.",
+"Kennwörter eines Pakets werden nur über HTTPS oder auf dem Rechner des Servers angenommen: die https://-Adresse nutzen oder das Paket unverschlüsselt erstellen.",
+"Les mots de passe d'un paquet ne sont acceptés qu'en HTTPS ou sur l'ordinateur du serveur : utilisez l'adresse https:// ou faites le paquet sans chiffrement.",
+"As palavras-passe de um pacote só são aceites por HTTPS ou no computador do servidor: use o endereço https:// ou crie o pacote sem cifra.",
+"打包密码仅在 HTTPS 或服务器本机上接受：请使用 https:// 地址，或不加密打包。",
+"パッケージのパスワードは HTTPS かサーバー本体からのみ受け付けます。https:// のアドレスを使うか、暗号化せずに作成してください。"
 ],
 "idempotency_conflict":[
 "That idempotency key was already used for a request with another content.",
@@ -1680,14 +1720,14 @@
 "このサーバーではプリンター一覧がオフになっています。"
 ],
 "production_by_import":[
-"The production branch is written only by importing the return of a factory.",
-"La rama de producción solo se escribe importando el retorno de una fábrica.",
-"Il ramo di produzione si scrive solo importando il ritorno di una fabbrica.",
-"Der Produktionszweig wird nur durch den Import der Rücklieferung einer Fabrik geschrieben.",
-"La branche de production n'est écrite qu'en important le retour d'une usine.",
-"O ramo de produção só se escreve importando o retorno de uma fábrica.",
-"生产分支只能通过导入工厂回传来写入。",
-"生産ブランチは工場からの返送を取り込むことでのみ書き込まれます。"
+"Production is written only by importing the return of a factory.",
+"La producción solo se escribe importando la devolución de una fábrica.",
+"La produzione si scrive solo importando il reso di una fabbrica.",
+"Die Produktion wird nur durch Import der Rücklieferung einer Fabrik geschrieben.",
+"La production ne s'écrit qu'en important le retour d'une usine.",
+"A produção só se escreve importando a devolução de uma fábrica.",
+"生产记录只能通过导入工厂回传写入。",
+"生産記録は工場からの返却の取り込みでのみ書き込まれます。"
 ],
 "program_over_limit":[
 "The program asks for a temperature or a feed above a limit of the machine, so all of it is refused.",
@@ -1868,6 +1908,16 @@
 "O fatiamento no servidor está desligado: ative slice na página de segurança.",
 "服务器上的切片已关闭：请在安全页面开启 slice。",
 "サーバーでのスライスはオフです。セキュリティページで slice をオンにしてください。"
+],
+"sources_admin_only":[
+"The file holds source code: only an administrator may download or read it.",
+"El fichero contiene código fuente: solo un administrador puede descargarlo o leerlo.",
+"Il file contiene codice sorgente: solo un amministratore può scaricarlo o leggerlo.",
+"Die Datei enthält Quellcode: Nur ein Administrator darf sie laden oder lesen.",
+"Le fichier contient du code source : seul un administrateur peut le télécharger ou le lire.",
+"O ficheiro contém código-fonte: só um administrador o pode transferir ou ler.",
+"该文件包含源代码：只有管理员可以下载或读取。",
+"このファイルにはソースコードが含まれます。管理者だけがダウンロードや閲覧できます。"
 ],
 "spindle_limit":[
 "The job asks for more than the spindle of the machine gives. Lower the turns or the feeds, or change the spindle of the machine.",
@@ -2130,24 +2180,24 @@
 "この名前のカタログはありません。"
 ],
 "unknown_fabrication_branch":[
-"That is not one of the branches of manufacture.",
-"No es una de las ramas de fabricación.",
-"Non è uno dei rami di fabbricazione.",
-"Das ist keiner der Fertigungszweige.",
-"Ce n'est pas l'une des branches de fabrication.",
-"Não é um dos ramos de fabrico.",
-"它不是制造分支之一。",
-"それは製造ブランチではありません。"
+"That is not a branch of manufacture.",
+"Esa no es una rama de fabricación.",
+"Non è un ramo di fabbricazione.",
+"Das ist kein Fertigungszweig.",
+"Ce n'est pas une branche de fabrication.",
+"Esse não é um ramo de fabrico.",
+"这不是生产分支。",
+"製造用のブランチではありません。"
 ],
 "unknown_fabrication_export":[
-"No package is waiting for a signature with that identifier.",
-"No hay ningún paquete esperando firma con ese identificador.",
-"Nessun pacchetto in attesa di firma con quell'identificatore.",
-"Mit dieser Kennung wartet kein Paket auf eine Signatur.",
-"Aucun paquet n'attend de signature avec cet identifiant.",
-"Não há nenhum pacote à espera de assinatura com esse identificador.",
-"没有该标识的待签名软件包。",
-"その識別子で署名を待っているパッケージはありません。"
+"No package waits for that signature: it expired or is somebody else's. Prepare it again.",
+"Ningún paquete espera esa firma: ha caducado o es de otra persona. Prepáralo de nuevo.",
+"Nessun pacchetto attende quella firma: è scaduto o è di un altro. Preparalo di nuovo.",
+"Kein Paket wartet auf diese Signatur: abgelaufen oder von jemand anderem. Bereite es neu vor.",
+"Aucun paquet n'attend cette signature : il a expiré ou appartient à quelqu'un d'autre. Préparez-le à nouveau.",
+"Nenhum pacote aguarda essa assinatura: expirou ou é de outra pessoa. Prepare-o de novo.",
+"没有等待该签名的软件包：已过期或属于他人。请重新准备。",
+"その署名を待つパッケージはありません。期限切れか他の人のものです。もう一度準備してください。"
 ],
 "unknown_file":[
 "The project has no such file.",

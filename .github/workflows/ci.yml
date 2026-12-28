@@ -66,7 +66,8 @@ jobs:
       - name: The copy of the settings contract of the server
         run: |
           python -I tools/test_sync_settings_contract.py
-          python -I tools/sync_settings_contract.py --check
+          # fails when the server has a setting, a warning or a refusal code that this repository has not copied
+          python -I tools/sync_settings_contract.py --check --against-server
       - name: The check of the floor of coverage
         run: python -I tools/test_check_coverage_floor.py
       - name: Versions of the app project

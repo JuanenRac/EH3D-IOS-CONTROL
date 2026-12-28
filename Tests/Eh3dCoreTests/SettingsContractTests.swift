@@ -115,7 +115,7 @@ final class SettingsContractTests: XCTestCase {
     func testTheCopyIsTheContractOfTheServerWith160SettingsInEighteenGroups() throws {
         let contract = try contractCopy()
         XCTAssertEqual(contract.schema, "eh3d.settings.contract/1")
-        XCTAssertEqual(contract.settings.count, 173)
+        XCTAssertEqual(contract.settings.count, 174)
         XCTAssertEqual(contract.groups.count, 18)
         XCTAssertEqual(contract.languages, contractLanguages)
         XCTAssertEqual(Set(contract.settings.map { $0.key }).count, contract.settings.count)
@@ -175,7 +175,7 @@ final class SettingsContractTests: XCTestCase {
         let contract = try contractCopy()
         let policy = contract.settings.filter { $0.write.via == "policy" }
         let file = contract.settings.filter { $0.write.via == "file" }
-        XCTAssertEqual(policy.count, 40)
+        XCTAssertEqual(policy.count, 41)
         XCTAssertEqual(file.count, 89)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 44)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" && $0.write.mode == "any" }.count, 11)
@@ -202,7 +202,20 @@ final class SettingsContractTests: XCTestCase {
         SettingsTexts.ensureBundled()
         XCTAssertTrue(EmbeddedContract.loaded)
         XCTAssertTrue(SettingsTexts.loaded)
-        XCTAssertEqual(EmbeddedContract.get().settings.count, 160)
+        XCTAssertEqual(EmbeddedContract.get().settings.count, 174)
+    }
+
+    func testSwitchingTheBackupOnSendsThePasswordAndTheCodeAgainAndNothingElseDoes() throws {
+        let settings = try contractCopy().settings
+        let backup = try XCTUnwrap(settings.first { $0.key == "backup_enabled" })
+        let identity = Identity(password: "pw", code: "123 456")
+        XCTAssertTrue(asksIdentity(backup, .bool(true)))
+        XCTAssertFalse(asksIdentity(backup, .bool(false)))
+        XCTAssertEqual(writeBody(backup, .bool(true), confirmWeak: true, identity: identity), #"{"account_password":"pw","code":"123456","confirm_weak":true,"key":"backup_enabled","value":true}"#)
+        XCTAssertEqual(writeBody(backup, .bool(true), confirmWeak: true, identity: Identity(password: "pw", code: "  ")), #"{"account_password":"pw","confirm_weak":true,"key":"backup_enabled","value":true}"#)
+        XCTAssertEqual(writeBody(backup, .bool(false), confirmWeak: false, identity: identity), #"{"key":"backup_enabled","value":false}"#)
+        let other = try XCTUnwrap(settings.first { $0.key == "fabrication_enabled" })
+        XCTAssertEqual(writeBody(other, .bool(true), confirmWeak: true, identity: identity), #"{"confirm_weak":true,"key":"fabrication_enabled","value":true}"#)
     }
 
     // ---- the groups

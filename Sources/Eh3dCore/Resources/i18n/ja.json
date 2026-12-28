@@ -752,5 +752,6 @@
  "Cantidad pedida: %s · unidades: %s · no superadas: %s": "発注数：%s ・ ユニット：%s ・ 不合格：%s",
  "Versión fabricada: %s": "製造バージョン：%s",
  "No superadas: %s": "不合格：%s",
- "Incidencias: %s": "不具合：%s"
+ "Incidencias: %s": "不具合：%s",
+ "Para activar las copias de seguridad el servidor pide otra vez la contraseña y, si tiene el segundo paso, un código.": "バックアップを有効にするには、サーバーがパスワードをもう一度求めます。2段階認証を使っている場合はコードも必要です。"
 }

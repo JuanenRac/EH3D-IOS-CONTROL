@@ -7,13 +7,15 @@
 """Keeps the copy of the settings contract of the server that the app draws its page of settings from, the table of texts of that page and the copy of the catalog of warnings (`warning-codes.json`, the sentence of every warning of a job in eight languages).
 
     python tools/sync_settings_contract.py --check     # exit 1 when the copy is not the file of the server (next to this repository), is not a valid contract or its hash file is stale
-    python tools/sync_settings_contract.py --write     # copies docs/settings-contract.json of the sibling EH3D-SERVER into the app and writes the hash of the copy
+    python tools/sync_settings_contract.py --check --against-server    # also exit 1 when a copy (contract, warnings, error codes) is behind EH3D-SERVER: the sibling or, without one, its main on GitHub
+    python tools/sync_settings_contract.py --write     # copies docs/settings-contract.json, warning-codes.json and error-codes.json of the sibling EH3D-SERVER and writes the hash of the copy
 
 The server writes `docs/settings-contract.json` (document `eh3d.settings.contract/1`) from its own code. The app keeps a copy (Android: `app/src/main/assets/settings-contract.json`; iPhone:
 `Sources/Eh3dCore/Resources/settings-contract.json`), used when the live contract (`GET /api/v1/settings/contract`) cannot be read. With the sibling next to this repository the check compares
 the two files; without it (a checkout of this repository alone, the CI) it validates the copy against the schema the app understands: the eight languages, the types, the ranges, the groups and
 the keys, which are unique. The table `settings-texts.json` next to it (the sentences of the page itself, in the same eight languages) is checked too: the same keys in every language, no blank
-text and the same `{holes}` in every language. No network is used.
+text and the same `{holes}` in every language. No network is used, except by `--against-server` when the server is not next to this repository; that is what the CI runs, so a server that
+moves on turns the next run of this repository red.
 
 The server also gives the SHA-256 of that file (with LF line ends) as `contract_hash` in the full contract and in the light view of the values (`GET /api/v1/settings/values`). The app keeps the
 hash of its copy in a source file (Android: `model/ContractHash.kt`; iPhone: `Sources/Eh3dCore/ContractHash.swift`), written by --write and checked against the copy by --check even without the
@@ -27,6 +29,7 @@ import hashlib
 import json
 import re
 import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,6 +44,11 @@ SIBLING = ROOT.parent / "EH3D-SERVER" / "docs" / "settings-contract.json"
 WARNINGS_COPY = FOLDER / "warning-codes.json"
 WARNINGS_SIBLING = ROOT.parent / "EH3D-SERVER" / "docs" / "warning-codes.json"
 WARNING_LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt-PT"]
+# the catalog of the refusal codes, kept with the tests of the app
+CATALOGS = (ROOT / "app" / "src" / "test" / "resources", ROOT / "Tests" / "Eh3dCoreTests" / "Catalog")
+ERRORS_COPY = (CATALOGS[0] if FOLDER == FOLDERS[0] else CATALOGS[1]) / "error-codes.json"
+ERRORS_SIBLING = ROOT.parent / "EH3D-SERVER" / "docs" / "error-codes.json"
+SERVER_MAIN = "https://raw.githubusercontent.com/JuanenRac/EH3D-SERVER/main/docs/"
 
 SCHEMA = "eh3d.settings.contract/1"
 LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"]
@@ -198,8 +206,35 @@ def warnings_problems(doc: object) -> list[str]:
     return problems
 
 
-def check() -> int:
-    """0 when the copy is a valid contract, the table of texts is valid and, with the sibling next to this repository, the copy is the same file as the server's."""
+def server_text(name: str) -> str:
+    """docs/<name> of EH3D-SERVER with LF line ends: from the folder next to this repository when there is one, else from the main branch of the public repository."""
+    sibling = SIBLING.parent / name
+    if sibling.is_file():
+        return normalised(sibling)
+    request = urllib.request.Request(SERVER_MAIN + name, headers={"User-Agent": "eh3d-sync-settings-contract"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8").replace("\r\n", "\n")
+
+
+def behind_problems(read=server_text) -> list[str]:
+    """Which copies are not what the server says now; a server that cannot be read is a problem too (a check that cannot run is a failure)."""
+    problems: list[str] = []
+    for copy in (COPY, WARNINGS_COPY, ERRORS_COPY):
+        try:
+            mine, theirs = normalised(copy), read(copy.name)
+            # the contract is compared byte for byte (its hash is compared with the one of the server), the catalogs as data
+            same = mine == theirs if copy == COPY else json.loads(mine) == json.loads(theirs)
+        except (OSError, ValueError) as e:
+            problems.append(f"{copy.name} could not be compared with the server: {e}")
+            continue
+        if not same:
+            problems.append(f"{copy.name} is behind docs/{copy.name} of EH3D-SERVER (python tools/sync_settings_contract.py --write)")
+    return problems
+
+
+def check(against_server: bool = False) -> int:
+    """0 when the copy is a valid contract, the table of texts is valid and, with the sibling next to this repository, the copy is the same file as the server's.
+    With [against_server] the three copies must also be the ones the server says now."""
     problems: list[str] = []
     mode = "schema only"
     doc: object = None
@@ -236,6 +271,11 @@ def check() -> int:
                 problems.append("warning-codes.json differs from docs/warning-codes.json of EH3D-SERVER (python tools/sync_settings_contract.py --write)")
         except (OSError, ValueError) as e:
             problems.append(f"warning-codes.json is not valid JSON: {e}")
+    if against_server:
+        behind = behind_problems()
+        problems += behind
+        if not behind:
+            mode = "up to date with the server"
     for p in problems:
         print(f"  {p}")
     if problems:
@@ -270,6 +310,9 @@ def write() -> int:
             return 1
         WARNINGS_COPY.write_bytes(normalised(WARNINGS_SIBLING).encode("utf-8"))
         print(f"copied {WARNINGS_SIBLING.name} to {WARNINGS_COPY.relative_to(ROOT).as_posix()}")
+    if ERRORS_SIBLING.is_file():
+        ERRORS_COPY.write_bytes(normalised(ERRORS_SIBLING).encode("utf-8"))
+        print(f"copied {ERRORS_SIBLING.name} to {ERRORS_COPY.relative_to(ROOT).as_posix()}")
     print(f"copied {SIBLING.name} to {COPY.relative_to(ROOT).as_posix()} and wrote {HASH_FILE.relative_to(ROOT).as_posix()}")
     return check()
 
@@ -279,8 +322,9 @@ def main(argv: list[str] | None = None) -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify the copy (the default)")
     mode.add_argument("--write", action="store_true", help="copy the contract of the sibling EH3D-SERVER")
+    parser.add_argument("--against-server", action="store_true", help="with --check: fail when a copy is behind EH3D-SERVER (sibling folder, else its main on GitHub)")
     args = parser.parse_args(argv)
-    return write() if args.write else check()
+    return write() if args.write else check(args.against_server)
 
 
 if __name__ == "__main__":
