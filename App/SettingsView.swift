@@ -18,6 +18,10 @@ private struct PendingChange: Identifiable {
     let setting: Setting
     let value: SettingValue
     let weak: Bool
+    /// True when the server refused the change until the password comes with it.
+    var identity = false
+
+    var asksAgain: Bool { identity || asksIdentity(setting, value) }
 }
 
 /// The question of a change that the server only takes from a person who types the password again (and a code when the second step is on). Both are forgotten with the question.
@@ -86,10 +90,13 @@ struct ServerSettingsView: View {
     }
 
     private func send(_ setting: Setting, _ value: SettingValue, confirmWeak: Bool, identity: Identity? = nil) {
-        model.changeSetting(setting, value: value, confirmWeak: confirmWeak, identity: identity) { pending = PendingChange(setting: setting, value: value, weak: true) }
+        model.changeSetting(setting, value: value, confirmWeak: confirmWeak, identity: identity,
+                            onIdentity: { pending = PendingChange(setting: setting, value: value, weak: confirmWeak, identity: true) },
+                            onWeak: { pending = PendingChange(setting: setting, value: value, weak: true) })
     }
 
     private func confirmText(_ change: PendingChange) -> String {
+        if change.identity { return change.setting.key + " = " + said(change.value) }
         let words = change.weak ? st("ssc_weak_confirm") : st("ssc_confirm_risk", ["key": change.setting.key, "warning": contractText(change.setting.warning, model.language)])
         return words + "\n\n" + change.setting.key + " = " + said(change.value)
     }
@@ -135,13 +142,13 @@ struct ServerSettingsView: View {
             }.padding(16)
         }
         .onAppear { model.loadSettings() }
-        .sheet(item: Binding(get: { pending.flatMap { asksIdentity($0.setting, $0.value) ? $0 : nil } }, set: { if $0 == nil { pending = nil } })) { change in
+        .sheet(item: Binding(get: { pending.flatMap { $0.asksAgain ? $0 : nil } }, set: { if $0 == nil { pending = nil } })) { change in
             IdentitySheet(model: model, title: change.setting.key, words: confirmText(change), confirm: st("ssc_confirm"), cancel: st("ssc_cancel"), onConfirm: { identity in
                 pending = nil
                 send(change.setting, change.value, confirmWeak: change.weak || change.setting.confirmWhenLooser, identity: identity)
             }, onCancel: { pending = nil })
         }
-        .confirmationDialog(pending?.setting.key ?? "", isPresented: Binding(get: { pending.map { !asksIdentity($0.setting, $0.value) } ?? false }, set: { if !$0 { pending = nil } }), titleVisibility: .visible, presenting: pending) { change in
+        .confirmationDialog(pending?.setting.key ?? "", isPresented: Binding(get: { pending.map { !$0.asksAgain } ?? false }, set: { if !$0 { pending = nil } }), titleVisibility: .visible, presenting: pending) { change in
             Button(st("ssc_confirm"), role: .destructive) {
                 pending = nil
                 send(change.setting, change.value, confirmWeak: change.weak || change.setting.confirmWhenLooser)

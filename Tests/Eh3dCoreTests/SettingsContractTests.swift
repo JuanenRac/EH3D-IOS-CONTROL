@@ -213,9 +213,10 @@ final class SettingsContractTests: XCTestCase {
         XCTAssertFalse(asksIdentity(backup, .bool(false)))
         XCTAssertEqual(writeBody(backup, .bool(true), confirmWeak: true, identity: identity), #"{"account_password":"pw","code":"123456","confirm_weak":true,"key":"backup_enabled","value":true}"#)
         XCTAssertEqual(writeBody(backup, .bool(true), confirmWeak: true, identity: Identity(password: "pw", code: "  ")), #"{"account_password":"pw","confirm_weak":true,"key":"backup_enabled","value":true}"#)
-        XCTAssertEqual(writeBody(backup, .bool(false), confirmWeak: false, identity: identity), #"{"key":"backup_enabled","value":false}"#)
+        XCTAssertEqual(writeBody(backup, .bool(false), confirmWeak: false), #"{"key":"backup_enabled","value":false}"#)
         let other = try XCTUnwrap(settings.first { $0.key == "fabrication_enabled" })
-        XCTAssertEqual(writeBody(other, .bool(true), confirmWeak: true, identity: identity), #"{"confirm_weak":true,"key":"fabrication_enabled","value":true}"#)
+        XCTAssertEqual(writeBody(other, .bool(true), confirmWeak: true), #"{"confirm_weak":true,"key":"fabrication_enabled","value":true}"#)
+        XCTAssertEqual(writeBody(other, .bool(true), confirmWeak: true, identity: identity), #"{"account_password":"pw","code":"123456","confirm_weak":true,"key":"fabrication_enabled","value":true}"#)
     }
 
     // ---- the groups
@@ -467,6 +468,10 @@ final class SettingsContractTests: XCTestCase {
         var calls = 0
         let result = try await saveSetting(send: { _, _, _ in calls += 1; throw ApiError(status: 409, code: "weak_confirm_required", detail: "looser") }, s, value: .bool(false), confirmWeak: false)
         XCTAssertEqual(result, .needsWeakConfirm)
+        for code in ["account_password_required", "account_code_required"] {
+            let asked = try await saveSetting(send: { _, _, _ in throw ApiError(status: 403, code: code, detail: "asked again") }, s, value: .bool(false), confirmWeak: true)
+            XCTAssertEqual(asked, .needsIdentity)
+        }
         XCTAssertEqual(calls, 1)
     }
 

@@ -768,7 +768,6 @@
  "El nodo se está reiniciando. Lea la versión dentro de un momento para comprobarlo.": "节点正在重启。请稍后读取版本进行确认。",
  "No ha llegado respuesta: puede que el nodo se esté actualizando. Lea su versión antes de volver a enviar.": "未收到回应：节点可能正在更新。再次发送前请先读取其版本。",
  "El certificado del nodo aún no está confirmado: compruébelo antes de actualizar.": "节点证书尚未确认：请在更新前检查。",
- "El nodo muestra otro certificado que el confirmado y no se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.": "节点出示的证书与已确认的不同，未向其发送任何内容。如果是您做的更改，请撤销该节点并在 EH3D-STUDIO 中重新注册。",
  "Atención: el nodo muestra otro certificado (%s) que el confirmado (%s). No se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.": "注意：节点出示的证书（%s）与已确认的（%s）不同。未向其发送任何内容。如果是您做的更改，请撤销该节点并在 EH3D-STUDIO 中重新注册。",
  "Ver el certificado": "查看证书",
  "Huella que muestra el nodo (SHA-256). Compárela con la que muestra el panel del nodo y confírmela solo si es la misma.": "节点出示的指纹（SHA-256）。请与节点面板显示的指纹比较，仅在一致时确认。",

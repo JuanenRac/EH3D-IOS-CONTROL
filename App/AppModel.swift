@@ -838,11 +838,11 @@ final class AppModel: ObservableObject {
 
     /// Sends one change of a setting by the route its entry of the contract names (the screen has asked a second time when the risk is high). A value looser than recommended makes the server ask for
     /// `confirm_weak`: `onWeak` is called so the screen asks again, and nothing is sent twice by itself.
-    func changeSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, identity: Identity? = nil, onWeak: @escaping () -> Void) {
-        withPhoneLock { self.sendSetting(setting, value: value, confirmWeak: confirmWeak, identity: identity, onWeak: onWeak) }
+    func changeSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, identity: Identity? = nil, onIdentity: @escaping () -> Void, onWeak: @escaping () -> Void) {
+        withPhoneLock { self.sendSetting(setting, value: value, confirmWeak: confirmWeak, identity: identity, onIdentity: onIdentity, onWeak: onWeak) }
     }
 
-    private func sendSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, identity: Identity?, onWeak: @escaping () -> Void) {
+    private func sendSetting(_ setting: Setting, value: SettingValue, confirmWeak: Bool, identity: Identity?, onIdentity: @escaping () -> Void, onWeak: @escaping () -> Void) {
         if settingsBusy != nil { return }
         settingsBusy = setting.key
         settingsNotes[setting.key] = nil
@@ -856,6 +856,8 @@ final class AppModel: ObservableObject {
                     loadSettings()
                 case .needsWeakConfirm:
                     onWeak()
+                case .needsIdentity:
+                    onIdentity()
                 case .refused(let error):
                     if error.unauthorized { signOut() } else {
                         let words = text(error)
@@ -1616,8 +1618,6 @@ final class AppModel: ObservableObject {
         if e.status == 0 && trust.takeMismatch() { return tr("El certificado del servidor no es el que se guardó la primera vez: no se conecta.") }
         if e.status == 0 { return tr("No se alcanza el servidor. Compruebe la dirección y que el teléfono está en la misma red.") }
         if e.code == "totp_required" { return tr("Introduzca el código de su aplicación de autenticación.") }
-        if e.code == "node_certificate_unconfirmed" { return tr("El certificado del nodo aún no está confirmado: compruébelo antes de actualizar.") }
-        if e.code == "node_certificate_changed" { return tr("El nodo muestra otro certificado que el confirmado y no se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.") }
         if e.code == "totp_invalid" { return tr("Ese código no es correcto.") }
         if e.code == "totp_used" { return tr("Ese código ya se usó: espere al siguiente.") }
         if e.code == "bad_credentials" || e.code == "invalid_credentials" || e.status == 401 { return tr("Usuario o contraseña incorrectos.") }

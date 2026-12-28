@@ -768,7 +768,6 @@
  "El nodo se está reiniciando. Lea la versión dentro de un momento para comprobarlo.": "ノードは再起動中です。しばらくしてからバージョンを読んで確認してください。",
  "No ha llegado respuesta: puede que el nodo se esté actualizando. Lea su versión antes de volver a enviar.": "応答がありません。ノードが更新中の可能性があります。再送信する前にバージョンを読んでください。",
  "El certificado del nodo aún no está confirmado: compruébelo antes de actualizar.": "ノードの証明書はまだ確認されていません。更新する前に確認してください。",
- "El nodo muestra otro certificado que el confirmado y no se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.": "ノードが確認済みとは別の証明書を示しているため、何も送信していません。ご自身の変更であれば、ノードを失効させて EH3D-STUDIO で登録し直してください。",
  "Atención: el nodo muestra otro certificado (%s) que el confirmado (%s). No se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.": "注意：ノードが示す証明書（%s）は、確認済みの証明書（%s）と異なります。何も送信していません。ご自身の変更であれば、ノードを失効させて EH3D-STUDIO で登録し直してください。",
  "Ver el certificado": "証明書を表示",
  "Huella que muestra el nodo (SHA-256). Compárela con la que muestra el panel del nodo y confírmela solo si es la misma.": "ノードが示すフィンガープリント（SHA-256）です。ノードのパネルの表示と比較し、同じ場合にのみ確認してください。",

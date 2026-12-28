@@ -54,6 +54,7 @@ This app is a port of the Android app (EH3D-ANDROID-CONTROL): whatever one app l
 * Anything about the 3D printers but reading them: registering, changing and removing them is done on the server, nothing can be sent to a printer, there is no notice when a print finishes or fails, and the list is not updated by the `printer` event of the websocket.
 * Registering, changing and removing the nodes of the pick-and-place machines, asking a node now, and the update of the list by the `pnp_node` event of the websocket: the apps only read `GET /pnp/nodes` (read only, no token) each time the home page is refreshed, and show nothing while the server has the nodes switched off.
 * The update of the firmware of a drilling node is the same in both apps: two files are chosen, the server checks them and the person confirms with the password and the code behind the phone's lock. Neither app registers or revokes a node (EH3D-STUDIO does).
+* A change of the security page that lowers the security is asked for the same way in both apps: the server refuses it, the app asks for the password (and the code) and sends it once more.
 * A stop of a machine of a plugin that the server refused because the session had ended is not sent again after signing in (the stops of the drilling and routing machines are): the person is told at once that it did not arrive and to use the physical stop.
 * A live progress stream of a job: the server sends progress only in the job (`percent`, `items_done`, `holes_done`, `estimate_s`), which both apps already show.
 

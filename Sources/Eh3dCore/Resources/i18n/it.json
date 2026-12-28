@@ -768,7 +768,6 @@
  "El nodo se está reiniciando. Lea la versión dentro de un momento para comprobarlo.": "Il nodo si sta riavviando. Tra poco leggi la versione per controllare.",
  "No ha llegado respuesta: puede que el nodo se esté actualizando. Lea su versión antes de volver a enviar.": "Nessuna risposta: il nodo potrebbe essere in aggiornamento. Leggi la sua versione prima di inviare di nuovo.",
  "El certificado del nodo aún no está confirmado: compruébelo antes de actualizar.": "Il certificato del nodo non è ancora confermato: controllalo prima di aggiornare.",
- "El nodo muestra otro certificado que el confirmado y no se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.": "Il nodo mostra un certificato diverso da quello confermato e non gli è stato inviato nulla. Se la modifica è tua, revoca il nodo e registralo di nuovo in EH3D-STUDIO.",
  "Atención: el nodo muestra otro certificado (%s) que el confirmado (%s). No se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.": "Attenzione: il nodo mostra un certificato (%s) diverso da quello confermato (%s). Non gli è stato inviato nulla. Se la modifica è tua, revoca il nodo e registralo di nuovo in EH3D-STUDIO.",
  "Ver el certificado": "Mostra il certificato",
  "Huella que muestra el nodo (SHA-256). Compárela con la que muestra el panel del nodo y confírmela solo si es la misma.": "Impronta mostrata dal nodo (SHA-256). Confrontala con quella del pannello del nodo e confermala solo se è identica.",
