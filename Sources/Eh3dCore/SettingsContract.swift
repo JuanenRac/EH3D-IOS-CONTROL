@@ -156,6 +156,8 @@ public enum SaveResult: Equatable, Sendable {
     case saved(restartRequired: Bool)
     /// The value is looser than recommended: ask the person again and send it with `confirm_weak`.
     case needsWeakConfirm
+    /// A change of the security page that the server only takes with the password (and the code) of the person: nothing was changed.
+    case needsIdentity
     /// The server refused or could not be reached.
     case refused(ApiError)
 }
@@ -423,14 +425,15 @@ public struct Identity: Equatable, Sendable {
     public init(password: String, code: String) { self.password = password; self.code = code }
 }
 
-/// Whether the server asks for the password (and the code) again before it takes this change: switching the backup on (docs/AUTH.md of EH3D-SERVER, "Asked again").
-public func asksIdentity(_ s: Setting, _ value: SettingValue) -> Bool { s.key == "backup_enabled" && value == .bool(true) }
+/// Whether the app asks for the password (and the code) before it sends this change at all: switching the backup or the accounts of the programs on. Every other change of the security page that
+/// lowers the security is asked for too, but only the server knows which those are: it refuses and `saveSetting` answers `.needsIdentity` (docs/AUTH.md of EH3D-SERVER, "Asked again").
+public func asksIdentity(_ s: Setting, _ value: SettingValue) -> Bool { (s.key == "backup_enabled" || s.key == "tokens_manage_accounts") && value == .bool(true) }
 
-/// The body of the write of a setting; a value of the security page that is looser than recommended is sent with `confirm_weak`. The members are in alphabetical order.
+/// The body of the write of a setting; a value of the security page that is looser than recommended is sent with `confirm_weak`. `identity` is only given when the person was asked for it. The members are in alphabetical order.
 public func writeBody(_ s: Setting, _ value: SettingValue, confirmWeak: Bool, identity: Identity? = nil) -> String {
     var body: [String: Any] = ["key": s.key, "value": value.json]
     if confirmWeak && s.write.via == "policy" { body["confirm_weak"] = true }
-    if let identity, asksIdentity(s, value) {
+    if let identity, s.write.via == "policy" {
         body["account_password"] = identity.password
         let code = TwoStep.clean(identity.code)
         if !code.isEmpty { body["code"] = code }
@@ -449,14 +452,18 @@ public func restartRequired(_ answer: String, _ s: Setting) -> Bool {
 }
 
 /// Sends one change by the method and the route that the entry of the contract names. `send` makes the request (method, path without `/api/v1`, body) and answers the text of the reply.
-/// The server asking for `confirm_weak` is `.needsWeakConfirm`; any other refusal is `.refused` with the error as it came. A setting the API does not write is a mistake of the caller and throws.
+/// The server asking for `confirm_weak` is `.needsWeakConfirm`, asking for the password or the code is `.needsIdentity`; any other refusal is `.refused` with the error as it came. A setting the API does not write is a mistake of the caller and throws.
 public func saveSetting(send: (String, String, String) async throws -> String, _ s: Setting, value: SettingValue, confirmWeak: Bool, identity: Identity? = nil) async throws -> SaveResult {
     guard canWriteSetting(role: "admin", s) else { throw ApiError(status: 0, code: "not_writable", detail: "\(s.key) is not written through the API") }
     do {
         let answer = try await send((s.write.method ?? "PUT").uppercased(), writePath(s), writeBody(s, value, confirmWeak: confirmWeak, identity: identity))
         return .saved(restartRequired: restartRequired(answer, s))
     } catch let error as ApiError {
-        return error.code == "weak_confirm_required" ? .needsWeakConfirm : .refused(error)
+        switch error.code {
+        case "weak_confirm_required": return .needsWeakConfirm
+        case "account_password_required", "account_code_required": return .needsIdentity
+        default: return .refused(error)
+        }
     }
 }
 
