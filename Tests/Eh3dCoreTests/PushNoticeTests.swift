@@ -7,7 +7,7 @@
 import XCTest
 @testable import Eh3dCore
 
-/// The rules of the notices with the app closed: they are off, nothing is registered unless the build has the push service and the person switched them on, and a message says only one of three things.
+/// The rules of the notices with the app closed: they are off, nothing is registered unless the build has the push service and the person switched them on, and a message says only one of the known things.
 /// Nothing here has talked to Apple or to Firebase.
 final class PushNoticeTests: XCTestCase {
     func testTheNoticesAreOffByDefault() {
@@ -15,7 +15,8 @@ final class PushNoticeTests: XCTestCase {
         XCTAssertEqual(PushNotice.switchKey, "push_enabled")
     }
 
-    func testAMessageSaysOneOfThreeThingsAndNothingElse() {
+    func testAMessageSaysOneOfTheKnownThingsAndNothingElse() {
+        XCTAssertEqual(pushEvent("node_certificate"), .nodeCertificate)
         XCTAssertEqual(pushEvent("waiting"), .waiting)
         XCTAssertEqual(pushEvent("failed"), .failed)
         XCTAssertEqual(pushEvent("finished"), .finished)

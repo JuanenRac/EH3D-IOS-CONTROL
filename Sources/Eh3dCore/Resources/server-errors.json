@@ -1350,24 +1350,24 @@
 "やることが残っていません。送る行がないか、すべて完了済みまたはオフです。"
 ],
 "node_certificate_changed":[
-"The node shows another certificate than the confirmed one and nothing was sent to it. If the change is yours, revoke the node and register it again in EH3D-STUDIO.",
-"El nodo muestra otro certificado que el confirmado y no se le ha enviado nada. Si el cambio es suyo, revoque el nodo y regístrelo otra vez en EH3D-STUDIO.",
-"Il nodo mostra un certificato diverso da quello confermato e non gli è stato inviato nulla. Se la modifica è tua, revoca il nodo e registralo di nuovo in EH3D-STUDIO.",
-"Der Knoten zeigt ein anderes Zertifikat als das bestätigte, und es wurde nichts an ihn gesendet. Wenn die Änderung von Ihnen ist, widerrufen Sie den Knoten und registrieren Sie ihn erneut in EH3D-STUDIO.",
-"Le nœud présente un autre certificat que celui confirmé et rien ne lui a été envoyé. Si le changement vient de vous, révoquez le nœud et enregistrez-le à nouveau dans EH3D-STUDIO.",
-"O nó mostra um certificado diferente do confirmado e nada lhe foi enviado. Se a alteração for sua, revogue o nó e registe-o novamente no EH3D-STUDIO.",
-"节点出示的证书与已确认的不同，未向其发送任何内容。如果是您做的更改，请撤销该节点并在 EH3D-STUDIO 中重新注册。",
-"ノードが確認済みとは別の証明書を示しているため、何も送信していません。ご自身の変更であれば、ノードを失効させて EH3D-STUDIO で登録し直してください。"
+"The node shows another certificate than the confirmed one: nothing was sent to it.",
+"El nodo muestra un certificado distinto del confirmado: no se le ha enviado nada.",
+"Il nodo mostra un certificato diverso da quello confermato: non gli è stato inviato nulla.",
+"Der Knoten zeigt ein anderes Zertifikat als das bestätigte: es wurde nichts an ihn gesendet.",
+"Le nœud présente un autre certificat que celui confirmé : rien ne lui a été envoyé.",
+"O nó apresenta um certificado diferente do confirmado: nada lhe foi enviado.",
+"节点显示的证书与已确认的不同：未向其发送任何内容。",
+"ノードが確認済みとは別の証明書を示しています。何も送っていません。"
 ],
 "node_certificate_unconfirmed":[
-"The certificate of the node is not confirmed yet: check it before you update.",
-"El certificado del nodo aún no está confirmado: compruébelo antes de actualizar.",
-"Il certificato del nodo non è ancora confermato: controllalo prima di aggiornare.",
-"Das Zertifikat des Knotens ist noch nicht bestätigt: Prüfen Sie es vor der Aktualisierung.",
-"Le certificat du nœud n'est pas encore confirmé : vérifiez-le avant la mise à jour.",
-"O certificado do nó ainda não está confirmado: verifique-o antes de atualizar.",
-"节点证书尚未确认：请在更新前检查。",
-"ノードの証明書はまだ確認されていません。更新する前に確認してください。"
+"The certificate of the node is not confirmed yet: confirm its fingerprint first.",
+"El certificado del nodo aún no está confirmado: confirma primero su huella.",
+"Il certificato del nodo non è ancora confermato: conferma prima la sua impronta.",
+"Das Zertifikat des Knotens ist noch nicht bestätigt: bestätigen Sie zuerst den Fingerabdruck.",
+"Le certificat du nœud n'est pas encore confirmé : confirmez d'abord son empreinte.",
+"O certificado do nó ainda não está confirmado: confirme primeiro a impressão digital.",
+"节点证书尚未确认：请先确认其指纹。",
+"ノードの証明書はまだ確認されていません。先に指紋を確認してください。"
 ],
 "node_unreachable":[
 "The node did not answer or the connection was cut.",
@@ -1828,6 +1828,16 @@
 "Já tem tantas tarefas em espera ou em curso quantas um utilizador pode ter.",
 "您等待或运行的任务数已达单个用户的上限。",
 "待機中・実行中のタスク数が、1 人のユーザーに許される上限に達しています。"
+],
+"revision_withdrawn":[
+"The file belongs to a withdrawn revision of the project: nothing new is made from it until the revision is restored.",
+"El archivo es de una revisión retirada del proyecto: no se hace nada nuevo con él hasta que se recupere la revisión.",
+"Il file appartiene a una revisione ritirata del progetto: non se ne ricava nulla di nuovo finché la revisione non viene ripristinata.",
+"Die Datei gehört zu einer zurückgezogenen Revision des Projekts: Daraus entsteht nichts Neues, bis die Revision wiederhergestellt ist.",
+"Le fichier appartient à une révision retirée du projet : rien de nouveau n'en est tiré tant que la révision n'est pas rétablie.",
+"O ficheiro pertence a uma revisão retirada do projeto: nada de novo é feito a partir dele enquanto a revisão não for reposta.",
+"该文件属于项目中已撤回的版本：在版本恢复之前，不能用它生成任何新内容。",
+"このファイルは取り下げられたプロジェクトのリビジョンのものです。リビジョンを復元するまで、このファイルから新しいものは作れません。"
 ],
 "schedule_off":[
 "Scheduled jobs are off on this server (the setting job_schedule_enabled).",
@@ -2308,6 +2318,16 @@
 "Não há nenhum projeto com este id, ou pertence a outra pessoa.",
 "没有此 ID 的项目，或它属于别人。",
 "この ID のプロジェクトはないか、他の人のものです。"
+],
+"unknown_revision":[
+"The project has no revision with this number.",
+"El proyecto no tiene ninguna revisión con este número.",
+"Il progetto non ha alcuna revisione con questo numero.",
+"Das Projekt hat keine Revision mit dieser Nummer.",
+"Le projet n'a aucune révision portant ce numéro.",
+"O projeto não tem nenhuma revisão com este número.",
+"项目中没有该编号的版本。",
+"プロジェクトにこの番号のリビジョンはありません。"
 ],
 "unknown_schedule":[
 "That scheduled job is not there.",

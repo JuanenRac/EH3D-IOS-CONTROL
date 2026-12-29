@@ -65,6 +65,8 @@ final class ErrorCodesTests: XCTestCase {
         "bad_firmware_image", "bad_update_node", "firmware_not_newer", "firmware_unsigned", "firmware_wrong_node", "node_certificate_changed", "node_certificate_unconfirmed", "node_unreachable", "node_update_disabled", "node_update_off", "node_update_refused", "nothing_staged", "unknown_update_node", "update_node_exists", "bad_fabrication_file", "bad_fabrication_signature", "fabrication_file_exists", "fabrication_lot_conflict", "fabrication_off", "fabrication_other_project", "fabrication_refused", "production_by_import", "unknown_fabrication_branch", "unknown_fabrication_export", "queue_full", "unknown_project", "unknown_file",
         // asked again for the password or the code, a source kept for administrators, a lot without a signature that verifies
         "account_password_required", "account_code_required", "https_required_for_passwords", "sources_admin_only", "fabrication_results_unverified",
+        // a revision of a lot that was withdrawn, or that the lot does not have
+        "revision_withdrawn", "unknown_revision",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {

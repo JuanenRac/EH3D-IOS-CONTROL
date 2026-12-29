@@ -10,8 +10,8 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import Foundation
 
-/// What a message of the server through the push service can say: one of three things and nothing else; the text is written in the app.
-public enum PushEvent: Equatable, Sendable { case waiting, failed, finished }
+/// What a message of the server through the push service can say: one of the known things (a job waits, failed or ended; the certificate of a node changed) and nothing else; the text is written in the app.
+public enum PushEvent: Equatable, Sendable { case waiting, failed, finished, nodeCertificate }
 
 /// The event of the `eh3d` field of a message; anything else says nothing.
 public func pushEvent(_ word: String?) -> PushEvent? {
@@ -19,6 +19,7 @@ public func pushEvent(_ word: String?) -> PushEvent? {
     case "waiting": return .waiting
     case "failed": return .failed
     case "finished": return .finished
+    case "node_certificate": return .nodeCertificate
     default: return nil
     }
 }

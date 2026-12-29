@@ -714,6 +714,7 @@
  "La máquina ha detenido un trabajo.": "機械がジョブを停止しました。",
  "Un trabajo está en pausa.": "ジョブが一時停止しています。",
  "El servidor tiene un aviso.": "サーバーからのお知らせがあります。",
+ "El certificado de un nodo ha cambiado: revisa EH3D-STUDIO.": "ノードの証明書が変更されました。EH3D-STUDIO で確認してください。",
  "Su servidor no ofrece la lista de avisos.": "お使いのサーバーには通知の一覧がありません。",
  "No hay avisos.": "通知はありません。",
  "Marcar todos como leídos": "すべて既読にする",

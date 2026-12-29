@@ -22,6 +22,12 @@
     "unread": [7, 5, 4, 2]
   },
   {
+    "name": "the certificate of a node changed",
+    "answer": { "notifications": [ { "id": 8, "at": 1700000700, "kind": "node.certificate_changed", "title": "The certificate of a node changed", "data": { "node": "n1", "name": "drill node", "machine": "bungard1" }, "read": false } ] },
+    "list": [ { "id": 8, "name": "drill node", "machine": "bungard1", "sentence": "El certificado de un nodo ha cambiado: revisa EH3D-STUDIO.", "read": false } ],
+    "unread": [8]
+  },
+  {
     "name": "a notice without an id cannot be marked and is left out",
     "answer": { "notifications": [ { "kind": "job.done", "title": "x", "read": false } ] },
     "list": [],
