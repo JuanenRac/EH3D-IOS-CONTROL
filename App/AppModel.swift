@@ -20,6 +20,10 @@ enum Page: Hashable {
     case serverSettings
     /// The results of the production lots, read only.
     case lotResults
+    /// The revisions of the projects: withdraw and restore.
+    case revisions
+    /// The processes of the pick-and-place boards and the laser material tests, read only.
+    case serverRecords
     case machine(String)
     case job(String)
     /// The page that prepares a job on a machine: what to do, the file, its tools and where to start.
@@ -38,6 +42,43 @@ struct LotBrowse {
     var results: LotResults?
     var loading = false
     var error: String?
+}
+
+/// What the page of the revisions has read: the list of projects and the one that is open.
+struct RevisionsUi {
+    var projects: [SharedProject]?
+    var open: SharedProject?
+    var showWithdrawn = false
+    var loading = false
+    var error: String?
+}
+
+/// What the page of the records has read; a list is nil while it has not been read or when the server does not give it.
+struct RecordsUi {
+    var processes: [BoardProcess]?
+    var tests: [MaterialTest]?
+    var loading = false
+    var error: String?
+}
+
+/// The outputs of one head node as last read; the buttons that switch off do not depend on it.
+struct HeadUi {
+    var outputs: HeadOutputs?
+    var loading = false
+    var error: String?
+}
+
+/// The files of one printer as last listed.
+struct PrinterFilesUi {
+    var files: PrinterFiles?
+    var loading = false
+    var error: String?
+}
+
+/// A file of a printer that has arrived and waits for the person to choose where it goes.
+struct PrinterDownload {
+    let machine: String
+    let url: URL
 }
 
 /// What the page that prepares a job holds: the work chosen, the file of each side with what the server planned from it, and the free G-code program.
@@ -168,6 +209,12 @@ final class AppModel: ObservableObject {
     /// The update being prepared, of one node at a time: the two files, what the server said of them and what became of the confirmation.
     @Published var nodeFlash: NodeFlash?
     @Published var lots = LotBrowse()
+    @Published var revisions = RevisionsUi()
+    @Published var records = RecordsUi()
+    @Published var headOutputs: [String: HeadUi] = [:]
+    @Published var printerFiles: [String: PrinterFilesUi] = [:]
+    @Published var printerDownload: PrinterDownload?
+    private var revisionsAsk = 0
     private var lotAsk = 0
     /// The 3D printers the server watches, read only; hidden while the server has the list switched off or does not have it.
     @Published var printers = PrinterListing.hidden
@@ -355,6 +402,7 @@ final class AppModel: ObservableObject {
         notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; nodeVersions = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
         forgetNodeUpdates()
         forgetLots()
+        forgetRecords()
         laserObjects = LaserObjectsState()
         phase = .signedOut
     }
@@ -804,6 +852,147 @@ final class AppModel: ObservableObject {
         var next = lots
         next.file = file; next.results = nil
         lotStep(next) { step in var out = step; out.results = try await self.api.lotResults(step.app, project.id, file); return out }
+    }
+
+    private func forgetRecords() {
+        revisionsAsk += 1
+        revisions = RevisionsUi(); records = RecordsUi(); headOutputs = [:]; printerFiles = [:]
+        printerFileMoved(saved: false, tell: false)
+    }
+
+    /// One step of the page of the revisions. An answer that arrives after another step was asked for is dropped.
+    private func revisionStep(_ next: RevisionsUi, _ work: @escaping (RevisionsUi) async throws -> RevisionsUi) {
+        revisionsAsk += 1
+        let ask = revisionsAsk
+        var waiting = next
+        waiting.loading = true
+        waiting.error = nil
+        revisions = waiting
+        Task {
+            var failed = next
+            failed.loading = false
+            do {
+                var done = try await work(next)
+                done.loading = false
+                done.error = nil
+                if ask == revisionsAsk && login != nil { revisions = done }
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() } else if ask == revisionsAsk && login != nil { failed.error = text(e); revisions = failed }
+            } catch {
+                if ask == revisionsAsk && login != nil { failed.error = error.localizedDescription; revisions = failed }
+            }
+        }
+    }
+
+    func revisionsList() {
+        var next = RevisionsUi()
+        next.showWithdrawn = revisions.showWithdrawn
+        revisionStep(next) { step in var out = step; out.projects = try await self.api.sharedProjects(); return out }
+    }
+
+    func revisionsOpen(_ id: String) {
+        var next = revisions
+        next.open = nil
+        revisionStep(next) { step in var out = step; out.open = try await self.api.sharedProject(id, withdrawn: step.showWithdrawn); return out }
+    }
+
+    func revisionsShowWithdrawn(_ show: Bool) {
+        guard let open = revisions.open else { return }
+        var next = revisions
+        next.showWithdrawn = show
+        revisionStep(next) { step in var out = step; out.open = try await self.api.sharedProject(open.id, withdrawn: show); return out }
+    }
+
+    /// Sent once, after the person said yes; the project is read again to show what the server holds now.
+    func revisionChange(_ number: Int, withdraw: Bool) {
+        guard let open = revisions.open else { return }
+        if revisions.loading || !mayWithdraw(open, user: login?.name ?? "", operator: canOperate, admin: canAdmin) { return }
+        revisionStep(revisions) { step in
+            try await self.api.setRevisionWithdrawn(open.id, number, withdraw: withdraw)
+            var out = step
+            out.open = try await self.api.sharedProject(open.id, withdrawn: step.showWithdrawn)
+            return out
+        }
+    }
+
+    func recordsLoad() {
+        records.loading = true
+        records.error = nil
+        Task {
+            var out = RecordsUi()
+            do { out.processes = try await api.boardProcesses() }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; out.error = text(e) }
+            catch { out.error = error.localizedDescription }
+            do { out.tests = try await api.materialTests() }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; out.error = text(e) }
+            catch { out.error = error.localizedDescription }
+            if login != nil { records = out }
+        }
+    }
+
+    private func headStep(_ node: String, _ order: (() async throws -> Void)?) {
+        var waiting = headOutputs[node] ?? HeadUi()
+        waiting.loading = true
+        waiting.error = nil
+        headOutputs[node] = waiting
+        Task {
+            var out = HeadUi()
+            do { try await order?() }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; out.error = text(e); message = out.error }
+            catch { out.error = error.localizedDescription; message = out.error }
+            do { out.outputs = try await api.headOutputs(node) }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; if out.error == nil { out.error = text(e) } }
+            catch { if out.error == nil { out.error = error.localizedDescription } }
+            if login != nil { headOutputs[node] = out }
+        }
+    }
+
+    func headRead(_ node: String) { headStep(node, nil) }
+
+    /// Switching off and stopping are sent at once, with no question: a stop is never asked.
+    func headActuatorOff(_ node: String, _ actuator: Int) { headStep(node) { try await self.api.headActuatorOff(node, actuator) } }
+
+    func headDispenserStop(_ node: String) { headStep(node) { try await self.api.headDispenserStop(node) } }
+
+    func printerFilesList(_ machine: String) {
+        var waiting = PrinterFilesUi()
+        waiting.loading = true
+        printerFiles[machine] = waiting
+        Task {
+            var out = PrinterFilesUi()
+            do { out.files = try await api.printerFiles(machine) }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; out.error = text(e) }
+            catch { out.error = error.localizedDescription }
+            if login != nil { printerFiles[machine] = out }
+        }
+    }
+
+    /// Downloads one file of the printer into a temporary folder; the person then chooses where it goes.
+    func printerFileSave(_ machine: String, _ file: PrinterFile) {
+        guard let shown = printerFiles[machine]?.files else { return }
+        let limit = shown.maxBytes > 0 ? shown.maxBytes : printerFileFallbackMax
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let destination = folder.appendingPathComponent(safeFileName(file.name))
+        Task {
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                try await api.downloadPrinterFile(machine, file.name, max: limit, to: destination)
+                if login != nil { printerDownload = PrinterDownload(machine: machine, url: destination) } else { try? FileManager.default.removeItem(at: folder) }
+            } catch let e as ApiError {
+                try? FileManager.default.removeItem(at: folder)
+                if e.unauthorized { signOut() } else { message = text(e) }
+            } catch {
+                try? FileManager.default.removeItem(at: folder)
+                message = tr("No se pudo guardar el archivo.")
+            }
+        }
+    }
+
+    /// The person chose where the copy goes, or did not: the temporary folder is removed.
+    func printerFileMoved(saved: Bool, tell: Bool = true) {
+        if let url = printerDownload?.url { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        printerDownload = nil
+        if saved && tell { message = tr("Archivo guardado.") }
     }
 
     /// Reads the switches of security of the server that the app explains; only an administrator is allowed to, and a server that does not have them shows none.
