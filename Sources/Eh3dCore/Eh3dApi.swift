@@ -339,6 +339,103 @@ public final class Eh3dApi: @unchecked Sendable {
         if !parseRestarting(answer) { throw ApiError(status: 200, code: "bad_json", detail: "the answer does not say the node is restarting") }
     }
 
+    /// The projects the person sees (`GET /projects`), without their withdrawn revisions.
+    public func sharedProjects() async throws -> [SharedProject] {
+        guard let list = parseSharedProjects(try await call("/projects?limit=200")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of projects") }
+        return list
+    }
+
+    /// One project with its revisions; the withdrawn ones only when `withdrawn` asks for them.
+    public func sharedProject(_ id: String, withdrawn: Bool) async throws -> SharedProject {
+        guard let project = parseSharedProject(try await call("/projects/\(q(id))" + (withdrawn ? "?withdrawn=true" : ""))) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not a project") }
+        return project
+    }
+
+    /// Withdraws one revision, or brings it back (the owner of the project or an administrator). No file is deleted.
+    public func setRevisionWithdrawn(_ id: String, _ number: Int, withdraw: Bool) async throws {
+        _ = try await call("/projects/\(q(id))/revisions/\(number)/" + (withdraw ? "withdraw" : "restore"), method: "POST", body: "{}")
+    }
+
+    /// The processes of the pick-and-place boards the server keeps (read only).
+    public func boardProcesses() async throws -> [BoardProcess] {
+        guard let list = parseProcesses(try await call("/pnp/processes")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of processes") }
+        return list
+    }
+
+    /// The results of the material tests of a laser (read only).
+    public func materialTests() async throws -> [MaterialTest] {
+        guard let list = parseMaterialTests(try await call("/laser/material-tests")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of tests") }
+        return list
+    }
+
+    /// The actuators and the dispenser of a head node, read now.
+    public func headOutputs(_ node: String) async throws -> HeadOutputs {
+        guard let outputs = parseHeadOutputs(try await call("/pnp/nodes/\(q(node))/outputs")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the outputs of a head") }
+        return outputs
+    }
+
+    /// The server waits up to 90 s for the check of a head.
+    static let headCheckWaitS = 120
+
+    /// Switches something of a head on, or runs its check: the password typed now opens the order (`POST /auth/motion-unlock`), which is then sent once and never
+    /// repeated. Returns the result of the check, or nil for the other orders. There is no other call of the app that switches an output on.
+    public func headSwitchOn(_ node: String, password: String, order: HeadOn) async throws -> HeadCheck? {
+        _ = try await call("/auth/motion-unlock", method: "POST", body: json(["password": password]))
+        let check = order == .check
+        let path = "/pnp/nodes/\(q(node))/\(order.route)"
+        let answer = try await once(path, method: "POST", body: order.body, timeoutS: check ? max(settings.timeoutS, Eh3dApi.headCheckWaitS) : nil)
+        if !check { return nil }
+        guard let result = parseHeadCheck(answer) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the check of a head") }
+        return result
+    }
+
+    /// Switches one actuator of a head off.
+    public func headActuatorOff(_ node: String, _ actuator: Int) async throws {
+        _ = try await call("/pnp/nodes/\(q(node))/actuator", method: "POST", body: HeadOff.actuator(actuator))
+    }
+
+    /// Stops the paste dispenser of a head.
+    public func headDispenserStop(_ node: String) async throws {
+        _ = try await call("/pnp/nodes/\(q(node))/dispenser", method: "POST", body: HeadOff.dispenser())
+    }
+
+    /// The server may take its own time limit to talk to the printer before it answers.
+    static let printerFilesWaitS = 120
+
+    /// The `.3mf` files of a Bambu Lab printer (`GET .../bambu/files`).
+    public func printerFiles(_ machine: String) async throws -> PrinterFiles {
+        let path = "/work/machines/\(q(machine))/bambu/files"
+        await renewIfDue(path)
+        let answer = try await once(path, method: "GET", body: nil, timeoutS: max(settings.timeoutS, Eh3dApi.printerFilesWaitS))
+        guard let list = parsePrinterFiles(answer) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of files") }
+        return list
+    }
+
+    /// Saves one file of the printer to `destination`, never more than `max` bytes, with the same login and the same pinned key as every request.
+    public func downloadPrinterFile(_ machine: String, _ name: String, max limit: Int, to destination: URL) async throws {
+        let path = "/work/machines/\(q(machine))/bambu/files/\(q(name))"
+        await renewIfDue(path)
+        var asked = try request(path, method: "GET", body: nil)
+        asked.timeoutInterval = TimeInterval(Swift.max(settings.timeoutS, Eh3dApi.printerFilesWaitS))
+        let (file, response): (URL, URLResponse)
+        do { (file, response) = try await urlSession.download(for: asked) }
+        catch let error as ApiError { throw error }
+        catch let error as URLError { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription, neverSent: Eh3dApi.neverSent(error.code)) }
+        catch { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription) }
+        defer { try? FileManager.default.removeItem(at: file) }
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        let size = ((try? FileManager.default.attributesOfItem(atPath: file.path))?[.size] as? NSNumber)?.intValue ?? 0
+        if !(200...299).contains(status) {
+            let body = size > 4096 ? "" : (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+            let e = describeError(status: status, body: body)
+            if status == 401 && !token.isEmpty { forgetToken() }
+            throw ApiError(status: status, code: e.code, detail: e.detail.isEmpty ? e.code : e.detail)
+        }
+        if size > limit { throw ApiError(status: status, code: "download_too_big", detail: "the file is longer than the server said") }
+        try? FileManager.default.removeItem(at: destination)
+        try FileManager.default.moveItem(at: file, to: destination)
+    }
+
     /// The projects one application keeps in the store of the server (read only).
     public func storeProjects(_ app: String) async throws -> [StoreProject] {
         guard let list = parseStoreProjects(try await call("/apps/\(q(app))/projects?limit=200")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of projects") }

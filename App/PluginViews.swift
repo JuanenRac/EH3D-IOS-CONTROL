@@ -75,6 +75,7 @@ struct PnpNodeCard: View {
             ForEach(Array(n.facts.enumerated()), id: \.offset) { _, line in
                 Text("\(line.key): \(line.value)").font(.caption).foregroundColor(Forge.dim)
             }
+            HeadOutputsBlock(model: model, n: n)
         }
     }
 }
@@ -189,6 +190,7 @@ struct WorkMachineCard: View {
             if w.plugin == "bambu" {
                 BambuOrdersBlock(model: model, w: w)
                 BambuCertificateBlock(model: model, w: w)
+                PrinterFilesBlock(model: model, w: w)
             }
             // where a CNC machine is, read only and only when the person asks
             if w.plugin == "cnc" { CncPositionBlock(model: model, w: w) }
