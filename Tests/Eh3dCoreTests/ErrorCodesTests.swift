@@ -67,6 +67,8 @@ final class ErrorCodesTests: XCTestCase {
         "account_password_required", "account_code_required", "https_required_for_passwords", "sources_admin_only", "fabrication_results_unverified",
         // a revision of a lot that was withdrawn, or that the lot does not have
         "revision_withdrawn", "unknown_revision",
+        // the files of a Bambu Lab printer and the records of the server: the phone has no page for them, the table tells them if they ever arrive
+        "bad_record", "bambu_file_not_found", "bambu_file_too_large", "bambu_files_busy", "bambu_files_failed", "bambu_files_off", "record_conflict", "unknown_record",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {

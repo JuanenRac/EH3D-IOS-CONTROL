@@ -240,6 +240,11 @@
     "status": 422
   },
   {
+    "code": "bad_record",
+    "description": "A process of a pick-and-place board or a result of a material test of a laser breaks a rule of its members.",
+    "status": 422
+  },
+  {
     "code": "bad_request",
     "description": "The body of the request does not read as the request needs.",
     "status": 400
@@ -327,6 +332,31 @@
   {
     "code": "bambu_confirm_required",
     "description": "An order to a Bambu Lab printer needs \"confirm\": true in its body.",
+    "status": 409
+  },
+  {
+    "code": "bambu_file_not_found",
+    "description": "The printer has no file of that name on its storage.",
+    "status": 404
+  },
+  {
+    "code": "bambu_file_too_large",
+    "description": "The file of the printer is larger than the limit (bambu_files_max_mb of the server); it is refused, never cut.",
+    "status": 413
+  },
+  {
+    "code": "bambu_files_busy",
+    "description": "Another file or list of a printer is being brought now (one at a time); try again when it ends.",
+    "status": 409
+  },
+  {
+    "code": "bambu_files_failed",
+    "description": "The files of the printer could not be read. The detail is one fixed word: bad_code, timeout, link_lost, refused or bad_reply.",
+    "status": 502
+  },
+  {
+    "code": "bambu_files_off",
+    "description": "The files of this printer are not read: the switch bambu_allow_files_read or bambu_read_enabled is off, or the machine is not enabled or its source is not network.",
     "status": 409
   },
   {
@@ -915,6 +945,11 @@
     "status": 429
   },
   {
+    "code": "record_conflict",
+    "description": "The process changed since it was read, or the change touches a phase that has begun.",
+    "status": 409
+  },
+  {
     "code": "revision_withdrawn",
     "description": "The file belongs to a withdrawn revision of a project: nothing new is made from it until the revision is restored.",
     "status": 409
@@ -1157,6 +1192,11 @@
   {
     "code": "unknown_project",
     "description": "There is no project with this id, or it belongs to somebody else.",
+    "status": 404
+  },
+  {
+    "code": "unknown_record",
+    "description": "There is no process or material test with this id.",
     "status": 404
   },
   {
