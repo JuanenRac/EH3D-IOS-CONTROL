@@ -164,7 +164,7 @@ struct PrinterFilesBlock: View {
     @State private var moving = false
 
     var body: some View {
-        if w.plugin == "bambu" && model.canOperate && w.lines.contains(where: { $0.key == "source" && $0.value == "network" }) {
+        if w.plugin == "bambu" && model.canOperate && w.detail.contains(where: { $0.key == "source" && $0.value == "network" }) {
             let state = model.printerFiles[w.id]
             VStack(alignment: .leading, spacing: 6) {
                 Button(model.tr("Archivos de la impresora")) { model.printerFilesList(w.id) }.buttonStyle(.bordered).disabled(state?.loading == true)
