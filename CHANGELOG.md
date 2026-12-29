@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The settings and refusals of the server are up to date (needs the server with them; this change has not been compiled or run):** the copy of the settings contract has the 180 settings of the server, with the switch of the kerf and hatch in laser vector jobs (`laser_vector_shape`, off by default, set in `server.cfg`) and the four of the files of a Bambu Lab printer (`bambu_allow_files_read`, `bambu_files_max_mb`, `bambu_files_port`, `bambu_files_timeout_s`); the eight new refusals of the server have their sentence in the eight languages. The key set in `server.cfg` is only shown; nothing new can be changed from the phone without the password the server already asks to lower the security.
 - **The phone is told when the certificate of a drilling node changes (needs a server that sends it; this change has not been compiled; tested against nothing on an iPhone, a server or a real node):** with the notices with the app closed switched on in a build that carries the push service, an administrator's iPhone gets one notice for each change, which says only to check EH3D-STUDIO; the list of notices of the server says the same, in the eight languages (translations not reviewed by a native speaker). The phone still accepts no certificate by itself here.
 - **The copy of the server's refusals, warnings and settings contract is up to date:** `revision_withdrawn` and `unknown_revision` of the production lots have their sentence in the eight languages.
 

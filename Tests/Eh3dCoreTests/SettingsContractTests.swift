@@ -115,7 +115,7 @@ final class SettingsContractTests: XCTestCase {
     func testTheCopyIsTheContractOfTheServerWith160SettingsInEighteenGroups() throws {
         let contract = try contractCopy()
         XCTAssertEqual(contract.schema, "eh3d.settings.contract/1")
-        XCTAssertEqual(contract.settings.count, 175)
+        XCTAssertEqual(contract.settings.count, 180)
         XCTAssertEqual(contract.groups.count, 18)
         XCTAssertEqual(contract.languages, contractLanguages)
         XCTAssertEqual(Set(contract.settings.map { $0.key }).count, contract.settings.count)
@@ -175,9 +175,9 @@ final class SettingsContractTests: XCTestCase {
         let contract = try contractCopy()
         let policy = contract.settings.filter { $0.write.via == "policy" }
         let file = contract.settings.filter { $0.write.via == "file" }
-        XCTAssertEqual(policy.count, 42)
-        XCTAssertEqual(file.count, 89)
-        XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 44)
+        XCTAssertEqual(policy.count, 43)
+        XCTAssertEqual(file.count, 92)
+        XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 45)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" && $0.write.mode == "any" }.count, 11)
         XCTAssertTrue(policy.allSatisfy { $0.write.method == "PUT" && writePath($0) == "/auth/policy" && $0.role == "admin" })
         XCTAssertTrue(file.allSatisfy { $0.write.path == nil && $0.write.file == "server.cfg" })
@@ -202,7 +202,7 @@ final class SettingsContractTests: XCTestCase {
         SettingsTexts.ensureBundled()
         XCTAssertTrue(EmbeddedContract.loaded)
         XCTAssertTrue(SettingsTexts.loaded)
-        XCTAssertEqual(EmbeddedContract.get().settings.count, 175)
+        XCTAssertEqual(EmbeddedContract.get().settings.count, 180)
     }
 
     func testSwitchingTheBackupOnSendsThePasswordAndTheCodeAgainAndNothingElseDoes() throws {
@@ -332,7 +332,7 @@ final class SettingsContractTests: XCTestCase {
     func testTwentySevenLimitsOfTheCopyCanOnlyBeMadeStricter() throws {
         let contract = try contractCopy()
         let limits = contract.settings.filter { isTightenOnly($0) }
-        XCTAssertEqual(limits.count, 33)
+        XCTAssertEqual(limits.count, 34)
         XCTAssertEqual(limits, contract.settings.filter { $0.write.mode == "tighten_only" })
         XCTAssertTrue(limits.allSatisfy { $0.write.via == "api" && $0.write.stricter == "lower" && $0.min != nil && $0.max != nil && controlKind($0) == .number })
         XCTAssertTrue(contract.settings.allSatisfy { $0.write.mode == nil || $0.write.mode == "tighten_only" || $0.write.mode == "any" })

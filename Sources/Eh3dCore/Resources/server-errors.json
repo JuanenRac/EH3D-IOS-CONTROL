@@ -479,6 +479,16 @@
 "作业的刀库无效：位置重复、位置过多或机床没有该位置。",
 "ジョブの工具ラックが正しくありません。位置の重複、位置が多すぎる、機械にない位置などです。"
 ],
+"bad_record":[
+"A record breaks a rule of its members, so it was not saved.",
+"El registro incumple una regla de alguno de sus campos, así que no se ha guardado.",
+"La registrazione viola una regola di uno dei suoi campi, quindi non è stata salvata.",
+"Der Datensatz verletzt eine Regel eines seiner Felder und wurde nicht gespeichert.",
+"L'enregistrement enfreint une règle de l'un de ses champs, il n'a donc pas été sauvegardé.",
+"O registo não cumpre uma regra de um dos seus campos, por isso não foi guardado.",
+"记录违反了某个字段的规则，因此没有保存。",
+"記録の項目が規則に反しているため、保存されませんでした。"
+],
 "bad_request":[
 "The server did not accept what was sent.",
 "El servidor no aceptó lo enviado.",
@@ -658,6 +668,56 @@
 "Confirme a ordem para a enviar.",
 "请确认指令后再发送。",
 "送信するには命令を確認してください。"
+],
+"bambu_file_not_found":[
+"The printer does not have that file any more.",
+"La impresora ya no tiene ese archivo.",
+"La stampante non ha più quel file.",
+"Der Drucker hat diese Datei nicht mehr.",
+"L'imprimante n'a plus ce fichier.",
+"A impressora já não tem esse ficheiro.",
+"打印机上已没有该文件。",
+"そのファイルはプリンターにもうありません。"
+],
+"bambu_file_too_large":[
+"The file of the printer is larger than the limit of the server, so it is not brought.",
+"El archivo de la impresora supera el límite del servidor, así que no se trae.",
+"Il file della stampante supera il limite del server, quindi non viene scaricato.",
+"Die Datei des Druckers ist größer als die Grenze des Servers und wird nicht geholt.",
+"Le fichier de l'imprimante dépasse la limite du serveur, il n'est donc pas récupéré.",
+"O ficheiro da impressora ultrapassa o limite do servidor, por isso não é obtido.",
+"打印机上的文件超过服务器的限制，因此不会传输。",
+"プリンターのファイルがサーバーの上限より大きいため、取得しません。"
+],
+"bambu_files_busy":[
+"Another file or list of a printer is being brought now. Try again when it ends.",
+"Ahora se está trayendo otro archivo o lista de una impresora. Inténtalo de nuevo cuando termine.",
+"Si sta scaricando un altro file o elenco di una stampante. Riprova quando ha finito.",
+"Gerade wird eine andere Datei oder Liste eines Druckers geholt. Versuchen Sie es danach erneut.",
+"Un autre fichier ou une autre liste d'une imprimante est en cours de récupération. Réessayez ensuite.",
+"Está a ser obtido outro ficheiro ou lista de uma impressora. Tente novamente quando terminar.",
+"正在传输另一台打印机文件或列表，请在完成后重试。",
+"別のファイルまたは一覧を取得中です。終了してからもう一度お試しください。"
+],
+"bambu_files_failed":[
+"The files of the printer could not be read.",
+"No se pudieron leer los archivos de la impresora.",
+"Non è stato possibile leggere i file della stampante.",
+"Die Dateien des Druckers konnten nicht gelesen werden.",
+"Impossible de lire les fichiers de l'imprimante.",
+"Não foi possível ler os ficheiros da impressora.",
+"无法读取打印机中的文件。",
+"プリンターのファイルを読み取れませんでした。"
+],
+"bambu_files_off":[
+"Reading the files of this printer is switched off on the server.",
+"La lectura de los archivos de esta impresora está apagada en el servidor.",
+"La lettura dei file di questa stampante è disattivata sul server.",
+"Das Lesen der Dateien dieses Druckers ist auf dem Server ausgeschaltet.",
+"La lecture des fichiers de cette imprimante est désactivée sur le serveur.",
+"A leitura dos ficheiros desta impressora está desligada no servidor.",
+"服务器已关闭读取此打印机的文件。",
+"サーバーでこのプリンターのファイルの読み取りはオフです。"
 ],
 "bambu_heat_too_long":[
 "The heating time is over the limit.",
@@ -1829,6 +1889,16 @@
 "您等待或运行的任务数已达单个用户的上限。",
 "待機中・実行中のタスク数が、1 人のユーザーに許される上限に達しています。"
 ],
+"record_conflict":[
+"Somebody else changed this record. Read it again before saving.",
+"Otra persona ha cambiado este registro. Vuelve a leerlo antes de guardar.",
+"Un'altra persona ha modificato questa registrazione. Rileggila prima di salvare.",
+"Jemand anderes hat diesen Datensatz geändert. Lesen Sie ihn vor dem Speichern erneut.",
+"Quelqu'un d'autre a modifié cet enregistrement. Relisez-le avant de sauvegarder.",
+"Outra pessoa alterou este registo. Leia-o novamente antes de guardar.",
+"其他人修改了此记录，请重新读取后再保存。",
+"ほかの人がこの記録を変更しました。保存する前に読み直してください。"
+],
 "revision_withdrawn":[
 "The file belongs to a withdrawn revision of the project: nothing new is made from it until the revision is restored.",
 "El archivo es de una revisión retirada del proyecto: no se hace nada nuevo con él hasta que se recupere la revisión.",
@@ -2318,6 +2388,16 @@
 "Não há nenhum projeto com este id, ou pertence a outra pessoa.",
 "没有此 ID 的项目，或它属于别人。",
 "この ID のプロジェクトはないか、他の人のものです。"
+],
+"unknown_record":[
+"That record does not exist.",
+"Ese registro no existe.",
+"Quella registrazione non esiste.",
+"Diesen Datensatz gibt es nicht.",
+"Cet enregistrement n'existe pas.",
+"Esse registo não existe.",
+"该记录不存在。",
+"その記録はありません。"
 ],
 "unknown_revision":[
 "The project has no revision with this number.",
