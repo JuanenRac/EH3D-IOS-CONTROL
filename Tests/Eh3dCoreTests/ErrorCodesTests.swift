@@ -68,7 +68,7 @@ final class ErrorCodesTests: XCTestCase {
         // a revision of a lot that was withdrawn, or that the lot does not have
         "revision_withdrawn", "unknown_revision",
         // the files of a Bambu Lab printer, the records of the server and the outputs of a head: the table tells them
-        "pnp_head_outputs_off", "pnp_node_busy", "pnp_node_refused", "pnp_node_unreachable",
+        "pnp_head_outputs_off", "pnp_node_busy", "pnp_node_refused", "pnp_node_unreachable", "pnp_head_check_missing",
         "bad_record", "bambu_file_not_found", "bambu_file_too_large", "bambu_files_busy", "bambu_files_failed", "bambu_files_off", "record_conflict", "unknown_record",
     ]
 
