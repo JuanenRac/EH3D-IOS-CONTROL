@@ -115,7 +115,7 @@ final class SettingsContractTests: XCTestCase {
     func testTheCopyIsTheContractOfTheServerWith160SettingsInEighteenGroups() throws {
         let contract = try contractCopy()
         XCTAssertEqual(contract.schema, "eh3d.settings.contract/1")
-        XCTAssertEqual(contract.settings.count, 180)
+        XCTAssertEqual(contract.settings.count, 181)
         XCTAssertEqual(contract.groups.count, 18)
         XCTAssertEqual(contract.languages, contractLanguages)
         XCTAssertEqual(Set(contract.settings.map { $0.key }).count, contract.settings.count)
@@ -176,7 +176,7 @@ final class SettingsContractTests: XCTestCase {
         let policy = contract.settings.filter { $0.write.via == "policy" }
         let file = contract.settings.filter { $0.write.via == "file" }
         XCTAssertEqual(policy.count, 43)
-        XCTAssertEqual(file.count, 92)
+        XCTAssertEqual(file.count, 93)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" }.count, 45)
         XCTAssertEqual(contract.settings.filter { $0.write.via == "api" && $0.write.mode == "any" }.count, 11)
         XCTAssertTrue(policy.allSatisfy { $0.write.method == "PUT" && writePath($0) == "/auth/policy" && $0.role == "admin" })
@@ -202,7 +202,7 @@ final class SettingsContractTests: XCTestCase {
         SettingsTexts.ensureBundled()
         XCTAssertTrue(EmbeddedContract.loaded)
         XCTAssertTrue(SettingsTexts.loaded)
-        XCTAssertEqual(EmbeddedContract.get().settings.count, 180)
+        XCTAssertEqual(EmbeddedContract.get().settings.count, 181)
     }
 
     func testSwitchingTheBackupOnSendsThePasswordAndTheCodeAgainAndNothingElseDoes() throws {
