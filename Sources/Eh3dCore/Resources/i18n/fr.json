@@ -794,7 +794,6 @@
  "Pasadas: %d": "Passes : %d",
  "Intervalo: %s mm": "Intervalle : %s mm",
  "Dosificador y actuadores": "Doseur et actionneurs",
- "Este teléfono solo apaga y para: para encender, use EH3D-STUDIO o un panel.": "Ce téléphone ne fait qu'éteindre et arrêter : pour allumer, utilisez EH3D-STUDIO ou un panneau.",
  "Dosificador: %s": "Doseur : %s",
  "sin configurar": "non configuré",
  "Actuador %d: %d %%": "Actionneur %d : %d %%",
@@ -806,5 +805,18 @@
  "%d KB": "%d Ko",
  "Guardar": "Enregistrer",
  "Archivo guardado.": "Fichier enregistré.",
- "No se pudo guardar el archivo.": "Le fichier n'a pas pu être enregistré."
+ "No se pudo guardar el archivo.": "Le fichier n'a pas pu être enregistré.",
+ "Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.": "Allumer demande votre mot de passe à chaque fois et le serveur doit l'autoriser ; arrêter et éteindre sont envoyés immédiatement.",
+ "El servidor no deja encender salidas del cabezal desde el teléfono (ajuste «pnp_head_phone_outputs», apagado de serie).": "Le serveur ne permet pas au téléphone d'allumer les sorties de tête (réglage « pnp_head_phone_outputs », désactivé par défaut).",
+ "Encender %d": "Allumer %d",
+ "Dosificar un pulso": "Doser une impulsion",
+ "Cebar el dosificador": "Amorcer le doseur",
+ "Comprobar el cabezal": "Contrôler la tête",
+ "¿Encender el actuador %d del cabezal? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Allumer l'actionneur %d de la tête ? Vérifiez que personne n'a les mains dans la machine et que vous la voyez.",
+ "¿Dosificar un pulso de pasta? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Doser une impulsion de pâte ? Vérifiez que personne n'a les mains dans la machine et que vous la voyez.",
+ "¿Cebar el dosificador? Saldrá pasta. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Amorcer le doseur ? De la pâte va sortir. Vérifiez que personne n'a les mains dans la machine et que vous la voyez.",
+ "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Contrôler la tête ? Le contrôle ouvre les vannes. Vérifiez que personne n'a les mains dans la machine et que vous la voyez.",
+ "Potencia (1 a 100 %)": "Puissance (1 à 100 %)",
+ "Comprobación del cabezal superada.": "Contrôle de la tête réussi.",
+ "Comprobación del cabezal no superada: %s": "Contrôle de la tête non réussi : %s"
 }

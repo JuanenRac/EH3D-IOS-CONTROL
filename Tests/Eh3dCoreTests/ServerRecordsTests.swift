@@ -4,7 +4,7 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // EH3D-IOS-CONTROL - the revisions, processes, material tests, head outputs and printer files as the phone reads them (answers written for the test; nothing here has talked to a real server, head or
-// printer), and that the phone has no order that switches an output of a head on. The same cases as the Android app. GPL-3.0-or-later.
+// printer), and that an output of a head is switched on by one call only, after the password. The same cases as the Android app. GPL-3.0-or-later.
 import XCTest
 @testable import Eh3dCore
 
@@ -53,12 +53,34 @@ final class ServerRecordsTests: XCTestCase {
         XCTAssertEqual(HeadOff.dispenser(), "{\"action\":\"stop\"}")
     }
 
-    func testNoCallOfTheAppSwitchesAnOutputOfAHeadOnOrRunsItsCheck() throws {
+    func testAnOutputOfAHeadIsSwitchedOnByOneCallOnlyAfterThePassword() throws {
         let api = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Sources/Eh3dCore/Eh3dApi.swift")
         let lines = try String(contentsOf: api, encoding: .utf8).components(separatedBy: "\n")
         let calls = lines.filter { line in line.contains("/pnp/nodes/") && ["/actuator\"", "/dispenser\"", "/selftest\""].contains { line.contains($0) } }
         XCTAssertEqual(calls.count, 2)
         XCTAssertTrue(calls.allSatisfy { $0.contains("HeadOff.") })
+        XCTAssertEqual(lines.filter { $0.contains("\\(order.route)") }.count, 1)
+        let start = try XCTUnwrap(lines.firstIndex { $0.contains("func headSwitchOn(") })
+        let unlock = try XCTUnwrap(lines[start...].firstIndex { $0.contains("/auth/motion-unlock") })
+        let sent = try XCTUnwrap(lines.firstIndex { $0.contains("\\(order.route)") })
+        XCTAssertTrue(start < unlock && unlock < sent)
+    }
+
+    func testTheOrdersOfSwitchingOnCarryWhatTheServerTakes() {
+        XCTAssertEqual(HeadOn.actuator(id: 2, percent: 40).body, "{\"actuator\":2,\"percent\":40}")
+        XCTAssertEqual(HeadOn.pulse.body, "{\"action\":\"pulse\"}")
+        XCTAssertEqual(HeadOn.prime.body, "{\"action\":\"prime\"}")
+        XCTAssertNil(HeadOn.check.body)
+        XCTAssertEqual(HeadOn.check.route, "selftest")
+    }
+
+    func testACheckIsPassedOnlyWhenTheNodeSaysSo() throws {
+        XCTAssertTrue(try XCTUnwrap(parseHeadCheck("{\"selftest\":{\"ok\":true,\"ran\":true,\"why\":\"\",\"checks\":[{\"n\":1,\"ok\":true,\"code\":\"HEAD-T01\"}]}}")).passed)
+        let failed = try XCTUnwrap(parseHeadCheck("{\"selftest\":{\"ok\":false,\"ran\":true,\"why\":\"failed\",\"checks\":[{\"n\":1,\"ok\":false,\"code\":\"HEAD-T02\"}]}}"))
+        XCTAssertFalse(failed.passed)
+        XCTAssertEqual(failed.failed, ["HEAD-T02"])
+        XCTAssertEqual(parseHeadCheck("{\"selftest\":{\"ok\":false,\"ran\":false,\"why\":\"busy\",\"checks\":[]}}")?.failed, ["busy"])
+        XCTAssertNil(parseHeadCheck("{}"))
     }
 
     func testTheFilesOfAPrinterAreReadAndANameIsNeverAPath() throws {

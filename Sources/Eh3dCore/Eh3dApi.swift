@@ -374,12 +374,27 @@ public final class Eh3dApi: @unchecked Sendable {
         return outputs
     }
 
-    /// Switches one actuator of a head off. The phone has no call that switches one on.
+    /// The server waits up to 90 s for the check of a head.
+    static let headCheckWaitS = 120
+
+    /// Switches something of a head on, or runs its check: the password typed now opens the order (`POST /auth/motion-unlock`), which is then sent once and never
+    /// repeated. Returns the result of the check, or nil for the other orders. There is no other call of the app that switches an output on.
+    public func headSwitchOn(_ node: String, password: String, order: HeadOn) async throws -> HeadCheck? {
+        _ = try await call("/auth/motion-unlock", method: "POST", body: json(["password": password]))
+        let check = order == .check
+        let path = "/pnp/nodes/\(q(node))/\(order.route)"
+        let answer = try await once(path, method: "POST", body: order.body, timeoutS: check ? max(settings.timeoutS, Eh3dApi.headCheckWaitS) : nil)
+        if !check { return nil }
+        guard let result = parseHeadCheck(answer) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the check of a head") }
+        return result
+    }
+
+    /// Switches one actuator of a head off.
     public func headActuatorOff(_ node: String, _ actuator: Int) async throws {
         _ = try await call("/pnp/nodes/\(q(node))/actuator", method: "POST", body: HeadOff.actuator(actuator))
     }
 
-    /// Stops the paste dispenser of a head. The phone has no call that pulses or primes it.
+    /// Stops the paste dispenser of a head.
     public func headDispenserStop(_ node: String) async throws {
         _ = try await call("/pnp/nodes/\(q(node))/dispenser", method: "POST", body: HeadOff.dispenser())
     }

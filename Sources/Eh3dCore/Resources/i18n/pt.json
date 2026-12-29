@@ -794,7 +794,6 @@
  "Pasadas: %d": "Passagens: %d",
  "Intervalo: %s mm": "Intervalo: %s mm",
  "Dosificador y actuadores": "Doseador e atuadores",
- "Este teléfono solo apaga y para: para encender, use EH3D-STUDIO o un panel.": "Este telemóvel só desliga e para: para ligar, use o EH3D-STUDIO ou um painel.",
  "Dosificador: %s": "Doseador: %s",
  "sin configurar": "não configurado",
  "Actuador %d: %d %%": "Atuador %d: %d %%",
@@ -806,5 +805,18 @@
  "%d KB": "%d KB",
  "Guardar": "Guardar",
  "Archivo guardado.": "Ficheiro guardado.",
- "No se pudo guardar el archivo.": "Não foi possível guardar o ficheiro."
+ "No se pudo guardar el archivo.": "Não foi possível guardar o ficheiro.",
+ "Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.": "Ligar pede a sua palavra-passe de cada vez e o servidor tem de o permitir; parar e desligar são enviados de imediato.",
+ "El servidor no deja encender salidas del cabezal desde el teléfono (ajuste «pnp_head_phone_outputs», apagado de serie).": "O servidor não deixa o telemóvel ligar saídas da cabeça (definição «pnp_head_phone_outputs», desligada de origem).",
+ "Encender %d": "Ligar %d",
+ "Dosificar un pulso": "Dosear um impulso",
+ "Cebar el dosificador": "Ferrar o doseador",
+ "Comprobar el cabezal": "Verificar a cabeça",
+ "¿Encender el actuador %d del cabezal? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Ligar o atuador %d da cabeça? Verifique que ninguém tem as mãos na máquina e que a vê.",
+ "¿Dosificar un pulso de pasta? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Dosear um impulso de pasta? Verifique que ninguém tem as mãos na máquina e que a vê.",
+ "¿Cebar el dosificador? Saldrá pasta. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Ferrar o doseador? Vai sair pasta. Verifique que ninguém tem as mãos na máquina e que a vê.",
+ "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Verificar a cabeça? A verificação abre as válvulas. Verifique que ninguém tem as mãos na máquina e que a vê.",
+ "Potencia (1 a 100 %)": "Potência (1 a 100 %)",
+ "Comprobación del cabezal superada.": "Verificação da cabeça aprovada.",
+ "Comprobación del cabezal no superada: %s": "Verificação da cabeça reprovada: %s"
 }

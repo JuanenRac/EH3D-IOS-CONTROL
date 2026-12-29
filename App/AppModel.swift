@@ -66,6 +66,7 @@ struct HeadUi {
     var outputs: HeadOutputs?
     var loading = false
     var error: String?
+    var check: HeadCheck?
 }
 
 /// The files of one printer as last listed.
@@ -938,16 +939,30 @@ final class AppModel: ObservableObject {
         Task {
             var out = HeadUi()
             do { try await order?() }
-            catch let e as ApiError { if e.unauthorized { signOut(); return }; out.error = text(e); message = out.error }
+            catch let e as ApiError {
+                if e.unauthorized { signOut(); return }
+                out.error = e.code == "phone_start_refused" ? tr("El servidor no deja encender salidas del cabezal desde el teléfono (ajuste «pnp_head_phone_outputs», apagado de serie).") : text(e)
+                message = out.error
+            }
             catch { out.error = error.localizedDescription; message = out.error }
             do { out.outputs = try await api.headOutputs(node) }
             catch let e as ApiError { if e.unauthorized { signOut(); return }; if out.error == nil { out.error = text(e) } }
             catch { if out.error == nil { out.error = error.localizedDescription } }
+            out.check = headOutputs[node]?.check
             if login != nil { headOutputs[node] = out }
         }
     }
 
     func headRead(_ node: String) { headStep(node, nil) }
+
+    /// Sent once, after the person confirmed and typed the password, which is not kept. The server decides whether a phone may.
+    func headSwitchOn(_ node: String, password: String, order: HeadOn) {
+        if !canOrder || password.isEmpty || headOutputs[node]?.loading == true { return }
+        headOutputs[node]?.check = nil
+        headStep(node) {
+            if let result = try await self.api.headSwitchOn(node, password: password, order: order) { self.headOutputs[node]?.check = result }
+        }
+    }
 
     /// Switching off and stopping are sent at once, with no question: a stop is never asked.
     func headActuatorOff(_ node: String, _ actuator: Int) { headStep(node) { try await self.api.headActuatorOff(node, actuator) } }

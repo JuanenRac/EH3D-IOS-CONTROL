@@ -137,6 +137,47 @@ public enum HeadOff {
     public static func dispenser() -> String { "{\"action\":\"stop\"}" }
 }
 
+/// What a person may switch on at a head from the phone. The server takes it only while its switch `pnp_head_phone_outputs` is on (off by default) and after the password of
+/// the login has been typed again; see `Eh3dApi.headSwitchOn`. The check of the head opens its valves, so it counts as switching on.
+public enum HeadOn: Equatable, Sendable {
+    case actuator(id: Int, percent: Int)
+    case pulse
+    case prime
+    case check
+
+    public var route: String {
+        switch self {
+        case .actuator: return "actuator"
+        case .pulse, .prime: return "dispenser"
+        case .check: return "selftest"
+        }
+    }
+
+    public var body: String? {
+        switch self {
+        case let .actuator(id, percent): return "{\"actuator\":\(id),\"percent\":\(percent)}"
+        case .pulse: return "{\"action\":\"pulse\"}"
+        case .prime: return "{\"action\":\"prime\"}"
+        case .check: return nil
+        }
+    }
+}
+
+/// The answer of the check of a head: passed only when the node says so; `failed` holds the codes of what did not pass, or why it did not run.
+public struct HeadCheck: Equatable, Sendable {
+    public let passed: Bool
+    public let failed: [String]
+}
+
+public func parseHeadCheck(_ body: String) -> HeadCheck? {
+    guard let root = object(body), let check = root["selftest"] as? [String: Any], let ok = check["ok"] as? Bool else { return nil }
+    let ran = check["ran"] as? Bool == true
+    let failed = objects(check["checks"] as? [Any] ?? []).filter { $0["ok"] as? Bool != true }.compactMap { $0["code"] as? String }.filter { !$0.isEmpty }
+    let passed = ok && ran && failed.isEmpty
+    let why = check["why"] as? String ?? ""
+    return HeadCheck(passed: passed, failed: passed || !failed.isEmpty ? failed : [why].filter { !$0.isEmpty })
+}
+
 public struct PrinterFile: Equatable, Sendable {
     public let name: String
     public let bytes: Int

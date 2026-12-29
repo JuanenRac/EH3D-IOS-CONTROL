@@ -794,7 +794,6 @@
  "Pasadas: %d": "パス数: %d",
  "Intervalo: %s mm": "間隔: %s mm",
  "Dosificador y actuadores": "ディスペンサーとアクチュエーター",
- "Este teléfono solo apaga y para: para encender, use EH3D-STUDIO o un panel.": "このスマートフォンはオフと停止のみ行います。オンにするには EH3D-STUDIO かパネルを使ってください。",
  "Dosificador: %s": "ディスペンサー: %s",
  "sin configurar": "未設定",
  "Actuador %d: %d %%": "アクチュエーター %d: %d %%",
@@ -806,5 +805,18 @@
  "%d KB": "%d KB",
  "Guardar": "保存",
  "Archivo guardado.": "ファイルを保存しました。",
- "No se pudo guardar el archivo.": "ファイルを保存できませんでした。"
+ "No se pudo guardar el archivo.": "ファイルを保存できませんでした。",
+ "Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.": "オンにするには毎回パスワードが必要で、サーバー側の許可も必要です。停止とオフはすぐに送信されます。",
+ "El servidor no deja encender salidas del cabezal desde el teléfono (ajuste «pnp_head_phone_outputs», apagado de serie).": "サーバーはスマートフォンからヘッドの出力をオンにすることを許可していません（設定「pnp_head_phone_outputs」、初期状態はオフ）。",
+ "Encender %d": "%d をオン",
+ "Dosificar un pulso": "1 回吐出",
+ "Cebar el dosificador": "ディスペンサーを呼び水",
+ "Comprobar el cabezal": "ヘッドをチェック",
+ "¿Encender el actuador %d del cabezal? Compruebe que nadie tiene las manos en la máquina y que la ve.": "ヘッドのアクチュエーター %d をオンにしますか？機械に誰も手を入れていないこと、機械が見えていることを確認してください。",
+ "¿Dosificar un pulso de pasta? Compruebe que nadie tiene las manos en la máquina y que la ve.": "ペーストを 1 回吐出しますか？機械に誰も手を入れていないこと、機械が見えていることを確認してください。",
+ "¿Cebar el dosificador? Saldrá pasta. Compruebe que nadie tiene las manos en la máquina y que la ve.": "ディスペンサーを呼び水しますか？ペーストが出ます。機械に誰も手を入れていないこと、機械が見えていることを確認してください。",
+ "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "ヘッドをチェックしますか？チェックはバルブを開きます。機械に誰も手を入れていないこと、機械が見えていることを確認してください。",
+ "Potencia (1 a 100 %)": "出力（1～100 %）",
+ "Comprobación del cabezal superada.": "ヘッドのチェックに合格しました。",
+ "Comprobación del cabezal no superada: %s": "ヘッドのチェックに不合格です: %s"
 }

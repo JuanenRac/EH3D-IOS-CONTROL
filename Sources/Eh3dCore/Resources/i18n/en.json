@@ -794,7 +794,6 @@
  "Pasadas: %d": "Passes: %d",
  "Intervalo: %s mm": "Interval: %s mm",
  "Dosificador y actuadores": "Dispenser and actuators",
- "Este teléfono solo apaga y para: para encender, use EH3D-STUDIO o un panel.": "This phone only switches off and stops: to switch on, use EH3D-STUDIO or a panel.",
  "Dosificador: %s": "Dispenser: %s",
  "sin configurar": "not configured",
  "Actuador %d: %d %%": "Actuator %d: %d %%",
@@ -806,5 +805,18 @@
  "%d KB": "%d KB",
  "Guardar": "Save",
  "Archivo guardado.": "File saved.",
- "No se pudo guardar el archivo.": "The file could not be saved."
+ "No se pudo guardar el archivo.": "The file could not be saved.",
+ "Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.": "Switching on asks for your password every time and the server has to allow it; stopping and switching off are sent at once.",
+ "El servidor no deja encender salidas del cabezal desde el teléfono (ajuste «pnp_head_phone_outputs», apagado de serie).": "The server does not let a phone switch head outputs on (setting “pnp_head_phone_outputs”, off by default).",
+ "Encender %d": "On %d",
+ "Dosificar un pulso": "Dispense one pulse",
+ "Cebar el dosificador": "Prime the dispenser",
+ "Comprobar el cabezal": "Check the head",
+ "¿Encender el actuador %d del cabezal? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Switch actuator %d of the head on? Make sure nobody has their hands in the machine and that you can see it.",
+ "¿Dosificar un pulso de pasta? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Dispense one pulse of paste? Make sure nobody has their hands in the machine and that you can see it.",
+ "¿Cebar el dosificador? Saldrá pasta. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Prime the dispenser? Paste will come out. Make sure nobody has their hands in the machine and that you can see it.",
+ "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Check the head? The check opens the valves. Make sure nobody has their hands in the machine and that you can see it.",
+ "Potencia (1 a 100 %)": "Power (1 to 100 %)",
+ "Comprobación del cabezal superada.": "Head check passed.",
+ "Comprobación del cabezal no superada: %s": "Head check not passed: %s"
 }

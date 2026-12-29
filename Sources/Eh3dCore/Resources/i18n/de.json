@@ -794,7 +794,6 @@
  "Pasadas: %d": "Durchgänge: %d",
  "Intervalo: %s mm": "Intervall: %s mm",
  "Dosificador y actuadores": "Dosierer und Aktoren",
- "Este teléfono solo apaga y para: para encender, use EH3D-STUDIO o un panel.": "Dieses Telefon schaltet nur aus und stoppt: zum Einschalten EH3D-STUDIO oder ein Bedienfeld verwenden.",
  "Dosificador: %s": "Dosierer: %s",
  "sin configurar": "nicht konfiguriert",
  "Actuador %d: %d %%": "Aktor %d: %d %%",
@@ -806,5 +805,18 @@
  "%d KB": "%d KB",
  "Guardar": "Speichern",
  "Archivo guardado.": "Datei gespeichert.",
- "No se pudo guardar el archivo.": "Die Datei konnte nicht gespeichert werden."
+ "No se pudo guardar el archivo.": "Die Datei konnte nicht gespeichert werden.",
+ "Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.": "Zum Einschalten ist jedes Mal Ihr Passwort nötig, und der Server muss es erlauben; Stoppen und Ausschalten werden sofort gesendet.",
+ "El servidor no deja encender salidas del cabezal desde el teléfono (ajuste «pnp_head_phone_outputs», apagado de serie).": "Der Server erlaubt dem Telefon nicht, Kopfausgänge einzuschalten (Einstellung „pnp_head_phone_outputs“, ab Werk aus).",
+ "Encender %d": "%d ein",
+ "Dosificar un pulso": "Einen Impuls dosieren",
+ "Cebar el dosificador": "Dosierer vorfüllen",
+ "Comprobar el cabezal": "Kopf prüfen",
+ "¿Encender el actuador %d del cabezal? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Aktor %d des Kopfs einschalten? Vergewissern Sie sich, dass niemand die Hände in der Maschine hat und dass Sie sie sehen.",
+ "¿Dosificar un pulso de pasta? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Einen Pastenimpuls dosieren? Vergewissern Sie sich, dass niemand die Hände in der Maschine hat und dass Sie sie sehen.",
+ "¿Cebar el dosificador? Saldrá pasta. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Dosierer vorfüllen? Es tritt Paste aus. Vergewissern Sie sich, dass niemand die Hände in der Maschine hat und dass Sie sie sehen.",
+ "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Kopf prüfen? Die Prüfung öffnet die Ventile. Vergewissern Sie sich, dass niemand die Hände in der Maschine hat und dass Sie sie sehen.",
+ "Potencia (1 a 100 %)": "Leistung (1 bis 100 %)",
+ "Comprobación del cabezal superada.": "Kopfprüfung bestanden.",
+ "Comprobación del cabezal no superada: %s": "Kopfprüfung nicht bestanden: %s"
 }

@@ -794,7 +794,6 @@
  "Pasadas: %d": "遍数：%d",
  "Intervalo: %s mm": "间距：%s mm",
  "Dosificador y actuadores": "点胶器与执行器",
- "Este teléfono solo apaga y para: para encender, use EH3D-STUDIO o un panel.": "本手机只能关闭和停止：要开启，请使用 EH3D-STUDIO 或面板。",
  "Dosificador: %s": "点胶器：%s",
  "sin configurar": "未配置",
  "Actuador %d: %d %%": "执行器 %d：%d %%",
@@ -806,5 +805,18 @@
  "%d KB": "%d KB",
  "Guardar": "保存",
  "Archivo guardado.": "文件已保存。",
- "No se pudo guardar el archivo.": "无法保存文件。"
+ "No se pudo guardar el archivo.": "无法保存文件。",
+ "Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.": "每次开启都需要输入密码，并且服务器必须允许；停止和关闭会立即发送。",
+ "El servidor no deja encender salidas del cabezal desde el teléfono (ajuste «pnp_head_phone_outputs», apagado de serie).": "服务器不允许手机开启贴装头输出（设置“pnp_head_phone_outputs”，默认关闭）。",
+ "Encender %d": "开启 %d",
+ "Dosificar un pulso": "点胶一次",
+ "Cebar el dosificador": "点胶器预充",
+ "Comprobar el cabezal": "检查贴装头",
+ "¿Encender el actuador %d del cabezal? Compruebe que nadie tiene las manos en la máquina y que la ve.": "开启贴装头执行器 %d？请确认没有人把手放在机器里，并且您能看到机器。",
+ "¿Dosificar un pulso de pasta? Compruebe que nadie tiene las manos en la máquina y que la ve.": "点一次锡膏？请确认没有人把手放在机器里，并且您能看到机器。",
+ "¿Cebar el dosificador? Saldrá pasta. Compruebe que nadie tiene las manos en la máquina y que la ve.": "点胶器预充？锡膏会流出。请确认没有人把手放在机器里，并且您能看到机器。",
+ "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "检查贴装头？检查会打开阀门。请确认没有人把手放在机器里，并且您能看到机器。",
+ "Potencia (1 a 100 %)": "功率（1 至 100 %）",
+ "Comprobación del cabezal superada.": "贴装头检查通过。",
+ "Comprobación del cabezal no superada: %s": "贴装头检查未通过：%s"
 }

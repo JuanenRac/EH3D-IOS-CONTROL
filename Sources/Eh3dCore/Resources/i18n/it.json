@@ -794,7 +794,6 @@
  "Pasadas: %d": "Passate: %d",
  "Intervalo: %s mm": "Intervallo: %s mm",
  "Dosificador y actuadores": "Dosatore e attuatori",
- "Este teléfono solo apaga y para: para encender, use EH3D-STUDIO o un panel.": "Questo telefono spegne e ferma soltanto: per accendere usa EH3D-STUDIO o un pannello.",
  "Dosificador: %s": "Dosatore: %s",
  "sin configurar": "non configurato",
  "Actuador %d: %d %%": "Attuatore %d: %d %%",
@@ -806,5 +805,18 @@
  "%d KB": "%d KB",
  "Guardar": "Salva",
  "Archivo guardado.": "File salvato.",
- "No se pudo guardar el archivo.": "Impossibile salvare il file."
+ "No se pudo guardar el archivo.": "Impossibile salvare il file.",
+ "Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.": "Per accendere serve ogni volta la password e il server deve consentirlo; fermare e spegnere vengono inviati subito.",
+ "El servidor no deja encender salidas del cabezal desde el teléfono (ajuste «pnp_head_phone_outputs», apagado de serie).": "Il server non consente al telefono di accendere le uscite della testa (impostazione «pnp_head_phone_outputs», disattivata di serie).",
+ "Encender %d": "Accendi %d",
+ "Dosificar un pulso": "Dosa un impulso",
+ "Cebar el dosificador": "Innesca il dosatore",
+ "Comprobar el cabezal": "Controlla la testa",
+ "¿Encender el actuador %d del cabezal? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Accendere l'attuatore %d della testa? Controlla che nessuno abbia le mani nella macchina e che tu la veda.",
+ "¿Dosificar un pulso de pasta? Compruebe que nadie tiene las manos en la máquina y que la ve.": "Dosare un impulso di pasta? Controlla che nessuno abbia le mani nella macchina e che tu la veda.",
+ "¿Cebar el dosificador? Saldrá pasta. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Innescare il dosatore? Uscirà della pasta. Controlla che nessuno abbia le mani nella macchina e che tu la veda.",
+ "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Controllare la testa? Il controllo apre le valvole. Controlla che nessuno abbia le mani nella macchina e che tu la veda.",
+ "Potencia (1 a 100 %)": "Potenza (da 1 a 100 %)",
+ "Comprobación del cabezal superada.": "Controllo della testa superato.",
+ "Comprobación del cabezal no superada: %s": "Controllo della testa non superato: %s"
 }

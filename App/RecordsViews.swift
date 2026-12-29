@@ -127,15 +127,52 @@ struct ServerRecordsView: View {
     }
 }
 
-/// The dispenser and the actuators of a head node. The phone only stops and switches off: the buttons are there even when the state cannot be read, and no button switches anything on.
+/// The dispenser, the actuators and the check of a head node. Stopping and switching off are sent at once, and their buttons are there even when the state cannot be read.
+/// Switching on and the check are asked first, with the password typed again and the lock of the phone; the server takes them only while it allows phones to.
 struct HeadOutputsBlock: View {
     @ObservedObject var model: AppModel
     let n: PnpNode
+    /// The order of switching on that waits for the yes of the person; the password and the power are forgotten with the question.
+    @State private var asked: HeadOn?
+    @State private var password = ""
+    @State private var percent = ""
+
+    private func ask(_ order: HeadOn) {
+        password = ""
+        percent = ""
+        asked = order
+    }
+
+    private func forget() {
+        asked = nil
+        password = ""
+        percent = ""
+    }
+
+    private func question(_ order: HeadOn) -> String {
+        switch order {
+        case let .actuator(id, _): return model.trf("¿Encender el actuador %d del cabezal? Compruebe que nadie tiene las manos en la máquina y que la ve.", id)
+        case .pulse: return model.tr("¿Dosificar un pulso de pasta? Compruebe que nadie tiene las manos en la máquina y que la ve.")
+        case .prime: return model.tr("¿Cebar el dosificador? Saldrá pasta. Compruebe que nadie tiene las manos en la máquina y que la ve.")
+        case .check: return model.tr("¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.")
+        }
+    }
+
+    private func confirm() {
+        guard var order = asked, !password.isEmpty else { return }
+        if case let .actuator(id, _) = order {
+            guard let power = Int(percent.trimmingCharacters(in: .whitespaces)), (1...100).contains(power) else { return }
+            order = .actuator(id: id, percent: power)
+        }
+        let typed = password
+        forget()
+        model.withPhoneLock { model.headSwitchOn(n.id, password: typed, order: order) }
+    }
 
     var body: some View {
         if n.kind == "head" && n.enabled {
             if let state = model.headOutputs[n.id] {
-                Text(model.tr("Este teléfono solo apaga y para: para encender, use EH3D-STUDIO o un panel.")).font(.caption).foregroundColor(Forge.dim)
+                Text(model.tr("Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.")).font(.caption).foregroundColor(Forge.dim)
                 if let failure = state.error { Text(failure).font(.caption).foregroundColor(Forge.orange) }
                 if let outputs = state.outputs {
                     Text(model.trf("Dosificador: %s", outputs.dispenserConfigured ? outputs.dispenserPhase : model.tr("sin configurar"))).font(.caption).foregroundColor(Forge.text)
@@ -148,6 +185,32 @@ struct HeadOutputsBlock: View {
                     ForEach(1...headActuators, id: \.self) { number in
                         Button(model.trf("Apagar %d", number)) { model.headActuatorOff(n.id, number) }.buttonStyle(.bordered)
                     }
+                }
+                let closed = !model.canOrder || state.loading
+                if let outputs = state.outputs {
+                    ForEach(outputs.actuators.filter { $0.configured }, id: \.id) { a in
+                        Button(model.trf("Encender %d", a.id)) { ask(.actuator(id: a.id, percent: 0)) }.buttonStyle(.bordered).disabled(closed)
+                    }
+                    if outputs.dispenserConfigured {
+                        Button(model.tr("Dosificar un pulso")) { ask(.pulse) }.buttonStyle(.bordered).disabled(closed)
+                        Button(model.tr("Cebar el dosificador")) { ask(.prime) }.buttonStyle(.bordered).disabled(closed)
+                    }
+                }
+                Button(model.tr("Comprobar el cabezal")) { ask(.check) }.buttonStyle(.bordered).disabled(closed)
+                if let order = asked {
+                    Text(question(order)).font(.callout).foregroundColor(Forge.orange)
+                    if case .actuator = order {
+                        TextField(model.tr("Potencia (1 a 100 %)"), text: $percent).textFieldStyle(.roundedBorder).keyboardType(.numberPad)
+                    }
+                    SecureField(model.tr("Contraseña"), text: $password).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true)
+                    HStack {
+                        Button(model.tr("CONFIRMAR")) { confirm() }.buttonStyle(.borderedProminent).disabled(password.isEmpty || closed)
+                        Button(model.tr("Cancelar")) { forget() }.buttonStyle(.bordered)
+                    }
+                }
+                if let check = state.check {
+                    if check.passed { Text(model.tr("Comprobación del cabezal superada.")).font(.caption).foregroundColor(Forge.green) }
+                    else { Text(model.trf("Comprobación del cabezal no superada: %s", check.failed.joined(separator: ", "))).font(.caption).foregroundColor(Forge.orange) }
                 }
                 Button(model.tr("Leer otra vez")) { model.headRead(n.id) }.buttonStyle(.bordered).disabled(state.loading)
             } else {
