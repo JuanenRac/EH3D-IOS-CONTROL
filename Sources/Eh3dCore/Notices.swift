@@ -63,6 +63,7 @@ public func noticeSentence(_ kind: String) -> String {
     case "job.failed": return "Un trabajo ha fallado."
     case "job.cancelled": return "La máquina ha detenido un trabajo."
     case "job.paused": return "Un trabajo está en pausa."
+    case "node.certificate_changed": return "El certificado de un nodo ha cambiado: revisa EH3D-STUDIO."
     default: return "El servidor tiene un aviso."
     }
 }

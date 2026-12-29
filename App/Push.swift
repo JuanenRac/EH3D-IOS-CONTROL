@@ -9,7 +9,7 @@
 //   2. put his own GoogleService-Info.plist in the app target (it is never in the repository);
 //   3. upload the push key (.p8) of his Apple developer account to his Firebase project (it is never in the repository, and this app never reads it);
 //   4. add the push notifications capability (the `aps-environment` entitlement), which needs the paid account.
-// Even then the notices stay off until the person switches them on, and the server must have `push_enabled` on. A message says which of three things happened and nothing else (see PushNotice.swift);
+// Even then the notices stay off until the person switches them on, and the server must have `push_enabled` on. A message says which of the known things happened and nothing else (see PushNotice.swift);
 // the text is written here. Not compiled and not tried on an iPhone or with a push service. The Android app does the same in Push.kt.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import Foundation
@@ -88,5 +88,6 @@ func pushText(_ event: PushEvent, _ tr: (String) -> String) -> String {
     case .waiting: return tr("Un trabajo espera al operario.")
     case .failed: return tr("Un trabajo ha fallado.")
     case .finished: return tr("Un trabajo ha terminado.")
+    case .nodeCertificate: return tr("El certificado de un nodo ha cambiado: revisa EH3D-STUDIO.")
     }
 }
