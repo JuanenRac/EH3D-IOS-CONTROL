@@ -63,6 +63,7 @@ private struct Frame: View {
                 case .lotResults: LotResultsView(model: model)
                 case .revisions: RevisionsView(model: model)
                 case .serverRecords: ServerRecordsView(model: model)
+                case .schedules: SchedulesView(model: model)
                 case .machine(let id): MachineView(model: model, id: id)
                 case .job(let id): JobDetailView(model: model, id: id)
                 case .prepare(let id): PrepareView(model: model, machineId: id)

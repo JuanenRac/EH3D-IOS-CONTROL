@@ -24,6 +24,8 @@ enum Page: Hashable {
     case revisions
     /// The processes of the pick-and-place boards and the laser material tests, read only.
     case serverRecords
+    /// The jobs scheduled for a time of day.
+    case schedules
     case machine(String)
     case job(String)
     /// The page that prepares a job on a machine: what to do, the file, its tools and where to start.
@@ -54,6 +56,20 @@ struct RevisionsUi {
 }
 
 /// What the page of the records has read; a list is nil while it has not been read or when the server does not give it.
+struct SchedulesUi {
+    var list: ScheduleList?
+    var loading = false
+    var error: String?
+}
+
+/// The last state of a `bambu` machine that was asked for, and when it may be asked again.
+struct BambuStateUi {
+    var reading: BambuReading?
+    var loading = false
+    var error: String?
+    var readyAtMs: Int64 = 0
+}
+
 struct RecordsUi {
     var processes: [BoardProcess]?
     var tests: [MaterialTest]?
@@ -214,6 +230,8 @@ final class AppModel: ObservableObject {
     @Published var lots = LotBrowse()
     @Published var revisions = RevisionsUi()
     @Published var records = RecordsUi()
+    @Published var schedules = SchedulesUi()
+    @Published var bambuStates: [String: BambuStateUi] = [:]
     @Published var headOutputs: [String: HeadUi] = [:]
     @Published var printerFiles: [String: PrinterFilesUi] = [:]
     @Published var printerDownload: PrinterDownload?
@@ -871,6 +889,7 @@ final class AppModel: ObservableObject {
     private func forgetRecords() {
         revisionsAsk += 1
         revisions = RevisionsUi(); records = RecordsUi(); headOutputs = [:]; printerFiles = [:]
+        schedules = SchedulesUi(); bambuStates = [:]
         printerFileMoved(saved: false, tell: false)
     }
 
@@ -941,6 +960,55 @@ final class AppModel: ObservableObject {
             catch let e as ApiError { if e.unauthorized { signOut(); return }; out.error = text(e) }
             catch { out.error = error.localizedDescription }
             if login != nil { records = out }
+        }
+    }
+
+    func schedulesLoad() { scheduleStep(nil) }
+
+    func scheduleRemove(_ id: String) {
+        guard let item = schedules.list?.items.first(where: { $0.id == id }), mayRemoveSchedule(operator: canOperate, item) else { return }
+        scheduleStep(id)
+    }
+
+    private func scheduleStep(_ remove: String?) {
+        if schedules.loading { return }
+        schedules.loading = true
+        schedules.error = nil
+        Task {
+            var out = schedules
+            out.loading = false
+            // the list is read again also when the server refused to take one away, so that the page shows what there is
+            do { if let id = remove { try await api.removeSchedule(id) } }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; out.error = text(e) }
+            catch { out.error = error.localizedDescription }
+            do { out.list = try await api.schedules() }
+            catch let e as ApiError { if e.unauthorized { signOut(); return }; out.list = nil; out.error = out.error ?? text(e) }
+            catch { out.list = nil; out.error = out.error ?? error.localizedDescription }
+            if login != nil { schedules = out }
+        }
+    }
+
+    /// One read of the state of a `bambu` machine, never sooner than the server says.
+    func bambuStateRead(_ machine: String) {
+        var waiting = bambuStates[machine] ?? BambuStateUi()
+        if waiting.loading { return }
+        if clock() < waiting.readyAtMs { message = tr("Espere unos segundos antes de volver a leer."); return }
+        waiting.loading = true
+        waiting.error = nil
+        bambuStates[machine] = waiting
+        Task {
+            var out = waiting
+            out.loading = false
+            do {
+                let reading = try await api.bambuState(machine)
+                out.reading = reading
+                out.readyAtMs = clock() + Int64(reading.waitS) * 1000
+            } catch let e as ApiError {
+                if e.unauthorized { signOut(); return }
+                out.error = text(e)
+                out.readyAtMs = clock() + Int64(bambuMinWaitS) * 1000
+            } catch { out.error = error.localizedDescription }
+            if login != nil { bambuStates[machine] = out }
         }
     }
 

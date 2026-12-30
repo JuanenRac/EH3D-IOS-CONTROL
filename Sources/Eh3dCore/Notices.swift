@@ -64,6 +64,9 @@ public func noticeSentence(_ kind: String) -> String {
     case "job.cancelled": return "La máquina ha detenido un trabajo."
     case "job.paused": return "Un trabajo está en pausa."
     case "node.certificate_changed": return "El certificado de un nodo ha cambiado: revisa EH3D-STUDIO."
+    case "schedule.queued": return "Un trabajo programado está en la cola, retenido: no se ha iniciado."
+    case "schedule.missed": return "Un trabajo programado se ha perdido: pasó su hora."
+    case "schedule.failed": return "Un trabajo programado no se pudo poner en la cola."
     default: return "El servidor tiene un aviso."
     }
 }

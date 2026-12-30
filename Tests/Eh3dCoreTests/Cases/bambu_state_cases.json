@@ -1,0 +1,39 @@
+[
+  {
+    "name": "a printer that is printing, read from a recording",
+    "answer": {
+      "evidence": "capture", "fresh": false, "health": "ok", "next_read_in_s": 7, "age_s": 3, "read": { "source_error": null },
+      "state": {
+        "schema": "eh3d.bambu.state/1", "state": "printing",
+        "temperatures": [ { "name": "nozzle", "current_c": 219.5, "target_c": 220 }, { "name": "bed", "current_c": null, "target_c": 60 }, { "name": "oven", "current_c": 1 } ],
+        "job": { "name": "part.3mf", "progress_pct": 41, "layer": 12, "layers": 90, "remaining_s": 600 },
+        "fans": { "part_pct": 100, "aux_pct": null }, "nozzle_diameter_mm": 0.4, "wifi_dbm": -51,
+        "ams": { "active_tray": { "kind": "slot", "unit": 0, "slot": 1 }, "units": [ { "id": 0, "trays": [ { "id": 0, "material": "PLA", "remain_pct": 80 }, { "id": 1, "material": null, "remain_pct": null }, { "material": "ABS" } ] } ] },
+        "alerts": [ { "code": "HMS_0C00_0300_0003_0001", "severity": "warning" }, { "code": "0300_8001", "severity": "fatal" }, { "severity": "error" } ]
+      }
+    },
+    "reading": {
+      "state": "printing", "health": "ok", "evidence": "capture", "fresh": false, "age_s": 3, "wait_s": 7, "link_error": "", "sentence": null,
+      "job": "part.3mf", "progress": 41, "remaining_s": 600, "layer": 12, "layers": 90, "temperatures": ["nozzle", "bed"], "fan_part": 100, "fan_aux": null,
+      "trays": [ { "unit": 0, "slot": 0, "material": "PLA", "active": false }, { "unit": 0, "slot": 1, "material": "", "active": true } ],
+      "alerts": [ { "severity": "warning", "code": "HMS_0C00_0300_0003_0001" }, { "severity": "warning", "code": "0300_8001" } ]
+    }
+  },
+  {
+    "name": "nothing said, a lost link and a wait under the floor",
+    "answer": {
+      "health": "source_error", "next_read_in_s": 1, "read": { "source_error": "bambu-link-lost" },
+      "state": { "schema": "eh3d.bambu.state/1", "state": "dancing", "temperatures": [], "job": null, "alerts": [] }
+    },
+    "reading": {
+      "state": "unknown", "health": "source_error", "evidence": "unvalidated", "fresh": false, "age_s": null, "wait_s": 5, "link_error": "lost",
+      "sentence": "Se perdió la conexión del servidor con la impresora.",
+      "job": "", "progress": null, "remaining_s": null, "layer": null, "layers": null, "temperatures": [], "fan_part": null, "fan_aux": null, "trays": [], "alerts": []
+    }
+  },
+  {
+    "name": "another document",
+    "answer": { "state": { "schema": "eh3d.printers.status/1" } },
+    "reading": null
+  }
+]

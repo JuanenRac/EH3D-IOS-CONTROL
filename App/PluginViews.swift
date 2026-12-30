@@ -191,6 +191,7 @@ struct WorkMachineCard: View {
                 Text(model.tr("Solo un administrador puede soltar el enclavamiento de una máquina.")).font(.caption).foregroundColor(Forge.dim)
             }
             if w.plugin == "bambu" {
+                BambuStateBlock(model: model, w: w)
                 BambuOrdersBlock(model: model, w: w)
                 BambuCertificateBlock(model: model, w: w)
                 PrinterFilesBlock(model: model, w: w)

@@ -28,6 +28,20 @@
     "unread": [8]
   },
   {
+    "name": "the end of a scheduled job",
+    "answer": { "notifications": [
+      { "id": 11, "at": 1700000900, "kind": "schedule.queued", "title": "A scheduled job is in the queue", "data": { "name": "a", "machine": "m1" }, "read": false },
+      { "id": 10, "at": 1700000800, "kind": "schedule.missed", "title": "A scheduled job was missed", "data": { "name": "b", "machine": "m1" }, "read": false },
+      { "id": 9, "at": 1700000700, "kind": "schedule.failed", "title": "A scheduled job could not be queued", "data": { "name": "c", "machine": "m1" }, "read": true }
+    ] },
+    "list": [
+      { "id": 11, "name": "a", "machine": "m1", "sentence": "Un trabajo programado está en la cola, retenido: no se ha iniciado.", "read": false },
+      { "id": 10, "name": "b", "machine": "m1", "sentence": "Un trabajo programado se ha perdido: pasó su hora.", "read": false },
+      { "id": 9, "name": "c", "machine": "m1", "sentence": "Un trabajo programado no se pudo poner en la cola.", "read": true }
+    ],
+    "unread": [11, 10]
+  },
+  {
     "name": "a notice without an id cannot be marked and is left out",
     "answer": { "notifications": [ { "kind": "job.done", "title": "x", "read": false } ] },
     "list": [],
