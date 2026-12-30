@@ -339,6 +339,23 @@ public final class Eh3dApi: @unchecked Sendable {
         if !parseRestarting(answer) { throw ApiError(status: 200, code: "bad_json", detail: "the answer does not say the node is restarting") }
     }
 
+    /// The scheduled jobs the person may see (`GET /work/schedules`).
+    public func schedules() async throws -> ScheduleList {
+        guard let list = parseSchedules(try await call("/work/schedules")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of scheduled jobs") }
+        return list
+    }
+
+    /// Takes a scheduled job away. A job already in the queue stays there.
+    public func removeSchedule(_ id: String) async throws {
+        _ = try await call("/work/schedules/\(q(id))", method: "DELETE")
+    }
+
+    /// The state of a machine of the plugin `bambu`, read only.
+    public func bambuState(_ machine: String) async throws -> BambuReading {
+        guard let reading = parseBambuReading(try await call("/work/machines/\(q(machine))/state")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the state of the printer") }
+        return reading
+    }
+
     /// The projects the person sees (`GET /projects`), without their withdrawn revisions.
     public func sharedProjects() async throws -> [SharedProject] {
         guard let list = parseSharedProjects(try await call("/projects?limit=200")) else { throw ApiError(status: 200, code: "bad_json", detail: "the answer is not the list of projects") }

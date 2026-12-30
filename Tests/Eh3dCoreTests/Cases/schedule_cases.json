@@ -1,0 +1,45 @@
+[
+  {
+    "name": "one of each, with why nothing was queued",
+    "answer": {
+      "enabled": true,
+      "grace_min": 5,
+      "now": 1700000000,
+      "items": [
+        { "id": "s1", "machine": "bambu1", "name": "bracket", "by": "ana", "at": 1700003600, "state": "pending", "job": null, "reason": null },
+        { "id": "s2", "machine": "cnc1", "name": "plate", "by": "ana", "at": 1700000000, "state": "firing" },
+        { "id": "s3", "machine": "cnc1", "name": "", "at": 1699990000, "state": "queued", "job": "w-7" },
+        { "id": "s4", "machine": "cnc1", "name": "late one", "at": 1699900000, "state": "missed", "reason": "late" },
+        { "id": "s5", "machine": "cnc1", "name": "no owner", "at": 1699800000, "state": "failed", "reason": "owner" }
+      ]
+    },
+    "enabled": true,
+    "list": [
+      { "id": "s1", "name": "bracket", "state": "pending", "sentence": "Esperando su hora", "reason": "", "why": null, "operator_removes": true },
+      { "id": "s2", "name": "plate", "state": "firing", "sentence": "Poniéndose en la cola", "reason": "", "why": null, "operator_removes": false },
+      { "id": "s3", "name": "", "state": "queued", "sentence": "En la cola, retenido", "reason": "", "why": null, "operator_removes": true },
+      { "id": "s4", "name": "late one", "state": "missed", "sentence": "Se perdió su hora", "reason": "late", "why": "Su hora pasó sin que el servidor pudiera ponerlo en la cola.", "operator_removes": true },
+      { "id": "s5", "name": "no owner", "state": "failed", "sentence": "No se pudo poner en la cola", "reason": "owner", "why": "Quien lo programó ya no puede preparar trabajos.", "operator_removes": true }
+    ]
+  },
+  {
+    "name": "switched off, a state nobody knows, a refusal code and one without an id",
+    "answer": {
+      "enabled": false,
+      "items": [
+        { "id": "s6", "machine": "m", "name": "x", "at": "tomorrow", "state": "sleeping", "reason": "machine_busy" },
+        { "machine": "m", "name": "no id", "state": "pending" }
+      ]
+    },
+    "enabled": false,
+    "list": [
+      { "id": "s6", "name": "x", "state": "unknown", "sentence": "desconocido", "reason": "machine_busy", "why": null, "operator_removes": true }
+    ]
+  },
+  {
+    "name": "an answer that is not the list",
+    "answer": { "error": "not_found" },
+    "enabled": false,
+    "list": null
+  }
+]
