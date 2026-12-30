@@ -806,18 +806,21 @@ final class ApiConnectionTests: XCTestCase {
     func testAStopThatDidNotReachTheControllerIsToldWithTheReasonOfTheServer() async throws {
         answer(#"{"stopped_job":null,"estop_latched":true,"controller":{"sent":false,"detail":"connection refused"}}"#)
         let lost = try await api(token: "t").emergencyStopWorkReply(pluginMachine("laser"))
-        XCTAssertEqual(lost, StopReply(sent: true, notDelivered: "connection refused"))
+        XCTAssertEqual(lost, StopReply(sent: true, answer: StopAnswer(kind: .notReached, detail: "connection refused")))
+        XCTAssertEqual(lost.notDelivered, "connection refused")
         StandIn.reset()
         answer(#"{"estop_latched":true,"controller":{"sent":true,"detail":""}}"#)
         let fine = try await api(token: "t").emergencyStopWorkReply(pluginMachine("laser"))
-        XCTAssertEqual(fine, StopReply(sent: true, notDelivered: nil))
+        XCTAssertEqual(fine, StopReply(sent: true, answer: StopAnswer(kind: .sent)))
+        XCTAssertNil(fine.notDelivered)
     }
 
-    func testAStopDidNotReachTheControllerOnlyWhenTheServerSaysSo() {
-        XCTAssertEqual(MachineSafety.stopNotDelivered(#"{"controller":{"sent":false}}"#), "")
-        for fine in [#"{"controller":{"sent":true}}"#, #"{"ok":true}"#, #"{"controller":null}"#, "", "not json"] {
-            XCTAssertNil(MachineSafety.stopNotDelivered(fine), fine)
-        }
+    func testAPrinterThatDidNotGetTheStopIsToldAsNotStopped() {
+        let answer = parseStopAnswer(#"{"ok":false,"stopped":false,"outcome":"not_reached","latched":true,"printer_reached":false,"detail":"timeout"}"#)
+        XCTAssertTrue(answer.failed)
+        XCTAssertEqual(stopLostText("Printer", answer) { $0 }?.contains("Printer"), true)
+        XCTAssertEqual(stopLostText("Printer", parseStopAnswer(#"{"stopped":true,"latched":true,"printer_reached":false,"why":"timeout"}"#)) { $0 }?.hasSuffix("(timeout)"), true)
+        XCTAssertNil(stopLostText("Printer", parseStopAnswer(#"{"outcome":"asked"}"#)) { $0 })
     }
 
     func testTheHoldIsLetGoEvenFromTheTaskThatTheFingerLeavingCancelled() async throws {

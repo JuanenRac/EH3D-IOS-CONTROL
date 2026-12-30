@@ -90,7 +90,7 @@ final class StopScenarioTests: XCTestCase {
         if let seen = try? await api().fleet() { fleet = seen }
     }
 
-    func testAStopIsSentThenStillWorkingPastTheGraceThenConfirmedAndTheNoteGoesAfterAWhile() async throws {
+    func testAStopThatNothingReadBackStaysSentAlsoWhenTheMachineLooksFree() async throws {
         await look()
         XCTAssertEqual(fleet.machine("m1")?.state, "busy")
         try await api().cancel("j1")
@@ -101,11 +101,11 @@ final class StopScenarioTests: XCTestCase {
             notes = followStops(notes, fleet: fleet, askedMs: nowMs, nowMs: nowMs + 50)
             seen.append(notes[0].outcome)
         }
-        XCTAssertEqual(seen, [.sent, .stillWorking, .confirmed])
+        XCTAssertEqual(seen, [.sent, .stillWorking, .sent])
         XCTAssertNil(fleet.machine("m1")?.job)
-        // eight seconds after the confirmation the note is gone
-        notes = followStops(notes, fleet: fleet, askedMs: nowMs + 8_000, nowMs: nowMs + 8_100)
-        XCTAssertTrue(notes.isEmpty)
+        // it stays until the person closes it
+        notes = followStops(notes, fleet: fleet, askedMs: nowMs + 60_000, nowMs: nowMs + 60_100)
+        XCTAssertEqual(notes.first?.outcome, .sent)
     }
 
     func testAMachineThatDoesNotStopIsToldAsStillWorkingUntilItDoes() async {
@@ -122,7 +122,7 @@ final class StopScenarioTests: XCTestCase {
         WorkshopServer.set(job: nil)
         await look()
         notes = followStops(notes, fleet: fleet, askedMs: nowMs, nowMs: nowMs + 50)
-        XCTAssertEqual(notes[0].outcome, .confirmed)
+        XCTAssertEqual(notes[0].outcome, .sent)
     }
 
     func testAnOutageMakesNoNoticeAndTheChangesThatHappenedMeanwhileAreToldWhenTheServerIsBack() async {

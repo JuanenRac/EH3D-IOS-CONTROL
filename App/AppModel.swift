@@ -128,6 +128,8 @@ final class AppModel: ObservableObject {
     @Published var stopNotes: [StopNote] = []
     /// The machines whose emergency stop did not reach their controller, with what to say of each: a red line that stays until the person closes it.
     @Published var stopLost: [String: String] = [:]
+    /// The machines whose last stop nothing has confirmed: their stop button stays, also while the server holds them latched.
+    @Published var stopUnconfirmed: Set<String> = []
     /// The report of the last stop of every machine; it stays on screen until the person closes it.
     @Published var stopAll: StopAllReport?
     /// A stop of every machine was sent and its report has not come yet.
@@ -609,27 +611,38 @@ final class AppModel: ObservableObject {
     }
 
     // ---- the machines of the plugins and the switches of the server
-    /// The emergency stop of a machine of a plugin: one touch, no question. A stop that did not get there is said plainly: the machine was NOT stopped.
+    /// The emergency stop of a machine of a plugin: one touch, no question. It says only what the server says of it: stopped, sent and not confirmed, or not delivered.
     func emergencyStopWork(_ machine: WorkMachine) {
         Task {
             do {
                 let reply = try await api.emergencyStopWorkReply(machine)
-                if let reason = reply.notDelivered {
-                    let text = trf("PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.", machine.name)
-                        + (reason.isEmpty ? "" : " (\(reason))")
-                    stopLost[machine.id] = text
-                    message = text
-                } else if reply.sent {
-                    stopLost[machine.id] = nil
-                    message = tr("Parada de emergencia enviada.")
-                }
+                if let answer = reply.answer { tellStop(machine.id, machine.name, answer) }
             }
             catch let e as ApiError {
+                stopNotes.removeAll { $0.machineId == machine.id }
+                stopUnconfirmed.insert(machine.id)
                 message = (e.unauthorized || e.status == 0 || e.status >= 500 || e.code == "bad_json") ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
                 if e.unauthorized { signOut() }
-            } catch { message = tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") }
+            } catch {
+                stopUnconfirmed.insert(machine.id)
+                message = tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.")
+            }
             refreshNow()
         }
+    }
+
+    /// What the server answered to a stop: a failure is a red line, anything else a note that says no more than the server said.
+    private func tellStop(_ machineId: String, _ machineName: String, _ answer: StopAnswer) {
+        stopNotes.removeAll { $0.machineId == machineId }
+        if let lost = stopLostText(machineName, answer, { tr($0) }) {
+            stopLost[machineId] = lost
+            message = lost
+        } else {
+            stopLost[machineId] = nil
+            stopNotes.append(noteOfStop(machineId, machineName, atMs: clock(), answer))
+        }
+        // `idle` confirms nothing and takes nothing back
+        if answer.kind == .stopped { stopUnconfirmed.remove(machineId) } else if answer.kind != .idle { stopUnconfirmed.insert(machineId) }
     }
 
     /// Releases the latch of a machine of a plugin (an administrator; the screen has asked twice).
@@ -1388,7 +1401,6 @@ final class AppModel: ObservableObject {
 
     private func unanswered() -> String { tr("El servidor no respondió: la orden puede haber llegado y la máquina puede estar moviéndose. Mire la máquina antes de repetirla.") }
 
-    func cancel(_ id: String) { stopping(job.flatMap { $0.summary.id == id ? $0.summary.machine : nil }) { try await self.api.cancel(id) } }
     func delete(_ id: String) { act { try await self.api.delete(id); if case .job = self.page { self.back() } } }
 
     /// The emergency stop of one machine: its running job is cancelled, which stops the machine and switches the drivers off.
@@ -1403,7 +1415,12 @@ final class AppModel: ObservableObject {
         stopAllFailed = false
         stopAllWaiting = true
         Task {
-            do { stopAll = try await api.stopEverything() }
+            do {
+                let report = try await api.stopEverything()
+                stopAll = report
+                stopUnconfirmed.subtract(report.machines.filter { $0.outcome == "stopped" }.map { $0.id })
+                stopUnconfirmed.formUnion(report.machines.filter { !$0.fine }.map { $0.id })
+            }
             catch {
                 for id in bench { emergencyStop(id) }
                 for w in others { emergencyStopWork(w) }
@@ -1416,26 +1433,30 @@ final class AppModel: ObservableObject {
 
     func dismissStopAll() { stopAll = nil; stopAllFailed = false }
 
-    /// A stop: when the server takes it a note follows what the fleet says next; when it does not get there the person is told plainly that the machine was NOT stopped.
-    private func stopping(_ machineId: String?, _ work: @escaping () async throws -> Void) {
+    /// A stop: the note says what the server answered and follows the fleet; when it does not get there the person is told plainly that the machine was NOT stopped.
+    private func stopping(_ machineId: String, _ work: @escaping () async throws -> StopAnswer) {
         Task {
             do {
-                try await withStopRetry { try await work() }
-                if let machineId {
-                    stopNotes.removeAll { $0.machineId == machineId }
-                    stopNotes.append(StopNote(machineId: machineId, machineName: fleet.machine(machineId)?.name ?? machineId, atMs: clock()))
-                }
+                var answer = StopAnswer(kind: .sent)
+                try await withStopRetry { answer = try await work() }
+                tellStop(machineId, fleet.machine(machineId)?.name ?? machineId, answer)
                 await refresh()
             } catch let e as ApiError {
                 // A stop that did not get there is said plainly in every case, also when the session is the reason (the notice stays for the sign-in screen).
                 // an answer that is not the server's (`bad_json`, another service on that address) did not stop anything either
+                stopNotes.removeAll { $0.machineId == machineId }
+                stopUnconfirmed.insert(machineId)
                 message = (e.unauthorized || e.status == 0 || e.status >= 500 || e.code == "bad_json") ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
                 if e.unauthorized {
                     // the session ended: the stop is kept for a short time and sent again after the next sign-in
-                    if let machineId { pendingStops.removeAll { $0.machineId == machineId }; pendingStops.append(PendingStop(machineId: machineId, atMs: clock())) }
+                    pendingStops.removeAll { $0.machineId == machineId }
+                    pendingStops.append(PendingStop(machineId: machineId, atMs: clock()))
                     signOut()
                 }
-            } catch { message = tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") }
+            } catch {
+                stopUnconfirmed.insert(machineId)
+                message = tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.")
+            }
         }
     }
     func pause(_ id: String) { act { try await self.api.pause(id) } }

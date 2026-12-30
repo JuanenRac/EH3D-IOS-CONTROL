@@ -129,7 +129,7 @@
  "Escriba la dirección del servidor EH3D-SERVER (la de su red, por ejemplo la de la CM5) y el puerto 18200, y pulse Conectar. Si el servidor aún no tiene usuarios, la app pide el código de alta que aparece en su consola y crea el primer administrador. Después inicie sesión.": "Saisissez l'adresse du EH3D-SERVER (celle de votre réseau, par exemple celle de la CM5) et le port 18200, puis appuyez sur Connecter. Si le serveur n'a pas encore d'utilisateurs, l'application demande le code affiché sur sa console et crée le premier administrateur. Connectez-vous ensuite.",
  "La pantalla Máquinas muestra cada máquina del taller: libre, trabajando o esperando al operario, con el progreso del trabajo y lo que queda. Pulse una máquina para seguirla en tiempo real.": "L'écran Machines montre chaque machine de l'atelier : libre, au travail ou en attente de l'opérateur, avec la progression du travail et ce qui reste. Touchez une machine pour la suivre en temps réel.",
  "Parada de emergencia": "Arrêt d'urgence",
- "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Solo los operarios y administradores pueden pararla; los demás usuarios solo ven. No sustituye a la seta de emergencia física de la máquina.": "Le bouton rouge arrête la machine : son travail est annulé, la broche et les moteurs s'éteignent. Il demande un second appui pour éviter les arrêts accidentels. Seuls les opérateurs et les administrateurs peuvent l'arrêter ; les autres utilisateurs consultent seulement. Il ne remplace pas le bouton d'arrêt d'urgence physique de la machine.",
+ "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Puede pararla cualquier usuario que haya entrado, también el que solo puede ver. La app da una parada por confirmada solo cuando el servidor lo dice. No sustituye a la seta de emergencia física de la máquina.": "Le bouton rouge arrête la machine : son travail est annulé, la broche et les moteurs s'éteignent. Il demande un second appui pour éviter les arrêts accidentels. Tout utilisateur connecté peut l'arrêter, même celui qui ne peut que consulter. L'application ne dit un arrêt confirmé que lorsque le serveur le dit. Il ne remplace pas le bouton d'arrêt d'urgence physique de la machine.",
  "Visor 2D y 3D": "Visionneuse 2D et 3D",
  "Muestra la placa, los agujeros (un anillo hasta que se taladran, rellenos después) y las trayectorias (tenues hasta que se cortan). El anillo verde marca dónde está el cabezal; es una estimación a partir de los pasos hechos que informa el servidor. En 3D, arrastre para girar y toque dos veces para volver.": "Elle montre la carte, les trous (un anneau jusqu'au perçage, plein ensuite) et les trajets (pâles jusqu'à la coupe). L'anneau vert marque où est la tête ; c'est une estimation à partir des étapes faites que signale le serveur. En 3D, faites glisser pour tourner et touchez deux fois pour revenir.",
  "Cabezal y cámara": "Tête et caméra",
@@ -345,7 +345,6 @@
  "Reintentar ahora": "Réessayer maintenant",
  "Sin conexión con el servidor: la orden de parada puede no llegar. Use la parada física de la máquina.": "Pas de connexion au serveur : l'ordre d'arrêt peut ne pas arriver. Utilisez l'arrêt physique de la machine.",
  "La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.": "L'ordre d'arrêt n'est PAS arrivé au serveur. Utilisez l'arrêt physique de la machine.",
- "Parada enviada a %s. Esperando que la máquina lo confirme.": "Arrêt envoyé à %s. En attente de la confirmation de la machine.",
  "Parada confirmada: %s ya no trabaja.": "Arrêt confirmé : %s ne travaille plus.",
  "%s sigue trabajando. Use la parada física de la máquina.": "%s travaille toujours. Utilisez l'arrêt physique de la machine.",
  "Aviso del servidor: %s": "Avertissement du serveur : %s",
@@ -411,7 +410,6 @@
  "Apagado por defecto. Encendido: el servidor puede laminar mallas a G-code.": "Éteint par défaut. Allumé : le serveur peut trancher des maillages en G-code.",
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "Limites de température (°C) : buse %s · plateau %s · chambre %s",
  "Temperaturas (°C): %s": "Températures (°C) : %s",
- "Parada de emergencia enviada.": "Arrêt d'urgence envoyé.",
  "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "ARRÊT NON TRANSMIS : l'arrêt d'urgence de %s n'est pas arrivé au contrôleur de la machine. Elle peut encore bouger ou tirer : appuyez sur l'arrêt de la machine ou coupez son alimentation.",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "Cette machine n'a fonctionné que face à un simulateur : il n'y a pas encore de preuve sur une machine réelle.",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "Lever le verrouillage de cette machine ? Vérifiez d'abord qu'il est sûr de retravailler.",
@@ -818,5 +816,11 @@
  "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Contrôler la tête ? Le contrôle ouvre les vannes. Vérifiez que personne n'a les mains dans la machine et que vous la voyez.",
  "Potencia (1 a 100 %)": "Puissance (1 à 100 %)",
  "Comprobación del cabezal superada.": "Contrôle de la tête réussi.",
- "Comprobación del cabezal no superada: %s": "Contrôle de la tête non réussi : %s"
+ "Comprobación del cabezal no superada: %s": "Contrôle de la tête non réussi : %s",
+ "Parada enviada a %s, sin confirmar: mire la máquina.": "Arrêt envoyé à %s, non confirmé : regardez la machine.",
+ "%s: el servidor no tenía nada que parar y no ha enviado ninguna orden.": "%s : le serveur n'avait rien à arrêter et n'a envoyé aucun ordre.",
+ "Parada confirmada en la simulación: %s. No se ha confirmado en ninguna máquina real.": "Arrêt confirmé dans la simulation : %s. Il n'a été confirmé sur aucune machine réelle.",
+ "PARADA SIN RESPUESTA: la parada de %s puede no haber llegado a la máquina. Use la parada física de la máquina.": "ARRÊT SANS RÉPONSE : l'arrêt de %s n'est peut-être pas arrivé à la machine. Utilisez l'arrêt physique de la machine.",
+ "PARADA NO ADMITIDA: el servidor no puede parar %s. Use la parada física de la máquina.": "ARRÊT REFUSÉ : le serveur ne peut pas arrêter %s. Utilisez l'arrêt physique de la machine.",
+ "Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.": "Votre utilisateur ne peut pas annuler le travail de cette machine : utilisez ARRÊTER TOUTES LES MACHINES."
 }

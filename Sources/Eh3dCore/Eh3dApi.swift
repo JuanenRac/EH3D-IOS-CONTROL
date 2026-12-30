@@ -523,18 +523,18 @@ public final class Eh3dApi: @unchecked Sendable {
         try await emergencyStopWorkReply(machine).sent
     }
 
-    /// The same stop, with what the server says of the controller of the machine: `notDelivered` carries its reason when the stop did NOT reach it.
+    /// The same stop, with what the server says of it (the cancel of a job says nothing: sent).
     public func emergencyStopWorkReply(_ machine: WorkMachine) async throws -> StopReply {
         let cancel: String? = machine.job.isEmpty ? nil : "/work/jobs/\(q(machine.job))/cancel"
         let own: String? = MachineSafety.stopRoute(machine.plugin).map { "/work/machines/\(q(machine.id))/\($0)" }
-        guard let path = own ?? cancel else { return StopReply(sent: false, notDelivered: nil) }
+        guard let path = own ?? cancel else { return StopReply(sent: false, answer: nil) }
         let answer: String
         do { answer = try await sendStop(path) }
         catch let error as ApiError {
             guard machine.plugin == "laser", own != nil, let cancel, error.status == 404 || error.status == 501 else { throw error }
             answer = try await sendStop(cancel)
         }
-        return StopReply(sent: true, notDelivered: MachineSafety.stopNotDelivered(answer))
+        return StopReply(sent: true, answer: parseStopAnswer(answer))
     }
 
     /// Longer than the server can wait for a machine (its setting goes up to 60 s, plus 12 s).
@@ -791,5 +791,6 @@ public final class Eh3dApi: @unchecked Sendable {
     }
 
     /// The stop button of a machine: whatever job is active on it is ended at once (the server reaches the machine without waiting for the line it is sending).
-    public func stopMachine(_ machine: String) async throws { _ = try await call("/machines/\(q(machine))/stop", method: "POST", body: "{}") }
+    @discardableResult
+    public func stopMachine(_ machine: String) async throws -> StopAnswer { parseStopAnswer(try await call("/machines/\(q(machine))/stop", method: "POST", body: "{}")) }
 }

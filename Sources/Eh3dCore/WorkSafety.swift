@@ -86,27 +86,21 @@ private func wholeValue(_ any: Any?) -> Int {
 
 private func wordValue(_ json: SafetyJson, _ key: String, _ fallback: String = "") -> String { (json[key] as? String) ?? fallback }
 
-/// What became of an emergency stop: whether anything was sent, and the reason of the server when the stop did not reach the controller of the machine (it may be empty).
+/// What became of an emergency stop of a machine of a plugin: whether anything was sent and what the server says of it.
 public struct StopReply: Equatable, Sendable {
     public let sent: Bool
-    public let notDelivered: String?
+    public let answer: StopAnswer?
 
-    public init(sent: Bool, notDelivered: String?) {
+    public init(sent: Bool, answer: StopAnswer?) {
         self.sent = sent
-        self.notDelivered = notDelivered
+        self.answer = answer
     }
+
+    /// The reason of the server when the stop did not arrive or may not have (it may be empty); nil otherwise.
+    public var notDelivered: String? { answer.flatMap { $0.failed ? $0.detail : nil } }
 }
 
 public enum MachineSafety {
-    /// What the answer of an emergency stop says of the controller of the machine: nil when it says nothing (a plugin that does not tell, an older server, an answer that is not JSON) or when the
-    /// stop got there; otherwise the stop did NOT reach the controller (`controller.sent` is false) and this is the reason the server gives.
-    public static func stopNotDelivered(_ answer: String) -> String? {
-        guard let object = (try? JSONSerialization.jsonObject(with: Data(answer.utf8))) as? [String: Any],
-              let controller = object["controller"] as? [String: Any],
-              let sent = controller["sent"] as? Bool, !sent else { return nil }
-        return String(((controller["detail"] as? String) ?? "").prefix(200))
-    }
-
     /// The plugins with a route of their own for the emergency stop; the others stop by cancelling the job that runs.
     private static let stopRoutes: [String: String] = ["cnc": "emergency-stop", "printer3d": "emergency-stop", "laser": "emergency-stop"]
 
@@ -169,11 +163,14 @@ public enum MachineSafety {
     /// A heater as one short line: `hotend 25/200`.
     public static func heaterText(_ heater: Heater) -> String { heater.name + " " + String(format: "%.0f/%.0f", heater.currentC, heater.targetC) }
 
-    /// Whether the emergency stop is offered: to an operator, with no confirmation, when the plugin has a route for it or a job runs on the machine, unless the machine is already held by an interlock
-    /// (there is nothing to stop; the latch is released by an administrator).
-    public static func canStop(isOperator: Bool, _ machine: WorkMachine) -> Bool {
-        isOperator && machine.interlocks.isEmpty && (stopRoute(machine.plugin) != nil || !machine.job.isEmpty)
+    /// Whether the emergency stop is offered, with no confirmation: any login may use the stop route of a plugin, as the server says; a machine whose plugin has no such route is stopped by cancelling
+    /// its job, which the server only takes from an operator. A machine held by an interlock is not offered one, unless the last stop of it was not confirmed (`unconfirmed`): it may still be moving.
+    public static func canStop(isOperator: Bool, _ machine: WorkMachine, unconfirmed: Bool = false) -> Bool {
+        (machine.interlocks.isEmpty || unconfirmed) && (stopRoute(machine.plugin) != nil || (isOperator && !machine.job.isEmpty))
     }
+
+    /// Whether to send a person who may not cancel to the stop of every machine: a job runs on a machine with no stop route of its own.
+    public static func stopOnlyWithAll(isOperator: Bool, _ machine: WorkMachine) -> Bool { !isOperator && stopRoute(machine.plugin) == nil && !machine.job.isEmpty }
 
     /// Whether the release of a latch is offered: to an administrator only, for a machine that is held and whose plugin has a route for it. The screen asks twice.
     public static func canRelease(isAdmin: Bool, _ machine: WorkMachine) -> Bool { isAdmin && !machine.interlocks.isEmpty && releaseRoute(machine.plugin) != nil }

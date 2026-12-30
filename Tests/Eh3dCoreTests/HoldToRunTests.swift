@@ -73,7 +73,7 @@ final class HoldToRunTests: XCTestCase {
             XCTAssertTrue(try body(name, in: source).contains("withPhoneLock"), name)
         }
         for name in ["setConfirmStart", "setAskPhoneLock", "setPinServerKey"] { XCTAssertTrue(try body(name, in: source).contains("loosen(value)"), name) }
-        for name in ["emergencyStop", "emergencyStopAll", "emergencyStopWork", "holdUp", "pause", "cancel", "cancelWorkJob"] {
+        for name in ["emergencyStop", "emergencyStopAll", "emergencyStopWork", "holdUp", "pause", "cancelWorkJob"] {
             XCTAssertFalse(try body(name, in: source).contains("withPhoneLock"), name)
         }
     }

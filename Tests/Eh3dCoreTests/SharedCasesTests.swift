@@ -115,7 +115,8 @@ final class SharedCasesTests: XCTestCase {
         let keep = Int64(try XCTUnwrap(root["keep_ms"] as? Int)), grace = Int64(try XCTUnwrap(root["grace_ms"] as? Int))
         for c in try XCTUnwrap(root["cases"] as? [Obj]) {
             let stop = try XCTUnwrap(c["stop"] as? Obj)
-            var notes = [StopNote(machineId: try XCTUnwrap(stop["machine"] as? String), machineName: try XCTUnwrap(stop["name"] as? String), atMs: Int64(try XCTUnwrap(stop["at"] as? Int)))]
+            let said = parseStopAnswer(c["answer"] as? String ?? "{}")
+            var notes = [noteOfStop(try XCTUnwrap(stop["machine"] as? String), try XCTUnwrap(stop["name"] as? String), atMs: Int64(try XCTUnwrap(stop["at"] as? Int)), said)]
             for look in try XCTUnwrap(c["looks"] as? [Obj]) {
                 let kind = look["machine"] as? String ?? ""
                 let machines: [Obj] = kind == "missing" ? [] : kind == "busy" ? [machine("m1", "busy", "running")] : [machine("m1", "idle", nil)]
@@ -123,9 +124,18 @@ final class SharedCasesTests: XCTestCase {
                 let now = Int64(try XCTUnwrap(look["now"] as? Int))
                 notes = followStops(notes, fleet: fleet, askedMs: Int64(try XCTUnwrap(look["asked"] as? Int)), nowMs: now, keepMs: keep, graceMs: grace)
                 let got: String
-                switch notes.first?.outcome { case nil: got = "gone"; case .sent?: got = "sent"; case .confirmed?: got = "confirmed"; case .stillWorking?: got = "still_working" }
+                switch notes.first?.outcome { case nil: got = "gone"; case .sent?: got = "sent"; case .confirmed?: got = "confirmed"; case .stillWorking?: got = "still_working"; case .idle?: got = "idle" }
                 XCTAssertEqual(got, look["expect"] as? String, "\(c["name"] as? String ?? "") at \(now)")
             }
+        }
+    }
+
+    func testEveryAnswerOfAStopIsReadByItsOutcome() throws {
+        for c in try XCTUnwrap(try object("stop_cases")["answers"] as? [Obj]) {
+            let got = parseStopAnswer(try XCTUnwrap(c["answer"] as? String))
+            let kind: String
+            switch got.kind { case .stopped: kind = "stopped"; case .idle: kind = "idle"; case .sent: kind = "sent"; case .noAnswer: kind = "no_answer"; case .refused: kind = "refused"; case .notReached: kind = "not_reached" }
+            XCTAssertEqual([kind, got.detail, got.evidence], [c["kind"] as? String, c["detail"] as? String, c["evidence"] as? String].map { $0 ?? "?" }, c["name"] as? String ?? "")
         }
     }
 

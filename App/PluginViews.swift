@@ -178,7 +178,10 @@ struct WorkMachineCard: View {
             ForEach(Array(MachineSafety.facts(w).enumerated()), id: \.offset) { _, line in
                 Text("\(line.key): \(line.value)").font(.caption).foregroundColor(Forge.dim)
             }
-            if MachineSafety.canStop(isOperator: model.canOperate, w) {
+            if MachineSafety.stopOnlyWithAll(isOperator: model.canOperate, w) {
+                Text(model.tr("Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.")).font(.caption).foregroundColor(Forge.orange)
+            }
+            if MachineSafety.canStop(isOperator: model.canOperate, w, unconfirmed: model.stopUnconfirmed.contains(w.id)) {
                 Button { model.emergencyStopWork(w) } label: { Text(model.tr("PARADA DE EMERGENCIA")).font(.headline).frame(maxWidth: .infinity).frame(height: 44) }
                     .prominent(danger: true).tint(Forge.danger)
             }

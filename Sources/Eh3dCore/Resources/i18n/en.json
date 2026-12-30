@@ -129,7 +129,7 @@
  "Escriba la dirección del servidor EH3D-SERVER (la de su red, por ejemplo la de la CM5) y el puerto 18200, y pulse Conectar. Si el servidor aún no tiene usuarios, la app pide el código de alta que aparece en su consola y crea el primer administrador. Después inicie sesión.": "Type the address of the EH3D-SERVER (the one of your network, for example the CM5's) and port 18200, and press Connect. If the server has no users yet, the app asks for the set-up code shown on its console and creates the first administrator. Then sign in.",
  "La pantalla Máquinas muestra cada máquina del taller: libre, trabajando o esperando al operario, con el progreso del trabajo y lo que queda. Pulse una máquina para seguirla en tiempo real.": "The Machines screen shows each machine of the workshop: free, working or waiting for the operator, with the progress of the job and what is left. Tap a machine to follow it in real time.",
  "Parada de emergencia": "Emergency stop",
- "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Solo los operarios y administradores pueden pararla; los demás usuarios solo ven. No sustituye a la seta de emergencia física de la máquina.": "The red button stops the machine: its job is cancelled and the spindle and the motors switch off. It asks for a second press to avoid accidental stops. Only operators and administrators can stop it; other users only watch. It does not replace the physical emergency button of the machine.",
+ "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Puede pararla cualquier usuario que haya entrado, también el que solo puede ver. La app da una parada por confirmada solo cuando el servidor lo dice. No sustituye a la seta de emergencia física de la máquina.": "The red button stops the machine: its job is cancelled and the spindle and the motors switch off. It asks for a second press to avoid accidental stops. Any signed-in user can stop it, also one who can only view. The app calls a stop confirmed only when the server says so. It does not replace the physical emergency button of the machine.",
  "Visor 2D y 3D": "2D and 3D viewer",
  "Muestra la placa, los agujeros (un anillo hasta que se taladran, rellenos después) y las trayectorias (tenues hasta que se cortan). El anillo verde marca dónde está el cabezal; es una estimación a partir de los pasos hechos que informa el servidor. En 3D, arrastre para girar y toque dos veces para volver.": "It shows the board, the holes (a ring until they are drilled, filled after) and the paths (dim until they are cut). The green ring marks where the head is; it is an estimate from the steps done that the server reports. In 3D, drag to turn and tap twice to go back.",
  "Cabezal y cámara": "Head and camera",
@@ -345,7 +345,6 @@
  "Reintentar ahora": "Retry now",
  "Sin conexión con el servidor: la orden de parada puede no llegar. Use la parada física de la máquina.": "No connection to the server: the stop order may not arrive. Use the physical stop of the machine.",
  "La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.": "The stop order did NOT reach the server. Use the physical stop of the machine.",
- "Parada enviada a %s. Esperando que la máquina lo confirme.": "Stop sent to %s. Waiting for the machine to confirm it.",
  "Parada confirmada: %s ya no trabaja.": "Stop confirmed: %s is no longer working.",
  "%s sigue trabajando. Use la parada física de la máquina.": "%s is still working. Use the physical stop of the machine.",
  "Aviso del servidor: %s": "Warning from the server: %s",
@@ -411,7 +410,6 @@
  "Apagado por defecto. Encendido: el servidor puede laminar mallas a G-code.": "Off by default. On: the server may slice meshes into G-code.",
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "Temperature limits (°C): hotend %s · bed %s · chamber %s",
  "Temperaturas (°C): %s": "Temperatures (°C): %s",
- "Parada de emergencia enviada.": "Emergency stop sent.",
  "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "STOP NOT DELIVERED: the emergency stop of %s did not reach the controller of the machine. It may still be moving or firing: press the stop on the machine itself or cut its power.",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "This machine has only run against a simulator: there is no proof on a real machine yet.",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "Release the latch of this machine? First check that it is safe to work again.",
@@ -818,5 +816,11 @@
  "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Check the head? The check opens the valves. Make sure nobody has their hands in the machine and that you can see it.",
  "Potencia (1 a 100 %)": "Power (1 to 100 %)",
  "Comprobación del cabezal superada.": "Head check passed.",
- "Comprobación del cabezal no superada: %s": "Head check not passed: %s"
+ "Comprobación del cabezal no superada: %s": "Head check not passed: %s",
+ "Parada enviada a %s, sin confirmar: mire la máquina.": "Stop sent to %s, not confirmed: look at the machine.",
+ "%s: el servidor no tenía nada que parar y no ha enviado ninguna orden.": "%s: the server had nothing to stop and sent no order.",
+ "Parada confirmada en la simulación: %s. No se ha confirmado en ninguna máquina real.": "Stop confirmed in the simulation: %s. It has not been confirmed on any real machine.",
+ "PARADA SIN RESPUESTA: la parada de %s puede no haber llegado a la máquina. Use la parada física de la máquina.": "NO ANSWER TO THE STOP: the stop of %s may not have reached the machine. Use the physical stop of the machine.",
+ "PARADA NO ADMITIDA: el servidor no puede parar %s. Use la parada física de la máquina.": "STOP NOT ACCEPTED: the server cannot stop %s. Use the physical stop of the machine.",
+ "Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.": "Your user cannot cancel the job of this machine: use STOP ALL MACHINES."
 }
