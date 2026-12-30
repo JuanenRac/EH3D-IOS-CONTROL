@@ -192,12 +192,12 @@ final class MoreTests: XCTestCase {
         return try parseFleet("{\"machines\":[{\"id\":\"m1\",\"name\":\"Bungard\",\"model\":\"ccd-mtc\",\"station\":\"taller\",\"connection\":\"node\",\"state\":\"\(state)\"\(jobText)}]}")
     }
 
-    func testAStopIsOnlySentUntilTheFleetIsLookedAtAndThenItIsConfirmedOrTheMachineStillWorks() throws {
+    func testAStopIsSentUntilTheServerConfirmsItAndTheFleetOnlyAddsThatTheMachineStillWorks() throws {
         func outcome(_ state: String, _ job: Bool, looked: Bool) throws -> StopOutcome { stopOutcome(try fleet(state: state, job: job).machine("m1"), looked: looked) }
         XCTAssertEqual(stopOutcome(nil, looked: false), .sent)
         XCTAssertEqual(try outcome("busy", true, looked: false), .sent)
-        XCTAssertEqual(stopOutcome(nil, looked: true), .confirmed)
-        XCTAssertEqual(try outcome("idle", false, looked: true), .confirmed)
+        XCTAssertEqual(stopOutcome(nil, looked: true), .sent)
+        XCTAssertEqual(try outcome("idle", false, looked: true), .sent)
         XCTAssertEqual(try outcome("idle", true, looked: true), .stillWorking)
         XCTAssertEqual(try outcome("busy", false, looked: true), .stillWorking)
         XCTAssertEqual(try outcome("waiting", true, looked: true), .stillWorking)
@@ -207,7 +207,7 @@ final class MoreTests: XCTestCase {
         let note = StopNote(machineId: "m1", machineName: "Bungard", atMs: 5_000)
         let idle = try fleet(state: "idle", job: false)
         XCTAssertEqual(followStops([note], fleet: idle, askedMs: 4_999, nowMs: 5_500), [note])
-        XCTAssertEqual(followStops([note], fleet: idle, askedMs: 5_000, nowMs: 5_500).first?.outcome, .confirmed)
+        XCTAssertEqual(followStops([note], fleet: idle, askedMs: 5_000, nowMs: 5_500).first?.outcome, .sent)
     }
 
     func testTheMachineThatStillWorksIsGivenThreeSecondsBeforeItIsSaidSo() throws {
@@ -221,7 +221,8 @@ final class MoreTests: XCTestCase {
     }
 
     func testAConfirmedStopStaysEightSecondsFromItsConfirmationAndThenGoes() throws {
-        let note = StopNote(machineId: "m1", machineName: "Bungard", atMs: 1_000)
+        var note = StopNote(machineId: "m1", machineName: "Bungard", atMs: 1_000)
+        note.outcome = .confirmed
         let idle = try fleet(state: "idle", job: false)
         let first = followStops([note], fleet: idle, askedMs: 2_000, nowMs: 10_000)
         XCTAssertEqual(first.first?.resolvedMs, 10_000)
@@ -230,7 +231,7 @@ final class MoreTests: XCTestCase {
         XCTAssertFalse(followStops(first, fleet: idle, askedMs: 18_000, nowMs: 18_000).isEmpty)
         XCTAssertTrue(followStops(first, fleet: idle, askedMs: 18_001, nowMs: 18_001).isEmpty)
         let gone = try parseFleet("{\"machines\":[]}")
-        XCTAssertEqual(followStops([note], fleet: gone, askedMs: 2_000, nowMs: 10_000).first?.outcome, .confirmed)
+        XCTAssertEqual(followStops([StopNote(machineId: "m1", machineName: "Bungard", atMs: 1_000)], fleet: gone, askedMs: 2_000, nowMs: 10_000).first?.outcome, .sent)
         XCTAssertTrue(followStops([], fleet: idle, askedMs: 0, nowMs: 0).isEmpty)
     }
 

@@ -59,13 +59,7 @@ extension AppModel {
     }
 
     /// What became of a stop that was sent.
-    func stopNoteText(_ note: StopNote) -> String {
-        switch note.outcome {
-        case .sent: return trf("Parada enviada a %s. Esperando que la máquina lo confirme.", note.machineName)
-        case .confirmed: return trf("Parada confirmada: %s ya no trabaja.", note.machineName)
-        case .stillWorking: return trf("%s sigue trabajando. Use la parada física de la máquina.", note.machineName)
-        }
-    }
+    func stopNoteLine(_ note: StopNote) -> String { stopNoteText(note) { tr($0) } }
 }
 
 /// The banner under the top of the screen when the link to the server is not good: what is wrong, how old the data is and a button to try again now.
@@ -97,9 +91,9 @@ struct StopNotes: View {
             }.padding(8).frame(maxWidth: .infinity).background(Forge.danger.opacity(0.2))
         }
         ForEach(model.stopNotes, id: \.machineId) { note in
-            let color = note.outcome == .confirmed ? Forge.green : note.outcome == .stillWorking ? Forge.danger : Forge.orange
+            let color = note.outcome == .confirmed ? Forge.green : note.outcome == .stillWorking ? Forge.danger : note.outcome == .idle ? Forge.dim : Forge.orange
             HStack {
-                Text(model.stopNoteText(note)).font(.caption).foregroundColor(color)
+                Text(model.stopNoteLine(note)).font(.caption).foregroundColor(color)
                 Spacer()
                 Button(model.tr("Cerrar")) { model.dismissStopNote(note.machineId) }.font(.caption)
             }.padding(8).frame(maxWidth: .infinity).background(color.opacity(0.2))

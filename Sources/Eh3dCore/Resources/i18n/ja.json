@@ -129,7 +129,7 @@
  "Escriba la dirección del servidor EH3D-SERVER (la de su red, por ejemplo la de la CM5) y el puerto 18200, y pulse Conectar. Si el servidor aún no tiene usuarios, la app pide el código de alta que aparece en su consola y crea el primer administrador. Después inicie sesión.": "EH3D-SERVER のアドレス（ネットワーク内のもの、例えば CM5 のもの）とポート 18200 を入力して「接続」を押します。サーバーにまだユーザーがいない場合、アプリはコンソールに表示されるセットアップコードを求め、最初の管理者を作成します。その後サインインします。",
  "La pantalla Máquinas muestra cada máquina del taller: libre, trabajando o esperando al operario, con el progreso del trabajo y lo que queda. Pulse una máquina para seguirla en tiempo real.": "「機械」画面には、工房の各機械が空き・作業中・オペレーター待ちとして、ジョブの進行状況と残りとともに表示されます。機械をタップするとリアルタイムで追跡できます。",
  "Parada de emergencia": "緊急停止",
- "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Solo los operarios y administradores pueden pararla; los demás usuarios solo ven. No sustituye a la seta de emergencia física de la máquina.": "赤いボタンで機械を止めます。ジョブはキャンセルされ、スピンドルとモーターがオフになります。誤停止を防ぐため2回目の確認があります。停止できるのはオペレーターと管理者のみで、他のユーザーは閲覧のみです。機械の物理的な非常停止ボタンの代わりにはなりません。",
+ "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Puede pararla cualquier usuario que haya entrado, también el que solo puede ver. La app da una parada por confirmada solo cuando el servidor lo dice. No sustituye a la seta de emergencia física de la máquina.": "赤いボタンで機械を止めます。ジョブはキャンセルされ、スピンドルとモーターがオフになります。誤停止を防ぐため2回目の確認があります。閲覧のみのユーザーを含め、ログインしていれば誰でも停止できます。アプリはサーバーが確認を返した場合にのみ停止確認と表示します。機械の物理的な非常停止ボタンの代わりにはなりません。",
  "Visor 2D y 3D": "2D / 3D ビューア",
  "Muestra la placa, los agujeros (un anillo hasta que se taladran, rellenos después) y las trayectorias (tenues hasta que se cortan). El anillo verde marca dónde está el cabezal; es una estimación a partir de los pasos hechos que informa el servidor. En 3D, arrastre para girar y toque dos veces para volver.": "基板、穴（穴あけ前はリング、後は塗りつぶし）、経路（切削前は薄く）を表示します。緑のリングはヘッドの位置で、サーバーが報告する完了ステップからの推定です。3D ではドラッグで回転、2回タップで元に戻ります。",
  "Cabezal y cámara": "ヘッドとカメラ",
@@ -345,7 +345,6 @@
  "Reintentar ahora": "今すぐ再試行",
  "Sin conexión con el servidor: la orden de parada puede no llegar. Use la parada física de la máquina.": "サーバーに接続できません：停止指令が届かない可能性があります。機械の物理的な停止を使ってください。",
  "La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.": "停止指令はサーバーに届いていません。機械の物理的な停止を使ってください。",
- "Parada enviada a %s. Esperando que la máquina lo confirme.": "%s に停止を送信しました。機械の確認を待っています。",
  "Parada confirmada: %s ya no trabaja.": "停止を確認しました：%s は動作していません。",
  "%s sigue trabajando. Use la parada física de la máquina.": "%s はまだ動作中です。機械の物理的な停止を使ってください。",
  "Aviso del servidor: %s": "サーバーからの警告：%s",
@@ -411,7 +410,6 @@
  "Apagado por defecto. Encendido: el servidor puede laminar mallas a G-code.": "初期設定ではオフです。オンにすると、サーバーがメッシュを G-code にスライスできます。",
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "温度の上限 (°C)：ホットエンド %s ・ ベッド %s ・ チャンバー %s",
  "Temperaturas (°C): %s": "温度 (°C)：%s",
- "Parada de emergencia enviada.": "非常停止を送信しました。",
  "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "停止が届いていません: %s の非常停止はマシンのコントローラーに届きませんでした。まだ動作中またはレーザー照射中の可能性があります。本体の停止ボタンを押すか、電源を切ってください。",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "このマシンはシミュレーターでのみ動作しています。実機での検証はまだありません。",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "このマシンのラッチを解除しますか？先に、再び作業しても安全かどうか確認してください。",
@@ -818,5 +816,11 @@
  "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "ヘッドをチェックしますか？チェックはバルブを開きます。機械に誰も手を入れていないこと、機械が見えていることを確認してください。",
  "Potencia (1 a 100 %)": "出力（1～100 %）",
  "Comprobación del cabezal superada.": "ヘッドのチェックに合格しました。",
- "Comprobación del cabezal no superada: %s": "ヘッドのチェックに不合格です: %s"
+ "Comprobación del cabezal no superada: %s": "ヘッドのチェックに不合格です: %s",
+ "Parada enviada a %s, sin confirmar: mire la máquina.": "%s に停止を送信しました。未確認です。機械を確認してください。",
+ "%s: el servidor no tenía nada que parar y no ha enviado ninguna orden.": "%s: サーバーには停止するものがなく、命令は送られていません。",
+ "Parada confirmada en la simulación: %s. No se ha confirmado en ninguna máquina real.": "シミュレーションで停止を確認しました: %s。実機では確認されていません。",
+ "PARADA SIN RESPUESTA: la parada de %s puede no haber llegado a la máquina. Use la parada física de la máquina.": "停止の応答がありません: %s の停止は機械に届いていない可能性があります。機械の物理停止を使ってください。",
+ "PARADA NO ADMITIDA: el servidor no puede parar %s. Use la parada física de la máquina.": "停止できません: サーバーは %s を停止できません。機械の物理停止を使ってください。",
+ "Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.": "このユーザーはこの機械のジョブを中止できません。「すべての機械を停止」を使ってください。"
 }

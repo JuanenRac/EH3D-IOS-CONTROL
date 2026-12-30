@@ -129,7 +129,7 @@
  "Escriba la dirección del servidor EH3D-SERVER (la de su red, por ejemplo la de la CM5) y el puerto 18200, y pulse Conectar. Si el servidor aún no tiene usuarios, la app pide el código de alta que aparece en su consola y crea el primer administrador. Después inicie sesión.": "Escreva o endereço do EH3D-SERVER (o da sua rede, por exemplo o da CM5) e a porta 18200, e prima Ligar. Se o servidor ainda não tem utilizadores, a aplicação pede o código de registo que aparece na sua consola e cria o primeiro administrador. Depois inicie sessão.",
  "La pantalla Máquinas muestra cada máquina del taller: libre, trabajando o esperando al operario, con el progreso del trabajo y lo que queda. Pulse una máquina para seguirla en tiempo real.": "O ecrã Máquinas mostra cada máquina da oficina: livre, a trabalhar ou à espera do operador, com o progresso do trabalho e o que falta. Toque numa máquina para a seguir em tempo real.",
  "Parada de emergencia": "Paragem de emergência",
- "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Solo los operarios y administradores pueden pararla; los demás usuarios solo ven. No sustituye a la seta de emergencia física de la máquina.": "O botão vermelho para a máquina: o trabalho é cancelado e o fuso e os motores desligam-se. Pede uma segunda pressão para evitar paragens acidentais. Só os operadores e administradores a podem parar; os outros utilizadores só veem. Não substitui o botão de emergência físico da máquina.",
+ "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Puede pararla cualquier usuario que haya entrado, también el que solo puede ver. La app da una parada por confirmada solo cuando el servidor lo dice. No sustituye a la seta de emergencia física de la máquina.": "O botão vermelho para a máquina: o trabalho é cancelado e o fuso e os motores desligam-se. Pede uma segunda pressão para evitar paragens acidentais. Qualquer utilizador com sessão iniciada a pode parar, mesmo quem só pode ver. A aplicação só dá uma paragem como confirmada quando o servidor o diz. Não substitui o botão de emergência físico da máquina.",
  "Visor 2D y 3D": "Visor 2D e 3D",
  "Muestra la placa, los agujeros (un anillo hasta que se taladran, rellenos después) y las trayectorias (tenues hasta que se cortan). El anillo verde marca dónde está el cabezal; es una estimación a partir de los pasos hechos que informa el servidor. En 3D, arrastre para girar y toque dos veces para volver.": "Mostra a placa, os furos (um anel até serem furados, preenchidos depois) e os trajetos (ténues até serem cortados). O anel verde marca onde está o cabeçote; é uma estimativa a partir dos passos feitos que o servidor informa. Em 3D, arraste para rodar e toque duas vezes para voltar.",
  "Cabezal y cámara": "Cabeçote e câmara",
@@ -345,7 +345,6 @@
  "Reintentar ahora": "Tentar de novo agora",
  "Sin conexión con el servidor: la orden de parada puede no llegar. Use la parada física de la máquina.": "Sem ligação ao servidor: a ordem de paragem pode não chegar. Use a paragem física da máquina.",
  "La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.": "A ordem de paragem NÃO chegou ao servidor. Use a paragem física da máquina.",
- "Parada enviada a %s. Esperando que la máquina lo confirme.": "Paragem enviada a %s. A aguardar a confirmação da máquina.",
  "Parada confirmada: %s ya no trabaja.": "Paragem confirmada: %s já não está a trabalhar.",
  "%s sigue trabajando. Use la parada física de la máquina.": "%s continua a trabalhar. Use a paragem física da máquina.",
  "Aviso del servidor: %s": "Aviso do servidor: %s",
@@ -411,7 +410,6 @@
  "Apagado por defecto. Encendido: el servidor puede laminar mallas a G-code.": "Desligado por predefinição. Ligado: o servidor pode fatiar malhas em G-code.",
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "Limites de temperatura (°C): bico %s · mesa %s · câmara %s",
  "Temperaturas (°C): %s": "Temperaturas (°C): %s",
- "Parada de emergencia enviada.": "Paragem de emergência enviada.",
  "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "PARAGEM NÃO ENTREGUE: a paragem de emergência de %s não chegou ao controlador da máquina. Pode continuar a mover-se ou a disparar: carregue na paragem da própria máquina ou corte-lhe a corrente.",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "Esta máquina só funcionou contra um simulador: ainda não há prova numa máquina real.",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "Libertar o bloqueio desta máquina? Verifique primeiro que é seguro voltar a trabalhar.",
@@ -818,5 +816,11 @@
  "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Verificar a cabeça? A verificação abre as válvulas. Verifique que ninguém tem as mãos na máquina e que a vê.",
  "Potencia (1 a 100 %)": "Potência (1 a 100 %)",
  "Comprobación del cabezal superada.": "Verificação da cabeça aprovada.",
- "Comprobación del cabezal no superada: %s": "Verificação da cabeça reprovada: %s"
+ "Comprobación del cabezal no superada: %s": "Verificação da cabeça reprovada: %s",
+ "Parada enviada a %s, sin confirmar: mire la máquina.": "Paragem enviada a %s, sem confirmação: veja a máquina.",
+ "%s: el servidor no tenía nada que parar y no ha enviado ninguna orden.": "%s: o servidor não tinha nada para parar e não enviou nenhuma ordem.",
+ "Parada confirmada en la simulación: %s. No se ha confirmado en ninguna máquina real.": "Paragem confirmada na simulação: %s. Não foi confirmada em nenhuma máquina real.",
+ "PARADA SIN RESPUESTA: la parada de %s puede no haber llegado a la máquina. Use la parada física de la máquina.": "PARAGEM SEM RESPOSTA: a paragem de %s pode não ter chegado à máquina. Use a paragem física da máquina.",
+ "PARADA NO ADMITIDA: el servidor no puede parar %s. Use la parada física de la máquina.": "PARAGEM NÃO ADMITIDA: o servidor não consegue parar %s. Use a paragem física da máquina.",
+ "Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.": "O seu utilizador não pode cancelar o trabalho desta máquina: use PARAR TODAS AS MÁQUINAS."
 }

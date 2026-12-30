@@ -42,8 +42,7 @@ struct HomeView: View {
                 }
                 if !fleet.machines.isEmpty || !model.workMachines.isEmpty {
                     Button { askAll = true } label: { Text(model.tr("PARAR TODAS LAS MÁQUINAS")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 10) }
-                        .prominent(danger: true).tint(Forge.danger).disabled(!model.canOperate)
-                    if !model.canOperate { Text(model.tr("Su usuario solo puede ver: no puede hacer esto.")).font(.caption).foregroundColor(Forge.dim) }
+                        .prominent(danger: true).tint(Forge.danger)
                 }
                 if fleet.machines.isEmpty { Card { Text(model.offline ? model.tr("Sin conexión con el servidor.") : model.tr("El servidor no tiene máquinas todavía. Se añaden desde EH3D-STUDIO.")).foregroundColor(Forge.dim) } }
                 ForEach(fleet.machines, id: \.id) { m in MachineCard(model: model, m: m).onTapGesture { model.open(.machine(m.id)) } }
@@ -185,10 +184,9 @@ struct MachineView: View {
                 HStack { Button("‹ " + model.tr("Volver")) { model.back() }; Spacer(); Pill(text: word, color: color) }
                 Text(machine.name).font(.title2.weight(.bold)).foregroundColor(Forge.text)
                 Text([machine.model, machine.station, machine.connection].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundColor(Forge.dim)
-                if let a = active, JobStates.active(a.state) {
+                if (active.map { JobStates.active($0.state) } ?? false) || model.stopUnconfirmed.contains(id) {
                     Button { askStop = true } label: { Text(model.tr("PARADA DE EMERGENCIA")).font(.headline).frame(maxWidth: .infinity).frame(height: 44) }
-                        .prominent(danger: true).tint(Forge.danger).disabled(!model.canOperate)
-                    if !model.canOperate { Text(model.tr("Su usuario solo puede ver: no puede hacer esto.")).font(.caption).foregroundColor(Forge.dim) }
+                        .prominent(danger: true).tint(Forge.danger)
                 }
                 if let a = active {
                     if let p = a.pause {
@@ -362,7 +360,7 @@ struct JobDetailView: View {
                         }
                     }
                     HStack(spacing: 8) {
-                        if JobStates.active(s.state) { Button(model.tr("PARAR")) { askStop = true }.prominent(danger: true).tint(Forge.danger).disabled(!model.canOperate) }
+                        if JobStates.active(s.state) || model.stopUnconfirmed.contains(s.machine) { Button(model.tr("PARAR")) { askStop = true }.prominent(danger: true).tint(Forge.danger) }
                         if s.state == "running" { Button(model.tr("Pausar")) { model.pause(s.id) }.buttonStyle(.bordered).disabled(!model.canOperate) }
                         if JobStates.canGoOn(s.state) { Button(model.tr("Seguir desde donde se detuvo")) { model.goOn(s) }.buttonStyle(.bordered).disabled(!model.canOrder) }
                         if !JobStates.active(s.state) { Button(model.tr("Borrar")) { askDelete = true }.buttonStyle(.bordered).disabled(!model.canOperate) }
@@ -382,7 +380,7 @@ struct JobDetailView: View {
             }.padding(.horizontal, 16)
         }
         .confirmationDialog(model.tr("PARADA DE EMERGENCIA"), isPresented: $askStop, titleVisibility: .visible) {
-            Button(model.tr("PARAR AHORA"), role: .destructive) { model.cancel(id) }
+            Button(model.tr("PARAR AHORA"), role: .destructive) { if let machine = job?.summary.machine { model.emergencyStop(machine) } }
             Button(model.tr("No parar"), role: .cancel) {}
         } message: { Text(model.trf("Se cancelará %s.", job?.summary.name ?? "") + model.offlineStopWarning()) }
         .confirmationDialog(model.tr("Borrar el trabajo"), isPresented: $askDelete, titleVisibility: .visible) {

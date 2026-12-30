@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The stop is offered to any signed-in user and says only what the server says of it (needs a server that answers a stop with `outcome`; tested against simulated answers only, not on a phone, a server or a machine):** a login that may only view can stop a machine and all of them; only the stop of a machine that has no stop of its own, which cancels its job, still needs an operator. The screen says stopped only when the server read it back (and says so when that was the simulation), sent and not confirmed otherwise, and shows a red line when the stop did not arrive or may not have, also when a printer did not receive it; the stop button stays until a stop is confirmed, also while the server holds the machine latched. A machine that looks free in the fleet is no longer taken as a confirmation. New phrases and the help are in the eight languages (translations not reviewed by a native speaker).
+
 ## [0.3.5] - iOS: server parity and head outputs (source only, not compiled)
 
 - **The head check before pick-and-place and the head outputs from a phone (needs a server with them; not compiled or tried on an iPhone, a server or a real head):** the copy of the settings contract has the 183 settings of the server, with `pnp_head_check_required` and `pnp_head_phone_outputs` (both off by default), and the refusal `pnp_head_check_missing` has its sentence in eight languages.

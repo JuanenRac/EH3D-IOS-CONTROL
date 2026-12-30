@@ -58,9 +58,17 @@ final class PhoneNeverStartsTests: XCTestCase {
         XCTAssertFalse(camera.contains("URLSession.shared"))
     }
 
+    func testNoStopIsKeptFromALoginThatMayOnlyView() throws {
+        let lines = try source("HomeView.swift").components(separatedBy: "\n")
+        for (index, line) in lines.enumerated() where line.contains("askStop = true") || line.contains("askAll = true") {
+            let button = line.contains(".prominent") ? line : lines[index...min(index + 1, lines.count - 1)].joined(separator: " ")
+            XCTAssertFalse(button.contains("canOperate"), line)
+        }
+    }
+
     func testStopPauseAndCancelStay() throws {
         let screens = try source("HomeView.swift")
-        for order in ["model.emergencyStop(id)", "model.pause(a.id)", "model.pause(s.id)", "model.cancel(id)"] {
+        for order in ["model.emergencyStop(id)", "model.pause(a.id)", "model.pause(s.id)", "model.emergencyStop(machine)"] {
             XCTAssertTrue(screens.contains(order), order)
         }
     }

@@ -129,7 +129,7 @@
  "Escriba la dirección del servidor EH3D-SERVER (la de su red, por ejemplo la de la CM5) y el puerto 18200, y pulse Conectar. Si el servidor aún no tiene usuarios, la app pide el código de alta que aparece en su consola y crea el primer administrador. Después inicie sesión.": "Geben Sie die Adresse des EH3D-SERVER (die in Ihrem Netz, z. B. die der CM5) und Port 18200 ein und drücken Sie Verbinden. Hat der Server noch keine Benutzer, fragt die App nach dem Einrichtungscode auf seiner Konsole und legt den ersten Administrator an. Danach anmelden.",
  "La pantalla Máquinas muestra cada máquina del taller: libre, trabajando o esperando al operario, con el progreso del trabajo y lo que queda. Pulse una máquina para seguirla en tiempo real.": "Der Bildschirm Maschinen zeigt jede Maschine der Werkstatt: frei, arbeitend oder auf den Bediener wartend, mit dem Fortschritt des Auftrags und der Restzeit. Eine Maschine antippen, um sie in Echtzeit zu verfolgen.",
  "Parada de emergencia": "Not-Halt",
- "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Solo los operarios y administradores pueden pararla; los demás usuarios solo ven. No sustituye a la seta de emergencia física de la máquina.": "Der rote Knopf hält die Maschine an: Ihr Auftrag wird abgebrochen, Spindel und Motoren schalten ab. Er verlangt einen zweiten Druck gegen versehentliches Anhalten. Nur Bediener und Administratoren können anhalten; andere Benutzer sehen nur zu. Er ersetzt nicht den physischen Not-Halt-Taster der Maschine.",
+ "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Puede pararla cualquier usuario que haya entrado, también el que solo puede ver. La app da una parada por confirmada solo cuando el servidor lo dice. No sustituye a la seta de emergencia física de la máquina.": "Der rote Knopf hält die Maschine an: Ihr Auftrag wird abgebrochen, Spindel und Motoren schalten ab. Er verlangt einen zweiten Druck gegen versehentliches Anhalten. Stoppen kann sie jeder angemeldete Benutzer, auch wer nur zusehen darf. Die App nennt einen Stopp erst bestätigt, wenn der Server es sagt. Er ersetzt nicht den physischen Not-Halt-Taster der Maschine.",
  "Visor 2D y 3D": "2D- und 3D-Ansicht",
  "Muestra la placa, los agujeros (un anillo hasta que se taladran, rellenos después) y las trayectorias (tenues hasta que se cortan). El anillo verde marca dónde está el cabezal; es una estimación a partir de los pasos hechos que informa el servidor. En 3D, arrastre para girar y toque dos veces para volver.": "Es zeigt die Platine, die Löcher (ein Ring bis zum Bohren, danach gefüllt) und die Bahnen (blass bis zum Fräsen). Der grüne Ring zeigt, wo der Kopf ist; das ist eine Schätzung aus den vom Server gemeldeten erledigten Schritten. In 3D zum Drehen ziehen und zum Zurücksetzen zweimal tippen.",
  "Cabezal y cámara": "Kopf und Kamera",
@@ -345,7 +345,6 @@
  "Reintentar ahora": "Jetzt erneut versuchen",
  "Sin conexión con el servidor: la orden de parada puede no llegar. Use la parada física de la máquina.": "Keine Verbindung zum Server: Der Stoppbefehl kommt möglicherweise nicht an. Den physischen Stopp der Maschine benutzen.",
  "La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.": "Der Stoppbefehl hat den Server NICHT erreicht. Den physischen Stopp der Maschine benutzen.",
- "Parada enviada a %s. Esperando que la máquina lo confirme.": "Stopp an %s gesendet. Warten auf die Bestätigung der Maschine.",
  "Parada confirmada: %s ya no trabaja.": "Stopp bestätigt: %s arbeitet nicht mehr.",
  "%s sigue trabajando. Use la parada física de la máquina.": "%s arbeitet weiter. Den physischen Stopp der Maschine benutzen.",
  "Aviso del servidor: %s": "Hinweis des Servers: %s",
@@ -411,7 +410,6 @@
  "Apagado por defecto. Encendido: el servidor puede laminar mallas a G-code.": "Standardmäßig aus. An: Der Server darf Netze in G-Code umrechnen.",
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "Temperaturgrenzen (°C): Hotend %s · Bett %s · Kammer %s",
  "Temperaturas (°C): %s": "Temperaturen (°C): %s",
- "Parada de emergencia enviada.": "Not-Halt gesendet.",
  "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "STOPP NICHT ANGEKOMMEN: Der Not-Halt von %s hat die Steuerung der Maschine nicht erreicht. Sie kann sich noch bewegen oder feuern: Drücken Sie den Not-Halt an der Maschine oder trennen Sie den Strom.",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "Diese Maschine lief bisher nur gegen einen Simulator: es gibt noch keinen Nachweis an einer echten Maschine.",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "Die Verriegelung dieser Maschine lösen? Prüfe vorher, dass ein erneutes Arbeiten sicher ist.",
@@ -818,5 +816,11 @@
  "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "Kopf prüfen? Die Prüfung öffnet die Ventile. Vergewissern Sie sich, dass niemand die Hände in der Maschine hat und dass Sie sie sehen.",
  "Potencia (1 a 100 %)": "Leistung (1 bis 100 %)",
  "Comprobación del cabezal superada.": "Kopfprüfung bestanden.",
- "Comprobación del cabezal no superada: %s": "Kopfprüfung nicht bestanden: %s"
+ "Comprobación del cabezal no superada: %s": "Kopfprüfung nicht bestanden: %s",
+ "Parada enviada a %s, sin confirmar: mire la máquina.": "Stopp an %s gesendet, nicht bestätigt: Sehen Sie nach der Maschine.",
+ "%s: el servidor no tenía nada que parar y no ha enviado ninguna orden.": "%s: Der Server hatte nichts zu stoppen und hat keinen Befehl gesendet.",
+ "Parada confirmada en la simulación: %s. No se ha confirmado en ninguna máquina real.": "Stopp in der Simulation bestätigt: %s. An keiner echten Maschine bestätigt.",
+ "PARADA SIN RESPUESTA: la parada de %s puede no haber llegado a la máquina. Use la parada física de la máquina.": "KEINE ANTWORT AUF DEN STOPP: Der Stopp von %s hat die Maschine vielleicht nicht erreicht. Nutzen Sie den physischen Stopp der Maschine.",
+ "PARADA NO ADMITIDA: el servidor no puede parar %s. Use la parada física de la máquina.": "STOPP NICHT MÖGLICH: Der Server kann %s nicht stoppen. Nutzen Sie den physischen Stopp der Maschine.",
+ "Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.": "Ihr Benutzer kann den Auftrag dieser Maschine nicht abbrechen: Verwenden Sie ALLE MASCHINEN STOPPEN."
 }

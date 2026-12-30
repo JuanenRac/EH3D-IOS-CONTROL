@@ -129,7 +129,7 @@
  "Escriba la dirección del servidor EH3D-SERVER (la de su red, por ejemplo la de la CM5) y el puerto 18200, y pulse Conectar. Si el servidor aún no tiene usuarios, la app pide el código de alta que aparece en su consola y crea el primer administrador. Después inicie sesión.": "输入 EH3D-SERVER 的地址（您网络中的地址，例如 CM5 的地址）和端口 18200，然后点“连接”。如果服务器还没有用户，应用会要求输入其控制台显示的初始化代码，并创建第一个管理员。然后登录。",
  "La pantalla Máquinas muestra cada máquina del taller: libre, trabajando o esperando al operario, con el progreso del trabajo y lo que queda. Pulse una máquina para seguirla en tiempo real.": "“机器”页面显示车间里的每台机器：空闲、工作中或等待操作员，以及作业进度和剩余量。点按一台机器即可实时跟踪。",
  "Parada de emergencia": "紧急停止",
- "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Solo los operarios y administradores pueden pararla; los demás usuarios solo ven. No sustituye a la seta de emergencia física de la máquina.": "红色按钮会停止机器：其作业被取消，主轴和电机关闭。为避免误停，需要再按一次确认。只有操作员和管理员可以停止，其他用户只能查看。它不能代替机器上的物理急停按钮。",
+ "El botón rojo para la máquina: se cancela su trabajo, el husillo y los motores se apagan. Pide una segunda pulsación para evitar paradas accidentales. Puede pararla cualquier usuario que haya entrado, también el que solo puede ver. La app da una parada por confirmada solo cuando el servidor lo dice. No sustituye a la seta de emergencia física de la máquina.": "红色按钮会停止机器：其作业被取消，主轴和电机关闭。为避免误停，需要再按一次确认。任何已登录的用户都可以停止它，仅能查看的用户也可以。只有服务器确认时，应用才显示停止已确认。它不能代替机器上的物理急停按钮。",
  "Visor 2D y 3D": "2D 和 3D 查看器",
  "Muestra la placa, los agujeros (un anillo hasta que se taladran, rellenos después) y las trayectorias (tenues hasta que se cortan). El anillo verde marca dónde está el cabezal; es una estimación a partir de los pasos hechos que informa el servidor. En 3D, arrastre para girar y toque dos veces para volver.": "显示板子、孔（钻孔前为圆环，钻孔后为实心）和路径（切削前为淡色）。绿色圆环标出钻头位置，这是根据服务器报告的已完成步数得出的估计。在 3D 中，拖动旋转，双击复位。",
  "Cabezal y cámara": "钻头与摄像头",
@@ -345,7 +345,6 @@
  "Reintentar ahora": "立即重试",
  "Sin conexión con el servidor: la orden de parada puede no llegar. Use la parada física de la máquina.": "无法连接服务器：停止指令可能无法送达。请使用机器上的物理急停。",
  "La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.": "停止指令未送达服务器。请使用机器上的物理急停。",
- "Parada enviada a %s. Esperando que la máquina lo confirme.": "已向 %s 发送停止指令。等待机器确认。",
  "Parada confirmada: %s ya no trabaja.": "停止已确认：%s 已不再工作。",
  "%s sigue trabajando. Use la parada física de la máquina.": "%s 仍在工作。请使用机器上的物理急停。",
  "Aviso del servidor: %s": "服务器警告：%s",
@@ -411,7 +410,6 @@
  "Apagado por defecto. Encendido: el servidor puede laminar mallas a G-code.": "默认关闭。开启后，服务器可以把网格切片为 G-code。",
  "Límites de temperatura (°C): boquilla %s · cama %s · cámara %s": "温度上限 (°C)：喷嘴 %s · 热床 %s · 腔体 %s",
  "Temperaturas (°C): %s": "温度 (°C)：%s",
- "Parada de emergencia enviada.": "已发送急停。",
  "PARADA NO ENTREGADA: la parada de emergencia de %s no ha llegado al controlador de la máquina. Puede seguir moviéndose o disparando: use la parada física de la máquina o córtele la corriente.": "急停未送达：%s 的急停没有到达机器的控制器。机器可能仍在运动或出光：请按机器上的急停按钮或切断电源。",
  "Esta máquina solo ha funcionado contra un simulador: aún no hay prueba en una máquina real.": "这台机器只在模拟器上运行过：还没有在真实机器上的验证。",
  "¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.": "要解除这台机器的锁定吗？请先确认可以安全地继续工作。",
@@ -818,5 +816,11 @@
  "¿Comprobar el cabezal? La comprobación abre las válvulas. Compruebe que nadie tiene las manos en la máquina y que la ve.": "检查贴装头？检查会打开阀门。请确认没有人把手放在机器里，并且您能看到机器。",
  "Potencia (1 a 100 %)": "功率（1 至 100 %）",
  "Comprobación del cabezal superada.": "贴装头检查通过。",
- "Comprobación del cabezal no superada: %s": "贴装头检查未通过：%s"
+ "Comprobación del cabezal no superada: %s": "贴装头检查未通过：%s",
+ "Parada enviada a %s, sin confirmar: mire la máquina.": "已向 %s 发送停止指令，尚未确认：请查看机器。",
+ "%s: el servidor no tenía nada que parar y no ha enviado ninguna orden.": "%s：服务器没有可停止的任务，未发送任何指令。",
+ "Parada confirmada en la simulación: %s. No se ha confirmado en ninguna máquina real.": "已在仿真中确认停止：%s。尚未在任何真实机器上确认。",
+ "PARADA SIN RESPUESTA: la parada de %s puede no haber llegado a la máquina. Use la parada física de la máquina.": "停止指令无回应：%s 的停止指令可能未到达机器。请使用机器上的实体急停。",
+ "PARADA NO ADMITIDA: el servidor no puede parar %s. Use la parada física de la máquina.": "无法停止：服务器不能停止 %s。请使用机器上的实体急停。",
+ "Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.": "您的用户无法取消此机器的任务：请使用“停止所有机器”。"
 }

@@ -3,76 +3,62 @@
  "grace_ms": 3000,
  "cases": [
   {
-   "name": "the machine ends its job: sent, then still working is held back by the grace time, then confirmed, then gone",
-   "stop": {
-    "machine": "m1",
-    "name": "Bungard",
-    "at": 1000
-   },
+   "name": "a stop that is only sent is never confirmed by a machine that looks free",
+   "stop": { "machine": "m1", "name": "Bungard", "at": 1000 },
    "looks": [
-    {
-     "asked": 1500,
-     "now": 2000,
-     "machine": "busy",
-     "expect": "sent"
-    },
-    {
-     "asked": 3000,
-     "now": 4500,
-     "machine": "busy",
-     "expect": "still_working"
-    },
-    {
-     "asked": 5000,
-     "now": 5500,
-     "machine": "idle",
-     "expect": "confirmed"
-    },
-    {
-     "asked": 9000,
-     "now": 9500,
-     "machine": "idle",
-     "expect": "confirmed"
-    },
-    {
-     "asked": 13000,
-     "now": 13600,
-     "machine": "idle",
-     "expect": "gone"
-    }
+    { "asked": 1500, "now": 2000, "machine": "busy", "expect": "sent" },
+    { "asked": 3000, "now": 4500, "machine": "busy", "expect": "still_working" },
+    { "asked": 5000, "now": 5500, "machine": "idle", "expect": "sent" },
+    { "asked": 60000, "now": 60500, "machine": "idle", "expect": "sent" }
    ]
   },
   {
    "name": "a look that was asked for before the stop does not count for it",
-   "stop": {
-    "machine": "m1",
-    "name": "Bungard",
-    "at": 5000
-   },
+   "stop": { "machine": "m1", "name": "Bungard", "at": 5000 },
    "looks": [
-    {
-     "asked": 4000,
-     "now": 6000,
-     "machine": "idle",
-     "expect": "sent"
-    }
+    { "asked": 4000, "now": 6000, "machine": "busy", "expect": "sent" }
    ]
   },
   {
-   "name": "a machine that left the fleet is not working any more",
-   "stop": {
-    "machine": "m1",
-    "name": "Bungard",
-    "at": 0
-   },
+   "name": "a machine that left the fleet confirms nothing",
+   "stop": { "machine": "m1", "name": "Bungard", "at": 0 },
    "looks": [
-    {
-     "asked": 100,
-     "now": 4000,
-     "machine": "missing",
-     "expect": "confirmed"
-    }
+    { "asked": 100, "now": 4000, "machine": "missing", "expect": "sent" }
+   ]
+  },
+  {
+   "name": "the server read back that it stands: confirmed, and gone after a while",
+   "stop": { "machine": "m1", "name": "Bungard", "at": 1000 },
+   "answer": "{\"outcome\":\"stopped\",\"evidence\":\"controller\"}",
+   "looks": [
+    { "asked": 1500, "now": 2000, "machine": "busy", "expect": "confirmed" },
+    { "asked": 9000, "now": 9500, "machine": "idle", "expect": "confirmed" },
+    { "asked": 13000, "now": 13600, "machine": "idle", "expect": "gone" }
+   ]
+  },
+  {
+   "name": "the server had nothing to stop: said as that, and gone after a while",
+   "stop": { "machine": "m1", "name": "Bungard", "at": 1000 },
+   "answer": "{\"outcome\":\"idle\"}",
+   "looks": [
+    { "asked": 1500, "now": 2000, "machine": "idle", "expect": "idle" },
+    { "asked": 13000, "now": 13600, "machine": "idle", "expect": "gone" }
    ]
   }
+ ],
+ "answers": [
+  { "name": "stopped is read back", "answer": "{\"ok\":true,\"stopped\":true,\"outcome\":\"stopped\",\"evidence\":\"printer\",\"detail\":\"\"}", "kind": "stopped", "detail": "", "evidence": "printer" },
+  { "name": "stopped in the simulation", "answer": "{\"outcome\":\"stopped\",\"evidence\":\"simulator\",\"controller\":{\"sent\":false,\"detail\":\"no controller\"}}", "kind": "stopped", "detail": "", "evidence": "simulator" },
+  { "name": "asked is sent, whatever the older stopped says", "answer": "{\"stopped\":true,\"outcome\":\"asked\",\"evidence\":\"none\"}", "kind": "sent", "detail": "", "evidence": "none" },
+  { "name": "idle sent nothing", "answer": "{\"ok\":false,\"outcome\":\"idle\"}", "kind": "idle", "detail": "", "evidence": "" },
+  { "name": "not reached", "answer": "{\"ok\":false,\"outcome\":\"not_reached\",\"detail\":\"timeout\"}", "kind": "not_reached", "detail": "timeout", "evidence": "" },
+  { "name": "an error of the server", "answer": "{\"outcome\":\"error\",\"detail\":\"look at the machine\"}", "kind": "not_reached", "detail": "look at the machine", "evidence": "" },
+  { "name": "no answer in time", "answer": "{\"outcome\":\"no_answer\"}", "kind": "no_answer", "detail": "", "evidence": "" },
+  { "name": "the server cannot stop it", "answer": "{\"outcome\":\"refused\"}", "kind": "refused", "detail": "", "evidence": "" },
+  { "name": "an outcome this app does not know", "answer": "{\"outcome\":\"perhaps\",\"stopped\":true}", "kind": "not_reached", "detail": "", "evidence": "" },
+  { "name": "an older server whose printer did not hear it", "answer": "{\"stopped\":true,\"latched\":true,\"printer_reached\":false,\"why\":\"timeout\"}", "kind": "not_reached", "detail": "timeout", "evidence": "" },
+  { "name": "an older server whose controller did not hear it", "answer": "{\"controller\":{\"sent\":false,\"detail\":\"connection refused\"}}", "kind": "not_reached", "detail": "connection refused", "evidence": "" },
+  { "name": "an older server confirms nothing", "answer": "{\"stopped\":true,\"latched\":true,\"printer_reached\":true}", "kind": "sent", "detail": "", "evidence": "" },
+  { "name": "an answer that is not JSON", "answer": "ok", "kind": "sent", "detail": "", "evidence": "" }
  ]
 }

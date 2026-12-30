@@ -110,7 +110,7 @@ final class WorkSimulatedServerTests: XCTestCase {
         XCTAssertTrue(laser.simulatorOnly)
         XCTAssertEqual(laser.job, "w-1")
         XCTAssertTrue(MachineSafety.canStop(isOperator: true, laser))
-        XCTAssertFalse(MachineSafety.canStop(isOperator: false, laser))
+        XCTAssertTrue(MachineSafety.canStop(isOperator: false, laser), "a viewer may stop it too")
         let sent = try await api.emergencyStopWork(laser)
         XCTAssertTrue(sent)
         XCTAssertEqual(WorkSim.written, ["POST /api/v1/work/machines/l1/emergency-stop"])

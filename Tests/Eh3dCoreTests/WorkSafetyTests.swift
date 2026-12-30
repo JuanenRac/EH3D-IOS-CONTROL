@@ -83,7 +83,12 @@ final class WorkSafetyTests: XCTestCase {
         XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("laser")), "a laser has a stop of its own, with a job or without one")
         XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("pcb", job: "w-2")))
         XCTAssertFalse(MachineSafety.canStop(isOperator: true, machine("pcb")), "a machine with no route and no job has nothing to cancel")
-        XCTAssertFalse(MachineSafety.canStop(isOperator: false, machine("printer3d")), "a viewer only watches")
+        for plugin in ["cnc", "laser", "printer3d"] { XCTAssertTrue(MachineSafety.canStop(isOperator: false, machine(plugin)), "a viewer may stop \(plugin)") }
+        XCTAssertFalse(MachineSafety.canStop(isOperator: false, machine("pcb", job: "w-2")), "a viewer may not cancel a job")
+        XCTAssertTrue(MachineSafety.stopOnlyWithAll(isOperator: false, machine("pcb", job: "w-2")))
+        XCTAssertFalse(MachineSafety.stopOnlyWithAll(isOperator: true, machine("pcb", job: "w-2")))
+        XCTAssertFalse(MachineSafety.stopOnlyWithAll(isOperator: false, machine("laser", job: "w-1")))
+        XCTAssertTrue(MachineSafety.canStop(isOperator: false, machine("printer3d", detail: #"{"latched":true}"#), unconfirmed: true), "a stop that nothing confirmed keeps its button")
         XCTAssertFalse(MachineSafety.canStop(isOperator: true, machine("printer3d", detail: #"{"latched":true}"#)), "a held machine is released, not stopped")
     }
 
