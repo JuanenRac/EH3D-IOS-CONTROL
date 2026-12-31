@@ -1809,6 +1809,16 @@
 "此打印机是服务器的机床：请在机床中修改或删除。",
 "このプリンターはサーバーのマシンです。変更と削除はマシン側で行います。"
 ],
+"printer_lan_off":[
+"The orders to Klipper and OctoPrint printers are off on this server (printer3d_lan_enabled): their state is read and only pause, cancel, heaters off and the emergency stop are sent.",
+"Las órdenes a impresoras Klipper y OctoPrint están apagadas en este servidor (printer3d_lan_enabled): se lee su estado y solo se envían pausa, cancelar, apagar calentadores y la parada de emergencia.",
+"Gli ordini alle stampanti Klipper e OctoPrint sono disattivati su questo server (printer3d_lan_enabled): il loro stato viene letto e si inviano solo pausa, annullamento, spegnimento dei riscaldatori e arresto di emergenza.",
+"Befehle an Klipper- und OctoPrint-Drucker sind auf diesem Server ausgeschaltet (printer3d_lan_enabled): Ihr Zustand wird gelesen, gesendet werden nur Pause, Abbruch, Heizungen aus und Not-Halt.",
+"Les ordres aux imprimantes Klipper et OctoPrint sont désactivés sur ce serveur (printer3d_lan_enabled) : leur état est lu et seuls la pause, l'annulation, la coupure des chauffages et l'arrêt d'urgence sont envoyés.",
+"As ordens para impressoras Klipper e OctoPrint estão desligadas neste servidor (printer3d_lan_enabled): o estado delas é lido e só são enviados a pausa, o cancelamento, o desligar dos aquecedores e a paragem de emergência.",
+"此服务器已关闭向 Klipper 和 OctoPrint 打印机发送指令（printer3d_lan_enabled）：只读取其状态，仅发送暂停、取消、关闭加热器和急停。",
+"このサーバーでは Klipper と OctoPrint のプリンターへの命令がオフです（printer3d_lan_enabled）。状態の読み取りと、一時停止、キャンセル、ヒーターのオフ、非常停止の送信のみ行います。"
+],
 "printer_latched":[
 "An emergency stop or a heater fault latched the printer: nothing starts or heats until an administrator releases it.",
 "Una parada de emergencia o un fallo de un calentador bloqueó la impresora: nada arranca ni se calienta hasta que un administrador la libere.",

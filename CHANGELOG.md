@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **The switch of the orders to Klipper and OctoPrint printers (needs a server with it; not tried on a phone, a server or a printer):** the page of the settings of the server draws `printer3d_lan_enabled` from the new copy of the contract, and the refusal `printer_lan_off` is told in the eight languages.
+
 ## [0.3.6] - Parity with the Android app
 
 - **The check of parity with the Android app knows the phrases of the local network permission (nothing changes in the iPhone app):** they are of Android only, because the iPhone asks for the local network by itself with the sentence of `NSLocalNetworkUsageDescription`.
