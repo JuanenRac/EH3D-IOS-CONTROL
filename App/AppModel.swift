@@ -765,7 +765,7 @@ final class AppModel: ObservableObject {
         let key = BambuOrders.gateKey(machine: machine.id, order: name, body: body)
         let stops = body == BambuOrders.printBody(action: "stop")
         let send = {
-            self.order(key, onError: stops ? { e in
+            self.order(key, onError: stops ? { (e: ApiError) -> String in
                 e.status == 0 || e.status >= 500 ? self.tr("La orden de detener la impresión puede no haber llegado a la impresora. Mírela y deténgala en su pantalla si sigue imprimiendo.") : self.text(e)
             } : nil) { try await self.api.bambuOrder(machine.id, order: name, body: body); self.message = self.tr("Orden enviada.") }
         }
