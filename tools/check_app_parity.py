@@ -90,6 +90,13 @@ ANDROID_ONLY.update({phrase: _LOCAL_NETWORK for phrase in (
 )})
 
 
+_WATCH = "the watch of the machines with the app closed is a periodic job and a service of Android; the iPhone does not let an app go on asking in the background"
+ANDROID_ONLY.update({phrase: _WATCH for phrase in (
+    "EH3D no puede vigilar las máquinas con la app cerrada: abra la app y compruebe la sesión y la conexión.",
+    "Necesita la sesión guardada: entre marcando «Recordarme».",
+)})
+
+
 def load_folder(folder: Path) -> dict:
     """File name -> the JSON it holds, for the .json files of a folder."""
     return {p.name: json.loads(p.read_bytes().decode("utf-8")) for p in sorted(folder.glob("*.json"))}

@@ -856,5 +856,11 @@
  "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "ノズルが退避していることを人が確認するまで、ヘッドはどのノズルも動かしません。",
  "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "確認する前にヘッドを見てください。すべてのノズルが上にあり、すべての回転がゼロであること。サーバーは確認できません。",
  "El servidor ha anotado que las boquillas están aparcadas.": "サーバーはノズルが退避済みであることを記録しました。",
- "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "このサーバーではスマートフォンからノズルを確認できません。サーバーを更新するか、ヘッドの操作パネルで確認してください。"
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "このサーバーではスマートフォンからノズルを確認できません。サーバーを更新するか、ヘッドの操作パネルで確認してください。",
+ "La orden de detener la impresión puede no haber llegado a la impresora. Mírela y deténgala en su pantalla si sigue imprimiendo.": "印刷停止の指示がプリンターに届いていない可能性があります。プリンターを確認し、まだ印刷している場合は本体の画面で停止してください。",
+ "El servidor no ha dado la lista de estas máquinas: se muestra la anterior.": "サーバーからこれらの機械の一覧を取得できませんでした。前回の一覧を表示しています。",
+ "Datos del cabezal de hace %d s: no son actuales.": "ヘッドのデータは %d 秒前のものです。最新ではありません。",
+ "Sin vídeo desde hace %d s": "%d 秒間映像がありません",
+ "El trabajo ha fallado.": "ジョブが失敗しました。",
+ "La máquina está en alarma o en error: mírela.": "機械がアラームまたはエラーの状態です。確認してください。"
 }

@@ -44,7 +44,7 @@ extension AppModel {
 
     /// What the banner says when the link is not good; nil when it is. The age of the last good answer is told whenever it is known.
     func linkBanner() -> String? {
-        let age = link.ageS().map { formatDuration(Double($0)) }
+        let age = link.ageS(nowMs: nowMs).map { formatDuration(Double($0)) }
         switch linkState {
         case .connected: return nil
         case .stale: return trf("Datos de hace %s: el servidor tarda en responder.", age ?? "?")

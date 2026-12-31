@@ -71,16 +71,25 @@ public enum Prepare {
     /// Switching a tool off (or on again).
     public static func toggleOff(_ off: Set<Int>, tool: Int) -> Set<Int> { var o = off; if o.contains(tool) { o.remove(tool) } else { o.insert(tool) }; return o }
 
-    /// The diameters an Excellon file declares in its header (`T01C0.80`), by tool number; empty when it declares none.
+    private static func header(_ ncd: String, has pattern: String) -> Bool {
+        String(ncd.prefix(20_000)).range(of: pattern, options: .regularExpression) != nil
+    }
+    private static let inchHeader = #"(?m)^\s*(INCH\b|M72\s*$)"#
+
+    /// Whether the header of an Excellon file says in what unit it is written.
+    public static func drillUnitKnown(_ ncd: String) -> Bool { header(ncd, has: inchHeader) || header(ncd, has: #"(?m)^\s*(METRIC\b|M71\s*$)"#) }
+
+    /// The diameters an Excellon file declares in its header (`T01C0.80`), by tool number, in millimetres when it says that it is in inches; as written when it says no unit; empty when it declares none.
     public static func declaredDiameters(_ ncd: String) -> [Int: Double] {
         guard let re = try? NSRegularExpression(pattern: #"^\s*T(\d+)\s*C(\d*\.?\d+)"#, options: [.anchorsMatchLines]) else { return [:] }
         let head = String(ncd.prefix(20_000))
         let ns = head as NSString
+        let scale = header(ncd, has: inchHeader) ? 25.4 : 1.0
         var out: [Int: Double] = [:]
         for m in re.matches(in: head, range: NSRange(location: 0, length: ns.length)) {
             // a tool number beyond 32 bits is a damaged file, as on the Android app (whose Int has 32 bits)
             guard let n = Int(ns.substring(with: m.range(at: 1))), n <= Int(Int32.max), let d = Double(ns.substring(with: m.range(at: 2))) else { continue }
-            if out[n] == nil { out[n] = d }
+            if out[n] == nil { out[n] = d * scale }
         }
         return out
     }

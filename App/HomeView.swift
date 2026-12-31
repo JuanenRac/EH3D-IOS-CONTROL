@@ -246,10 +246,13 @@ struct HeadCard: View {
                 if head.camera, let url = model.streamURL(machineId) { MjpegView(url: url, model: model, resolve: { await model.ticketURL($0) }).aspectRatio(4.0 / 3.0, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 6)) }
                 else { Text(model.tr("La cámara del cabezal está apagada.")).foregroundColor(Forge.dim) }
                 LightRow(model: model, machineId: machineId, head: head)
+                let old = model.headOld
+                if old { Text(model.trf("Datos del cabezal de hace %d s: no son actuales.", model.headAgeS)).font(.caption).foregroundColor(Forge.orange) }
                 HStack(spacing: 8) {
-                    Tile(value: head.rpmSensor ? String(format: "%.0f", head.rpm) : "-", name: model.tr("rpm"))
-                    Tile(value: head.tempC.map { String(format: "%.1f °C", $0) } ?? "-", name: model.tr("temperatura"), color: head.heat == "critical" ? Forge.danger : head.heat != "ok" ? Forge.orange : Forge.text)
-                    Tile(value: head.protectOpen ? model.tr("abierta") : model.tr("cerrada"), name: model.tr("protección"), color: head.protectOpen ? Forge.orange : Forge.green)
+                    Tile(value: head.rpmSensor && !old ? String(format: "%.0f", head.rpm) : "-", name: model.tr("rpm"))
+                    Tile(value: head.tempC.map { String(format: "%.1f °C", $0) } ?? "-", name: model.tr("temperatura"), color: old ? Forge.dim : head.heat == "critical" ? Forge.danger : head.heat != "ok" ? Forge.orange : Forge.text)
+                    // an old reading never says that the guard is closed
+                    Tile(value: head.protectOpen ? model.tr("abierta") : old ? "-" : model.tr("cerrada"), name: model.tr("protección"), color: head.protectOpen ? Forge.orange : old ? Forge.dim : Forge.green)
                 }
                 if head.laser {
                     HStack {

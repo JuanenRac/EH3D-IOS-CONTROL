@@ -132,6 +132,7 @@ struct PrepareView: View {
         let order = Prepare.toolOrder(view)
         let skipped = Prepare.skipTools(order: order, off: st.off, startAt: st.startAt)
         let diameters = side == .drill ? Prepare.declaredDiameters(st.text) : [:]
+        let unit = Prepare.drillUnitKnown(st.text) ? " mm" : ""   // a file that says no unit is not told as millimetres
         Title(model.tr("Herramientas del archivo"))
         Text(model.tr("Apague las que no quiera hacer. Con «Empezar aquí» se omiten las anteriores en el orden del trabajo.")).font(.caption).foregroundColor(Forge.dim)
         ForEach(order, id: \.self) { number in
@@ -141,7 +142,7 @@ struct PrepareView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading) {
-                        Text(toolLine(side, number, count, tool, diameters[number])).font(.subheadline).foregroundColor(left ? Forge.dim : Forge.text)
+                        Text(toolLine(side, number, count, tool, diameters[number], unit)).font(.subheadline).foregroundColor(left ? Forge.dim : Forge.text)
                         if left && !st.off.contains(number) { Text(model.tr("Se omite: va antes de la herramienta de inicio.")).font(.caption).foregroundColor(Forge.dim) }
                     }
                     Spacer()
@@ -159,9 +160,9 @@ struct PrepareView: View {
         if !view.spindleWarnings.isEmpty { JobNotes(model: model, view: view) }
     }
 
-    private func toolLine(_ side: Side, _ number: Int, _ count: Int, _ tool: ToolView?, _ diameter: Double?) -> String {
+    private func toolLine(_ side: Side, _ number: Int, _ count: Int, _ tool: ToolView?, _ diameter: Double?, _ unit: String) -> String {
         var parts = ["T\(number)"]
-        if let d = diameter { parts.append(String(format: "Ø %.2f mm", d)) }
+        if let d = diameter { parts.append(String(format: "Ø %.2f", d) + unit) }
         parts.append(side == .drill ? model.trf("%d agujeros", count) : model.trf("%d trazados", count))
         if let t = tool, t.spindleRpm > 0 { parts.append("\(t.spindleRpm) rpm") }
         return parts.joined(separator: " · ")

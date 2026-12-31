@@ -856,5 +856,11 @@
  "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "La tête ne bouge aucune buse tant qu'une personne n'a pas confirmé qu'elles sont garées.",
  "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "Regardez la tête avant de confirmer : toutes les buses en haut et toutes les rotations à zéro. Le serveur ne peut pas le vérifier.",
  "El servidor ha anotado que las boquillas están aparcadas.": "Le serveur a noté que les buses sont garées.",
- "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "Ce serveur ne permet pas de confirmer les buses depuis le téléphone : mettez-le à jour ou confirmez sur le panneau de la tête."
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "Ce serveur ne permet pas de confirmer les buses depuis le téléphone : mettez-le à jour ou confirmez sur le panneau de la tête.",
+ "La orden de detener la impresión puede no haber llegado a la impresora. Mírela y deténgala en su pantalla si sigue imprimiendo.": "L'ordre d'arrêter l'impression n'est peut-être pas arrivé à l'imprimante. Regardez-la et arrêtez-la sur son écran si elle imprime encore.",
+ "El servidor no ha dado la lista de estas máquinas: se muestra la anterior.": "Le serveur n'a pas donné la liste de ces machines : la précédente est affichée.",
+ "Datos del cabezal de hace %d s: no son actuales.": "Données de la tête d'il y a %d s : elles ne sont pas actuelles.",
+ "Sin vídeo desde hace %d s": "Pas de vidéo depuis %d s",
+ "El trabajo ha fallado.": "Le travail a échoué.",
+ "La máquina está en alarma o en error: mírela.": "La machine est en alarme ou en erreur : allez la voir."
 }

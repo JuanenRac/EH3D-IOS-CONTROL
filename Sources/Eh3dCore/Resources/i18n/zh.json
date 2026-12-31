@@ -856,5 +856,11 @@
  "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "在有人确认吸嘴已归位之前,贴装头不会移动任何吸嘴。",
  "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "确认前请查看贴装头:所有吸嘴处于上位,所有旋转轴归零。服务器无法检查。",
  "El servidor ha anotado que las boquillas están aparcadas.": "服务器已记录吸嘴已归位。",
- "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "此服务器不允许用手机确认吸嘴:请更新服务器,或在贴装头面板上确认。"
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "此服务器不允许用手机确认吸嘴:请更新服务器,或在贴装头面板上确认。",
+ "La orden de detener la impresión puede no haber llegado a la impresora. Mírela y deténgala en su pantalla si sigue imprimiendo.": "停止打印的指令可能没有送达打印机。请查看打印机，如果仍在打印，请在其屏幕上停止。",
+ "El servidor no ha dado la lista de estas máquinas: se muestra la anterior.": "服务器没有给出这些机器的列表：显示的是之前的列表。",
+ "Datos del cabezal de hace %d s: no son actuales.": "加工头数据为 %d 秒前的数据：不是当前值。",
+ "Sin vídeo desde hace %d s": "已 %d 秒没有视频",
+ "El trabajo ha fallado.": "作业失败。",
+ "La máquina está en alarma o en error: mírela.": "机器处于报警或错误状态：请查看。"
 }

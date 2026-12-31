@@ -137,7 +137,19 @@ final class AppModel: ObservableObject {
     /// How the link to the server is: the failures in a row and when the last good answer came. What is on the screen is the last that was known.
     @Published var link = ServerLink()
     let linkPolicy = LinkPolicy()
-    var linkState: LinkState { link.state(linkPolicy) }
+    /// The clock of the screen, moved every second while the app is in sight: what is old is told as old also when nothing answers.
+    @Published var nowMs: Int64 = 0
+    private var ticker: Task<Void, Never>?
+    var linkState: LinkState { link.state(linkPolicy, nowMs: nowMs) }
+    @Published private var headAtMs: Int64 = 0
+    @Published private var headFailed = false
+    var headOld: Bool { readingIsOld(readAtMs: headAtMs, failed: headFailed, nowMs: nowMs) }
+    var headAgeS: Int64 { max(nowMs - headAtMs, 0) / 1000 }
+    /// The server did not give the lists of the machines of the plugins: the ones on screen are the last known.
+    @Published var workStale = false
+    private var lastWorkStates: [String: String] = [:]
+    /// The server whose stop warnings are on screen.
+    private var stopOrigin = ""
     /// True while the server does not answer (or answers as another service): what is on the screen is the last that was known.
     var offline: Bool { linkState == .offline || linkState == .wrongServer }
     /// The stops that were sent and what the fleet says of them since.
@@ -294,6 +306,7 @@ final class AppModel: ObservableObject {
         Forge.theme = look
         language = chosen
         origin = prefs.get("origin") ?? ""
+        stopOrigin = prefs.get("origin") ?? ""
         confirmStart = prefs.get("confirm_start") != "0"
         noticeDetails = prefs.get("notice_details") == "1"
         let holdStore = prefs
@@ -400,6 +413,7 @@ final class AppModel: ObservableObject {
         prefs.put("origin", origin)
         message = nil
         stack = []
+        if stopOrigin != origin { stopLost = [:]; stopNotes = []; stopUnconfirmed = []; stopAll = nil; stopAllFailed = false; stopOrigin = origin }
         phase = .signedIn
         let again = stopsToResend(pendingStops, nowMs: clock())
         pendingStops = []
@@ -420,14 +434,21 @@ final class AppModel: ObservableObject {
         vault.forgetAll()
         rememberMe = false
         api.token = ""
-        login = nil; fleet = .empty; job = nil; head = nil; jobs = []; stack = []
-        codeAsked = false; twoStep = TwoStepState()
+        codeAsked = false
+        forgetServerData()
+        stack = []
+        phase = .signedOut
+    }
+
+    /// Everything that was read from the server, whichever way the session ends. The warnings of a stop stay: they are cleared when the person signs in to another server.
+    private func forgetServerData() {
+        login = nil; twoStep = TwoStepState(); fleet = .empty; job = nil; head = nil; jobs = []; measure = nil; quality = nil; spindle = nil
         notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; nodeVersions = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
+        settingsView = nil; settingsNotes = [:]; lastStates = [:]; lastWorkStates = [:]; workStale = false; link = ServerLink()
         forgetNodeUpdates()
         forgetLots()
         forgetRecords()
         laserObjects = LaserObjectsState()
-        phase = .signedOut
     }
 
     // ---- the settings of the connection
@@ -670,9 +691,15 @@ final class AppModel: ObservableObject {
 
     /// One order to a Bambu printer, sent once; the screen has asked twice for the ones that heat, pause or stop.
     func bambuOrder(_ machine: WorkMachine, _ name: String, _ body: String) {
-        let send = { self.order("bambu \(machine.id) \(name)") { try await self.api.bambuOrder(machine.id, order: name, body: body); self.message = self.tr("Orden enviada.") } }
+        let key = BambuOrders.gateKey(machine: machine.id, order: name, body: body)
+        let stops = body == BambuOrders.printBody(action: "stop")
+        let send = {
+            self.order(key, onError: stops ? { e in
+                e.status == 0 || e.status >= 500 ? self.tr("La orden de detener la impresión puede no haber llegado a la impresora. Mírela y deténgala en su pantalla si sigue imprimiendo.") : self.text(e)
+            } : nil) { try await self.api.bambuOrder(machine.id, order: name, body: body); self.message = self.tr("Orden enviada.") }
+        }
         // the stop of a print is never held back
-        if body == BambuOrders.printBody(action: "stop") { send() } else { withPhoneLock(send) }
+        if stops { send() } else { withPhoneLock(send) }
     }
 
     /// Adjusts the laser job that runs on a machine, sent once: the screen checked the percents against the bounds of the server and the ceiling of the phone, and the server decides in the end; the
@@ -1286,7 +1313,7 @@ final class AppModel: ObservableObject {
     func dismissStopNote(_ machineId: String) { stopNotes.removeAll { $0.machineId == machineId } }
     private func clock() -> Int64 { Int64(DispatchTime.now().uptimeNanoseconds / 1_000_000) }
     /// The app came to the screen or left it. A button that is held is let go the moment the app is not in front: the machine never goes on behind another screen.
-    func setVisible(_ value: Bool) { visible = value; if !value { holdUp() }; if !value { stopListening() }; if value && phase == .signedIn { poll() } }
+    func setVisible(_ value: Bool) { visible = value; nowMs = clock(); if !value { holdUp() }; if !value { ticker?.cancel(); stopListening() }; if value && phase == .signedIn { poll() } }
 
     // ---- the pages
     func open(_ page: Page) {
@@ -1303,6 +1330,14 @@ final class AppModel: ObservableObject {
     // ---- the watch: the fleet every second and a half while the app is in sight
     private func poll() {
         poller?.cancel()
+        ticker?.cancel()
+        nowMs = clock()
+        ticker = Task { [weak self] in
+            while let self, self.phase == .signedIn, !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                self.nowMs = self.clock()
+            }
+        }
         if visible { listen() }
         poller = Task { [weak self] in
             while let self, self.phase == .signedIn, !Task.isCancelled {
@@ -1403,7 +1438,11 @@ final class AppModel: ObservableObject {
                     if page == here { spindleLooked = true; spindle = s; dollarAllowed = d }
                 }
                 if !noHead {
-                    do { let h = try await api.head(id); if page == here { head = h } } catch let e as ApiError where e.code == "no_head" { if page == here { noHead = true; head = nil } } catch {}
+                    do { let h = try await api.head(id); if page == here { head = h; headAtMs = clock(); headFailed = false } }
+                    catch let e as ApiError {
+                        if e.unauthorized { throw e }
+                        if page == here { if e.code == "no_head" { noHead = true; head = nil } else { headFailed = true } }
+                    } catch { if page == here { headFailed = true } }
                 }
                 let list = try await api.jobs(machine: id)
                 if page == here { jobs = list }
@@ -1412,21 +1451,25 @@ final class AppModel: ObservableObject {
             case .notices: notices = try await readNotices()
             case .home:
                 // a server without plugins has none
+                // only an answer that says there is nothing empties a list; after any other failure the known one stays, told as old
+                var kept = false
                 do { workMachines = try await api.workMachines() }
-                catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { workMachines = [] } }
+                catch let e as ApiError { if e.unauthorized { throw e } else if pluginListGone(status: e.status) { workMachines = [] } else { kept = true } }
                 if workMachines.contains(where: { $0.plugin == "pnp" }) {
                     // a 501 means the nodes are switched off on the server
                     do { pnpNodes = try await api.pnpNodes() }
-                    catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { pnpNodes = [] } }
+                    catch let e as ApiError { if e.unauthorized { throw e } else if pluginListGone(status: e.status) { pnpNodes = [] } else { kept = true } }
                 } else { pnpNodes = [] }
                 if !workMachines.isEmpty {
                     do { nodeVersions = try await api.nodeVersions() }
-                    catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { nodeVersions = [] } }
+                    catch let e as ApiError { if e.unauthorized { throw e } else if pluginListGone(status: e.status) { nodeVersions = [] } else { kept = true } }
                 } else { nodeVersions = [] }
                 if !workMachines.isEmpty {
                     do { workJobs = try await api.workJobs() }
-                    catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { workJobs = [] } }
+                    catch let e as ApiError { if e.unauthorized { throw e } else if pluginListGone(status: e.status) { workJobs = [] } else { kept = true } }
                 }
+                workStale = kept
+                raiseWork()
                 workChecks = try await readWorkChecks()
                 do { printers = PrinterListing(.listed, printers: try await api.printers()) }
                 catch let e as ApiError { if e.unauthorized { throw e } else { printers = printersAfterFailure(printers, status: e.status, code: e.code) } }
@@ -1435,7 +1478,7 @@ final class AppModel: ObservableObject {
             }
             link = link.succeeded(nowMs: clock())
         } catch let e as ApiError {
-            if e.unauthorized { vault.dropSession(); api.token = ""; login = nil; twoStep = TwoStepState(); notices = NoticeList(); printers = .hidden; printerWords = [:]; folder = .idle; phase = .signedOut; poller?.cancel(); stopListening() }
+            if e.unauthorized { vault.dropSession(); api.token = ""; forgetServerData(); phase = .signedOut; poller?.cancel(); stopListening() }
             else if let why = classifyFailure(status: e.status, code: e.code) { link = link.failed(why, nowMs: clock()) }
             else { link = link.succeeded(nowMs: clock()) }   // an answer of the server itself (a job that is gone) is a link that works
         } catch { link = link.failed(.unreachable, nowMs: clock()) }
@@ -1455,9 +1498,25 @@ final class AppModel: ObservableObject {
     /// A machine that stops, finishes or waits for the operator is told in a notice, once.
     private func raise(_ now: Fleet) {
         for n in fleetNotices(before: lastStates, now: now) {
-            notify(n.machineName, n.kind == .waiting ? tr("Espera al operario: confirme el paso en la máquina.") : tr("El trabajo ha terminado o se ha detenido."))
+            notify(n.machineName, noticeBody(n.kind))
         }
         lastStates = fleetStates(now)
+    }
+
+    /// The same for the jobs and the alarms of the machines of the plugins.
+    private func raiseWork() {
+        if workStale { return }
+        for n in workNotices(before: lastWorkStates, jobs: workJobs, machines: workMachines) { notify(n.machineName, noticeBody(n.kind)) }
+        lastWorkStates = workStates(jobs: workJobs, machines: workMachines)
+    }
+
+    private func noticeBody(_ kind: NoticeKind) -> String {
+        switch kind {
+        case .waiting: return tr("Espera al operario: confirme el paso en la máquina.")
+        case .ended: return tr("El trabajo ha terminado o se ha detenido.")
+        case .failed: return tr("El trabajo ha fallado.")
+        case .alarm: return tr("La máquina está en alarma o en error: mírela.")
+        }
     }
 
     private func notify(_ title: String, _ body: String) {
@@ -1477,12 +1536,12 @@ final class AppModel: ObservableObject {
     }
 
     /// An order that sets a machine going: sent once, and one with no answer says that it may have arrived.
-    private func order(_ key: String, _ work: @escaping () async throws -> Void) {
+    private func order(_ key: String, onError: ((ApiError) -> String)? = nil, _ work: @escaping () async throws -> Void) {
         if !orders.take(key, nowMs: clock()) { return }
         Task {
             var taken = false
             do { try await work(); taken = true; await refresh() }
-            catch let e as ApiError { if e.unauthorized { signOut() } else { message = orderText(e); await refresh() } }
+            catch let e as ApiError { if e.unauthorized { signOut() } else { message = onError?(e) ?? orderText(e); await refresh() } }
             catch { message = error.localizedDescription }
             orders.done(key, taken: taken, nowMs: clock())
         }
@@ -1922,7 +1981,13 @@ final class AppModel: ObservableObject {
     func choose(language code: String) { translator.select(code); language = translator.language; prefs.put("language", code) }
     func choose(theme chosen: ThemeId) { Forge.theme = chosen; theme = chosen; prefs.put("theme", chosen.rawValue) }
 
-    func requestNotices() { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in } }
+    func requestNotices() {
+        // without a delegate the iPhone shows nothing of the notices of an app that is on screen; a build with the push service has its own (Push.swift)
+        #if !(canImport(FirebaseCore) && canImport(FirebaseMessaging) && canImport(UIKit))
+        UNUserNotificationCenter.current().delegate = ForegroundNotices.shared
+        #endif
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+    }
 
     /// A refusal of a change of the settings: the sentence of the code in the language of the app, then the detail of the server, which names the key.
     private func policyText(_ e: ApiError) -> String {

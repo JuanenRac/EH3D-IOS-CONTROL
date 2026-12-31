@@ -61,8 +61,8 @@ public struct Fleet: Equatable, Sendable {
     public func machine(_ id: String) -> FleetMachine? { machines.first { $0.id == id } }
 }
 
-/// What a change in the fleet tells the operator: a machine that now waits for the operator, or one whose job ended or stopped.
-public enum NoticeKind: Sendable { case waiting, ended }
+/// What a change tells the operator: a machine that now waits for the operator, one whose job ended or stopped, a job of the queue that failed, or a machine that went into alarm.
+public enum NoticeKind: Sendable { case waiting, ended, failed, alarm }
 
 public struct Notice: Equatable, Sendable {
     public let machineId: String

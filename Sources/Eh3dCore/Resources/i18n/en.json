@@ -856,5 +856,11 @@
  "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "The head moves no nozzle until a person confirms that they are parked.",
  "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "Look at the head before you confirm: every nozzle up and every rotation at zero. The server cannot check it.",
  "El servidor ha anotado que las boquillas están aparcadas.": "The server has noted that the nozzles are parked.",
- "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "This server does not let a phone confirm the nozzles: update it or confirm at the panel of the head."
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "This server does not let a phone confirm the nozzles: update it or confirm at the panel of the head.",
+ "La orden de detener la impresión puede no haber llegado a la impresora. Mírela y deténgala en su pantalla si sigue imprimiendo.": "The order to stop the print may not have reached the printer. Look at it and stop it on its screen if it is still printing.",
+ "El servidor no ha dado la lista de estas máquinas: se muestra la anterior.": "The server did not give the list of these machines: the previous one is shown.",
+ "Datos del cabezal de hace %d s: no son actuales.": "Head data from %d s ago: it is not current.",
+ "Sin vídeo desde hace %d s": "No video for %d s",
+ "El trabajo ha fallado.": "The job has failed.",
+ "La máquina está en alarma o en error: mírela.": "The machine is in alarm or in error: look at it."
 }

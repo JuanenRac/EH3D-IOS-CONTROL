@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Old data is not shown as current (this change has not been compiled or run: there is no Mac; not tried on an iPhone, a server or a machine):** the link is called old 15 seconds after the last good answer even when nothing has failed; a head node that stops answering has its readings told with their age and never says that the guard is closed; a camera whose pictures stop says for how long.
+- **A server error no longer removes the machines of the plugins:** only an answer that says there is nothing (403, 404, 501) empties their lists; after any other one the known list stays, said to be the previous one.
+- **A machine held by an interlock keeps its emergency stop:** the server latches it before it talks to the machine, so it may still be moving.
+- **The stop of a Bambu Lab print is sent also while a pause waits for its answer**, and says plainly when it may not have arrived.
+- **The percents of a laser job are not kept for the next one.**
+- **Nothing of a server stays on screen after the session ends**, also when it expires; the warnings of a stop are cleared on signing in to another server.
+- **Drill diameters of a file in inches are shown in millimetres**, and without a unit when the file declares none.
+- **Notices are shown with the app open and also cover the machines of the plugins:** a job of the queue that ends or fails and a machine in alarm are told.
+- New phrases are in the eight languages (translations not reviewed by a native speaker).
+
 ### Added
 
 - **The switch of the orders to Klipper and OctoPrint printers (needs a server with it; not tried on a phone, a server or a printer):** the page of the settings of the server draws `printer3d_lan_enabled` from the new copy of the contract, and the refusal `printer_lan_off` is told in the eight languages.

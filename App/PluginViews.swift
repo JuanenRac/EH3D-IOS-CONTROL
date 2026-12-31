@@ -182,7 +182,7 @@ struct WorkMachineCard: View {
             if MachineSafety.stopOnlyWithAll(isOperator: model.canOperate, w) {
                 Text(model.tr("Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.")).font(.caption).foregroundColor(Forge.orange)
             }
-            if MachineSafety.canStop(isOperator: model.canOperate, w, unconfirmed: model.stopUnconfirmed.contains(w.id)) {
+            if MachineSafety.canStop(isOperator: model.canOperate, w) {
                 Button { model.emergencyStopWork(w) } label: { Text(model.tr("PARADA DE EMERGENCIA")).font(.headline).frame(maxWidth: .infinity).frame(height: 44) }
                     .prominent(danger: true).tint(Forge.danger)
             }
@@ -202,7 +202,8 @@ struct WorkMachineCard: View {
             // moving a CNC machine by hand or a test fire of a laser: confirmed apart, then only while a finger holds the button
             HoldBlock(model: model, w: w)
             // the adjustment of a laser job that runs, only while the server has it on and a job is active
-            if w.plugin == "laser" { LaserAdjustBlock(model: model, w: w) }
+            // the percents typed for one job are never left for the next one
+            if w.plugin == "laser" { LaserAdjustBlock(model: model, w: w).id(w.liveAdjust?.job ?? "") }
             // the settings of single objects of a laser job: an operator only; the server only checks the changes
             if w.plugin == "laser" && model.canOperate {
                 Button { model.openLaserObjects(w.id) } label: { Text(model.lo("lo_title")).frame(maxWidth: .infinity) }.buttonStyle(.bordered)

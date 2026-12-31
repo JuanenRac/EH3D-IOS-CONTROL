@@ -39,13 +39,14 @@ public struct ServerLink: Equatable, Sendable {
     public func failed(_ why: LinkFailure, nowMs: Int64) -> ServerLink { var l = self; l.failures += 1; l.atMs = nowMs; l.failure = why; return l }
 
     /// How old the last good answer is, in seconds; nil when there has been none.
-    public func ageS() -> Int64? { lastOkMs.map { max((atMs - $0) / 1000, 0) } }
+    public func ageS(nowMs: Int64 = 0) -> Int64? { lastOkMs.map { max((max(atMs, nowMs) - $0) / 1000, 0) } }
 
-    public func state(_ policy: LinkPolicy = LinkPolicy()) -> LinkState {
-        if failures <= 0 { return .connected }
+    /// `nowMs`: the time of looking, so that a link with no failure but an old answer (a request that hangs, an app that comes back) is not told as connected.
+    public func state(_ policy: LinkPolicy = LinkPolicy(), nowMs: Int64 = 0) -> LinkState {
+        if failures <= 0 { return (ageS(nowMs: nowMs) ?? 0) >= quietStaleS ? .stale : .connected }
         if failure == .wrongServer { return .wrongServer }
         if failures >= policy.offlineAfter { return .offline }
-        if let age = ageS(), age >= Int64(policy.staleAfterS) { return .stale }
+        if let age = ageS(nowMs: nowMs), age >= Int64(policy.staleAfterS) { return .stale }
         return .connected
     }
 }

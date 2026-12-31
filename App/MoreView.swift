@@ -20,6 +20,11 @@ struct MjpegView: View {
     @State private var image: UIImage?
     /// What to tell while no picture has arrived (the same words as the Android app); nil while it is still loading.
     @State private var failure: String?
+    /// When the last picture came and whether the stream has ended since: a frozen picture is told with its age.
+    @State private var lastFrameMs: Int64 = 0
+    @State private var cut = false
+
+    private func millis(_ date: Date = Date()) -> Int64 { Int64(date.timeIntervalSince1970 * 1000) }
 
     var body: some View {
         ZStack {
@@ -27,6 +32,13 @@ struct MjpegView: View {
             if let image { Image(uiImage: image).resizable().scaledToFit() }
             else if let failure { Text(failure).font(.caption).foregroundColor(Forge.danger).multilineTextAlignment(.center).padding(6) }
             else { ProgressView().tint(Forge.amber) }
+        }
+        .overlay(alignment: .bottom) {
+            TimelineView(.periodic(from: .now, by: 1)) { time in
+                if image != nil, let seconds = stalledVideoS(lastFrameMs: lastFrameMs, nowMs: max(millis(time.date), lastFrameMs), cut: cut) {
+                    Text(model.trf("Sin vídeo desde hace %d s", seconds)).font(.caption).foregroundColor(Forge.danger).padding(4).background(Forge.raised)
+                }
+            }
         }
         .task(id: url) { await run() }
     }
@@ -46,7 +58,7 @@ struct MjpegView: View {
                 for try await byte in bytes {
                     chunk.append(byte)
                     if chunk.count >= 4096 {
-                        for frame in parser.feed(chunk) { if let picture = UIImage(data: frame) { image = picture; failure = nil; backoff.succeeded() } }
+                        for frame in parser.feed(chunk) { if let picture = UIImage(data: frame) { image = picture; failure = nil; lastFrameMs = millis(); cut = false; backoff.succeeded() } }
                         chunk.removeAll(keepingCapacity: true)
                     }
                 }
@@ -54,6 +66,7 @@ struct MjpegView: View {
                 if Task.isCancelled { return }
                 if image == nil { failure = (error as? FeedFailure)?.text ?? model.tr("Vídeo no disponible") }
             }
+            cut = true
             backoff.failed()
             if image == nil, failure == nil { failure = model.tr("No llegan imágenes") }
             try? await Task.sleep(nanoseconds: UInt64(backoff.delaySeconds * 1_000_000_000))

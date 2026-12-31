@@ -856,5 +856,11 @@
  "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "Der Kopf bewegt keine Düse, bis eine Person bestätigt, dass sie geparkt sind.",
  "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "Sehen Sie sich den Kopf an, bevor Sie bestätigen: alle Düsen oben und alle Drehachsen auf null. Der Server kann das nicht prüfen.",
  "El servidor ha anotado que las boquillas están aparcadas.": "Der Server hat vermerkt, dass die Düsen geparkt sind.",
- "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "Dieser Server erlaubt keine Bestätigung der Düsen vom Telefon: aktualisieren Sie ihn oder bestätigen Sie am Bedienfeld des Kopfes."
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "Dieser Server erlaubt keine Bestätigung der Düsen vom Telefon: aktualisieren Sie ihn oder bestätigen Sie am Bedienfeld des Kopfes.",
+ "La orden de detener la impresión puede no haber llegado a la impresora. Mírela y deténgala en su pantalla si sigue imprimiendo.": "Der Befehl zum Abbrechen des Drucks hat den Drucker möglicherweise nicht erreicht. Sehen Sie nach und brechen Sie auf seinem Display ab, falls er noch druckt.",
+ "El servidor no ha dado la lista de estas máquinas: se muestra la anterior.": "Der Server hat die Liste dieser Maschinen nicht geliefert: Die vorherige wird angezeigt.",
+ "Datos del cabezal de hace %d s: no son actuales.": "Kopfdaten von vor %d s: nicht aktuell.",
+ "Sin vídeo desde hace %d s": "Seit %d s kein Video",
+ "El trabajo ha fallado.": "Der Auftrag ist fehlgeschlagen.",
+ "La máquina está en alarma o en error: mírela.": "Die Maschine meldet Alarm oder einen Fehler: Sehen Sie nach."
 }
