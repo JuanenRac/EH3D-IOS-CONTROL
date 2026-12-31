@@ -81,6 +81,15 @@ IOS_ONLY.update({phrase: _LOCKED_SCREEN for phrase in (
 )})
 
 
+_LOCAL_NETWORK = "only Android has the app ask for the local network and say when it is missing; the iPhone asks by itself with the sentence of NSLocalNetworkUsageDescription"
+ANDROID_ONLY.update({phrase: _LOCAL_NETWORK for phrase in (
+    "Permiso de red local", "Permitir", "Abrir los ajustes",
+    "Tu servidor EH3D suele estar en la misma red que este teléfono (Wi-Fi). Desde Android 17 la app necesita tu permiso para conectar con él. Sin el permiso no hay conexión, ni estado de las máquinas, ni botón de parada que llegue.",
+    "En los ajustes del teléfono figura como «Dispositivos cercanos». Con una VPN o con un servidor en Internet puede no hacer falta.",
+    "Falta el permiso de red local («Dispositivos cercanos»): Android no deja a la app llegar a tu servidor. Concédalo y vuelva a conectar.",
+)})
+
+
 def load_folder(folder: Path) -> dict:
     """File name -> the JSON it holds, for the .json files of a folder."""
     return {p.name: json.loads(p.read_bytes().decode("utf-8")) for p in sorted(folder.glob("*.json"))}
