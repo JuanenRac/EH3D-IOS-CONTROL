@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.6] - Parity with the Android app
+
 - **The check of parity with the Android app knows the phrases of the local network permission (nothing changes in the iPhone app):** they are of Android only, because the iPhone asks for the local network by itself with the sentence of `NSLocalNetworkUsageDescription`.
 
 - **The parked nozzles of a head can be confirmed from the phone (needs a server that takes it from a phone; not built or tested yet, neither on a phone nor with a server or a head):** while a head node says `parked` false, its card has *Nozzles parked*; it asks to look at the head, asks for the password again (and the lock of the phone) and sends the confirmation once. It takes an operator; the password is not kept.
