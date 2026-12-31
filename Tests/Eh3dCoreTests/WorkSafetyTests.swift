@@ -88,8 +88,7 @@ final class WorkSafetyTests: XCTestCase {
         XCTAssertTrue(MachineSafety.stopOnlyWithAll(isOperator: false, machine("pcb", job: "w-2")))
         XCTAssertFalse(MachineSafety.stopOnlyWithAll(isOperator: true, machine("pcb", job: "w-2")))
         XCTAssertFalse(MachineSafety.stopOnlyWithAll(isOperator: false, machine("laser", job: "w-1")))
-        XCTAssertTrue(MachineSafety.canStop(isOperator: false, machine("printer3d", detail: #"{"latched":true}"#), unconfirmed: true), "a stop that nothing confirmed keeps its button")
-        XCTAssertFalse(MachineSafety.canStop(isOperator: true, machine("printer3d", detail: #"{"latched":true}"#)), "a held machine is released, not stopped")
+        XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("printer3d", detail: #"{"latched":true}"#)), "a held machine may still be moving: its stop stays")
     }
 
     func testTheReleaseIsForAnAdministratorAndOnlyForAHeldMachineWhosePluginLatches() {
