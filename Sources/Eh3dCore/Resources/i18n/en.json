@@ -851,5 +851,10 @@
  "La grabación ha terminado.": "The recording has ended.",
  "Un trabajo programado está en la cola, retenido: no se ha iniciado.": "A scheduled job is in the queue, held: it has not been started.",
  "Un trabajo programado se ha perdido: pasó su hora.": "A scheduled job was missed: its time passed.",
- "Un trabajo programado no se pudo poner en la cola.": "A scheduled job could not be put in the queue."
+ "Un trabajo programado no se pudo poner en la cola.": "A scheduled job could not be put in the queue.",
+ "Boquillas aparcadas": "Nozzles parked",
+ "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "The head moves no nozzle until a person confirms that they are parked.",
+ "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "Look at the head before you confirm: every nozzle up and every rotation at zero. The server cannot check it.",
+ "El servidor ha anotado que las boquillas están aparcadas.": "The server has noted that the nozzles are parked.",
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "This server does not let a phone confirm the nozzles: update it or confirm at the panel of the head."
 }

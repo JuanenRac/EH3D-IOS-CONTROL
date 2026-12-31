@@ -406,6 +406,13 @@ public final class Eh3dApi: @unchecked Sendable {
         return result
     }
 
+    /// Says that a person looked at the head and every nozzle is parked: the password typed now opens the order, which is then sent once and never repeated.
+    /// The server does not switch anything on with it.
+    public func confirmHeadParked(_ node: String, password: String) async throws {
+        _ = try await call("/auth/motion-unlock", method: "POST", body: json(["password": password]))
+        _ = try await once("/pnp/nodes/\(q(node))/parked", method: "POST", body: json(["confirm": true]))
+    }
+
     /// Switches one actuator of a head off.
     public func headActuatorOff(_ node: String, _ actuator: Int) async throws {
         _ = try await call("/pnp/nodes/\(q(node))/actuator", method: "POST", body: HeadOff.actuator(actuator))

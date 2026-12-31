@@ -851,5 +851,10 @@
  "La grabación ha terminado.": "La registrazione è terminata.",
  "Un trabajo programado está en la cola, retenido: no se ha iniciado.": "Un lavoro programmato è in coda, trattenuto: non è stato avviato.",
  "Un trabajo programado se ha perdido: pasó su hora.": "Un lavoro programmato è stato perso: la sua ora è passata.",
- "Un trabajo programado no se pudo poner en la cola.": "Non è stato possibile mettere in coda un lavoro programmato."
+ "Un trabajo programado no se pudo poner en la cola.": "Non è stato possibile mettere in coda un lavoro programmato.",
+ "Boquillas aparcadas": "Ugelli parcheggiati",
+ "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "La testa non muove nessun ugello finché una persona non conferma che sono parcheggiati.",
+ "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "Guardi la testa prima di confermare: tutti gli ugelli in alto e tutte le rotazioni a zero. Il server non può verificarlo.",
+ "El servidor ha anotado que las boquillas están aparcadas.": "Il server ha registrato che gli ugelli sono parcheggiati.",
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "Questo server non permette di confermare gli ugelli dal telefono: lo aggiorni o confermi dal pannello della testa."
 }

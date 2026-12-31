@@ -176,6 +176,20 @@ final class PnpNodesTests: XCTestCase {
         XCTAssertEqual(declared.first?.slow, PnpSlow(pollS: 20, linkLostMs: 15000, declared: true))
     }
 
+    func testOnlyANodeThatSaysParkedFalseAsksForItsNozzlesToBeConfirmed() throws {
+        func needs(_ status: String) throws -> Bool { try parsePnpNodes("{\"nodes\":[{\"id\":\"h\",\"kind\":\"head\",\"status\":" + status + "}]}")[0].needsParked }
+        XCTAssertTrue(try needs(#"{"parked":false}"#))
+        XCTAssertFalse(try needs(#"{"parked":true}"#))
+        XCTAssertFalse(try needs(#"{"parked":0}"#))
+        XCTAssertFalse(try needs(#"{"safe":true}"#))
+        XCTAssertFalse(try needs("null"))
+    }
+
+    func testTheParkedNozzlesAreConfirmedWithThePasswordFirstAndThenOnce() async throws {
+        try await phone().confirmHeadParked("head-1", password: "secret-pass")
+        XCTAssertEqual(PnpSim.asked, ["POST /api/v1/auth/motion-unlock", "POST /api/v1/pnp/nodes/head-1/parked"])
+    }
+
     func testTheCallAsksGetPnpNodesWithTheTokenAndReadsTheList() async throws {
         let nodes = try await phone().pnpNodes()
         XCTAssertEqual(nodes.count, 2)

@@ -851,5 +851,10 @@
  "La grabación ha terminado.": "記録の再生が終了しました。",
  "Un trabajo programado está en la cola, retenido: no se ha iniciado.": "予約した作業が保留のままキューに入りました。開始はしていません。",
  "Un trabajo programado se ha perdido: pasó su hora.": "予約した作業は実行されませんでした。時刻を過ぎています。",
- "Un trabajo programado no se pudo poner en la cola.": "予約した作業をキューに追加できませんでした。"
+ "Un trabajo programado no se pudo poner en la cola.": "予約した作業をキューに追加できませんでした。",
+ "Boquillas aparcadas": "ノズル退避済み",
+ "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "ノズルが退避していることを人が確認するまで、ヘッドはどのノズルも動かしません。",
+ "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "確認する前にヘッドを見てください。すべてのノズルが上にあり、すべての回転がゼロであること。サーバーは確認できません。",
+ "El servidor ha anotado que las boquillas están aparcadas.": "サーバーはノズルが退避済みであることを記録しました。",
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "このサーバーではスマートフォンからノズルを確認できません。サーバーを更新するか、ヘッドの操作パネルで確認してください。"
 }
