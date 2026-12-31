@@ -29,9 +29,15 @@ All notable changes to this project are documented here.
 - **A look for a new version that failed says that it could not look.**
 - New phrases are in the eight languages (translations not reviewed by a native speaker).
 
+### Changed
+
+- **A renewed public certificate is accepted after you confirm it, with no pairing again (this change has not been compiled or run: there is no Mac; not tried on an iPhone or a server):** when the key of a server changes and the phone's system trusts the new certificate, for a server already seen with such a certificate, the app shows the new key and asks; after the lock of the phone the new key is kept. Until then nothing is sent to the server, not even a stop. A self-signed or untrusted certificate, and a paired authority of an installation, are refused as before.
+
 ### Added
 
-- **A heater of a 3D printer can be switched off from its card (needs a server with it; this change has not been compiled or run: there is no Mac; not tried on an iPhone or a printer):** also with the printer orders switched off and on a latched machine. It takes an operator; while the machine works it is asked once. The notice of the server about a heater left on that it switched off, or could not, is told in the eight languages.
+- **A restart of the server that waits for a person can be confirmed from the home page (needs a server with it; this change has not been compiled or run: there is no Mac; not tried on an iPhone or a server):** an administrator sees why it waits and what it stops, and confirms after the lock of the phone. The confirmation is sent once and names the jobs that were on the screen.
+- **The new refusals of the server about keep-out boxes and the restart have their sentence in the eight languages**, and the copies of the settings contract and of the job warnings follow the server.
+- **A heater of a 3D printer can be switched off from its card (needs a server with it; this change has not been compiled or run: there is no Mac; not tried on an iPhone or a printer):** also with the printer orders switched off and on a latched machine, and when its target is not known. It takes an operator; while the machine works it is asked once. The notice of the server about a heater left on that it switched off, or could not, is told in the eight languages.
 - **The switch of the orders to Klipper and OctoPrint printers (needs a server with it; not tried on a phone, a server or a printer):** the page of the settings of the server draws `printer3d_lan_enabled` from the new copy of the contract, and the refusal `printer_lan_off` is told in the eight languages.
 
 ## [0.3.6] - Parity with the Android app

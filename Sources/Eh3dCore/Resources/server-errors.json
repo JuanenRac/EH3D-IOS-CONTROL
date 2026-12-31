@@ -319,6 +319,16 @@
 "ID 必须是小写字母、数字和连字符，最多 32 个字符。",
 "ID は小文字の英数字とハイフンで 32 文字までです。"
 ],
+"bad_keepout":[
+"A keep-out box of the machine does not read (name x0 y0 z0 x1 y1 z1 in mm), there are more than 100, or their margin is not from 0 to 100 mm.",
+"Una zona prohibida de la máquina no se lee (nombre x0 y0 z0 x1 y1 z1 en mm), hay más de 100 o su margen no está entre 0 y 100 mm.",
+"Una zona vietata della macchina non si legge (nome x0 y0 z0 x1 y1 z1 in mm), ce ne sono più di 100 o il loro margine non è tra 0 e 100 mm.",
+"Eine Sperrzone der Maschine ist nicht lesbar (Name x0 y0 z0 x1 y1 z1 in mm), es sind mehr als 100 oder ihr Abstand liegt nicht zwischen 0 und 100 mm.",
+"Une zone interdite de la machine est illisible (nom x0 y0 z0 x1 y1 z1 en mm), il y en a plus de 100 ou leur marge n’est pas entre 0 et 100 mm.",
+"Uma zona proibida da máquina não é legível (nome x0 y0 z0 x1 y1 z1 em mm), há mais de 100 ou a sua margem não está entre 0 e 100 mm.",
+"机器的某个禁入区域无法读取（名称 x0 y0 z0 x1 y1 z1，单位 mm）、数量超过 100 个，或其余量不在 0 到 100 mm 之间。",
+"機械の進入禁止エリアを読み取れないか（名前 x0 y0 z0 x1 y1 z1、mm）、100 個を超えているか、余裕が 0〜100 mm の範囲外です。"
+],
 "bad_light":[
 "The ring of LEDs was asked for something the node does not use (a level, a tone or sectors it does not know).",
 "Al anillo de LEDs se le pidió algo que el nodo no usa (un nivel, un tono o sectores que no conoce).",
@@ -1399,6 +1409,16 @@
 "任务所用的产物不存在，或您无权查看。",
 "タスクが使うアーティファクトが存在しないか、表示する権限がありません。"
 ],
+"no_restart_waiting":[
+"No restart of the server waits for a confirmation.",
+"Ningún reinicio del servidor espera confirmación.",
+"Nessun riavvio del server attende conferma.",
+"Kein Neustart des Servers wartet auf eine Bestätigung.",
+"Aucun redémarrage du serveur n’attend de confirmation.",
+"Nenhum reinício do servidor aguarda confirmação.",
+"没有等待确认的服务器重启。",
+"確認を待っているサーバーの再起動はありません。"
+],
 "no_work":[
 "Nothing is left to do: the program has no line to send, or everything is already done or switched off.",
 "No queda nada por hacer: el programa no tiene líneas que enviar, o todo está ya hecho o apagado.",
@@ -1958,6 +1978,16 @@
 "Outra pessoa alterou este registo. Leia-o novamente antes de guardar.",
 "其他人修改了此记录，请重新读取后再保存。",
 "ほかの人がこの記録を変更しました。保存する前に読み直してください。"
+],
+"restart_changed":[
+"What the restart stops has changed: look at it again before confirming.",
+"Lo que detiene el reinicio ha cambiado: mírelo de nuevo antes de confirmar.",
+"Ciò che il riavvio ferma è cambiato: guardalo di nuovo prima di confermare.",
+"Was der Neustart beendet, hat sich geändert: Sehen Sie es vor dem Bestätigen erneut an.",
+"Ce que le redémarrage arrête a changé : regardez-le à nouveau avant de confirmer.",
+"O que o reinício detém mudou: veja-o de novo antes de confirmar.",
+"重启将停止的内容已改变：确认前请重新查看。",
+"再起動で停止する内容が変わりました。確認する前にもう一度見てください。"
 ],
 "revision_withdrawn":[
 "The file belongs to a withdrawn revision of the project: nothing new is made from it until the revision is restored.",

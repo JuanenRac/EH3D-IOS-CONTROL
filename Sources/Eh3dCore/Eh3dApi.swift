@@ -369,6 +369,12 @@ public final class Eh3dApi: @unchecked Sendable {
     }
 
     /// Withdraws one revision, or brings it back (the owner of the project or an administrator). No file is deleted.
+    /// The restart of the server that waits for a person, or nil (an administrator only; `GET /updates`).
+    public func restartWaiting() async throws -> RestartWaiting? { parseRestartWaiting(try await call("/updates")) }
+
+    /// Confirms the restart that was on the screen (`POST /updates/restart`), sent once.
+    public func confirmRestart(_ shown: RestartWaiting) async throws { _ = try await call("/updates/restart", method: "POST", body: restartBody(shown)) }
+
     public func setRevisionWithdrawn(_ id: String, _ number: Int, withdraw: Bool) async throws {
         _ = try await call("/projects/\(q(id))/revisions/\(number)/" + (withdraw ? "withdraw" : "restore"), method: "POST", body: "{}")
     }

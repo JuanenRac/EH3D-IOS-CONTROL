@@ -20,6 +20,9 @@ final class TrustDelegate: NSObject, URLSessionDelegate {
     private let lock = NSLock()
     private var mismatchHost: String?
     private var unpairedHost: String?
+    private var renewed: RenewedCertificate?
+    /// Told of a new certificate that waits for the person; called from the queue of the connection.
+    var onRenewed: (@Sendable (RenewedCertificate) -> Void)?
     /// Set when a first-use pin is kept, so the screen can say "paired with this server".
     var onPinned: ((String, String) -> Void)?
 
@@ -30,6 +33,15 @@ final class TrustDelegate: NSObject, URLSessionDelegate {
 
     /// True once if a certificate was refused because it did not match the pin.
     func takeMismatch() -> Bool { lock.lock(); defer { lock.unlock() }; let had = mismatchHost != nil; mismatchHost = nil; return had }
+
+    /// The person accepted `shown`: true when it is still the certificate that waits, and its key is kept.
+    func acceptRenewed(_ shown: RenewedCertificate) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        guard shown == renewed else { return false }
+        pins.accept(shown)
+        renewed = nil
+        return true
+    }
 
     func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust, let trust = challenge.protectionSpace.serverTrust else {
@@ -53,21 +65,24 @@ final class TrustDelegate: NSObject, URLSessionDelegate {
                 if TrustDelegate.evaluates(trust, anchoredAt: certificate) { verified = [pin]; break }
             }
         }
-        switch pins.decide(host: host, chainPins: hashes, systemTrusts: systemTrusts, verifiedPins: verified) {
-        case .trusted:
+        let decision = pins.decide(host: host, chainPins: hashes, systemTrusts: systemTrusts, verifiedPins: verified)
+        if pins.take(decision, host: host, systemTrusts: systemTrusts) {
+            if case .firstUse(let pin) = decision { onPinned?(host, pin) }
             completionHandler(.useCredential, URLCredential(trust: trust))
-        case .firstUse(let pin):
-            pins.add(pin, for: host)
-            onPinned?(host, pin)
-            completionHandler(.useCredential, URLCredential(trust: trust))
-        case .mismatch:
-            lock.lock(); mismatchHost = host; lock.unlock()
-            completionHandler(.cancelAuthenticationChallenge, nil)
+            return
+        }
+        switch decision {
         case .unknownAuthority:
             // a private authority nobody paired with: refused; the person pairs from Settings (QR code of Studio) first
             lock.lock(); unpairedHost = host; lock.unlock()
-            completionHandler(.cancelAuthenticationChallenge, nil)
+        case .renewed(let pin):
+            let shown = RenewedCertificate(host: host, pin: pin)
+            lock.lock(); mismatchHost = host; renewed = shown; lock.unlock()
+            onRenewed?(shown)
+        default:
+            lock.lock(); mismatchHost = host; lock.unlock()
         }
+        completionHandler(.cancelAuthenticationChallenge, nil)
     }
 
     /// Evaluates the chain again with `anchor` as the only certificate it may end in: true when the leaf is signed through the chain up to it, in date, and made for the host. A certificate that is merely

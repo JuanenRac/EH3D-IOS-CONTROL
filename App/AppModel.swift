@@ -194,6 +194,12 @@ final class AppModel: ObservableObject {
     @Published var holding: String?
     private var holdTask: Task<Void, Never>?
     @Published var message: String?
+    /// The restart of the server that waits for a person; only an administrator reads it.
+    @Published var restartWaiting: RestartWaiting?
+    private var restartReadAt: Int64?
+    /// A new certificate of the server that waits for the person to accept it.
+    @Published var renewedCertificate: RenewedCertificate?
+    private var declinedCertificate: RenewedCertificate?
     /// The job the server did not go on with by itself, and its reason: the page of that job keeps it, a message that goes away is not enough.
     @Published var resumeRefused: (id: String, reason: String)?
     @Published var rememberMe = false
@@ -342,6 +348,12 @@ final class AppModel: ObservableObject {
         vault.forgetIfReinstalled(hasOtherSettings: prefs.get("origin") != nil)   // a reinstalled app does not inherit the session the Keychain kept
         vault.purgeLegacy()   // the user and the password that an earlier version kept are deleted at the first start
         rememberMe = vault.loadSession(origin: origin) != nil
+        delegate.onRenewed = { [weak self] shown in
+            Task { @MainActor in
+                guard let self, shown != self.declinedCertificate else { return }
+                self.renewedCertificate = shown
+            }
+        }
         Task { await start() }
     }
 
@@ -379,6 +391,7 @@ final class AppModel: ObservableObject {
     }
 
     func connect(host: String, port: String) {
+        declinedCertificate = nil   // the person asks again: a certificate they turned down is shown again
         guard let endpoint = ServerEndpoint.fromHostAndPort(host, port) else { message = tr("La dirección del servidor no es válida (use una dirección de la red local o https://)."); return }
         Task {
             busy = true; defer { busy = false }
@@ -402,6 +415,7 @@ final class AppModel: ObservableObject {
     }
 
     func signIn(origin address: String, name: String, password: String, remember: Bool, code: String = "") {
+        declinedCertificate = nil
         Task {
             busy = true; defer { busy = false }
             do { _ = try await doSignIn(origin: address, name: name, password: password, remember: remember, code: TwoStep.clean(code)) }
@@ -456,6 +470,7 @@ final class AppModel: ObservableObject {
     private func forgetServerData() {
         login = nil; twoStep = TwoStepState(); fleet = .empty; job = nil; head = nil; jobs = []; measure = nil; quality = nil; spindle = nil
         notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; nodeVersions = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
+        restartWaiting = nil; restartReadAt = nil
         settingsView = nil; settingsNotes = [:]; lastStates = [:]; lastWorkStates = [:]; workStale = false; link = ServerLink()
         forgetNodeUpdates()
         forgetLots()
@@ -1291,6 +1306,7 @@ final class AppModel: ObservableObject {
         guard !host.isEmpty, let parsed = PinStore.parseQr(qrText) else { return false }
         if let named = parsed.host, named.lowercased() != host.lowercased() { return false }
         let store = PinStore(prefs)
+        store.unmarkPublic(host)   // a key paired by hand is the only one accepted until it is seen in a chain the system trusts
         store.add(parsed.pin, for: host)
         objectWillChange.send()
         return store.pins(for: host).contains(parsed.pin)
@@ -1512,6 +1528,7 @@ final class AppModel: ObservableObject {
             case .jobs: jobs = try await api.jobs()
             case .notices: notices = try await readNotices()
             case .home:
+                try await readRestart()
                 // a server without plugins has none
                 // only an answer that says there is nothing empties a list; after any other failure the known one stays, told as old
                 var kept = false
@@ -1545,6 +1562,41 @@ final class AppModel: ObservableObject {
             else { link = link.succeeded(nowMs: clock()) }   // an answer of the server itself (a job that is gone) is a link that works
         } catch { link = link.failed(.unreachable, nowMs: clock()) }
     }
+
+    /// Reads the restart that waits at most every half minute; with no answer the last known stays. A login that ended (401) is for the caller.
+    private func readRestart() async throws {
+        if !canAdmin { restartWaiting = nil; return }
+        if let last = restartReadAt, clock() - last < 30_000 { return }
+        restartReadAt = clock()
+        do { restartWaiting = try await api.restartWaiting() }
+        catch let e as ApiError { if e.unauthorized { throw e } else if e.status != 0 { restartWaiting = nil } }
+    }
+
+    /// Confirms the restart that was on the screen: sent once, never repeated by itself; what the server refuses is read again and shown again.
+    func confirmRestart(_ shown: RestartWaiting) {
+        if !canAdmin || !orders.take("updates restart", nowMs: clock()) { return }
+        Task {
+            var taken = false
+            do {
+                try await api.confirmRestart(shown)
+                taken = true
+                message = tr("Reinicio pedido. Compruebe en EH3D-STUDIO que se ha hecho: un trabajo en marcha lo impide.")
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() }
+                else { message = e.status == 0 && !e.neverSent ? tr("El servidor no respondió: el reinicio puede haberse pedido. Compruébelo en EH3D-STUDIO antes de repetirlo.") : text(e) }
+            } catch { message = error.localizedDescription }
+            orders.done("updates restart", taken: taken, nowMs: clock())
+            restartReadAt = nil
+            refreshNow()
+        }
+    }
+
+    func acceptRenewedCertificate(_ shown: RenewedCertificate) {
+        renewedCertificate = nil
+        if trust.acceptRenewed(shown) { message = nil; refreshNow() }
+    }
+
+    func declineRenewedCertificate() { declinedCertificate = renewedCertificate; renewedCertificate = nil }
 
     /// Asks the view of the jobs not read yet; one that could not be read is asked again on the next look. A login that ended (401) is for the caller.
     private func readWorkChecks() async throws -> [String: WorkCheck] {

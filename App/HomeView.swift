@@ -44,6 +44,7 @@ struct HomeView: View {
                     Button { askAll = true } label: { Text(model.tr("PARAR TODAS LAS MÁQUINAS")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 10) }
                         .prominent(danger: true).tint(Forge.danger)
                 }
+                if let waiting = model.restartWaiting { RestartWaitingCard(model: model, waiting: waiting) }
                 if fleet.machines.isEmpty { Card { Text(model.offline ? model.tr("Sin conexión con el servidor.") : model.tr("El servidor no tiene máquinas todavía. Se añaden desde EH3D-STUDIO.")).foregroundColor(Forge.dim) } }
                 ForEach(fleet.machines, id: \.id) { m in MachineCard(model: model, m: m).onTapGesture { model.open(.machine(m.id)) } }
                 if !model.workMachines.isEmpty {
