@@ -43,6 +43,25 @@ public func parseStopAnswer(_ text: String) -> StopAnswer {
     return StopAnswer(kind: kind, evidence: word(json, "evidence"), detail: detail.isEmpty ? word(json, "why") : detail)
 }
 
+/// Why the printer was not restarted by a release of its latch (`printer_reset: false`), maybe with no words; nil when the answer says nothing of the kind.
+public func printerNotReset(_ text: String) -> String? {
+    guard let json = (try? JSONSerialization.jsonObject(with: Data(text.utf8))) as? [String: Any], let reset = json["printer_reset"] as? Bool, !reset else { return nil }
+    return String(((json["why"] as? String) ?? "").prefix(200))
+}
+
+/// The red line of a stop whose request failed: with no answer, an error of the server, another service on that address or a session that ended, the machine may still move.
+public func stopFailureLine(_ machineName: String, status: Int, unauthorized: Bool, code: String, _ tr: (String) -> String) -> String? {
+    unauthorized || status == 0 || status >= 500 || code == "bad_json" ? stopLostText(machineName, StopAnswer(kind: .noAnswer), tr) : nil
+}
+
+/// How long a stop may take with no answer before the screen says so.
+public let slowStopMs: UInt64 = 3_000
+
+/// The line of a stop that has had no answer for a while.
+public func slowStopText(_ machineName: String, _ tr: (String) -> String) -> String {
+    tr("PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.").replacingOccurrences(of: "%s", with: machineName)
+}
+
 /// The red line of a stop that did not arrive or may not have; nil when there is nothing to warn of.
 public func stopLostText(_ machineName: String, _ answer: StopAnswer, _ tr: (String) -> String) -> String? {
     let phrase: String
@@ -125,11 +144,12 @@ public func withStopRetry(pauseMs: UInt64 = 250, _ work: () async throws -> Void
 public struct PendingStop: Equatable {
     public let machineId: String
     public let atMs: Int64
-    public init(machineId: String, atMs: Int64) { self.machineId = machineId; self.atMs = atMs }
+    public let origin: String
+    public init(machineId: String, atMs: Int64, origin: String = "") { self.machineId = machineId; self.atMs = atMs; self.origin = origin }
 }
 
 /// The stops to send again after signing in: only those no older than `maxAgeMs`, so a late sign-in never stops a job that was started afterwards.
-public func stopsToResend(_ pending: [PendingStop], nowMs: Int64, maxAgeMs: Int64 = 120_000) -> [String] {
+public func stopsToResend(_ pending: [PendingStop], nowMs: Int64, maxAgeMs: Int64 = 120_000, origin: String = "") -> [String] {
     var seen = Set<String>()
-    return pending.filter { (0...maxAgeMs).contains(nowMs - $0.atMs) }.map { $0.machineId }.filter { seen.insert($0).inserted }
+    return pending.filter { $0.origin == origin && (0...maxAgeMs).contains(nowMs - $0.atMs) }.map { $0.machineId }.filter { seen.insert($0).inserted }
 }

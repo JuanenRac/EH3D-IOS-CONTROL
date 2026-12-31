@@ -15,6 +15,8 @@ struct TwoStepCard: View {
     @State private var password = ""
     @State private var code = ""
     @State private var noApp = false
+    /// The secret and the recovery codes are hidden as soon as the app is not the one in front, so the app switcher cannot show them.
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         if let status = model.twoStep.status {
@@ -22,7 +24,7 @@ struct TwoStepCard: View {
                 Title(model.tr("Inicio de sesión en dos pasos"))
                 if !model.twoStep.recovery.isEmpty {
                     Text(model.tr("Códigos de recuperación: guárdelos ahora, no se volverán a mostrar. Cada uno sirve una vez.")).foregroundColor(Forge.orange)
-                    Text(model.twoStep.recovery.joined(separator: "\n")).font(.body.monospaced()).foregroundColor(Forge.text).textSelection(.enabled)
+                    Text(scenePhase == .active ? model.twoStep.recovery.joined(separator: "\n") : "••••••").font(.body.monospaced()).foregroundColor(Forge.text).textSelection(.enabled)
                     Button(model.tr("Ya los he guardado")) { model.twoStepSaved() }.prominent()
                 } else if let setup = model.twoStep.setup {
                     enrolment(setup)
@@ -40,7 +42,7 @@ struct TwoStepCard: View {
         }
         if noApp { Text(model.tr("No hay ninguna app de autenticación en este teléfono: escriba la clave en la de otro aparato.")).font(.caption).foregroundColor(Forge.orange) }
         Text(model.tr("O escriba esta clave en la app de autenticación:")).font(.caption).foregroundColor(Forge.dim)
-        Text(setup.secret).font(.body.monospaced()).foregroundColor(Forge.text).textSelection(.enabled)
+        Text(scenePhase == .active ? setup.secret : "••••••").font(.body.monospaced()).foregroundColor(Forge.text).textSelection(.enabled)
         TextField(model.tr("Código de 6 cifras de la app"), text: $code).textFieldStyle(.roundedBorder).keyboardType(.numberPad).textContentType(.oneTimeCode)
         Button(model.tr("Confirmar el código")) { model.twoStepEnable(code: code); code = "" }.buttonStyle(.bordered).disabled(code.isEmpty || model.twoStep.busy)
         Button(model.tr("Cancelar")) { code = ""; model.twoStepCancel() }

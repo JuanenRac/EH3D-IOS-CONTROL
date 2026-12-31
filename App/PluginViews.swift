@@ -121,6 +121,7 @@ struct NodeVersionCard: View {
 private enum Pending: Equatable {
     case release
     case cancel(WorkJob)
+    case heaterOff(String)
 }
 
 /// The warnings of the travel check and of the loosened rules of a job.
@@ -175,6 +176,10 @@ struct WorkMachineCard: View {
             }
             if !w.heaters.isEmpty {
                 Text(model.trf("Temperaturas (°C): %s", w.heaters.map { MachineSafety.heaterText($0) }.joined(separator: " · "))).font(.caption).foregroundColor(Forge.dim)
+            }
+            ForEach(MachineSafety.heatersToSwitchOff(isOperator: model.canOperate, w), id: \.self) { heater in
+                // with nothing running it goes at once; in the middle of a print it is asked once, because the print is lost
+                Button { if busy { pending = .heaterOff(heater) } else { model.heaterOff(w, heater: heater) } } label: { Text(model.trf("Apagar calentador %s", heater)).frame(maxWidth: .infinity) }.buttonStyle(.bordered)
             }
             ForEach(Array(MachineSafety.facts(w).enumerated()), id: \.offset) { _, line in
                 Text("\(line.key): \(line.value)").font(.caption).foregroundColor(Forge.dim)
@@ -255,6 +260,9 @@ struct WorkMachineCard: View {
         }
         .confirmationDialog(askTitle(pending), isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible, presenting: pending) { ask in
             switch ask {
+            case .heaterOff(let heater):
+                Button(model.tr("APAGAR"), role: .destructive) { model.heaterOff(w, heater: heater) }
+                Button(model.tr("No apagar"), role: .cancel) {}
             case .release:
                 Button(model.tr("SOLTAR"), role: .destructive) { model.releaseWork(w) }
                 Button(model.tr("No soltar"), role: .cancel) {}

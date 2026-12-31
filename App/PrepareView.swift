@@ -69,6 +69,8 @@ struct PrepareView: View {
                 if p.work == .drill || p.work == .both { sideCard(.drill, p.drill) }
                 if p.work == .route || p.work == .both { sideCard(.route, p.route) }
                 if p.work == .gcode { gcodeCard(p) }
+                // with the question before sending switched off, what it would have said is on the page
+                if !model.confirmStart { ForEach(Array(planned(p).enumerated()), id: \.offset) { _, v in SummaryFacts(model: model, view: v) } }
                 Button { if model.confirmStart && !planned(p).isEmpty { askSend = true } else { model.sendPrepared(machineId) } } label: { Text(p.busy ? model.tr("Enviando…") : model.tr("Enviar retenido")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8) }
                     .prominent().disabled(!model.canOrder || !prepareReady(p))
                 Text(model.tr("Desde el móvil no se puede iniciar. El trabajo queda retenido hasta que se inicie en Studio o en el panel de la máquina.")).font(.caption).foregroundColor(Forge.dim)
@@ -83,6 +85,7 @@ struct PrepareView: View {
             }
         }
         .onAppear { skipText = String(model.prepare.skip) }
+        .onChange(of: model.prepare.gcode) { _ in skipText = String(model.prepare.skip) }
         // sending shows the summary of the plan (what it does, how long, how far the axes go, what looks wrong) unless the person turned it off
         .sheet(isPresented: $askSend) {
             SendSummarySheet(model: model, views: planned(p), onSend: { askSend = false; model.sendPrepared(machineId) }, onCancel: { askSend = false })

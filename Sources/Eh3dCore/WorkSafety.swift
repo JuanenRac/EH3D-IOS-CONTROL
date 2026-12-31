@@ -169,6 +169,18 @@ public enum MachineSafety {
         stopRoute(machine.plugin) != nil || (isOperator && !machine.job.isEmpty)
     }
 
+    /// The heaters a person may switch off from the card: the ones of a 3D printer with a target over 0, for an operator. A switch-off is a stop: the server takes it with the printer orders switched off and on
+    /// a latched machine, so neither the latch nor the age of the data holds it back.
+    public static func heatersToSwitchOff(isOperator: Bool, _ machine: WorkMachine) -> [String] {
+        isOperator && machine.plugin == "printer3d" ? machine.heaters.filter { $0.targetC > 0 }.map { $0.name } : []
+    }
+
+    /// The body of the order that switches one heater off (`PUT /work/machines/{id}/temperatures`).
+    public static func heaterOffBody(_ heater: String) -> String {
+        let data = (try? JSONSerialization.data(withJSONObject: ["heater": heater, "target_c": 0], options: [.sortedKeys])) ?? Data()
+        return String(decoding: data, as: UTF8.self)
+    }
+
     /// Whether to send a person who may not cancel to the stop of every machine: a job runs on a machine with no stop route of its own.
     public static func stopOnlyWithAll(isOperator: Bool, _ machine: WorkMachine) -> Bool { !isOperator && stopRoute(machine.plugin) == nil && !machine.job.isEmpty }
 

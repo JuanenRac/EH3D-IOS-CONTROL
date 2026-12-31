@@ -283,7 +283,7 @@ struct PrinterFilesBlock: View {
                     }
                 }
             }
-            .onChange(of: model.printerDownload?.machine) { machine in moving = machine == w.id }
+            .onChange(of: model.printerDownload?.url) { _ in moving = model.printerDownload?.machine == w.id }
             .fileMover(isPresented: $moving, file: model.printerDownload?.url) { result in
                 model.printerFileMoved(saved: (try? result.get()) != nil)
             }

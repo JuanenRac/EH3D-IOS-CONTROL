@@ -15,8 +15,10 @@ public struct ServerNotice: Equatable, Sendable {
     public let name: String
     public let machine: String
     public var read: Bool
-    public init(id: Int, at: Int, kind: String, name: String, machine: String, read: Bool) {
-        self.id = id; self.at = at; self.kind = kind; self.name = name; self.machine = machine; self.read = read
+    /// False only for a switching off of heaters that the printer did not take.
+    public let sent: Bool
+    public init(id: Int, at: Int, kind: String, name: String, machine: String, read: Bool, sent: Bool = true) {
+        self.id = id; self.at = at; self.kind = kind; self.name = name; self.machine = machine; self.read = read; self.sent = sent
     }
 }
 
@@ -46,7 +48,8 @@ public func parseNotices(_ text: String) -> [ServerNotice]? {
         guard let entry = value as? [String: Any], let id = (entry["id"] as? NSNumber)?.intValue, id > 0 else { return nil }
         let data = (entry["data"] as? [String: Any]) ?? [:]
         return ServerNotice(id: id, at: (entry["at"] as? NSNumber)?.intValue ?? 0, kind: (entry["kind"] as? String) ?? "",
-                            name: (data["name"] as? String) ?? "", machine: (data["machine"] as? String) ?? "", read: (entry["read"] as? Bool) ?? false)
+                            name: (data["name"] as? String) ?? "", machine: (data["machine"] as? String) ?? "", read: (entry["read"] as? Bool) ?? false,
+                            sent: (data["sent"] as? Bool) ?? true)
     }
 }
 
@@ -56,8 +59,9 @@ public func readNoticesBody(_ ids: [Int]) -> String {
 }
 
 /// The sentence of a kind of notice, as the key of the tables of languages (the server writes its title in English only).
-public func noticeSentence(_ kind: String) -> String {
+public func noticeSentence(_ kind: String, sent: Bool = true) -> String {
     switch kind {
+    case "printer.heaters_off": return sent ? "Un calentador que quedó encendido se ha apagado." : "No se ha podido apagar un calentador que quedó encendido: revise la impresora."
     case "job.waiting": return "Un trabajo espera al operario."
     case "job.done": return "Un trabajo ha terminado."
     case "job.failed": return "Un trabajo ha fallado."

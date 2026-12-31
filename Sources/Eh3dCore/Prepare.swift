@@ -142,6 +142,9 @@ public enum Prepare {
         return feeds + (text.unicodeScalars.last == "\n" ? 0 : 1)
     }
 
+    /// The start line once a file is picked: kept when there was no program yet (a resume that asks for its file), back to the first line when another program replaces one.
+    public static func lineAfterPick(before: String, line: Int) -> Int { before.isEmpty ? line : 0 }
+
     /// The `skip` to go on with after a stop: the line the job says, never beyond the program.
     public static func resumeSkip(line: Int, total: Int) -> Int { min(max(line, 0), max(total, 0)) }
 }

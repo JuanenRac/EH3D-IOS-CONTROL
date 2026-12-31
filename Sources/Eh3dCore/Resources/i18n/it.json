@@ -862,5 +862,20 @@
  "Datos del cabezal de hace %d s: no son actuales.": "Dati della testa di %d s fa: non sono aggiornati.",
  "Sin vídeo desde hace %d s": "Nessun video da %d s",
  "El trabajo ha fallado.": "Il lavoro è fallito.",
- "La máquina está en alarma o en error: mírela.": "La macchina è in allarme o in errore: controllarla."
+ "La máquina está en alarma o en error: mírela.": "La macchina è in allarme o in errore: controllarla.",
+ "Un calentador que quedó encendido se ha apagado.": "Un riscaldatore rimasto acceso è stato spento.",
+ "No se ha podido apagar un calentador que quedó encendido: revise la impresora.": "Non è stato possibile spegnere un riscaldatore rimasto acceso: controllate la stampante.",
+ "Apagar calentador %s": "Spegni il riscaldatore %s",
+ "Orden de apagar %s enviada. Mire la impresora.": "Ordine di spegnere %s inviato. Guardate la stampante.",
+ "La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.": "L’ordine di spegnimento NON è stato confermato: guardate la stampante e, se è ancora calda, toglietele la corrente.",
+ "¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.": "Spegnere questo riscaldatore? La macchina sta lavorando e la stampa può rovinarsi.",
+ "APAGAR": "SPEGNI",
+ "No apagar": "Non spegnere",
+ "La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.": "L’arresto di tutte NON ha dato risultato e l’app non conosceva nessuna macchina: non è stato possibile chiedere alcun arresto. Usate l’arresto fisico di ogni macchina.",
+ "El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.": "Il server non ha risposto: il lavoro potrebbe essere stato creato. Guardate l’elenco dei lavori prima di ripeterlo.",
+ "PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.": "ARRESTO ANCORA SENZA RISPOSTA: %s non ha risposto. Non aspettate: usate subito l’arresto fisico della macchina.",
+ "El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s": "Il blocco è stato tolto, ma la stampante NON è stata riavviata: %s",
+ "El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.": "Il server non ha risposto: la modifica potrebbe essere arrivata. Le impostazioni vengono rilette.",
+ "Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.": "Abbinate questo server con il codice QR di Studio: il suo certificato è di un’autorità propria e questo telefono non lo conosce ancora.",
+ "No se ha podido comprobar si hay una versión nueva.": "Non è stato possibile verificare se esiste una nuova versione."
 }

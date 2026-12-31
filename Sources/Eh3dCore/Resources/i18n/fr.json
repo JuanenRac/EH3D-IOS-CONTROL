@@ -862,5 +862,20 @@
  "Datos del cabezal de hace %d s: no son actuales.": "Données de la tête d'il y a %d s : elles ne sont pas actuelles.",
  "Sin vídeo desde hace %d s": "Pas de vidéo depuis %d s",
  "El trabajo ha fallado.": "Le travail a échoué.",
- "La máquina está en alarma o en error: mírela.": "La machine est en alarme ou en erreur : allez la voir."
+ "La máquina está en alarma o en error: mírela.": "La machine est en alarme ou en erreur : allez la voir.",
+ "Un calentador que quedó encendido se ha apagado.": "Un élément chauffant resté allumé a été éteint.",
+ "No se ha podido apagar un calentador que quedó encendido: revise la impresora.": "Un élément chauffant resté allumé n’a pas pu être éteint : vérifiez l’imprimante.",
+ "Apagar calentador %s": "Éteindre le chauffage %s",
+ "Orden de apagar %s enviada. Mire la impresora.": "Ordre d’éteindre %s envoyé. Regardez l’imprimante.",
+ "La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.": "L’ordre d’extinction n’a PAS pu être confirmé : regardez l’imprimante et, si elle est encore chaude, coupez son alimentation.",
+ "¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.": "Éteindre ce chauffage ? La machine travaille et l’impression peut être perdue.",
+ "APAGAR": "ÉTEINDRE",
+ "No apagar": "Ne pas éteindre",
+ "La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.": "L’arrêt général n’a donné AUCUN résultat et l’application ne connaissait aucune machine : aucun arrêt n’a pu être demandé. Utilisez l’arrêt physique de chaque machine.",
+ "El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.": "Le serveur n’a pas répondu : la tâche a peut-être été créée. Regardez la liste des tâches avant de la recommencer.",
+ "PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.": "ARRÊT TOUJOURS SANS RÉPONSE : %s n’a pas répondu. N’attendez pas : utilisez tout de suite l’arrêt physique de la machine.",
+ "El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s": "Le verrouillage a été levé, mais l’imprimante N’a PAS été redémarrée : %s",
+ "El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.": "Le serveur n’a pas répondu : la modification est peut-être arrivée. Les réglages sont relus.",
+ "Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.": "Associez ce serveur avec le code QR de Studio : son certificat vient d’une autorité propre et ce téléphone ne le connaît pas encore.",
+ "No se ha podido comprobar si hay una versión nueva.": "Impossible de vérifier s’il existe une nouvelle version."
 }

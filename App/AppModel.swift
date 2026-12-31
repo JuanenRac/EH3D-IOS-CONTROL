@@ -7,6 +7,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import Foundation
 import SwiftUI
+import UIKit
 import UserNotifications
 import Eh3dCore
 
@@ -153,17 +154,28 @@ final class AppModel: ObservableObject {
     /// True while the server does not answer (or answers as another service): what is on the screen is the last that was known.
     var offline: Bool { linkState == .offline || linkState == .wrongServer }
     /// The stops that were sent and what the fleet says of them since.
-    @Published var stopNotes: [StopNote] = []
+    @Published var stopNotes: [StopNote] = [] {
+        didSet { for note in stopNotes where !oldValue.contains(where: { $0.machineId == note.machineId && $0.outcome == note.outcome }) { announce(stopNoteLine(note)) } }
+    }
     /// The machines whose emergency stop did not reach their controller, with what to say of each: a red line that stays until the person closes it.
-    @Published var stopLost: [String: String] = [:]
+    @Published var stopLost: [String: String] = [:] {
+        didSet { for (machine, line) in stopLost where oldValue[machine] != line { announce(line) } }
+    }
     /// The machines whose last stop nothing has confirmed: their stop button stays, also while the server holds them latched.
     @Published var stopUnconfirmed: Set<String> = []
     /// The report of the last stop of every machine; it stays on screen until the person closes it.
-    @Published var stopAll: StopAllReport?
+    @Published var stopAll: StopAllReport? {
+        didSet {
+            guard let report = stopAll else { return }
+            announce(([tr("Resultado de la parada de todas")] + report.machines.map { "\($0.name): \(stopWord($0, { tr($0) }))" }).joined(separator: ". "))
+        }
+    }
     /// A stop of every machine was sent and its report has not come yet.
     @Published var stopAllWaiting = false
     /// The server gave no report: the machines were asked one by one and nothing is confirmed.
     @Published var stopAllFailed = false
+    /// Whether the stop of all that failed had machines to ask one by one.
+    @Published var stopAllAskedEach = true
     private var pendingStops: [PendingStop] = []
     /// Whether the summary of a job is shown before it starts (on by default; the person can turn it off in the settings).
     @Published var confirmStart = true
@@ -415,7 +427,7 @@ final class AppModel: ObservableObject {
         stack = []
         if stopOrigin != origin { stopLost = [:]; stopNotes = []; stopUnconfirmed = []; stopAll = nil; stopAllFailed = false; stopOrigin = origin }
         phase = .signedIn
-        let again = stopsToResend(pendingStops, nowMs: clock())
+        let again = stopsToResend(pendingStops, nowMs: clock(), origin: origin)
         pendingStops = []
         for id in again { stopping(id) { try await self.api.stopMachine(id) } }
         poll()
@@ -653,19 +665,39 @@ final class AppModel: ObservableObject {
 
     // ---- the machines of the plugins and the switches of the server
     /// The emergency stop of a machine of a plugin: one touch, no question. It says only what the server says of it: stopped, sent and not confirmed, or not delivered.
+    /// While a stop has no answer the screen says so after a few seconds; the returned task is cancelled when the answer or the failure is there, and takes its line back.
+    private func watchSlowStop(_ machineId: String, _ machineName: String) -> Task<Void, Never> {
+        let line = slowStopText(machineName, { tr($0) })
+        return Task {
+            try? await Task.sleep(nanoseconds: slowStopMs * 1_000_000)
+            if !Task.isCancelled { stopLost[machineId] = line }
+        }
+    }
+
+    private func endSlowStop(_ task: Task<Void, Never>, _ machineId: String, _ machineName: String) {
+        task.cancel()
+        if stopLost[machineId] == slowStopText(machineName, { tr($0) }) { stopLost[machineId] = nil }
+    }
+
     func emergencyStopWork(_ machine: WorkMachine) {
+        let slow = watchSlowStop(machine.id, machine.name)
         Task {
             do {
                 let reply = try await api.emergencyStopWorkReply(machine)
+                endSlowStop(slow, machine.id, machine.name)
                 if let answer = reply.answer { tellStop(machine.id, machine.name, answer) }
             }
             catch let e as ApiError {
+                endSlowStop(slow, machine.id, machine.name)
                 stopNotes.removeAll { $0.machineId == machine.id }
                 stopUnconfirmed.insert(machine.id)
+                if let line = stopFailureLine(machine.name, status: e.status, unauthorized: e.unauthorized, code: e.code, { tr($0) }) { stopLost[machine.id] = line }
                 message = (e.unauthorized || e.status == 0 || e.status >= 500 || e.code == "bad_json") ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
                 if e.unauthorized { signOut() }
             } catch {
+                endSlowStop(slow, machine.id, machine.name)
                 stopUnconfirmed.insert(machine.id)
+                stopLost[machine.id] = stopFailureLine(machine.name, status: 0, unauthorized: false, code: "", { tr($0) })
                 message = tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.")
             }
             refreshNow()
@@ -687,7 +719,30 @@ final class AppModel: ObservableObject {
     }
 
     /// Releases the latch of a machine of a plugin (an administrator; the screen has asked twice).
-    func releaseWork(_ machine: WorkMachine) { withPhoneLock { self.act { if try await self.api.releaseWork(machine) { self.message = self.tr("Se ha soltado el enclavamiento.") } } } }
+    func releaseWork(_ machine: WorkMachine) {
+        withPhoneLock {
+            self.order("release \(machine.id)") {
+                guard let answer = try await self.api.releaseWorkReply(machine) else { return }
+                if let why = printerNotReset(answer) { self.message = self.trf("El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s", why) }
+                else { self.message = self.tr("Se ha soltado el enclavamiento.") }
+            }
+        }
+    }
+
+    /// Switches one heater of a printer off. An order with no answer is told as not confirmed: the printer is still to be looked at.
+    func heaterOff(_ machine: WorkMachine, heater: String) {
+        Task {
+            do {
+                try await api.heaterOff(machine.id, heater: heater)
+                message = trf("Orden de apagar %s enviada. Mire la impresora.", heater)
+            } catch let e as ApiError {
+                let why = e.status == 0 || e.status >= 500 ? "" : " " + text(e)
+                message = tr("La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.") + why
+                if e.unauthorized { signOut() }
+            } catch { message = tr("La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.") }
+            refreshNow()
+        }
+    }
 
     /// One order to a Bambu printer, sent once; the screen has asked twice for the ones that heat, pause or stop.
     func bambuOrder(_ machine: WorkMachine, _ name: String, _ body: String) {
@@ -1119,6 +1174,7 @@ final class AppModel: ObservableObject {
         let limit = shown.maxBytes > 0 ? shown.maxBytes : printerFileFallbackMax
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let destination = folder.appendingPathComponent(safeFileName(file.name))
+        printerFileMoved(saved: false, tell: false)   // a copy whose picker was cancelled is removed before the next one
         Task {
             do {
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -1198,11 +1254,17 @@ final class AppModel: ObservableObject {
                         let words = text(error)
                         settingsNotes[setting.key] = SettingNote(ok: false, text: words)
                         message = words
+                        if mayHaveArrived(status: error.status, neverSent: error.neverSent) {
+                            message = tr("El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.")
+                            loadSettings()
+                        }
                     }
                 }
             } catch { message = error.localizedDescription }
         }
     }
+
+    private func announce(_ text: String) { UIAccessibility.post(notification: .announcement, argument: text) }
 
     func dismissMessage() { message = nil }
     /// Switching a protection off asks for the unlock; switching it on does not.
@@ -1574,6 +1636,7 @@ final class AppModel: ObservableObject {
             catch {
                 for id in bench { emergencyStop(id) }
                 for w in others { emergencyStopWork(w) }
+                stopAllAskedEach = !bench.isEmpty || !others.isEmpty
                 stopAllFailed = true
             }
             stopAllWaiting = false
@@ -1585,31 +1648,38 @@ final class AppModel: ObservableObject {
 
     /// A stop: the note says what the server answered and follows the fleet; when it does not get there the person is told plainly that the machine was NOT stopped.
     private func stopping(_ machineId: String, _ work: @escaping () async throws -> StopAnswer) {
+        let name = fleet.machine(machineId)?.name ?? machineId
+        let slow = watchSlowStop(machineId, name)
         Task {
             do {
                 var answer = StopAnswer(kind: .sent)
                 try await withStopRetry { answer = try await work() }
-                tellStop(machineId, fleet.machine(machineId)?.name ?? machineId, answer)
+                endSlowStop(slow, machineId, name)
+                tellStop(machineId, name, answer)
                 await refresh()
             } catch let e as ApiError {
                 // A stop that did not get there is said plainly in every case, also when the session is the reason (the notice stays for the sign-in screen).
                 // an answer that is not the server's (`bad_json`, another service on that address) did not stop anything either
+                endSlowStop(slow, machineId, name)
                 stopNotes.removeAll { $0.machineId == machineId }
                 stopUnconfirmed.insert(machineId)
+                if let line = stopFailureLine(name, status: e.status, unauthorized: e.unauthorized, code: e.code, { tr($0) }) { stopLost[machineId] = line }
                 message = (e.unauthorized || e.status == 0 || e.status >= 500 || e.code == "bad_json") ? tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.") : text(e)
                 if e.unauthorized {
                     // the session ended: the stop is kept for a short time and sent again after the next sign-in
                     pendingStops.removeAll { $0.machineId == machineId }
-                    pendingStops.append(PendingStop(machineId: machineId, atMs: clock()))
+                    pendingStops.append(PendingStop(machineId: machineId, atMs: clock(), origin: origin))
                     signOut()
                 }
             } catch {
+                endSlowStop(slow, machineId, name)
                 stopUnconfirmed.insert(machineId)
+                stopLost[machineId] = stopFailureLine(name, status: 0, unauthorized: false, code: "", { tr($0) })
                 message = tr("La orden de parada NO ha llegado al servidor. Use la parada física de la máquina.")
             }
         }
     }
-    func pause(_ id: String) { act { try await self.api.pause(id) } }
+    func pause(_ id: String) { order("pause \(id)") { try await self.api.pause(id) } }
 
     /// Goes on from a job that failed or was cancelled: the server made a new job from the request it kept (no file is asked for again), and it waits ready for a person to start it.
     func goOn(_ summary: JobSummary) {
@@ -1857,7 +1927,7 @@ final class AppModel: ObservableObject {
                 message = tr("El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.")
                 await refresh()
             } catch let e as ApiError {
-                if e.unauthorized { signOut() } else { message = prepareError(e) }
+                if e.unauthorized { signOut() } else { message = sendError(e); await refresh() }
             } catch { message = tr("No se pudo leer el archivo.") }
         }
     }
@@ -1872,7 +1942,7 @@ final class AppModel: ObservableObject {
                 message = tr("El archivo está retenido en la cola. Solo se puede iniciar en Studio o en el panel de la máquina.")
                 await refresh()
             } catch let e as ApiError {
-                if e.unauthorized { signOut() } else { message = prepareError(e) }
+                if e.unauthorized { signOut() } else { message = sendError(e); await refresh() }
             } catch { message = tr("No se pudo leer el archivo.") }
         }
     }
@@ -1882,6 +1952,8 @@ final class AppModel: ObservableObject {
             prepare.loading = true; defer { prepare.loading = false }
             do {
                 let picked = try read(url)
+                prepare.skip = Prepare.lineAfterPick(before: prepare.gcode, line: prepare.skip)
+                if !prepare.gcode.isEmpty { prepare.restoreOutputs = false }
                 prepare.gcodeName = picked.name; prepare.gcode = picked.text; prepare.gcodeView = nil; prepare.gcodeError = ""
                 previewGcode(machineId)
             } catch let e as ApiError { prepare.gcodeError = prepareError(e) }
@@ -1934,9 +2006,14 @@ final class AppModel: ObservableObject {
                 await refresh()
             } catch let e as ApiError {
                 if e.unauthorized { signOut() }
-                else { message = prepareError(e) + (made > 0 ? " " + tr("Lo que ya se creó queda listo en la pestaña Trabajos.") : "") }
+                else { message = sendError(e) + (made > 0 ? " " + tr("Lo que ya se creó queda listo en la pestaña Trabajos.") : ""); await refresh() }
             } catch { message = error.localizedDescription }
         }
+    }
+
+    /// A request that makes a job and got no answer may have made it: said as that, so the queue is looked at before it is repeated.
+    private func sendError(_ e: ApiError) -> String {
+        mayHaveArrived(status: e.status, neverSent: e.neverSent) ? tr("El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.") : prepareError(e)
     }
 
     private func prepareError(_ e: ApiError) -> String {
@@ -1951,7 +2028,7 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func measureTable(_ machineId: String) { act { self.measure = try await self.api.measure(machineId) } }
+    func measureTable(_ machineId: String) { let here = page; act { let found = try await self.api.measure(machineId); if self.page == here { self.measure = found } } }
     func streamURL(_ machineId: String) -> URL? { api.streamURL(machineId) }
     /// The camera address with a ticket in it, asked just before the stream is opened.
     func ticketURL(_ url: URL) async -> URL? { try? await api.withTicket(url) }
@@ -1964,7 +2041,8 @@ final class AppModel: ObservableObject {
         if qualityBusy { return }
         qualityBusy = true
         Task {
-            do { quality = try await api.inspect(machineId, light: light, holeMm: holeMm); await refresh() }
+            let here = page
+            do { let found = try await api.inspect(machineId, light: light, holeMm: holeMm); if page == here { quality = found }; await refresh() }
             catch let e as ApiError { if e.unauthorized { signOut() } else { message = text(e) } } catch { message = error.localizedDescription }
             qualityBusy = false
         }
@@ -1975,7 +2053,8 @@ final class AppModel: ObservableObject {
 
     /// Chooses the spindle of the machine (`original`, `vfd` or empty for none) and/or what the server does with a job that asks for more (`reject` or `warn`).
     func setSpindle(_ machineId: String, spindle: String?, guardMode: String?) {
-        withPhoneLock { self.act { self.spindle = try await self.api.setSpindle(machineId, spindle: spindle, guardMode: guardMode) } }
+        let here = page
+        withPhoneLock { self.act { let found = try await self.api.setSpindle(machineId, spindle: spindle, guardMode: guardMode); if self.page == here { self.spindle = found } } }
     }
 
     func choose(language code: String) { translator.select(code); language = translator.language; prefs.put("language", code) }
@@ -1996,6 +2075,7 @@ final class AppModel: ObservableObject {
     }
 
     private func text(_ e: ApiError) -> String {
+        if e.status == 0 && trust.takeUnpaired() { return tr("Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.") }
         if e.status == 0 && trust.takeMismatch() { return tr("El certificado del servidor no es el que se guardó la primera vez: no se conecta.") }
         if e.status == 0 { return tr("No se alcanza el servidor. Compruebe la dirección y que el teléfono está en la misma red.") }
         if e.code == "totp_required" { return tr("Introduzca el código de su aplicación de autenticación.") }

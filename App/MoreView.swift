@@ -78,6 +78,7 @@ struct MoreView: View {
     @ObservedObject var model: AppModel
     @State private var latest: String?
     @State private var checking = false
+    @State private var checkFailed = false
 
     private var installed: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.1" }
 
@@ -129,6 +130,7 @@ struct MoreView: View {
                         Text(model.trf("Hay una versión nueva: %s", latest)).foregroundColor(Forge.amber)
                         Link(model.tr("Descargar e instalar"), destination: URL(string: "https://github.com/JuanenRac/EH3D-IOS-CONTROL/releases/latest")!)
                     } else if latest != nil { Text(model.tr("Está al día.")).foregroundColor(Forge.green) }
+                    else if checkFailed { Text(model.tr("No se ha podido comprobar si hay una versión nueva.")).foregroundColor(Forge.orange) }
                     Button(latest == nil ? model.tr("Buscar actualizaciones") : model.tr("Buscar de nuevo")) { Task { await check() } }.buttonStyle(.bordered).disabled(checking)
                 }
                 Card {
@@ -183,8 +185,8 @@ struct MoreView: View {
         checking = true; defer { checking = false }
         guard let url = URL(string: "https://api.github.com/repos/JuanenRac/EH3D-IOS-CONTROL/releases/latest") else { return }
         var r = URLRequest(url: url); r.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept"); r.setValue("EH3D-IOS-CONTROL/\(installed)", forHTTPHeaderField: "User-Agent")
-        if let (data, _) = try? await URLSession.shared.data(for: r), let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let tag = j["tag_name"] as? String { latest = tag.hasPrefix("v") ? String(tag.dropFirst()) : tag }
-        else { latest = installed }
+        if let (data, _) = try? await URLSession.shared.data(for: r), let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let tag = j["tag_name"] as? String { latest = tag.hasPrefix("v") ? String(tag.dropFirst()) : tag; checkFailed = false }
+        else { latest = nil; checkFailed = true }
     }
 }
 

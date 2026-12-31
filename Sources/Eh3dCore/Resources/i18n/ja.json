@@ -862,5 +862,20 @@
  "Datos del cabezal de hace %d s: no son actuales.": "ヘッドのデータは %d 秒前のものです。最新ではありません。",
  "Sin vídeo desde hace %d s": "%d 秒間映像がありません",
  "El trabajo ha fallado.": "ジョブが失敗しました。",
- "La máquina está en alarma o en error: mírela.": "機械がアラームまたはエラーの状態です。確認してください。"
+ "La máquina está en alarma o en error: mírela.": "機械がアラームまたはエラーの状態です。確認してください。",
+ "Un calentador que quedó encendido se ha apagado.": "つけたままのヒーターを切りました。",
+ "No se ha podido apagar un calentador que quedó encendido: revise la impresora.": "つけたままのヒーターを切れませんでした。プリンターを確認してください。",
+ "Apagar calentador %s": "ヒーター %s を切る",
+ "Orden de apagar %s enviada. Mire la impresora.": "%s を切る指示を送りました。プリンターを見てください。",
+ "La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.": "電源を切る指示は確認できませんでした。プリンターを見て、まだ熱い場合は電源を遮断してください。",
+ "¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.": "このヒーターを切りますか？機械は動作中で、造形が失敗するおそれがあります。",
+ "APAGAR": "電源を切る",
+ "No apagar": "切らない",
+ "La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.": "全停止の結果が得られず、アプリはどの機械も把握していませんでした。停止は一つも要求できていません。各機械の物理的な停止装置を使ってください。",
+ "El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.": "サーバーから応答がありません。ジョブは作成された可能性があります。繰り返す前にジョブの一覧を確認してください。",
+ "PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.": "停止の応答がまだありません：%s から返事がありません。待たずに、機械の物理的な停止装置を今すぐ使ってください。",
+ "El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s": "ロックは解除されましたが、プリンターは再起動していません：%s",
+ "El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.": "サーバーから応答がありません。変更は届いた可能性があります。設定を読み直します。",
+ "Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.": "Studio の QR コードでこのサーバーをペアリングしてください。証明書は独自の認証局のもので、この端末はまだ認識していません。",
+ "No se ha podido comprobar si hay una versión nueva.": "新しいバージョンがあるか確認できませんでした。"
 }

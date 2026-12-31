@@ -862,5 +862,20 @@
  "Datos del cabezal de hace %d s: no son actuales.": "加工头数据为 %d 秒前的数据：不是当前值。",
  "Sin vídeo desde hace %d s": "已 %d 秒没有视频",
  "El trabajo ha fallado.": "作业失败。",
- "La máquina está en alarma o en error: mírela.": "机器处于报警或错误状态：请查看。"
+ "La máquina está en alarma o en error: mírela.": "机器处于报警或错误状态：请查看。",
+ "Un calentador que quedó encendido se ha apagado.": "一个遗留开启的加热器已关闭。",
+ "No se ha podido apagar un calentador que quedó encendido: revise la impresora.": "一个遗留开启的加热器无法关闭：请检查打印机。",
+ "Apagar calentador %s": "关闭加热器 %s",
+ "Orden de apagar %s enviada. Mire la impresora.": "已发送关闭 %s 的指令。请查看打印机。",
+ "La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.": "关闭指令未能得到确认：请查看打印机，如果仍然很烫，请切断电源。",
+ "¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.": "要关闭此加热器吗？机器正在工作，打印件可能报废。",
+ "APAGAR": "关闭",
+ "No apagar": "不关闭",
+ "La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.": "全部停止没有得到任何结果，且应用不知道任何机器：无法请求任何停止。请使用每台机器的物理急停。",
+ "El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.": "服务器没有响应：作业可能已创建。重复之前请查看作业列表。",
+ "PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.": "停止仍无响应：%s 没有回应。不要等待：请立即使用机器的物理急停。",
+ "El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s": "锁定已解除，但打印机没有重启：%s",
+ "El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.": "服务器没有响应：更改可能已送达。正在重新读取设置。",
+ "Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.": "请用 Studio 的二维码配对此服务器：它的证书来自自有机构，本手机尚不认识。",
+ "No se ha podido comprobar si hay una versión nueva.": "无法检查是否有新版本。"
 }

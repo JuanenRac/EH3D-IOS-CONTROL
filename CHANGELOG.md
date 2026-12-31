@@ -14,10 +14,24 @@ All notable changes to this project are documented here.
 - **Nothing of a server stays on screen after the session ends**, also when it expires; the warnings of a stop are cleared on signing in to another server.
 - **Drill diameters of a file in inches are shown in millimetres**, and without a unit when the file declares none.
 - **Notices are shown with the app open and also cover the machines of the plugins:** a job of the queue that ends or fails and a machine in alarm are told.
+- **A stop that failed on the way keeps a red line of its own machine**, so that the answer of another stop does not cover it, and the app says so when it knew no machine to ask one by one. A stop kept from an ended session is only sent again to the same server. VoiceOver announces how a stop ended.
+- **A stop that has no answer after 3 seconds says so**, while it goes on waiting.
+- **A release of the latch that did not restart the printer says so**, and it is sent only once.
+- **A job whose answer was lost may exist:** the app says to look at the list of jobs before repeating it, and reads it again. A pause whose answer was lost is told like any other order.
+- **A setting whose answer was lost** is said to be unknown and the settings are read again.
+- **A server that is not paired yet** is told apart from one whose certificate changed.
+- **A measure, an inspection or a spindle reading that arrives late** is shown only on the page that asked for it.
+- **A downloaded printer file replaces the previous copy**, and the file that was just downloaded is the one offered.
+- **Picking another program starts it from its first line.**
+- **With the question before sending switched off, the warnings of the job are on the page.**
+- **A huge number from the server in a list of laser objects or folder projects no longer closes the app.**
+- **The secret and the recovery codes of the second step are hidden while the app is not in front.**
+- **A look for a new version that failed says that it could not look.**
 - New phrases are in the eight languages (translations not reviewed by a native speaker).
 
 ### Added
 
+- **A heater of a 3D printer can be switched off from its card (needs a server with it; this change has not been compiled or run: there is no Mac; not tried on an iPhone or a printer):** also with the printer orders switched off and on a latched machine. It takes an operator; while the machine works it is asked once. The notice of the server about a heater left on that it switched off, or could not, is told in the eight languages.
 - **The switch of the orders to Klipper and OctoPrint printers (needs a server with it; not tried on a phone, a server or a printer):** the page of the settings of the server draws `printer3d_lan_enabled` from the new copy of the contract, and the refusal `printer_lan_off` is told in the eight languages.
 
 ## [0.3.6] - Parity with the Android app

@@ -862,5 +862,20 @@
  "Datos del cabezal de hace %d s: no son actuales.": "Head data from %d s ago: it is not current.",
  "Sin vídeo desde hace %d s": "No video for %d s",
  "El trabajo ha fallado.": "The job has failed.",
- "La máquina está en alarma o en error: mírela.": "The machine is in alarm or in error: look at it."
+ "La máquina está en alarma o en error: mírela.": "The machine is in alarm or in error: look at it.",
+ "Un calentador que quedó encendido se ha apagado.": "A heater left on has been switched off.",
+ "No se ha podido apagar un calentador que quedó encendido: revise la impresora.": "A heater left on could not be switched off: check the printer.",
+ "Apagar calentador %s": "Switch off heater %s",
+ "Orden de apagar %s enviada. Mire la impresora.": "Order to switch off %s sent. Look at the printer.",
+ "La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.": "The switch-off order could NOT be confirmed: look at the printer and, if it is still hot, cut its power.",
+ "¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.": "Switch this heater off? The machine is working and the print may be ruined.",
+ "APAGAR": "SWITCH OFF",
+ "No apagar": "Do not switch off",
+ "La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.": "The stop of all gave NO result and the app knew no machine: no stop could be asked. Use the physical stop of every machine.",
+ "El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.": "The server did not answer: the job may have been created. Look at the list of jobs before you repeat it.",
+ "PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.": "STOP STILL UNANSWERED: %s has not answered. Do not wait: use the physical stop of the machine now.",
+ "El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s": "The latch has been released, but the printer was NOT restarted: %s",
+ "El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.": "The server did not answer: the change may have arrived. The settings are read again.",
+ "Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.": "Pair this server with the QR code of Studio: its certificate is from an authority of its own and this phone does not know it yet.",
+ "No se ha podido comprobar si hay una versión nueva.": "It could not be checked whether there is a new version."
 }

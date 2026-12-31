@@ -862,5 +862,20 @@
  "Datos del cabezal de hace %d s: no son actuales.": "Dados da cabeça de há %d s: não são atuais.",
  "Sin vídeo desde hace %d s": "Sem vídeo há %d s",
  "El trabajo ha fallado.": "O trabalho falhou.",
- "La máquina está en alarma o en error: mírela.": "A máquina está em alarme ou em erro: veja-a."
+ "La máquina está en alarma o en error: mírela.": "A máquina está em alarme ou em erro: veja-a.",
+ "Un calentador que quedó encendido se ha apagado.": "Um aquecedor que ficou ligado foi desligado.",
+ "No se ha podido apagar un calentador que quedó encendido: revise la impresora.": "Não foi possível desligar um aquecedor que ficou ligado: verifique a impressora.",
+ "Apagar calentador %s": "Desligar o aquecedor %s",
+ "Orden de apagar %s enviada. Mire la impresora.": "Ordem para desligar %s enviada. Veja a impressora.",
+ "La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.": "NÃO foi possível confirmar a ordem de desligar: veja a impressora e, se continuar quente, corte-lhe a corrente.",
+ "¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.": "Desligar este aquecedor? A máquina está a trabalhar e a impressão pode estragar-se.",
+ "APAGAR": "DESLIGAR",
+ "No apagar": "Não desligar",
+ "La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.": "A paragem de todas NÃO deu resultado e a aplicação não conhecia nenhuma máquina: não foi possível pedir nenhuma paragem. Use a paragem física de cada máquina.",
+ "El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.": "O servidor não respondeu: o trabalho pode ter sido criado. Veja a lista de trabalhos antes de o repetir.",
+ "PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.": "PARAGEM AINDA SEM RESPOSTA: %s não respondeu. Não espere: use já a paragem física da máquina.",
+ "El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s": "O encravamento foi libertado, mas a impressora NÃO foi reiniciada: %s",
+ "El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.": "O servidor não respondeu: a alteração pode ter chegado. As definições são lidas de novo.",
+ "Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.": "Emparelhe este servidor com o código QR do Studio: o certificado é de uma autoridade própria e este telemóvel ainda não o conhece.",
+ "No se ha podido comprobar si hay una versión nueva.": "Não foi possível verificar se há uma versão nova."
 }

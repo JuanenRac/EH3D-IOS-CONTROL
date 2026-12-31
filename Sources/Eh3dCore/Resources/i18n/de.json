@@ -862,5 +862,20 @@
  "Datos del cabezal de hace %d s: no son actuales.": "Kopfdaten von vor %d s: nicht aktuell.",
  "Sin vídeo desde hace %d s": "Seit %d s kein Video",
  "El trabajo ha fallado.": "Der Auftrag ist fehlgeschlagen.",
- "La máquina está en alarma o en error: mírela.": "Die Maschine meldet Alarm oder einen Fehler: Sehen Sie nach."
+ "La máquina está en alarma o en error: mírela.": "Die Maschine meldet Alarm oder einen Fehler: Sehen Sie nach.",
+ "Un calentador que quedó encendido se ha apagado.": "Ein eingeschaltet gebliebener Heizer wurde ausgeschaltet.",
+ "No se ha podido apagar un calentador que quedó encendido: revise la impresora.": "Ein eingeschaltet gebliebener Heizer konnte nicht ausgeschaltet werden: Prüfen Sie den Drucker.",
+ "Apagar calentador %s": "Heizer %s ausschalten",
+ "Orden de apagar %s enviada. Mire la impresora.": "Befehl zum Ausschalten von %s gesendet. Sehen Sie am Drucker nach.",
+ "La orden de apagar NO se ha podido confirmar: mire la impresora y, si sigue caliente, córtele la corriente.": "Der Ausschaltbefehl konnte NICHT bestätigt werden: Sehen Sie am Drucker nach und trennen Sie ihn vom Strom, wenn er noch heiß ist.",
+ "¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.": "Diesen Heizer ausschalten? Die Maschine arbeitet und der Druck kann verdorben werden.",
+ "APAGAR": "AUSSCHALTEN",
+ "No apagar": "Nicht ausschalten",
+ "La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.": "Der Stopp aller Maschinen hat KEIN Ergebnis geliefert und die App kannte keine Maschine: Es konnte kein Stopp angefordert werden. Benutzen Sie den Not-Aus jeder Maschine.",
+ "El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.": "Der Server hat nicht geantwortet: Der Auftrag wurde möglicherweise angelegt. Sehen Sie in der Auftragsliste nach, bevor Sie ihn wiederholen.",
+ "PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.": "STOPP NOCH OHNE ANTWORT: %s hat nicht geantwortet. Warten Sie nicht: Benutzen Sie jetzt den Not-Aus der Maschine.",
+ "El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s": "Die Verriegelung wurde gelöst, aber der Drucker wurde NICHT neu gestartet: %s",
+ "El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.": "Der Server hat nicht geantwortet: Die Änderung ist möglicherweise angekommen. Die Einstellungen werden neu gelesen.",
+ "Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.": "Koppeln Sie diesen Server mit dem QR-Code aus Studio: Sein Zertifikat stammt von einer eigenen Zertifizierungsstelle, und dieses Telefon kennt es noch nicht.",
+ "No se ha podido comprobar si hay una versión nueva.": "Es konnte nicht geprüft werden, ob es eine neue Version gibt."
 }
