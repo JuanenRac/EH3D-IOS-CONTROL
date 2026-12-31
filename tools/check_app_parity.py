@@ -98,6 +98,24 @@ ANDROID_ONLY.update({phrase: _WATCH for phrase in (
 )})
 
 
+# fixes that the iPhone app has first: not a difference of the system. The Android app is to get them; then these lines are removed
+_TO_PORT = "a fix of the iPhone app that the Android app does not have yet: to be ported (docs/PLATFORM_DIFFERENCES.md)"
+IOS_ONLY.update({phrase: _TO_PORT for phrase in (
+    "Datos del cabezal de hace %d s: no son actuales.",
+    "Sin vídeo desde hace %d s",
+    "El servidor no ha dado la lista de estas máquinas: se muestra la anterior.",
+    "El trabajo ha fallado.",
+    "La máquina está en alarma o en error: mírela.",
+    "PARADA AÚN SIN RESPUESTA: %s no ha contestado. No espere: use ya la parada física de la máquina.",
+    "La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.",
+    "La orden de detener la impresión puede no haber llegado a la impresora. Mírela y deténgala en su pantalla si sigue imprimiendo.",
+    "El enclavamiento se ha soltado, pero la impresora NO se ha reiniciado: %s",
+    "El servidor no respondió: el trabajo puede haberse creado. Mire la lista de trabajos antes de repetirlo.",
+    "El servidor no respondió: el cambio puede haber llegado. Los ajustes se vuelven a leer.",
+    "Empareje este servidor con el código QR de Studio: su certificado es de una autoridad propia y este teléfono aún no lo conoce.",
+)})
+
+
 def load_folder(folder: Path) -> dict:
     """File name -> the JSON it holds, for the .json files of a folder."""
     return {p.name: json.loads(p.read_bytes().decode("utf-8")) for p in sorted(folder.glob("*.json"))}
