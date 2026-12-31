@@ -194,7 +194,7 @@ public final class Eh3dApi: @unchecked Sendable {
         }
     }
 
-    private func json(_ pairs: [String: String]) -> String {
+    private func json(_ pairs: [String: Any]) -> String {
         (try? JSONSerialization.data(withJSONObject: pairs)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
 
