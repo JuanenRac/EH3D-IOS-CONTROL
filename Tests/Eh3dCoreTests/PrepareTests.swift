@@ -60,7 +60,7 @@ final class PrepareTests: XCTestCase {
     }
 
     func testTheDiametersAnExcellonFileDeclaresAreRead() {
-        let ncd = "M48\nINCH\nT1C0.8\nT02C1.0\nT3C.9\n%\nT1\nX1000Y1000\n"
+        let ncd = "M48\nMETRIC\nT1C0.8\nT02C1.0\nT3C.9\n%\nT1\nX1000Y1000\n"
         XCTAssertEqual(Prepare.declaredDiameters(ncd), [1: 0.8, 2: 1.0, 3: 0.9])
         XCTAssertTrue(Prepare.declaredDiameters("%\nT01\nX1000Y1000\n").isEmpty)
     }

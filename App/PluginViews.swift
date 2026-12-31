@@ -279,6 +279,7 @@ struct WorkMachineCard: View {
         switch ask {
         case .release: return model.tr("Soltar el enclavamiento")
         case .cancel: return model.tr("Cancelar")
+        case .heaterOff(let heater): return model.trf("Apagar calentador %s", heater)
         case nil: return ""
         }
     }
@@ -287,6 +288,7 @@ struct WorkMachineCard: View {
         switch ask {
         case .release: return model.tr("¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.")
         case .cancel(let job): return model.tr("¿Cancelar este trabajo?") + "\n\n" + (job.name.isEmpty ? job.id : job.name)
+        case .heaterOff: return model.tr("¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.")
         }
     }
 }

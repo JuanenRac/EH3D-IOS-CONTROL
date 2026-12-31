@@ -167,7 +167,8 @@ final class AppModel: ObservableObject {
     @Published var stopAll: StopAllReport? {
         didSet {
             guard let report = stopAll else { return }
-            announce(([tr("Resultado de la parada de todas")] + report.machines.map { "\($0.name): \(stopWord($0, { tr($0) }))" }).joined(separator: ". "))
+            let lines = report.machines.map { machine -> String in "\(machine.name): \(stopWord(machine, { tr($0) }))" }
+            announce(([tr("Resultado de la parada de todas")] + lines).joined(separator: ". "))
         }
     }
     /// A stop of every machine was sent and its report has not come yet.
@@ -349,7 +350,7 @@ final class AppModel: ObservableObject {
         vault.purgeLegacy()   // the user and the password that an earlier version kept are deleted at the first start
         rememberMe = vault.loadSession(origin: origin) != nil
         delegate.onRenewed = { [weak self] shown in
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 guard let self, shown != self.declinedCertificate else { return }
                 self.renewedCertificate = shown
             }

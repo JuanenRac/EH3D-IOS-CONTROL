@@ -52,7 +52,9 @@ private final class PnpSim: URLProtocol {
         PnpSim.lock.unlock()
         var status = 200
         var text = PnpSim.answer
-        if url.path != "/api/v1/pnp/nodes" { status = 404; text = #"{"error":"not_found"}"# }
+        // the unlock and the confirmation of the parked nozzles are taken
+        if url.path == "/api/v1/auth/motion-unlock" || url.path.hasSuffix("/parked") { text = "{}" }
+        else if url.path != "/api/v1/pnp/nodes" { status = 404; text = #"{"error":"not_found"}"# }
         else if off { status = 501; text = #"{"error":"pnp_nodes_off","detail":"the nodes are off"}"# }
         let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
