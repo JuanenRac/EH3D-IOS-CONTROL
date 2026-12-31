@@ -209,7 +209,7 @@ public func parseNodeVersions(_ body: String) throws -> [NodeVersion] {
     }
 }
 
-/// A feeder or head node of a pick-and-place machine as `GET /pnp/nodes` lists it. The phone only reads them (EH3D-STUDIO registers, changes and removes them). `ready` is the verdict of the server:
+/// A feeder or head node of a pick-and-place machine as `GET /pnp/nodes` lists it. The phone reads them, and the one order about a node is the confirmation of the parked nozzles (EH3D-STUDIO registers, changes and removes them). `ready` is the verdict of the server:
 /// only the healths `ok` and `warn` are ready and every other one is not, so an answer that does not say is not ready. The token of a node never comes in the answer (the server sends `********`) and is
 /// not read here. `facts` are the few numbers the node said last, as lines of text. `slow` is the warning of the server when it asks the node too slowly to keep it out of its safe state.
 public struct PnpNode: Equatable, Sendable {
@@ -225,9 +225,11 @@ public struct PnpNode: Equatable, Sendable {
     public let simulatorOnly: Bool
     public let facts: [DetailLine]
     public let slow: PnpSlow?
-    public init(id: String, kind: String, name: String, address: String, machine: String, enabled: Bool, health: String, ready: Bool, lastError: String, simulatorOnly: Bool, facts: [DetailLine], slow: PnpSlow? = nil) {
+    /// True only when the node says `status.parked` false: a head that moves no nozzle until a person confirms. A status without the key is a firmware that does not ask.
+    public var needsParked: Bool
+    public init(id: String, kind: String, name: String, address: String, machine: String, enabled: Bool, health: String, ready: Bool, lastError: String, simulatorOnly: Bool, facts: [DetailLine], slow: PnpSlow? = nil, needsParked: Bool = false) {
         self.id = id; self.kind = kind; self.name = name; self.address = address; self.machine = machine; self.enabled = enabled
-        self.health = health; self.ready = ready; self.lastError = lastError; self.simulatorOnly = simulatorOnly; self.facts = facts; self.slow = slow
+        self.health = health; self.ready = ready; self.lastError = lastError; self.simulatorOnly = simulatorOnly; self.facts = facts; self.slow = slow; self.needsParked = needsParked
     }
 }
 
@@ -265,6 +267,8 @@ public func parsePnpNodes(_ body: String) throws -> [PnpNode] {
     let slow = slowWarnings(root)
     return list.compactMap { $0 as? Json }.filter { !text($0, "id").isEmpty }.map { n in
         var facts: [DetailLine] = []
+        let parked = (n["status"] as? Json)?["parked"] as? NSNumber
+        let needsParked = parked.map { String(cString: $0.objCType) == "c" && !$0.boolValue } ?? false
         if let status = n["status"] as? Json {
             for key in pnpFactKeys {
                 guard let value = status[key], !(value is NSNull) else { continue }
@@ -274,7 +278,7 @@ public func parsePnpNodes(_ body: String) throws -> [PnpNode] {
         let enabled = (n["enabled"] as? NSNumber).map { $0.boolValue } ?? true
         return PnpNode(id: text(n, "id"), kind: text(n, "kind"), name: text(n, "name", text(n, "id")), address: text(n, "address"), machine: text(n, "machine"), enabled: enabled,
                        health: text(n, "health", "unknown"), ready: isTrue(n["ready"]), lastError: text(n, "last_error"),
-                       simulatorOnly: text(n, "evidence") == "simulator" || isTrue(n["simulator_only"]), facts: facts, slow: slow[text(n, "id")])
+                       simulatorOnly: text(n, "evidence") == "simulator" || isTrue(n["simulator_only"]), facts: facts, slow: slow[text(n, "id")], needsParked: needsParked)
     }
 }
 

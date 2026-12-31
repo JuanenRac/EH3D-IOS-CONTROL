@@ -217,6 +217,8 @@ final class AppModel: ObservableObject {
     @Published var positions: [String: CncPosition] = [:]
     /// The feeder and head nodes of the pick-and-place machines, read only; empty while the server has none or has the nodes switched off.
     @Published var pnpNodes: [PnpNode] = []
+    /// The heads whose confirmation of the parked nozzles is on its way, so that it is not sent twice.
+    @Published var parkedSending: Set<String> = []
     /// The firmware versions of the nodes, read only; empty while the server does not read them or does not have the route.
     @Published var nodeVersions: [NodeVersion] = []
     /// The firmware updates of the drilling nodes, read only; nil while the page has nothing to show (not an administrator, or a server without them).
@@ -1042,6 +1044,27 @@ final class AppModel: ObservableObject {
         headOutputs[node]?.check = nil
         headStep(node) {
             if let result = try await self.api.headSwitchOn(node, password: password, order: order) { self.headOutputs[node]?.check = result }
+        }
+    }
+
+    /// Sent once, after the person looked at the head, confirmed and typed the password, which is not kept.
+    func headParked(_ node: String, password: String) {
+        if !canOrder || password.isEmpty || parkedSending.contains(node) { return }
+        parkedSending.insert(node)
+        Task {
+            defer { parkedSending.remove(node) }
+            do {
+                try await api.confirmHeadParked(node, password: password)
+                if login != nil {
+                    if let i = pnpNodes.firstIndex(where: { $0.id == node }) { pnpNodes[i].needsParked = false }
+                    message = tr("El servidor ha anotado que las boquillas están aparcadas.")
+                }
+            }
+            catch let e as ApiError {
+                if e.unauthorized { signOut(); return }
+                message = e.code == "phone_start_refused" ? tr("Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.") : text(e)
+            }
+            catch { message = error.localizedDescription }
         }
     }
 

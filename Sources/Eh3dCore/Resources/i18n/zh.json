@@ -851,5 +851,10 @@
  "La grabación ha terminado.": "录制数据已播放完毕。",
  "Un trabajo programado está en la cola, retenido: no se ha iniciado.": "一个定时任务已在队列中暂缓：尚未启动。",
  "Un trabajo programado se ha perdido: pasó su hora.": "一个定时任务已错过：时间已过。",
- "Un trabajo programado no se pudo poner en la cola.": "一个定时任务无法放入队列。"
+ "Un trabajo programado no se pudo poner en la cola.": "一个定时任务无法放入队列。",
+ "Boquillas aparcadas": "吸嘴已归位",
+ "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "在有人确认吸嘴已归位之前,贴装头不会移动任何吸嘴。",
+ "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "确认前请查看贴装头:所有吸嘴处于上位,所有旋转轴归零。服务器无法检查。",
+ "El servidor ha anotado que las boquillas están aparcadas.": "服务器已记录吸嘴已归位。",
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "此服务器不允许用手机确认吸嘴:请更新服务器,或在贴装头面板上确认。"
 }

@@ -851,5 +851,10 @@
  "La grabación ha terminado.": "Die Aufzeichnung ist zu Ende.",
  "Un trabajo programado está en la cola, retenido: no se ha iniciado.": "Ein geplanter Auftrag steht angehalten in der Warteschlange: Er wurde nicht gestartet.",
  "Un trabajo programado se ha perdido: pasó su hora.": "Ein geplanter Auftrag wurde verpasst: Seine Zeit ist verstrichen.",
- "Un trabajo programado no se pudo poner en la cola.": "Ein geplanter Auftrag konnte nicht eingereiht werden."
+ "Un trabajo programado no se pudo poner en la cola.": "Ein geplanter Auftrag konnte nicht eingereiht werden.",
+ "Boquillas aparcadas": "Düsen geparkt",
+ "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "Der Kopf bewegt keine Düse, bis eine Person bestätigt, dass sie geparkt sind.",
+ "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "Sehen Sie sich den Kopf an, bevor Sie bestätigen: alle Düsen oben und alle Drehachsen auf null. Der Server kann das nicht prüfen.",
+ "El servidor ha anotado que las boquillas están aparcadas.": "Der Server hat vermerkt, dass die Düsen geparkt sind.",
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "Dieser Server erlaubt keine Bestätigung der Düsen vom Telefon: aktualisieren Sie ihn oder bestätigen Sie am Bedienfeld des Kopfes."
 }

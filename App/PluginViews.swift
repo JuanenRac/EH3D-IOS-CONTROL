@@ -44,7 +44,7 @@ func switchNote(_ key: String, _ tr: (String) -> String) -> String {
 /// The word of the kind of a node of a pick-and-place machine.
 func pnpKindWord(_ kind: String, _ tr: (String) -> String) -> String { kind == "head" ? tr("Cabezal") : tr("Alimentador") }
 
-/// A node of a pick-and-place machine, read only: its kind, address and machine, whether the server counts it ready (green) or not (red; a node that is switched off is grey), its health as the server says it,
+/// A node of a pick-and-place machine: its kind, address and machine, whether the server counts it ready (green) or not (red; a node that is switched off is grey), its health as the server says it,
 /// the last error of its poll and the numbers it said last. The token is never shown (the phone never reads it). The nodes are registered and changed in EH3D-STUDIO.
 struct PnpNodeCard: View {
     @ObservedObject var model: AppModel
@@ -75,6 +75,7 @@ struct PnpNodeCard: View {
             ForEach(Array(n.facts.enumerated()), id: \.offset) { _, line in
                 Text("\(line.key): \(line.value)").font(.caption).foregroundColor(Forge.dim)
             }
+            HeadParkedBlock(model: model, n: n)
             HeadOutputsBlock(model: model, n: n)
         }
     }

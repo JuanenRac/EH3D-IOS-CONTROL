@@ -851,5 +851,10 @@
  "La grabación ha terminado.": "A gravação terminou.",
  "Un trabajo programado está en la cola, retenido: no se ha iniciado.": "Um trabalho agendado está na fila, retido: não foi iniciado.",
  "Un trabajo programado se ha perdido: pasó su hora.": "Um trabalho agendado perdeu-se: a hora passou.",
- "Un trabajo programado no se pudo poner en la cola.": "Não foi possível colocar um trabalho agendado na fila."
+ "Un trabajo programado no se pudo poner en la cola.": "Não foi possível colocar um trabalho agendado na fila.",
+ "Boquillas aparcadas": "Bicos estacionados",
+ "El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.": "A cabeça não move nenhum bico até uma pessoa confirmar que estão estacionados.",
+ "Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.": "Olhe para a cabeça antes de confirmar: todos os bicos em cima e todas as rotações a zero. O servidor não o pode verificar.",
+ "El servidor ha anotado que las boquillas están aparcadas.": "O servidor registou que os bicos estão estacionados.",
+ "Este servidor no deja confirmar las boquillas desde el teléfono: actualícelo o confirme en el panel del cabezal.": "Este servidor não deixa confirmar os bicos a partir do telemóvel: atualize-o ou confirme no painel da cabeça."
 }

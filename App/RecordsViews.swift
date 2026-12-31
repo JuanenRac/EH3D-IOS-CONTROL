@@ -127,6 +127,42 @@ struct ServerRecordsView: View {
     }
 }
 
+/// A head that moves no nozzle until a person says that they are parked: the button is there only while the node says so. The person is asked to look at the head, and
+/// types the password again; nothing sends it by itself.
+struct HeadParkedBlock: View {
+    @ObservedObject var model: AppModel
+    let n: PnpNode
+    @State private var asked = false
+    /// Typed again for this one order; forgotten with the question.
+    @State private var password = ""
+
+    private func forget() {
+        asked = false
+        password = ""
+    }
+
+    var body: some View {
+        if n.kind == "head" && n.enabled && n.needsParked {
+            Text(model.tr("El cabezal no mueve ninguna boquilla hasta que una persona confirme que están aparcadas.")).font(.caption).foregroundColor(Forge.orange)
+            Button(model.tr("Boquillas aparcadas")) { password = ""; asked = true }.buttonStyle(.bordered).disabled(!model.canOrder || model.parkedSending.contains(n.id))
+            if asked {
+                Text(model.tr("Mire el cabezal antes de confirmar: todas las boquillas arriba y todos los giros a cero. El servidor no puede comprobarlo.")).font(.caption).foregroundColor(Forge.danger)
+                SecureField(model.tr("Contraseña"), text: $password).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true)
+                HStack {
+                    Button(model.tr("CONFIRMAR")) {
+                        let typed = password
+                        if typed.isEmpty { return }
+                        forget()
+                        model.withPhoneLock { model.headParked(n.id, password: typed) }
+                    }.buttonStyle(.borderedProminent).tint(Forge.danger)
+                    Button(model.tr("Cancelar")) { forget() }.buttonStyle(.bordered)
+                }
+                .onDisappear { forget() }
+            }
+        }
+    }
+}
+
 /// The dispenser, the actuators and the check of a head node. Stopping and switching off are sent at once, and their buttons are there even when the state cannot be read.
 /// Switching on and the check are asked first, with the password typed again and the lock of the phone; the server takes them only while it allows phones to.
 struct HeadOutputsBlock: View {
