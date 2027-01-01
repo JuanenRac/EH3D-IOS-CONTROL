@@ -30,6 +30,7 @@ ASSET_FILES = ("settings-contract.json", "settings-texts.json", "warning-codes.j
 # the phrases that only the iPhone app has, with the reason (the system makes the difference)
 IOS_ONLY: dict = {}
 IOS_ONLY["No se ha podido comprobar si hay una versión nueva."] = "the Android updater already tells a failed look with the error of the download; the iPhone only looks at the version"
+IOS_ONLY["El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo."] = "the Keychain of the iPhone says whether it kept the session; the store of the Android app does not answer"
 
 # the phrases that only the Android app has, with the reason (the system makes the difference)
 ANDROID_ONLY: dict = {}
