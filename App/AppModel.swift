@@ -2136,7 +2136,14 @@ final class AppModel: ObservableObject {
         Task {
             let here = page
             do { let found = try await api.inspect(machineId, light: light, holeMm: holeMm); if page == here { quality = found }; await refresh() }
-            catch let e as ApiError { if e.unauthorized { signOut() } else { message = text(e) } } catch { message = error.localizedDescription }
+            catch let e as ApiError {
+                // the verdict of an earlier check is not the one of what is in front of the camera now
+                if page == here { quality = nil; qualityLooked = true }
+                if e.unauthorized { signOut() } else { message = text(e) }
+            } catch {
+                if page == here { quality = nil; qualityLooked = true }
+                message = error.localizedDescription
+            }
             qualityBusy = false
         }
     }

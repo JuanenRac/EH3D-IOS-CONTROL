@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **The quality verdict says when it was made**, and a check that fails no longer leaves the verdict of an earlier one on screen. Not compiled or run: there is no Mac.
 - **What is read before sending a job is what will be done:** with tools left out, the summary and the estimated time are those of the plan without them, and the job is not sent before the server has answered. Not compiled or run: there is no Mac.
 - **A port written with the address is never replaced in silence**, and a bracketed IPv6 address is kept whole.
 - **A job that ended while another one started on the same machine is told.**

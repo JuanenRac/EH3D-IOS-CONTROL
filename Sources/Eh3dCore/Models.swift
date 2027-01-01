@@ -327,6 +327,8 @@ public struct Quality: Equatable, Sendable {
     public let holesOk: Int
     public let channelMm: Double?
     public let findings: [Finding]
+    /// When the server made the check (seconds since 1970); 0 when it does not say. It keeps the last one, also after another job.
+    public var at: Int = 0
 }
 
 public func parseQuality(_ text: String) throws -> Quality {
@@ -338,7 +340,7 @@ public func parseQuality(_ text: String) throws -> Quality {
     let findings = ((j["findings"] as? [[String: Any]]) ?? []).map { f in
         Finding(code: str(f, "code"), hole: (f["hole"] as? NSNumber).map { $0.intValue }, fails: (f["fails"] as? Bool) ?? true)
     }
-    return Quality(verdict: str(j, "verdict", "unknown"), holesTotal: holes.count, holesOk: ok, channelMm: width, findings: findings)
+    return Quality(verdict: str(j, "verdict", "unknown"), holesTotal: holes.count, holesOk: ok, channelMm: width, findings: findings, at: int(j, "at"))
 }
 
 /// The ring of LEDs as the node says it.

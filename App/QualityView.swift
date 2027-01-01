@@ -116,6 +116,8 @@ struct QualityCard: View {
             Title(model.tr("Verificación de calidad"))
             VerdictBadge(model: model, quality: q, busy: busy)
             if let q = q, !busy {
+                // the server keeps the last check, also after another job: the verdict says when it was made
+                if q.at > 0 { Text(DateFormatter.localizedString(from: Date(timeIntervalSince1970: TimeInterval(q.at)), dateStyle: .short, timeStyle: .short)).font(.caption).foregroundColor(Forge.dim) }
                 if q.holesTotal > 0 { Text("\(q.holesOk)/\(q.holesTotal) " + model.tr("agujeros bien")).font(.headline).foregroundColor(q.holesOk == q.holesTotal ? Forge.green : Forge.danger) }
                 if let width = q.channelMm { Text(model.tr("ancho de canal") + " " + String(format: "%.2f mm", width)).foregroundColor(Forge.text) }
                 ForEach(Array(q.findings.prefix(6).enumerated()), id: \.offset) { _, f in

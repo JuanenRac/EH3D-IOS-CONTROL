@@ -273,6 +273,8 @@ final class ModelEdgesTests: XCTestCase {
     }
 
     func testACheckWithoutFindingsOrHolesIsUnknownAndAnEmptyOneHasNoChannel() throws {
+        XCTAssertEqual(try parseQuality(#"{"verdict":"ok","at":1767225600}"#).at, 1767225600)
+        XCTAssertEqual(try parseQuality(#"{"verdict":"ok"}"#).at, 0)
         let quality = try parseQuality("{}")
         XCTAssertEqual(quality.verdict, "unknown")
         XCTAssertEqual(quality.holesTotal, 0)
