@@ -202,7 +202,7 @@ final class SettingsContractTests: XCTestCase {
         SettingsTexts.ensureBundled()
         XCTAssertTrue(EmbeddedContract.loaded)
         XCTAssertTrue(SettingsTexts.loaded)
-        XCTAssertEqual(EmbeddedContract.get().settings.count, 184)
+        XCTAssertEqual(EmbeddedContract.get().settings.count, 185)
     }
 
     func testSwitchingTheBackupOnSendsThePasswordAndTheCodeAgainAndNothingElseDoes() throws {
