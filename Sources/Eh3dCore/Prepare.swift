@@ -24,6 +24,8 @@ public struct SideState: Equatable, Sendable {
     public var off: Set<Int> = []
     public var startAt: Int?
     public var error = ""
+    /// The plan of the job without the tools that are left out; `view` stays whole for the list of tools.
+    public var trimmed: JobView?
     public init(fileName: String = "", text: String = "", tableName: String = "", tableText: String = "", view: JobView? = nil, off: Set<Int> = [], startAt: Int? = nil, error: String = "") {
         self.fileName = fileName; self.text = text; self.tableName = tableName; self.tableText = tableText; self.view = view; self.off = off; self.startAt = startAt; self.error = error
     }
@@ -64,6 +66,12 @@ public enum Prepare {
 
     /// True when every tool of the file is left out (the server would refuse the job with `no_work`).
     public static func nothingLeft(order: [Int], skipped: [Int]) -> Bool { !order.isEmpty && order.allSatisfy { skipped.contains($0) } }
+
+    /// The plan of what is going to be sent: the whole one, or the one without the tools left out, which is nil until the server has answered.
+    public static func summaryView(_ st: SideState) -> JobView? {
+        guard let view = st.view else { return nil }
+        return skipTools(order: toolOrder(view), off: st.off, startAt: st.startAt).isEmpty ? view : st.trimmed
+    }
 
     /// Starting at a tool: choosing the one already chosen takes the choice back, and a tool that is switched off cannot be the start.
     public static func toggleStartAt(current: Int?, tool: Int, off: Set<Int>) -> Int? { off.contains(tool) ? current : (current == tool ? nil : tool) }

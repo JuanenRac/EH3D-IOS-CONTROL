@@ -450,6 +450,10 @@ public final class Eh3dApi: @unchecked Sendable {
         let (file, response): (URL, URLResponse)
         do { (file, response) = try await urlSession.download(for: asked) }
         catch let error as ApiError { throw error }
+        // a copy that cannot be written (the storage of the phone is full) is not a server that does not answer
+        catch let error as URLError where [URLError.Code.cannotCreateFile, .cannotOpenFile, .cannotWriteToFile, .cannotCloseFile, .cannotMoveFile].contains(error.code) {
+            throw ApiError(status: 0, code: "local_write", detail: error.localizedDescription)
+        }
         catch let error as URLError { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription, neverSent: Eh3dApi.neverSent(error.code)) }
         catch { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription) }
         defer { try? FileManager.default.removeItem(at: file) }

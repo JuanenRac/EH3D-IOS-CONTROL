@@ -7,6 +7,8 @@
 // Forge is the look the app has always had. The other three take their colours from the variables of the themes of Studio (src/styles.css); what Studio has no variable for is derived from them.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 
+import Foundation
+
 /// The colours of one theme. `onAccent` is written on a fill of the accent, `onSignal` on a fill of danger, green or orange, `onHeld` on a held button while it acts.
 public struct ThemePalette: Equatable, Sendable {
     public let background: UInt32
@@ -35,6 +37,20 @@ public struct ThemePalette: Equatable, Sendable {
     public let onHeld: UInt32
     public let splashGlow: UInt32
     public let signInGlow: UInt32
+}
+
+/// The ink for a word written large on a fill of danger, green or orange: the one of the theme, or black where that one cannot be read
+/// (a contrast under 4 as WCAG measures it). Colours are RGB numbers.
+public func readableInk(_ fill: UInt32, _ onSignal: UInt32) -> UInt32 {
+    func light(_ rgb: UInt32) -> Double {
+        func part(_ shift: UInt32) -> Double {
+            let c = Double((rgb >> shift) & 0xFF) / 255.0
+            return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * part(16) + 0.7152 * part(8) + 0.0722 * part(0)
+    }
+    let a = light(fill), b = light(onSignal)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05) >= 4.0 ? onSignal : 0x000000
 }
 
 /// A theme: the id that is saved, whether its surfaces are light, and its colours.

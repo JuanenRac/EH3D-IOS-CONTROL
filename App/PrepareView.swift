@@ -27,7 +27,8 @@ func prepareReady(_ p: PrepareUi) -> Bool {
     if p.loading || p.busy { return false }
     func sideReady(_ st: SideState) -> Bool {
         guard let view = st.view else { return false }
-        return st.error.isEmpty && !Prepare.nothingLeft(order: Prepare.toolOrder(view), skipped: sideSkipped(st))
+        // with tools left out, not before the server has planned the job without them
+        return st.error.isEmpty && Prepare.summaryView(st) != nil && !Prepare.nothingLeft(order: Prepare.toolOrder(view), skipped: sideSkipped(st))
     }
     switch p.work {
     case .drill: return sideReady(p.drill)
@@ -98,9 +99,9 @@ struct PrepareView: View {
     private func planned(_ p: PrepareUi) -> [JobView] {
         switch p.work {
         case .gcode: return [p.gcodeView].compactMap { $0 }
-        case .drill: return [p.drill.view].compactMap { $0 }
-        case .route: return [p.route.view].compactMap { $0 }
-        case .both: return [p.drill.view, p.route.view].compactMap { $0 }
+        case .drill: return [Prepare.summaryView(p.drill)].compactMap { $0 }
+        case .route: return [Prepare.summaryView(p.route)].compactMap { $0 }
+        case .both: return [Prepare.summaryView(p.drill), Prepare.summaryView(p.route)].compactMap { $0 }
         }
     }
 
@@ -149,16 +150,17 @@ struct PrepareView: View {
                         if left && !st.off.contains(number) { Text(model.tr("Se omite: va antes de la herramienta de inicio.")).font(.caption).foregroundColor(Forge.dim) }
                     }
                     Spacer()
-                    Button(model.tr("Empezar aquí")) { model.toggleStartAt(side, number) }
+                    Button(model.tr("Empezar aquí")) { model.toggleStartAt(machineId, side, number) }
                         .buttonStyle(.bordered).tint(st.startAt == number ? Forge.amber : Forge.dim).disabled(st.off.contains(number))
-                    Toggle("", isOn: Binding(get: { !st.off.contains(number) }, set: { _ in model.toggleToolOff(side, number) })).labelsHidden().disabled(!model.canOperate)
+                    Toggle("", isOn: Binding(get: { !st.off.contains(number) }, set: { _ in model.toggleToolOff(machineId, side, number) })).labelsHidden().disabled(!model.canOperate)
                 }
             }
         }
         if order.allSatisfy({ skipped.contains($0) }) {
             Text(model.tr("No queda nada por hacer: todas las herramientas están desactivadas o el trabajo ya está hecho.")).foregroundColor(Forge.orange)
-        } else {
-            Text(model.trf("Se harán %d de %d herramientas · estimado %s", order.filter { !skipped.contains($0) }.count, order.count, formatDuration(view.estimateS))).font(.caption).foregroundColor(Forge.dim)
+        } else if let planned = Prepare.summaryView(st) {
+            // the time is the one of the plan without the tools left out; until it arrives none is shown
+            Text(model.trf("Se harán %d de %d herramientas · estimado %s", order.filter { !skipped.contains($0) }.count, order.count, formatDuration(planned.estimateS))).font(.caption).foregroundColor(Forge.dim)
         }
         if !view.spindleWarnings.isEmpty { JobNotes(model: model, view: view) }
     }

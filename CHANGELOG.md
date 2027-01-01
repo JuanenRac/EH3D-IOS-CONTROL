@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **What is read before sending a job is what will be done:** with tools left out, the summary and the estimated time are those of the plan without them, and the job is not sent before the server has answered. Not compiled or run: there is no Mac.
+- **A port written with the address is never replaced in silence**, and a bracketed IPv6 address is kept whole.
+- **A job that ended while another one started on the same machine is told.**
+- **While a setting is being saved the other controls wait** (their change was dropped without a word); a printer file that cannot be written on the phone is not told as a server that does not answer; the word of the quality verdict is readable on its colour in every theme.
 - **The head of the pick and place is told in words:** the phase of the dispenser and what a head check did not pass (with the code of the node), also a failure of the lights that was shown only as "failed"; an actuator cut by its time limit and the files of a printer left out of the list are marked. In the eight languages. Not compiled or run: there is no Mac.
 - **A G-code job refused by the keep-out boxes is explained** in the eight languages (`422 keepout_crossed` and `422 keepout_unchecked`), with the box and the line that the server names; the copies of the catalog of refusals and of the settings contract follow the server. Not compiled or run: there is no Mac; not tried on an iPhone or a machine.
 - **A laser head found elsewhere than where its job was analysed is explained** in the eight languages (`409 laser_position_changed`: nothing is sent and the job has to be prepared again); the copy of the catalog of refusals follows the server. Not compiled or run: there is no Mac; not tried on an iPhone or a machine.

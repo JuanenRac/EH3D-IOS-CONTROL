@@ -306,6 +306,7 @@ final class AppModel: ObservableObject {
     private var listenRound = 0
     private var visible = true
     private var lastStates: [String: String] = [:]
+    private var lastJobs: [String: String] = [:]
 
     var page: Page { stack.last ?? .home }
     var canOperate: Bool { Roles.canOperate(login?.role ?? "") }
@@ -472,7 +473,7 @@ final class AppModel: ObservableObject {
         login = nil; twoStep = TwoStepState(); fleet = .empty; job = nil; head = nil; jobs = []; measure = nil; quality = nil; spindle = nil
         notices = NoticeList(); sessionList = []; workMachines = []; pnpNodes = []; nodeVersions = []; workJobs = []; workChecks = [:]; switches = []; printers = .hidden; printerWords = [:]; folder = .idle
         restartWaiting = nil; restartReadAt = nil
-        settingsView = nil; settingsNotes = [:]; lastStates = [:]; lastWorkStates = [:]; workStale = false; link = ServerLink()
+        settingsView = nil; settingsNotes = [:]; lastStates = [:]; lastJobs = [:]; lastWorkStates = [:]; workStale = false; link = ServerLink()
         forgetNodeUpdates()
         forgetLots()
         forgetRecords()
@@ -1198,7 +1199,7 @@ final class AppModel: ObservableObject {
                 if login != nil { printerDownload = PrinterDownload(machine: machine, url: destination) } else { try? FileManager.default.removeItem(at: folder) }
             } catch let e as ApiError {
                 try? FileManager.default.removeItem(at: folder)
-                if e.unauthorized { signOut() } else { message = text(e) }
+                if e.unauthorized { signOut() } else { message = e.code == "local_write" ? tr("No se pudo guardar el archivo.") : text(e) }
             } catch {
                 try? FileManager.default.removeItem(at: folder)
                 message = tr("No se pudo guardar el archivo.")
@@ -1612,10 +1613,11 @@ final class AppModel: ObservableObject {
 
     /// A machine that stops, finishes or waits for the operator is told in a notice, once.
     private func raise(_ now: Fleet) {
-        for n in fleetNotices(before: lastStates, now: now) {
+        for n in fleetNotices(before: lastStates, now: now, beforeJobs: lastJobs) {
             notify(n.machineName, noticeBody(n.kind))
         }
         lastStates = fleetStates(now)
+        lastJobs = fleetJobs(now)
     }
 
     /// The same for the jobs and the alarms of the machines of the plugins.
@@ -1882,17 +1884,54 @@ final class AppModel: ObservableObject {
     func setSkip(_ machineId: String, _ skip: Int) { prepare.skip = max(skip, 0); if !prepare.gcode.isEmpty { previewGcode(machineId) } }
     func setRestoreOutputs(_ value: Bool) { prepare.restoreOutputs = value }
 
-    func toggleToolOff(_ side: Side, _ tool: Int) {
+    func toggleToolOff(_ machineId: String, _ side: Side, _ tool: Int) {
         var st = prepare.side(side)
         st.off = Prepare.toggleOff(st.off, tool: tool)
         if st.off.contains(tool) && st.startAt == tool { st.startAt = nil }
+        st.trimmed = nil; st.error = ""
         prepare.set(side, st)
+        trimPlan(machineId, side)
     }
 
-    func toggleStartAt(_ side: Side, _ tool: Int) {
+    func toggleStartAt(_ machineId: String, _ side: Side, _ tool: Int) {
         var st = prepare.side(side)
         st.startAt = Prepare.toggleStartAt(current: st.startAt, tool: tool, off: st.off)
+        st.trimmed = nil; st.error = ""
         prepare.set(side, st)
+        trimPlan(machineId, side)
+    }
+
+    /// Asks the server for the plan without the tools left out, so that what is read before sending is what will be done.
+    private func trimPlan(_ machineId: String, _ side: Side) {
+        let st = prepare.side(side)
+        guard let view = st.view else { return }
+        let order = Prepare.toolOrder(view)
+        let skipped = Prepare.skipTools(order: order, off: st.off, startAt: st.startAt)
+        if skipped.isEmpty || Prepare.nothingLeft(order: order, skipped: skipped) { return }
+        let format = drillFormat
+        let body = Prepare.fileBody(side: side, name: Prepare.jobName(st.fileName), text: st.text, tableText: st.tableText, skipTools: skipped, drillFormat: format)
+        Task {
+            // an answer for a choice that has changed meanwhile is thrown away
+            func stillAsked() -> Bool {
+                let now = prepare.side(side)
+                return format == drillFormat && Prepare.samePlanInput(st, now) && Prepare.skipTools(order: order, off: now.off, startAt: now.startAt) == skipped
+            }
+            do {
+                let planned = try await api.preview(machineId, body: body)
+                if !stillAsked() { return }
+                var now = prepare.side(side)
+                now.trimmed = planned; now.error = ""; prepare.set(side, now)
+            } catch let e as ApiError {
+                if e.unauthorized { signOut() }
+                if !stillAsked() { return }
+                var now = prepare.side(side)
+                now.trimmed = nil; now.error = prepareError(e); prepare.set(side, now)
+            } catch {
+                if !stillAsked() { return }
+                var now = prepare.side(side)
+                now.trimmed = nil; now.error = error.localizedDescription; prepare.set(side, now)
+            }
+        }
     }
 
     private func read(_ url: URL) throws -> (name: String, text: String) {
@@ -1961,7 +2000,8 @@ final class AppModel: ObservableObject {
             let view = try await api.preview(machineId, body: Prepare.fileBody(side: side, name: Prepare.jobName(st.fileName), text: st.text, tableText: st.tableText, skipTools: [], drillFormat: format))
             var now = prepare.side(side)
             if format != drillFormat || !Prepare.samePlanInput(st, now) { return }
-            now.view = view; now.error = ""; prepare.set(side, now)
+            now.view = view; now.trimmed = nil; now.error = ""; prepare.set(side, now)
+            trimPlan(machineId, side)
         } catch let e as ApiError {
             if e.unauthorized { signOut() }
             var now = prepare.side(side)

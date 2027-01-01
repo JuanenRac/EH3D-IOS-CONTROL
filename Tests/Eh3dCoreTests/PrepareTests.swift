@@ -50,6 +50,18 @@ final class PrepareTests: XCTestCase {
         XCTAssertFalse(Prepare.nothingLeft(order: [], skipped: []))
     }
 
+    func testWithToolsLeftOutTheSummaryWaitsForThePlanWithoutThem() throws {
+        let whole = try parsePreview(#"{"kind":"drill","name":"x","tools":[{"number":1},{"number":2}],"estimate_s":90}"#)
+        let without = try parsePreview(#"{"kind":"drill","name":"x","tools":[{"number":2}],"estimate_s":30}"#)
+        var st = SideState(view: whole)
+        XCTAssertEqual(Prepare.summaryView(st), whole)
+        st.off = [1]
+        XCTAssertNil(Prepare.summaryView(st))
+        st.trimmed = without
+        XCTAssertEqual(Prepare.summaryView(st), without)
+        XCTAssertNil(Prepare.summaryView(SideState()))
+    }
+
     func testChoosingTheStartAgainTakesItBackAndAToolThatIsOffCannotBeTheStart() {
         XCTAssertEqual(Prepare.toggleStartAt(current: nil, tool: 3, off: []), 3)
         XCTAssertNil(Prepare.toggleStartAt(current: 3, tool: 3, off: []))

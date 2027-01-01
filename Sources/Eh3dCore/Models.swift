@@ -77,15 +77,25 @@ public func fleetStates(_ fleet: Fleet) -> [String: String] {
     return out
 }
 
+/// The job of every machine that has one, to tell one job from the next one on the same machine.
+public func fleetJobs(_ fleet: Fleet) -> [String: String] {
+    var out: [String: String] = [:]
+    for m in fleet.machines { if let job = m.job { out[m.id] = job.id } }
+    return out
+}
+
 /// The notices between the states that were seen before and the fleet now; nothing when there was nothing to compare with.
-public func fleetNotices(before: [String: String], now: Fleet) -> [Notice] {
+/// A job that gave way to another between two readings has ended, even when the state of the machine reads the same.
+public func fleetNotices(before: [String: String], now: Fleet, beforeJobs: [String: String] = [:]) -> [Notice] {
     if before.isEmpty { return [] }
     let current = fleetStates(now)
     var out: [Notice] = []
     for m in now.machines {
-        guard let was = before[m.id], let after = current[m.id], was != after else { continue }
-        if after == "waiting_operator" { out.append(Notice(machineId: m.id, machineName: m.name, kind: .waiting)) }
-        else if m.job == nil && JobStates.active(was) { out.append(Notice(machineId: m.id, machineName: m.name, kind: .ended)) }
+        guard let was = before[m.id], let after = current[m.id] else { continue }
+        var replaced = false
+        if let job = m.job, let old = beforeJobs[m.id] { replaced = old != job.id }
+        if JobStates.active(was) && (replaced || (m.job == nil && was != after)) { out.append(Notice(machineId: m.id, machineName: m.name, kind: .ended)) }
+        if after == "waiting_operator" && (was != after || replaced) { out.append(Notice(machineId: m.id, machineName: m.name, kind: .waiting)) }
     }
     return out
 }
