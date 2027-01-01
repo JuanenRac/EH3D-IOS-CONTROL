@@ -61,8 +61,8 @@ public struct Fleet: Equatable, Sendable {
     public func machine(_ id: String) -> FleetMachine? { machines.first { $0.id == id } }
 }
 
-/// What a change in the fleet tells the operator: a machine that now waits for the operator, or one whose job ended or stopped.
-public enum NoticeKind: Sendable { case waiting, ended }
+/// What a change tells the operator: a machine that now waits for the operator, one whose job ended or stopped, a job of the queue that failed, or a machine that went into alarm.
+public enum NoticeKind: Sendable { case waiting, ended, failed, alarm }
 
 public struct Notice: Equatable, Sendable {
     public let machineId: String
@@ -77,15 +77,25 @@ public func fleetStates(_ fleet: Fleet) -> [String: String] {
     return out
 }
 
+/// The job of every machine that has one, to tell one job from the next one on the same machine.
+public func fleetJobs(_ fleet: Fleet) -> [String: String] {
+    var out: [String: String] = [:]
+    for m in fleet.machines { if let job = m.job { out[m.id] = job.id } }
+    return out
+}
+
 /// The notices between the states that were seen before and the fleet now; nothing when there was nothing to compare with.
-public func fleetNotices(before: [String: String], now: Fleet) -> [Notice] {
+/// A job that gave way to another between two readings has ended, even when the state of the machine reads the same.
+public func fleetNotices(before: [String: String], now: Fleet, beforeJobs: [String: String] = [:]) -> [Notice] {
     if before.isEmpty { return [] }
     let current = fleetStates(now)
     var out: [Notice] = []
     for m in now.machines {
-        guard let was = before[m.id], let after = current[m.id], was != after else { continue }
-        if after == "waiting_operator" { out.append(Notice(machineId: m.id, machineName: m.name, kind: .waiting)) }
-        else if m.job == nil && JobStates.active(was) { out.append(Notice(machineId: m.id, machineName: m.name, kind: .ended)) }
+        guard let was = before[m.id], let after = current[m.id] else { continue }
+        var replaced = false
+        if let job = m.job, let old = beforeJobs[m.id] { replaced = old != job.id }
+        if JobStates.active(was) && (replaced || (m.job == nil && was != after)) { out.append(Notice(machineId: m.id, machineName: m.name, kind: .ended)) }
+        if after == "waiting_operator" && (was != after || replaced) { out.append(Notice(machineId: m.id, machineName: m.name, kind: .waiting)) }
     }
     return out
 }
@@ -317,6 +327,8 @@ public struct Quality: Equatable, Sendable {
     public let holesOk: Int
     public let channelMm: Double?
     public let findings: [Finding]
+    /// When the server made the check (seconds since 1970); 0 when it does not say. It keeps the last one, also after another job.
+    public var at: Int = 0
 }
 
 public func parseQuality(_ text: String) throws -> Quality {
@@ -328,7 +340,7 @@ public func parseQuality(_ text: String) throws -> Quality {
     let findings = ((j["findings"] as? [[String: Any]]) ?? []).map { f in
         Finding(code: str(f, "code"), hole: (f["hole"] as? NSNumber).map { $0.intValue }, fails: (f["fails"] as? Bool) ?? true)
     }
-    return Quality(verdict: str(j, "verdict", "unknown"), holesTotal: holes.count, holesOk: ok, channelMm: width, findings: findings)
+    return Quality(verdict: str(j, "verdict", "unknown"), holesTotal: holes.count, holesOk: ok, channelMm: width, findings: findings, at: int(j, "at"))
 }
 
 /// The ring of LEDs as the node says it.

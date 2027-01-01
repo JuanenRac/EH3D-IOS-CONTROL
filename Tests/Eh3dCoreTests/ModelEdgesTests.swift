@@ -129,6 +129,13 @@ final class ModelEdgesTests: XCTestCase {
         XCTAssertTrue(fleetNotices(before: ["a": "ready"], now: ended).isEmpty)
     }
 
+    func testAJobThatGaveWayToAnotherBetweenTwoReadingsIsToldAsEnded() throws {
+        let now = try parseFleet(#"{"machines":[{"id":"a","name":"Mill","state":"busy","job":{"id":"second","state":"running"}}]}"#)
+        XCTAssertEqual(fleetJobs(now), ["a": "second"])
+        XCTAssertEqual(fleetNotices(before: ["a": "running"], now: now, beforeJobs: ["a": "first"]), [Notice(machineId: "a", machineName: "Mill", kind: .ended)])
+        XCTAssertTrue(fleetNotices(before: ["a": "running"], now: now, beforeJobs: ["a": "second"]).isEmpty)
+    }
+
     // ---- the jobs
 
     func testAFinishedJobInTheListHasAFinishTimeAndAnUnfinishedOneHasNone() throws {
@@ -266,6 +273,8 @@ final class ModelEdgesTests: XCTestCase {
     }
 
     func testACheckWithoutFindingsOrHolesIsUnknownAndAnEmptyOneHasNoChannel() throws {
+        XCTAssertEqual(try parseQuality(#"{"verdict":"ok","at":1767225600}"#).at, 1767225600)
+        XCTAssertEqual(try parseQuality(#"{"verdict":"ok"}"#).at, 0)
         let quality = try parseQuality("{}")
         XCTAssertEqual(quality.verdict, "unknown")
         XCTAssertEqual(quality.holesTotal, 0)

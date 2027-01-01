@@ -24,6 +24,8 @@ public struct SideState: Equatable, Sendable {
     public var off: Set<Int> = []
     public var startAt: Int?
     public var error = ""
+    /// The plan of the job without the tools that are left out; `view` stays whole for the list of tools.
+    public var trimmed: JobView?
     public init(fileName: String = "", text: String = "", tableName: String = "", tableText: String = "", view: JobView? = nil, off: Set<Int> = [], startAt: Int? = nil, error: String = "") {
         self.fileName = fileName; self.text = text; self.tableName = tableName; self.tableText = tableText; self.view = view; self.off = off; self.startAt = startAt; self.error = error
     }
@@ -65,22 +67,37 @@ public enum Prepare {
     /// True when every tool of the file is left out (the server would refuse the job with `no_work`).
     public static func nothingLeft(order: [Int], skipped: [Int]) -> Bool { !order.isEmpty && order.allSatisfy { skipped.contains($0) } }
 
+    /// The plan of what is going to be sent: the whole one, or the one without the tools left out, which is nil until the server has answered.
+    public static func summaryView(_ st: SideState) -> JobView? {
+        guard let view = st.view else { return nil }
+        return skipTools(order: toolOrder(view), off: st.off, startAt: st.startAt).isEmpty ? view : st.trimmed
+    }
+
     /// Starting at a tool: choosing the one already chosen takes the choice back, and a tool that is switched off cannot be the start.
     public static func toggleStartAt(current: Int?, tool: Int, off: Set<Int>) -> Int? { off.contains(tool) ? current : (current == tool ? nil : tool) }
 
     /// Switching a tool off (or on again).
     public static func toggleOff(_ off: Set<Int>, tool: Int) -> Set<Int> { var o = off; if o.contains(tool) { o.remove(tool) } else { o.insert(tool) }; return o }
 
-    /// The diameters an Excellon file declares in its header (`T01C0.80`), by tool number; empty when it declares none.
+    private static func header(_ ncd: String, has pattern: String) -> Bool {
+        String(ncd.prefix(20_000)).range(of: pattern, options: .regularExpression) != nil
+    }
+    private static let inchHeader = #"(?m)^\s*(INCH\b|M72\s*$)"#
+
+    /// Whether the header of an Excellon file says in what unit it is written.
+    public static func drillUnitKnown(_ ncd: String) -> Bool { header(ncd, has: inchHeader) || header(ncd, has: #"(?m)^\s*(METRIC\b|M71\s*$)"#) }
+
+    /// The diameters an Excellon file declares in its header (`T01C0.80`), by tool number, in millimetres when it says that it is in inches; as written when it says no unit; empty when it declares none.
     public static func declaredDiameters(_ ncd: String) -> [Int: Double] {
         guard let re = try? NSRegularExpression(pattern: #"^\s*T(\d+)\s*C(\d*\.?\d+)"#, options: [.anchorsMatchLines]) else { return [:] }
         let head = String(ncd.prefix(20_000))
         let ns = head as NSString
+        let scale = header(ncd, has: inchHeader) ? 25.4 : 1.0
         var out: [Int: Double] = [:]
         for m in re.matches(in: head, range: NSRange(location: 0, length: ns.length)) {
             // a tool number beyond 32 bits is a damaged file, as on the Android app (whose Int has 32 bits)
             guard let n = Int(ns.substring(with: m.range(at: 1))), n <= Int(Int32.max), let d = Double(ns.substring(with: m.range(at: 2))) else { continue }
-            if out[n] == nil { out[n] = d }
+            if out[n] == nil { out[n] = d * scale }
         }
         return out
     }
@@ -132,6 +149,9 @@ public enum Prepare {
         let feeds = text.unicodeScalars.reduce(0) { $1 == "\n" ? $0 + 1 : $0 }
         return feeds + (text.unicodeScalars.last == "\n" ? 0 : 1)
     }
+
+    /// The start line once a file is picked: kept when there was no program yet (a resume that asks for its file), back to the first line when another program replaces one.
+    public static func lineAfterPick(before: String, line: Int) -> Int { before.isEmpty ? line : 0 }
 
     /// The `skip` to go on with after a stop: the line the job says, never beyond the program.
     public static func resumeSkip(line: Int, total: Int) -> Int { min(max(line, 0), max(total, 0)) }

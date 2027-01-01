@@ -22,20 +22,28 @@ public enum SecretRead: Equatable, Sendable {
 /// Where the secrets are kept (the Keychain in the app, a dictionary in a test).
 public protocol SecretStore: AnyObject {
     func read(_ key: String) -> SecretRead
-    /// `tiedToUnlock` chooses the accessibility class of the item: only while the phone is unlocked, or after the first unlocking.
-    func write(_ key: String, _ value: String, tiedToUnlock: Bool)
+    /// `tiedToUnlock` chooses the accessibility class of the item: only while the phone is unlocked, or after the first unlocking. False when it could not be kept.
+    @discardableResult
+    func write(_ key: String, _ value: String, tiedToUnlock: Bool) -> Bool
     func remove(_ key: String)
 }
 
 public final class MemorySecrets: SecretStore {
     public var items: [String: (value: String, tied: Bool)] = [:]
     public var phoneLocked = false
+    /// A Keychain that refuses to keep anything, for a test.
+    public var refusesWrites = false
     public init() {}
     public func read(_ key: String) -> SecretRead {
         guard let item = items[key] else { return .absent }
         return item.tied && phoneLocked ? .locked : .value(item.value)
     }
-    public func write(_ key: String, _ value: String, tiedToUnlock: Bool) { items[key] = (value, tiedToUnlock) }
+    @discardableResult
+    public func write(_ key: String, _ value: String, tiedToUnlock: Bool) -> Bool {
+        if refusesWrites { return false }
+        items[key] = (value, tiedToUnlock)
+        return true
+    }
     public func remove(_ key: String) { items[key] = nil }
 }
 
@@ -56,7 +64,7 @@ public final class SessionVault {
         var moved = true
         for key in [Self.cookieKey] {
             switch secrets.read(key) {
-            case .value(let text): secrets.write(key, text, tiedToUnlock: on)
+            case .value(let text): if !secrets.write(key, text, tiedToUnlock: on) { moved = false }
             case .locked: moved = false
             case .absent: break
             }
@@ -75,10 +83,12 @@ public final class SessionVault {
     static let legacyLoginKey = "remembered_login"
 
     /// Keeps the session of `origin` until `sessionTimeToLive` after `now`; replaces whatever was kept. A value with the separator in it is not kept.
-    public func saveSession(_ cookie: SessionCookie, origin: String, now: Date = Date()) {
-        guard !cookie.name.isEmpty, !cookie.value.isEmpty, ![origin, cookie.name, cookie.value].contains(where: { $0.contains(Self.separator) }) else { return }
+    /// False when it was not kept.
+    @discardableResult
+    public func saveSession(_ cookie: SessionCookie, origin: String, now: Date = Date()) -> Bool {
+        guard !cookie.name.isEmpty, !cookie.value.isEmpty, ![origin, cookie.name, cookie.value].contains(where: { $0.contains(Self.separator) }) else { return false }
         let expires = Int64(now.timeIntervalSince1970 + sessionTimeToLive)
-        secrets.write(Self.cookieKey, Self.join([origin, cookie.name, cookie.value, String(expires)]), tiedToUnlock: tiedToUnlock)
+        return secrets.write(Self.cookieKey, Self.join([origin, cookie.name, cookie.value, String(expires)]), tiedToUnlock: tiedToUnlock)
     }
 
     /// The kept session, for that origin only; nil when there is none, when it belongs to another server, when the phone is locked (see `readable`), or when it has expired

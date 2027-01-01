@@ -117,7 +117,7 @@ final class WorkSimulatedServerTests: XCTestCase {
         let held = try await found(api, "l1")
         XCTAssertEqual(held.interlocks, [.estopLatched])
         XCTAssertTrue(held.latched)
-        XCTAssertFalse(MachineSafety.canStop(isOperator: true, held), "a held machine is released, not stopped again")
+        XCTAssertTrue(MachineSafety.canStop(isOperator: true, held), "a held machine may be stopped again")
         XCTAssertTrue(MachineSafety.canRelease(isAdmin: true, held))
         XCTAssertFalse(MachineSafety.canRelease(isAdmin: false, held))
     }

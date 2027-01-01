@@ -159,14 +159,14 @@
    "code": "units_supposed",
    "language": "de",
    "detail": "",
-   "expect": "Die Bohrdatei nennt ihre Einheit nicht: Ihre Zahlen wurden als Mil gelesen."
+   "expect": "Die Bohrdatei nennt ihre Einheit nicht: Ihre Zahlen wurden im gewählten Format gelesen."
   },
   {
    "name": "units_supposed in zh",
    "code": "units_supposed",
    "language": "zh",
    "detail": "",
-   "expect": "钻孔文件未注明单位：其数值按密耳读取。"
+   "expect": "钻孔文件未注明单位：其数值按所选格式读取。"
   },
   {
    "name": "a rack field the server does not know is named",

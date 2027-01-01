@@ -21,6 +21,13 @@ final class SessionVaultTests: XCTestCase {
         XCTAssertEqual(vault.loadSession(origin: origin, now: now.addingTimeInterval(10))?.value, "abc123")
     }
 
+    func testASessionTheKeychainRefusesIsSaidNotToBeKept() {
+        let (vault, secrets) = make()
+        XCTAssertTrue(vault.saveSession(SessionCookie(name: "token", value: "abc123"), origin: origin))
+        secrets.refusesWrites = true
+        XCTAssertFalse(vault.saveSession(SessionCookie(name: "token", value: "def456"), origin: origin))
+    }
+
     func testTheTokenExpiresThirtyDaysAfterTheSignInAndIsDropped() {
         let (vault, secrets) = make()
         let now = Date(timeIntervalSince1970: 0)

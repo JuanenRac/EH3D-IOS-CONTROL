@@ -86,19 +86,19 @@ private struct VerdictBadge: View {
     let quality: Quality?
     let busy: Bool
     var body: some View {
-        let (color, word): (Color, String) = {
-            if busy { return (Forge.raised, model.tr("Verificando…")) }
-            guard let q = quality else { return (Forge.raised, model.tr("Aún sin verificar")) }
+        let (color, ink, word): (Color, Color, String) = {
+            if busy { return (Forge.raised, Forge.dim, model.tr("Verificando…")) }
+            guard let q = quality else { return (Forge.raised, Forge.dim, model.tr("Aún sin verificar")) }
             switch q.verdict {
-            case "ok": return (Forge.green, model.tr("CORRECTO"))
-            case "not_ok": return (Forge.danger, model.tr("NO CORRECTO"))
-            default: return (Forge.orange, model.tr("NO SE PUEDE JUZGAR"))
+            case "ok": return (Forge.green, Forge.ink(on: Forge.palette.green), model.tr("CORRECTO"))
+            case "not_ok": return (Forge.danger, Forge.ink(on: Forge.palette.danger), model.tr("NO CORRECTO"))
+            default: return (Forge.orange, Forge.ink(on: Forge.palette.orange), model.tr("NO SE PUEDE JUZGAR"))
             }
         }()
         ZStack {
             RoundedRectangle(cornerRadius: 14).fill(color)
             if busy { ProgressView().tint(Forge.amber) }
-            else { Text(word).font(.system(size: word.count > 12 ? 22 : 32, weight: .black)).multilineTextAlignment(.center).foregroundColor(quality == nil ? Forge.dim : Forge.onSignal) }
+            else { Text(word).font(.system(size: word.count > 12 ? 22 : 32, weight: .black)).multilineTextAlignment(.center).foregroundColor(ink) }
         }.frame(maxWidth: .infinity).frame(height: 96)
     }
 }
@@ -116,6 +116,8 @@ struct QualityCard: View {
             Title(model.tr("Verificación de calidad"))
             VerdictBadge(model: model, quality: q, busy: busy)
             if let q = q, !busy {
+                // the server keeps the last check, also after another job: the verdict says when it was made
+                if q.at > 0 { Text(DateFormatter.localizedString(from: Date(timeIntervalSince1970: TimeInterval(q.at)), dateStyle: .short, timeStyle: .short)).font(.caption).foregroundColor(Forge.dim) }
                 if q.holesTotal > 0 { Text("\(q.holesOk)/\(q.holesTotal) " + model.tr("agujeros bien")).font(.headline).foregroundColor(q.holesOk == q.holesTotal ? Forge.green : Forge.danger) }
                 if let width = q.channelMm { Text(model.tr("ancho de canal") + " " + String(format: "%.2f mm", width)).foregroundColor(Forge.text) }
                 ForEach(Array(q.findings.prefix(6).enumerated()), id: \.offset) { _, f in

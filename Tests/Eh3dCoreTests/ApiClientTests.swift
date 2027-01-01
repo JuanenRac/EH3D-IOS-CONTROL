@@ -752,6 +752,13 @@ final class ApiConnectionTests: XCTestCase {
         for code in [URLError.Code.timedOut, .networkConnectionLost, .cancelled, .badServerResponse] { XCTAssertFalse(Eh3dApi.neverSent(code), "\(code)") }
     }
 
+    func testACopyThatCannotBeWrittenIsNotToldAsAServerThatDoesNotAnswer() async {
+        StandIn.failure = URLError(.cannotWriteToFile)
+        let destination = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let error = await refusal { try await self.api(token: "t").downloadPrinterFile("m", "a.3mf", max: 10, to: destination) }
+        XCTAssertEqual(error?.code, "local_write")
+    }
+
     func testTheSettingsOfTheConnectionAreBroughtIntoTheirRange() {
         XCTAssertEqual(Eh3dApi(origin: origin, settings: ConnectionSettings(timeoutS: 0, retries: 99)).settings, ConnectionSettings(timeoutS: 1, retries: 5))
     }

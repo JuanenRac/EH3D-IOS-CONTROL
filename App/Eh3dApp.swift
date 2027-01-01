@@ -6,6 +6,16 @@
 // EH3D-IOS-CONTROL - the app: one window with the model of the app and the Forge theme.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import SwiftUI
+import UserNotifications
+
+/// Shows the notices of the app also while it is on screen.
+final class ForegroundNotices: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = ForegroundNotices()
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .list, .sound])
+    }
+}
 
 @main
 struct Eh3dApp: App {

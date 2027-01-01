@@ -26,6 +26,18 @@ final class ServerEndpointTests: XCTestCase {
     }
 
     /// A host name that merely starts like a private address must never receive a password in clear text.
+    func testAPortWrittenWithTheAddressIsNeverReplacedInSilence() {
+        XCTAssertNil(ServerEndpoint.fromHostAndPort("192.168.0.80:8080", "18200"))
+        XCTAssertNil(ServerEndpoint.fromHostAndPort("https://eh3d.example:9443", "8443"))
+        XCTAssertNil(ServerEndpoint.fromHostAndPort("192.168.0.80:abc", "18200"))
+        XCTAssertEqual(ServerEndpoint.fromHostAndPort("192.168.0.80:18200", "18200")?.origin, "http://192.168.0.80:18200")
+    }
+
+    func testABracketedIpv6AddressKeepsItsColons() {
+        XCTAssertEqual(ServerEndpoint.fromHostAndPort("https://[fe80::1]", "8443")?.origin, "https://[fe80::1]:8443")
+        XCTAssertNil(ServerEndpoint.fromHostAndPort("https://[fe80::1]:9443", "8443"))
+    }
+
     func testAHostNameThatLooksPrivateIsNotPrivate() {
         for host in ["10.attacker.example", "192.168.evil.com", "172.16.0.1.example.com", "10.0.0.1.nip.io", "127.0.0.1.evil.net"] {
             XCTAssertNil(ServerEndpoint.parse("http://\(host):8080"), host)
@@ -105,8 +117,9 @@ final class ServerEndpointTests: XCTestCase {
         }
     }
 
-    func testAHostTypedWithAPathOrAPortInItKeepsOnlyTheHost() {
-        XCTAssertEqual(ServerEndpoint.fromHostAndPort("http://192.168.0.5:9999/some/path", "8080")?.origin, "http://192.168.0.5:8080")
+    func testAHostTypedWithAPathOrItsOwnPortInItKeepsOnlyTheHost() {
+        XCTAssertEqual(ServerEndpoint.fromHostAndPort("http://192.168.0.5:8080/some/path", "8080")?.origin, "http://192.168.0.5:8080")
+        XCTAssertNil(ServerEndpoint.fromHostAndPort("http://192.168.0.5:9999/some/path", "8080"))
         XCTAssertEqual(ServerEndpoint.fromHostAndPort("192.168.0.5/", "8080")?.origin, "http://192.168.0.5:8080")
     }
 }

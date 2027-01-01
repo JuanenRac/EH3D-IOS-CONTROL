@@ -33,6 +33,13 @@ struct RootView: View {
         .alert(model.tr("Aviso"), isPresented: Binding(get: { model.message != nil && model.phase == .signedIn }, set: { if !$0 { model.dismissMessage() } })) {
             Button(model.tr("Cerrar")) { model.dismissMessage() }
         } message: { Text(model.message ?? "") }
+        .background(EmptyView().alert(model.tr("El servidor muestra un certificado nuevo"), isPresented: Binding(get: { model.renewedCertificate != nil }, set: { if !$0 { model.renewedCertificate = nil } }), presenting: model.renewedCertificate) { shown in
+            Button(model.tr("ACEPTAR EL CERTIFICADO"), role: .destructive) { model.withPhoneLock { model.acceptRenewedCertificate(shown) } }
+            Button(model.tr("No aceptar"), role: .cancel) { model.declineRenewedCertificate() }
+        } message: { shown in
+            Text(model.trf("El certificado de %s ha cambiado y el sistema del teléfono confía en el nuevo. Puede ser una renovación normal. Clave nueva: %s", shown.host, shown.pin) + "\n\n"
+                 + model.tr("Hasta que lo acepte no se envía nada a este servidor, tampoco una parada de emergencia: use la parada física de la máquina. Acéptelo solo si sabe que el certificado se ha renovado."))
+        })
         // a phone with no passcode: the order waits for this confirmation instead of the unlock (on its own view, so it does not replace the alert above)
         .background(EmptyView().alert(model.tr("Sin bloqueo de pantalla"), isPresented: Binding(get: { model.withoutLock != nil }, set: { if !$0 { model.withoutLock = nil } }), presenting: model.withoutLock) { pending in
             Button(model.tr("CONFIRMAR"), role: .destructive) { pending.action() }

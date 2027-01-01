@@ -50,6 +50,18 @@ final class PrepareTests: XCTestCase {
         XCTAssertFalse(Prepare.nothingLeft(order: [], skipped: []))
     }
 
+    func testWithToolsLeftOutTheSummaryWaitsForThePlanWithoutThem() throws {
+        let whole = try parsePreview(#"{"kind":"drill","name":"x","tools":[{"number":1},{"number":2}],"estimate_s":90}"#)
+        let without = try parsePreview(#"{"kind":"drill","name":"x","tools":[{"number":2}],"estimate_s":30}"#)
+        var st = SideState(view: whole)
+        XCTAssertEqual(Prepare.summaryView(st), whole)
+        st.off = [1]
+        XCTAssertNil(Prepare.summaryView(st))
+        st.trimmed = without
+        XCTAssertEqual(Prepare.summaryView(st), without)
+        XCTAssertNil(Prepare.summaryView(SideState()))
+    }
+
     func testChoosingTheStartAgainTakesItBackAndAToolThatIsOffCannotBeTheStart() {
         XCTAssertEqual(Prepare.toggleStartAt(current: nil, tool: 3, off: []), 3)
         XCTAssertNil(Prepare.toggleStartAt(current: 3, tool: 3, off: []))
@@ -60,7 +72,7 @@ final class PrepareTests: XCTestCase {
     }
 
     func testTheDiametersAnExcellonFileDeclaresAreRead() {
-        let ncd = "M48\nINCH\nT1C0.8\nT02C1.0\nT3C.9\n%\nT1\nX1000Y1000\n"
+        let ncd = "M48\nMETRIC\nT1C0.8\nT02C1.0\nT3C.9\n%\nT1\nX1000Y1000\n"
         XCTAssertEqual(Prepare.declaredDiameters(ncd), [1: 0.8, 2: 1.0, 3: 0.9])
         XCTAssertTrue(Prepare.declaredDiameters("%\nT01\nX1000Y1000\n").isEmpty)
     }

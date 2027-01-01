@@ -4324,6 +4324,58 @@
       }
     },
     {
+      "key": "printer3d_lan_enabled",
+      "group": "machines",
+      "type": "boolean",
+      "default": true,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "printer3d_lan_enabled",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "exposure",
+      "label": {
+        "en": "Orders to Klipper and OctoPrint printers",
+        "es": "Órdenes a impresoras Klipper y OctoPrint",
+        "de": "Befehle an Klipper- und OctoPrint-Drucker",
+        "fr": "Ordres aux imprimantes Klipper et OctoPrint",
+        "it": "Comandi alle stampanti Klipper e OctoPrint",
+        "ja": "Klipper と OctoPrint のプリンターへの命令",
+        "zh": "向 Klipper 和 OctoPrint 打印机发送指令",
+        "pt": "Ordens para impressoras Klipper e OctoPrint"
+      },
+      "help": {
+        "en": "On: the server prints, heats and moves on real printers. Off: it reads them and can only pause, cancel, switch heaters off and send the emergency stop.",
+        "es": "Encendido: el servidor imprime, calienta y mueve impresoras reales. Apagado: las lee y solo puede pausar, cancelar, apagar calentadores y enviar la parada de emergencia.",
+        "de": "An: Der Server druckt, heizt und bewegt echte Drucker. Aus: Er liest sie und kann nur pausieren, abbrechen, Heizungen ausschalten und den Not-Halt senden.",
+        "fr": "Activé : le serveur imprime, chauffe et déplace de vraies imprimantes. Désactivé : il les lit et peut seulement mettre en pause, annuler, couper les chauffages et envoyer l'arrêt d'urgence.",
+        "it": "Acceso: il server stampa, riscalda e muove stampanti reali. Spento: le legge e può solo mettere in pausa, annullare, spegnere i riscaldatori e inviare l'arresto di emergenza.",
+        "ja": "オン: サーバーは実機で印刷・加熱・移動を行います。オフ: 読み取りに加え、一時停止、キャンセル、ヒーターのオフ、非常停止のみ送れます。",
+        "zh": "开启：服务器可在真实打印机上打印、加热和移动。关闭：只读取状态，仅能暂停、取消、关闭加热器和发送急停。",
+        "pt": "Ligado: o servidor imprime, aquece e move impressoras reais. Desligado: lê-as e só pode pausar, cancelar, desligar os aquecedores e enviar a paragem de emergência."
+      },
+      "warning": {
+        "en": "Takes effect at once. Turning it on makes the server, or a feature of it, reachable from outside or lets it run a program.",
+        "es": "Se aplica al instante. Activarlo hace accesible el servidor, o una función suya, desde fuera o le permite ejecutar un programa.",
+        "de": "Wirkt sofort. Aktiviert, ist der Server oder eine Funktion von außen erreichbar oder führt ein Programm aus.",
+        "fr": "Prend effet immédiatement. Activé, il rend le serveur, ou une fonction, joignable de l'extérieur ou lui fait exécuter un programme.",
+        "it": "Ha effetto subito. Attivandolo il server, o una sua funzione, diventa raggiungibile dall'esterno o può eseguire un programma.",
+        "ja": "すぐに反映されます。有効にすると、サーバーまたはその機能が外部から到達可能になるか、プログラムを実行します。",
+        "zh": "立即生效。开启后，服务器或其某项功能可从外部访问，或会运行外部程序。",
+        "pt": "Aplica-se de imediato. Ativado, torna o servidor, ou uma função dele, acessível a partir do exterior ou deixa-o executar um programa."
+      }
+    },
+    {
       "key": "push_enabled",
       "group": "network",
       "type": "boolean",
@@ -6493,6 +6545,58 @@
         "ja": "すぐに反映されます。誤った値は実機のジョブを止めたり機械を保留状態にしたりします。先にシミュレーターで試してください。",
         "zh": "立即生效。错误的值可能使真实机床上的作业中止或停在保持状态；请先在模拟器上试用。",
         "pt": "Aplica-se de imediato. Um valor errado pode parar um trabalho numa máquina real ou deixá-la retida; experimentar primeiro no simulador."
+      }
+    },
+    {
+      "key": "machine_require_if_match",
+      "group": "machines",
+      "type": "boolean",
+      "default": true,
+      "apply": "now",
+      "write": {
+        "via": "policy",
+        "method": "PUT",
+        "path": "/api/v1/auth/policy",
+        "body": {
+          "key": "machine_require_if_match",
+          "value": "<value>",
+          "confirm_weak": "<true when the new value is looser than recommended>"
+        }
+      },
+      "role": "admin",
+      "scope": "admin:policy",
+      "confirm_when_looser": true,
+      "secret": false,
+      "risk": "data",
+      "label": {
+        "en": "Require If-Match to save a machine",
+        "es": "Exigir If-Match al guardar una máquina",
+        "de": "If-Match beim Speichern einer Maschine verlangen",
+        "fr": "Exiger If-Match pour enregistrer une machine",
+        "it": "Richiedere If-Match per salvare una macchina",
+        "ja": "マシン保存に If-Match を必須化",
+        "zh": "保存机器时要求 If-Match",
+        "pt": "Exigir If-Match ao guardar uma máquina"
+      },
+      "help": {
+        "en": "Saving a machine that exists needs the tag of the version that was read; off: a program that sends no tag may write over a change it never saw.",
+        "es": "Guardar una máquina que ya existe exige la etiqueta de la versión leída; apagado: un programa que no la envía puede pisar un cambio que no vio.",
+        "de": "Das Speichern einer vorhandenen Maschine braucht das Tag der gelesenen Version; aus: ein Programm ohne Tag kann Ungesehenes überschreiben.",
+        "fr": "Enregistrer une machine existante exige l'étiquette de la version lue ; désactivé : un programme sans étiquette peut écraser un changement jamais vu.",
+        "it": "Salvare una macchina esistente richiede il tag della versione letta; spento: un programma senza tag può sovrascrivere una modifica mai vista.",
+        "ja": "既存のマシンの保存には読み込んだ版のタグが必要です。オフだと、タグを送らないプログラムが未確認の変更を上書きし得ます。",
+        "zh": "保存已有机器需要所读版本的标签；关闭后，不发送标签的程序可能覆盖从未见过的更改。",
+        "pt": "Guardar uma máquina existente exige a etiqueta da versão lida; desligado: um programa que não a envia pode sobrepor uma alteração que não viu."
+      },
+      "warning": {
+        "en": "Takes effect at once. Changing it points the server at other data; back up the data folder first.",
+        "es": "Se aplica al instante. Cambiarlo hace que el servidor use otros datos; antes conviene copiar la carpeta de datos.",
+        "de": "Wirkt sofort. Eine Änderung lässt den Server andere Daten verwenden; zuvor den Datenordner sichern.",
+        "fr": "Prend effet immédiatement. Le changer fait utiliser d'autres données au serveur ; sauvegarder d'abord le dossier de données.",
+        "it": "Ha effetto subito. Cambiarlo fa usare al server altri dati; prima conviene copiare la cartella dei dati.",
+        "ja": "すぐに反映されます。変更するとサーバーは別のデータを使います。先にデータフォルダーをバックアップしてください。",
+        "zh": "立即生效。更改后服务器将使用其他数据；请先备份数据文件夹。",
+        "pt": "Aplica-se de imediato. Alterá-lo faz o servidor usar outros dados; convém copiar antes a pasta de dados."
       }
     },
     {
@@ -11092,6 +11196,64 @@
               "ja": "laser か spindle。再びオンにする前にジョブが確認を求める内容を決めます。",
               "zh": "laser 或 spindle。决定任务在重新开启前要求确认什么。",
               "pt": "laser ou spindle. Decide o que um trabalho pede para confirmar antes de voltar a ligar."
+            }
+          },
+          {
+            "key": "keepouts",
+            "secret": false,
+            "type": "object",
+            "default": [],
+            "unit": null,
+            "stricter": null,
+            "label": {
+              "en": "Keep-out boxes",
+              "es": "Zonas prohibidas",
+              "de": "Sperrzonen",
+              "fr": "Zones interdites",
+              "it": "Zone vietate",
+              "ja": "進入禁止エリア",
+              "zh": "禁入区域",
+              "pt": "Zonas proibidas"
+            },
+            "help": {
+              "en": "One `name x0 y0 z0 x1 y1 z1` per box, in mm of the machine. A G-code job is not made, started or resumed if a move of it would go through one.",
+              "es": "Una `nombre x0 y0 z0 x1 y1 z1` por zona, en mm de la máquina. Un trabajo G-code no se crea, no arranca ni se reanuda si un movimiento suyo la cruza.",
+              "de": "Je Zone `Name x0 y0 z0 x1 y1 z1` in mm der Maschine. Ein G-Code-Auftrag wird nicht angelegt, gestartet oder fortgesetzt, wenn eine seiner Bewegungen eine kreuzt.",
+              "fr": "Une `nom x0 y0 z0 x1 y1 z1` par zone, en mm de la machine. Un travail G-code n'est ni créé, ni démarré, ni repris si un de ses mouvements en traverse une.",
+              "it": "Una `nome x0 y0 z0 x1 y1 z1` per zona, in mm della macchina. Un lavoro G-code non viene creato, avviato né ripreso se un suo movimento ne attraversa una.",
+              "ja": "エリアごとに `名前 x0 y0 z0 x1 y1 z1`（機械座標の mm）。G コードジョブの移動が通る場合、ジョブは作成、開始、再開されません。",
+              "zh": "每个区域一条 `名称 x0 y0 z0 x1 y1 z1`，单位为机器坐标 mm。G 代码任务的任一移动穿过时，任务不会创建、启动或继续。",
+              "pt": "Uma `nome x0 y0 z0 x1 y1 z1` por zona, em mm da máquina. Um trabalho G-code não é criado, iniciado nem retomado se um movimento seu a atravessar."
+            }
+          },
+          {
+            "key": "keepout_margin_mm",
+            "secret": false,
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "default": 1,
+            "unit": "mm",
+            "stricter": null,
+            "label": {
+              "en": "Margin of the keep-out boxes",
+              "es": "Margen de las zonas prohibidas",
+              "de": "Abstand um die Sperrzonen",
+              "fr": "Marge des zones interdites",
+              "it": "Margine delle zone vietate",
+              "ja": "進入禁止エリアの余白",
+              "zh": "禁入区域余量",
+              "pt": "Margem das zonas proibidas"
+            },
+            "help": {
+              "en": "How much bigger each box is tested, in mm. 1 when not said.",
+              "es": "Cuánto más grande se comprueba cada zona, en mm. 1 si no se dice.",
+              "de": "Um wie viel mm jede Zone größer geprüft wird. Ohne Angabe 1.",
+              "fr": "De combien de mm chaque zone est agrandie au contrôle. 1 si non indiqué.",
+              "it": "Di quanti mm ogni zona è ingrandita nel controllo. 1 se non indicato.",
+              "ja": "各エリアを何 mm 大きく判定するか。未指定は 1。",
+              "zh": "检查时每个区域扩大多少 mm。未指定时为 1。",
+              "pt": "Quanto maior cada zona é verificada, em mm. 1 se não for indicado."
             }
           }
         ]

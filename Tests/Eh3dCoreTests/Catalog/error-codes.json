@@ -160,6 +160,11 @@
     "status": 422
   },
   {
+    "code": "bad_keepout",
+    "description": "A keep-out box of the machine or of the job does not read (name x0 y0 z0 x1 y1 z1 in mm, a box with volume), there are more than 100, or their margin is not from 0 to 100 mm.",
+    "status": 422
+  },
+  {
     "code": "bad_light",
     "description": "The query of the ring of LEDs of the drill head is not valid.",
     "status": 422
@@ -440,6 +445,11 @@
     "status": 409
   },
   {
+    "code": "course_unknown",
+    "description": "The machine has no configuration file that says its course, so a drilling or routing job of a real machine is not prepared.",
+    "status": 422
+  },
+  {
     "code": "cutter_does_not_fit",
     "description": "The cutter the machine declares (cutter_mm) does not fit in one of the paths of a routing job, so the whole job is refused.",
     "status": 422
@@ -595,6 +605,16 @@
     "status": 409
   },
   {
+    "code": "keepout_crossed",
+    "description": "A move of the G-code program goes through a keep-out box of the machine or of the job: the detail names the box and the line.",
+    "status": 422
+  },
+  {
+    "code": "keepout_unchecked",
+    "description": "With keep-out boxes set, a line of the G-code program cannot be tested against them (another work system, a shifted zero, a move to a stored place, an arc outside the XY plane): the detail names the line.",
+    "status": 422
+  },
+  {
     "code": "laser_adjust_limit",
     "description": "A live adjustment of a laser job asks for more power, or a slower or a faster head, than the server or the machine allows for that job.",
     "status": 422
@@ -613,6 +633,11 @@
     "code": "laser_feed_limit",
     "description": "A line of the G-code program asks for a cutting feed over max_feed_mm_min of the laser machine.",
     "status": 422
+  },
+  {
+    "code": "laser_position_changed",
+    "description": "The head of the laser machine is more than 0.1 mm from where the job was analysed: no line of the job is sent, the server takes the position the controller reports and the job has to be prepared again.",
+    "status": 409
   },
   {
     "code": "laser_power_limit",
@@ -698,6 +723,11 @@
     "code": "no_project",
     "description": "The artifact a task works on does not exist or cannot be seen.",
     "status": 422
+  },
+  {
+    "code": "no_restart_waiting",
+    "description": "No restart of the server waits for a confirmation.",
+    "status": 409
   },
   {
     "code": "no_work",
@@ -905,6 +935,11 @@
     "status": 409
   },
   {
+    "code": "printer_lan_off",
+    "description": "The orders to Klipper and OctoPrint printers are off on this server (the switch printer3d_lan_enabled of server.cfg): their state is read and only pause, cancel, heaters off and the emergency stop are sent.",
+    "status": 409
+  },
+  {
     "code": "printer_latched",
     "description": "An emergency stop or a fault of a heater latched the printer: nothing is prepared, started or heated on it until an administrator releases it.",
     "status": 409
@@ -972,6 +1007,11 @@
   {
     "code": "record_conflict",
     "description": "The process changed since it was read, or the change touches a phase that has begun.",
+    "status": 409
+  },
+  {
+    "code": "restart_changed",
+    "description": "The restart to confirm is another one, or a job runs that was not shown: read GET /updates again.",
     "status": 409
   },
   {
@@ -1098,6 +1138,11 @@
     "code": "throttled",
     "description": "Too many wrong passwords, or too many tickets waiting: try again later.",
     "status": 429
+  },
+  {
+    "code": "token_needed",
+    "description": "A node was given a new address without its token: the kept token is not sent to another address.",
+    "status": 422
   },
   {
     "code": "too_big",

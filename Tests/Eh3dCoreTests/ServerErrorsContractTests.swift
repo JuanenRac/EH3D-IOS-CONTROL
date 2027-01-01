@@ -32,7 +32,9 @@ final class ServerErrorsContractTests: XCTestCase {
         "bad_schedule_time", "hand_motion_off", "schedule_off", "unknown_schedule",
         "bad_firmware_image", "bad_update_node", "firmware_not_newer", "firmware_unsigned", "firmware_wrong_node", "node_certificate_changed", "node_certificate_unconfirmed", "node_unreachable", "node_update_disabled", "node_update_off", "node_update_refused", "nothing_staged", "unknown_update_node", "update_node_exists", "bad_fabrication_file", "bad_fabrication_signature", "fabrication_file_exists", "fabrication_lot_conflict", "fabrication_off", "fabrication_other_project", "fabrication_refused", "production_by_import", "unknown_fabrication_branch", "unknown_fabrication_export",
         "revision_withdrawn", "unknown_revision",
-        "pnp_head_check_missing",
+        "pnp_head_check_missing", "printer_lan_off", "bad_keepout", "no_restart_waiting", "restart_changed",
+        "course_unknown", "token_needed",
+        "keepout_crossed", "keepout_unchecked", "laser_position_changed",
     ]
 
     override func setUpWithError() throws {
@@ -60,7 +62,7 @@ final class ServerErrorsContractTests: XCTestCase {
     func testTheCodesAddedAfterTheCopyOfTheCatalogHaveTheirEightTexts() {
         let without = addedLater.filter { code in ServerErrors.languages.contains { ServerErrors.text(code, language: $0) == nil } }
         XCTAssertEqual(without, [])
-        XCTAssertEqual(addedLater.count, 119)
+        XCTAssertEqual(addedLater.count, 128)
         XCTAssertEqual(addedLater.count, Set(addedLater).count)
     }
 

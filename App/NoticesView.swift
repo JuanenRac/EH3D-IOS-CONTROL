@@ -23,7 +23,7 @@ struct NoticesView: View {
                 ForEach(notices.items, id: \.id) { notice in
                     Card(accent: notice.read ? Forge.dim : Forge.amber) {
                         if !notice.read { Title(model.tr("Sin leer")) }
-                        Text(model.tr(noticeSentence(notice.kind))).foregroundColor(notice.read ? Forge.dim : Forge.text)
+                        Text(model.tr(noticeSentence(notice.kind, sent: notice.sent))).foregroundColor(notice.read ? Forge.dim : Forge.text)
                         let about = [notice.name, notice.machine].filter { !$0.isEmpty }.joined(separator: " · ")
                         if !about.isEmpty { Text(about).font(.caption).foregroundColor(Forge.dim) }
                         if notice.at > 0 { Text(Date(timeIntervalSince1970: TimeInterval(notice.at)).formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundColor(Forge.dim) }

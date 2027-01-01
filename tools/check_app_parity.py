@@ -29,6 +29,8 @@ CATALOG_FILE = "error-codes.json"
 ASSET_FILES = ("settings-contract.json", "settings-texts.json", "warning-codes.json", "laser-objects-texts.json")
 # the phrases that only the iPhone app has, with the reason (the system makes the difference)
 IOS_ONLY: dict = {}
+IOS_ONLY["No se ha podido comprobar si hay una versión nueva."] = "the Android updater already tells a failed look with the error of the download; the iPhone only looks at the version"
+IOS_ONLY["El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo."] = "the Keychain of the iPhone says whether it kept the session; the store of the Android app does not answer"
 
 # the phrases that only the Android app has, with the reason (the system makes the difference)
 ANDROID_ONLY: dict = {}
@@ -87,6 +89,13 @@ ANDROID_ONLY.update({phrase: _LOCAL_NETWORK for phrase in (
     "Tu servidor EH3D suele estar en la misma red que este teléfono (Wi-Fi). Desde Android 17 la app necesita tu permiso para conectar con él. Sin el permiso no hay conexión, ni estado de las máquinas, ni botón de parada que llegue.",
     "En los ajustes del teléfono figura como «Dispositivos cercanos». Con una VPN o con un servidor en Internet puede no hacer falta.",
     "Falta el permiso de red local («Dispositivos cercanos»): Android no deja a la app llegar a tu servidor. Concédalo y vuelva a conectar.",
+)})
+
+
+_WATCH = "the watch of the machines with the app closed is a periodic job and a service of Android; the iPhone does not let an app go on asking in the background"
+ANDROID_ONLY.update({phrase: _WATCH for phrase in (
+    "EH3D no puede vigilar las máquinas con la app cerrada: abra la app y compruebe la sesión y la conexión.",
+    "Necesita la sesión guardada: entre marcando «Recordarme».",
 )})
 
 

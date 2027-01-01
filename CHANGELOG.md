@@ -4,6 +4,55 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Confirming an order of the head is offered only with a password and, for an actuator, a power from 1 to 100**, instead of a button that did nothing. Not compiled or run: there is no Mac.
+- **The documents describe the app again:** the settings of the server are counted as the copy of its contract has them (185 keys in 18 groups) in the eight README files and the platform notes; the sentence saying the rules build on Linux is gone (they use Apple-only libraries); the manifest no longer says that the phone confirms the step of a job, and the notes say that the app does not use the two addresses of the package.
+- **A session that the keychain does not keep is said at sign-in**, instead of asking to sign in again on the next launch without a word. In the eight languages. Not compiled or run: there is no Mac.
+- **The quality verdict says when it was made**, and a check that fails no longer leaves the verdict of an earlier one on screen. Not compiled or run: there is no Mac.
+- **What is read before sending a job is what will be done:** with tools left out, the summary and the estimated time are those of the plan without them, and the job is not sent before the server has answered. Not compiled or run: there is no Mac.
+- **The app target builds with the plan without the tools left out**: the check that throws away a late answer runs on the main actor, as the screen it reads.
+- **A port written with the address is never replaced in silence**, and a bracketed IPv6 address is kept whole.
+- **A job that ended while another one started on the same machine is told.**
+- **While a setting is being saved the other controls wait** (their change was dropped without a word); a printer file that cannot be written on the phone is not told as a server that does not answer; the word of the quality verdict is readable on its colour in every theme.
+- **The head of the pick and place is told in words:** the phase of the dispenser and what a head check did not pass (with the code of the node), also a failure of the lights that was shown only as "failed"; an actuator cut by its time limit and the files of a printer left out of the list are marked. In the eight languages. Not compiled or run: there is no Mac.
+- **A G-code job refused by the keep-out boxes is explained** in the eight languages (`422 keepout_crossed` and `422 keepout_unchecked`), with the box and the line that the server names; the copies of the catalog of refusals and of the settings contract follow the server. Not compiled or run: there is no Mac; not tried on an iPhone or a machine.
+- **A laser head found elsewhere than where its job was analysed is explained** in the eight languages (`409 laser_position_changed`: nothing is sent and the job has to be prepared again); the copy of the catalog of refusals follows the server. Not compiled or run: there is no Mac; not tried on an iPhone or a machine.
+- **The copies of the settings contract, the job warnings and the refusals follow the server**, with the sentences of `course_unknown` and `token_needed` in the eight languages.
+- **Old data is not shown as current (this change has not been compiled or run: there is no Mac; not tried on an iPhone, a server or a machine):** the link is called old 15 seconds after the last good answer even when nothing has failed; a head node that stops answering has its readings told with their age and never says that the guard is closed; a camera whose pictures stop says for how long.
+- **A server error no longer removes the machines of the plugins:** only an answer that says there is nothing (403, 404, 501) empties their lists; after any other one the known list stays, said to be the previous one.
+- **A machine held by an interlock keeps its emergency stop:** the server latches it before it talks to the machine, so it may still be moving.
+- **The stop of a Bambu Lab print is sent also while a pause waits for its answer**, and says plainly when it may not have arrived.
+- **The percents of a laser job are not kept for the next one.**
+- **Nothing of a server stays on screen after the session ends**, also when it expires; the warnings of a stop are cleared on signing in to another server.
+- **Drill diameters of a file in inches are shown in millimetres**, and without a unit when the file declares none.
+- **Notices are shown with the app open and also cover the machines of the plugins:** a job of the queue that ends or fails and a machine in alarm are told.
+- **A stop that failed on the way keeps a red line of its own machine**, so that the answer of another stop does not cover it, and the app says so when it knew no machine to ask one by one. A stop kept from an ended session is only sent again to the same server. VoiceOver announces how a stop ended.
+- **A stop that has no answer after 3 seconds says so**, while it goes on waiting.
+- **A release of the latch that did not restart the printer says so**, and it is sent only once.
+- **A job whose answer was lost may exist:** the app says to look at the list of jobs before repeating it, and reads it again. A pause whose answer was lost is told like any other order.
+- **A setting whose answer was lost** is said to be unknown and the settings are read again.
+- **A server that is not paired yet** is told apart from one whose certificate changed.
+- **A measure, an inspection or a spindle reading that arrives late** is shown only on the page that asked for it.
+- **A downloaded printer file replaces the previous copy**, and the file that was just downloaded is the one offered.
+- **Picking another program starts it from its first line.**
+- **With the question before sending switched off, the warnings of the job are on the page.**
+- **A huge number from the server in a list of laser objects or folder projects no longer closes the app.**
+- **The secret and the recovery codes of the second step are hidden while the app is not in front.**
+- **A look for a new version that failed says that it could not look.**
+- New phrases are in the eight languages (translations not reviewed by a native speaker).
+
+### Changed
+
+- **A renewed public certificate is accepted after you confirm it, with no pairing again (this change has not been compiled or run: there is no Mac; not tried on an iPhone or a server):** when the key of a server changes and the phone's system trusts the new certificate, for a server already seen with such a certificate, the app shows the new key and asks; after the lock of the phone the new key is kept. Until then nothing is sent to the server, not even a stop. A self-signed or untrusted certificate, and a paired authority of an installation, are refused as before.
+
+### Added
+
+- **A restart of the server that waits for a person can be confirmed from the home page (needs a server with it; this change has not been compiled or run: there is no Mac; not tried on an iPhone or a server):** an administrator sees why it waits and what it stops, and confirms after the lock of the phone. The confirmation is sent once and names the jobs that were on the screen.
+- **The new refusals of the server about keep-out boxes and the restart have their sentence in the eight languages**, and the copies of the settings contract and of the job warnings follow the server.
+- **A heater of a 3D printer can be switched off from its card (needs a server with it; this change has not been compiled or run: there is no Mac; not tried on an iPhone or a printer):** also with the printer orders switched off and on a latched machine, and when its target is not known. It takes an operator; while the machine works it is asked once. The notice of the server about a heater left on that it switched off, or could not, is told in the eight languages.
+- **The switch of the orders to Klipper and OctoPrint printers (needs a server with it; not tried on a phone, a server or a printer):** the page of the settings of the server draws `printer3d_lan_enabled` from the new copy of the contract, and the refusal `printer_lan_off` is told in the eight languages.
+
 ## [0.3.6] - Parity with the Android app
 
 - **The check of parity with the Android app knows the phrases of the local network permission (nothing changes in the iPhone app):** they are of Android only, because the iPhone asks for the local network by itself with the sentence of `NSLocalNetworkUsageDescription`.

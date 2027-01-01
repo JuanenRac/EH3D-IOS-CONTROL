@@ -114,7 +114,7 @@ private func parseFolderBranchList(_ list: [Any]) -> [FolderBranch] {
         if id.isEmpty { continue }
         // a count is a number that is not a boolean, finite and not negative; a fraction is cut
         var files: Int?
-        if let number = b["files"] as? NSNumber, String(cString: number.objCType) != "c", number.doubleValue.isFinite, number.doubleValue >= 0 { files = Int(number.doubleValue.rounded(.down)) }
+        if let number = b["files"] as? NSNumber, String(cString: number.objCType) != "c", number.doubleValue.isFinite, number.doubleValue >= 0 { files = LaserObjects.whole(number.doubleValue.rounded(.down)) }
         out.append(FolderBranch(
             id: id, app: folderWord(b, "app", maxWord), format: folderWord(b, "format", maxWord), appVersion: folderWord(b, "app_version", maxWord), files: files,
             hash: folderWord(b, "hash", maxHash), codes: folderWords(b["codes"], folderMaxNotes, maxNote)))

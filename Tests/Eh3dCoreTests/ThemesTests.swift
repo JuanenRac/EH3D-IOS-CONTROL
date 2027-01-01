@@ -56,6 +56,19 @@ final class ThemesTests: XCTestCase {
         }
     }
 
+    func testTheInkOfAWordOnASignalColourCanBeRead() {
+        for theme in ThemeId.allCases {
+            let p = theme.palette
+            for fill in [p.danger, p.green, p.orange] {
+                let ink = readableInk(fill, p.onSignal)
+                XCTAssertTrue(ink == 0 || ink == p.onSignal, theme.rawValue)
+                XCTAssertGreaterThanOrEqual(contrast(ink, fill), 4.0, "\(theme.rawValue) \(fill)")
+            }
+        }
+        XCTAssertEqual(readableInk(0x000000, 0xFFFFFF), 0xFFFFFF)
+        XCTAssertEqual(readableInk(0xFFFFFF, 0xFFFFFF), 0x000000)
+    }
+
     func testWhatIsWrittenCanBeRead() {
         var poor: [String] = []
         for theme in ThemeId.allCases {

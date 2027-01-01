@@ -44,7 +44,7 @@ extension AppModel {
 
     /// What the banner says when the link is not good; nil when it is. The age of the last good answer is told whenever it is known.
     func linkBanner() -> String? {
-        let age = link.ageS().map { formatDuration(Double($0)) }
+        let age = link.ageS(nowMs: nowMs).map { formatDuration(Double($0)) }
         switch linkState {
         case .connected: return nil
         case .stale: return trf("Datos de hace %s: el servidor tarda en responder.", age ?? "?")
@@ -112,7 +112,10 @@ struct StopAllResult: View {
             let bad = model.stopAllFailed || model.stopAll?.needsAttention == true
             VStack(alignment: .leading, spacing: 4) {
                 Text(model.tr("Resultado de la parada de todas")).font(.subheadline.weight(.semibold)).foregroundColor(Forge.text)
-                if model.stopAllFailed {
+                if model.stopAllFailed && !model.stopAllAskedEach {
+                    Text(model.tr("La parada de todas NO ha dado resultado y la app no conocía ninguna máquina: no se ha podido pedir ninguna parada. Use la parada física de cada máquina.")).font(.callout.weight(.semibold)).foregroundColor(Forge.danger)
+                }
+                if model.stopAllFailed && model.stopAllAskedEach {
                     Text(model.tr("El servidor no ha dado el resultado de la parada de todas. Se ha pedido la parada máquina por máquina y nada está confirmado: mire cada máquina y use su parada física.")).font(.callout.weight(.semibold)).foregroundColor(Forge.danger)
                 }
                 if let report = model.stopAll {
@@ -135,7 +138,7 @@ struct StopAllResult: View {
 }
 
 /// The facts of one view: what it does, how long it takes, how far the axes go and what looks wrong.
-private struct SummaryFacts: View {
+struct SummaryFacts: View {
     @ObservedObject var model: AppModel
     let view: JobView
     var body: some View {

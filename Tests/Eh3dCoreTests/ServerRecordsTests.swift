@@ -83,6 +83,29 @@ final class ServerRecordsTests: XCTestCase {
         XCTAssertNil(parseHeadCheck("{}"))
     }
 
+    func testThePhaseOfTheDispenserAndWhatACheckDidNotPassAreToldInWords() throws {
+        let tr: (String) -> String = { "t:" + $0 }
+        for phase in ["idle", "pulsing", "retracting", "priming"] { XCTAssertTrue(dispenserPhaseText(phase, tr).hasPrefix("t:"), phase) }
+        XCTAssertEqual(dispenserPhaseText("a word of a newer head", tr), "a word of a newer head")
+        for n in 1...5 {
+            let text = headFailureText("HEAD-T0\(n)", tr)
+            XCTAssertTrue(text.hasPrefix("t:") && text.hasSuffix("(HEAD-T0\(n))"), text)
+        }
+        for why in ["safe_state", "busy", "fault", "stopped"] { XCTAssertTrue(headFailureText(why, tr).hasPrefix("t:"), why) }
+        XCTAssertEqual(headFailureText("HEAD-T99", tr), "HEAD-T99")
+        XCTAssertEqual(timedOutMark(false), "")
+        XCTAssertNotEqual(timedOutMark(true), "")
+        XCTAssertEqual(skippedMark(3), "⚠ +3")
+        let lights = try XCTUnwrap(parseHeadCheck("{\"selftest\":{\"ok\":false,\"ran\":true,\"why\":\"failed\",\"lights_ok\":false,\"lights_code\":\"HEAD-T05\",\"checks\":[{\"n\":1,\"ok\":true,\"code\":\"none\"}]}}"))
+        XCTAssertFalse(lights.passed)
+        XCTAssertEqual(lights.failed, ["HEAD-T05"])
+    }
+
+    func testOnlyAWholePowerFrom1To100CanBeConfirmedForAnActuator() {
+        for text in ["1", "50", " 100 "] { XCTAssertTrue(headPowerValid(text), text) }
+        for text in ["", "0", "101", "-5", "2.5", "abc"] { XCTAssertFalse(headPowerValid(text), text) }
+    }
+
     func testTheFilesOfAPrinterAreReadAndANameIsNeverAPath() throws {
         let files = try XCTUnwrap(parsePrinterFiles("{\"files\":[{\"name\":\"a.3mf\",\"bytes\":2048}],\"skipped\":0,\"max_bytes\":100}"))
         XCTAssertEqual(files.files[0].bytes, 2048)

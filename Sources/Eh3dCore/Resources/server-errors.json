@@ -319,6 +319,16 @@
 "ID 必须是小写字母、数字和连字符，最多 32 个字符。",
 "ID は小文字の英数字とハイフンで 32 文字までです。"
 ],
+"bad_keepout":[
+"A keep-out box does not read (name x0 y0 z0 x1 y1 z1 in mm, with volume), there are more than 100, or the margin is not from 0 to 100 mm.",
+"Una zona prohibida no se entiende (nombre x0 y0 z0 x1 y1 z1 en mm, con volumen), hay más de 100 o el margen no está entre 0 y 100 mm.",
+"Una zona vietata non si legge (nome x0 y0 z0 x1 y1 z1 in mm, con volume), sono più di 100 o il margine non è tra 0 e 100 mm.",
+"Eine Sperrzone ist nicht lesbar (Name x0 y0 z0 x1 y1 z1 in mm, mit Volumen), es sind mehr als 100 oder der Abstand liegt nicht zwischen 0 und 100 mm.",
+"Une zone interdite est illisible (nom x0 y0 z0 x1 y1 z1 en mm, avec un volume), il y en a plus de 100 ou la marge n'est pas entre 0 et 100 mm.",
+"Uma zona proibida não se lê (nome x0 y0 z0 x1 y1 z1 em mm, com volume), há mais de 100 ou a margem não está entre 0 e 100 mm.",
+"某个禁入区域无法读取（名称 x0 y0 z0 x1 y1 z1，单位 mm，须有体积）、超过 100 个，或余量不在 0 到 100 mm 之间。",
+"進入禁止エリアが読み取れない（名前 x0 y0 z0 x1 y1 z1、mm、体積があること）、100 個を超える、または余白が 0 から 100 mm の範囲外です。"
+],
 "bad_light":[
 "The ring of LEDs was asked for something the node does not use (a level, a tone or sectors it does not know).",
 "Al anillo de LEDs se le pidió algo que el nodo no usa (un nivel, un tono o sectores que no conoce).",
@@ -879,6 +889,16 @@
 "该请求需要确认。",
 "この操作には確認が必要です。"
 ],
+"course_unknown":[
+"The machine has no file that says its course: add its machine file before preparing drilling or routing.",
+"La máquina no tiene un fichero que diga su recorrido: añade su fichero de máquina antes de preparar taladrado o fresado.",
+"La macchina non ha un file che ne indichi la corsa: aggiungi il file macchina prima di preparare foratura o fresatura.",
+"Die Maschine hat keine Datei, die ihren Verfahrweg nennt: Fügen Sie vor dem Bohren oder Fräsen die Maschinendatei hinzu.",
+"La machine n'a pas de fichier indiquant sa course : ajoutez son fichier machine avant de préparer un perçage ou un détourage.",
+"A máquina não tem um ficheiro que indique o seu curso: adicione o ficheiro da máquina antes de preparar furação ou fresagem.",
+"该机器没有说明行程的文件：请先添加机器文件，再准备钻孔或铣切作业。",
+"このマシンには移動範囲を示すファイルがありません。穴あけや切削を準備する前にマシンファイルを追加してください。"
+],
 "cutter_does_not_fit":[
 "The cutter set for the machine does not fit in one of the paths, so the whole job is refused. Check the drawing and the cutter diameter.",
 "La fresa indicada en la máquina no cabe en una de las trayectorias: se rechaza el trabajo entero. Revise el dibujo y el diámetro de la fresa.",
@@ -1189,6 +1209,26 @@
 "机器上有作业正在运行或暂停：手动移动前请先停止。",
 "機械でジョブが実行中または一時停止中です。手動で動かす前に停止してください。"
 ],
+"keepout_crossed":[
+"A move of the G-code program goes through a keep-out box, so the server refuses the job. Move the work or the fixture, or correct the program; the server names the box and the line.",
+"Un movimiento del programa G-code cruza una zona prohibida, así que el servidor rechaza el trabajo. Mueve la pieza o la sujeción, o corrige el programa; el servidor indica la zona y la línea.",
+"Un movimento del programma G-code attraversa una zona vietata, quindi il server rifiuta il lavoro. Sposta il pezzo o il fissaggio, oppure correggi il programma; il server indica la zona e la riga.",
+"Eine Bewegung des G-Code-Programms kreuzt eine Sperrzone, deshalb lehnt der Server den Auftrag ab. Werkstück oder Spannmittel versetzen oder das Programm korrigieren; der Server nennt die Zone und die Zeile.",
+"Un mouvement du programme G-code traverse une zone interdite : le serveur refuse le travail. Déplacez la pièce ou le bridage, ou corrigez le programme ; le serveur indique la zone et la ligne.",
+"Um movimento do programa G-code atravessa uma zona proibida, por isso o servidor recusa o trabalho. Mude a peça ou a fixação, ou corrija o programa; o servidor indica a zona e a linha.",
+"G 代码程序的某个移动穿过禁入区域，因此服务器拒绝该作业。请移动工件或夹具，或修改程序；服务器会指出区域和行。",
+"G コードプログラムの移動が進入禁止エリアを通るため、サーバーはジョブを拒否します。ワークや治具を移すか、プログラムを直してください。サーバーがエリアと行を示します。"
+],
+"keepout_unchecked":[
+"With keep-out boxes set, a line of the G-code program cannot be checked against them, so the server refuses the job. The server names the line: change it in the program.",
+"Con zonas prohibidas definidas, una línea del programa G-code no se puede comprobar contra ellas, así que el servidor rechaza el trabajo. El servidor indica la línea: cámbiala en el programa.",
+"Con zone vietate impostate, una riga del programma G-code non può essere controllata rispetto a esse, quindi il server rifiuta il lavoro. Il server indica la riga: modificala nel programma.",
+"Bei gesetzten Sperrzonen lässt sich eine Zeile des G-Code-Programms nicht gegen sie prüfen, deshalb lehnt der Server den Auftrag ab. Der Server nennt die Zeile: Ändern Sie sie im Programm.",
+"Avec des zones interdites définies, une ligne du programme G-code ne peut pas être vérifiée par rapport à elles : le serveur refuse le travail. Le serveur indique la ligne : modifiez-la dans le programme.",
+"Com zonas proibidas definidas, uma linha do programa G-code não pode ser verificada contra elas, por isso o servidor recusa o trabalho. O servidor indica a linha: altere-a no programa.",
+"已设置禁入区域时，G 代码程序中有一行无法对照区域检查，因此服务器拒绝该作业。服务器会指出该行：请在程序中修改。",
+"進入禁止エリアがある場合、G コードプログラムの行がエリアに照らして確認できないため、サーバーはジョブを拒否します。サーバーが行を示すので、プログラムで直してください。"
+],
 "laser_adjust_limit":[
 "The adjustment asks for more power, or a slower or a faster head, than the server or the machine allows for this job.",
 "El ajuste pide más potencia, o un cabezal más lento o más rápido, de lo que el servidor o la máquina permiten para este trabajo.",
@@ -1228,6 +1268,16 @@
 "Uma linha do programa pede um avanço de corte acima do limite do laser.",
 "程序中有一行要求的切割进给速度超过了激光器的上限。",
 "プログラムのある行が、レーザーの上限を超える切断送り速度を要求しています。"
+],
+"laser_position_changed":[
+"The laser head is not where it was when the job was analysed. Nothing was sent; prepare the job again.",
+"El cabezal del láser no está donde estaba al analizar el trabajo. No se ha enviado nada; vuelve a preparar el trabajo.",
+"La testa laser non è dove si trovava quando il lavoro è stato analizzato. Non è stato inviato nulla; prepara di nuovo il lavoro.",
+"Der Laserkopf ist nicht dort, wo er bei der Analyse des Auftrags war. Es wurde nichts gesendet; bereiten Sie den Auftrag erneut vor.",
+"La tête laser n'est pas là où elle était lors de l'analyse de la tâche. Rien n'a été envoyé ; préparez à nouveau la tâche.",
+"A cabeça do laser não está onde estava quando o trabalho foi analisado. Nada foi enviado; prepare o trabalho novamente.",
+"激光头不在分析作业时的位置。没有发送任何内容；请重新准备作业。",
+"レーザーヘッドがジョブを解析したときの位置にありません。何も送信していません。ジョブをもう一度準備してください。"
 ],
 "laser_power_limit":[
 "The job asks for more power than the limit of the laser and the machine rejects it.",
@@ -1398,6 +1448,16 @@
 "O artefacto com que a tarefa trabalha não existe ou não o pode ver.",
 "任务所用的产物不存在，或您无权查看。",
 "タスクが使うアーティファクトが存在しないか、表示する権限がありません。"
+],
+"no_restart_waiting":[
+"No restart of the server waits for a confirmation.",
+"No hay ningún reinicio del servidor esperando confirmación.",
+"Nessun riavvio del server attende conferma.",
+"Es wartet kein Neustart des Servers auf eine Bestätigung.",
+"Aucun redémarrage du serveur n'attend de confirmation.",
+"Não há nenhum reinício do servidor à espera de confirmação.",
+"没有等待确认的服务器重启。",
+"確認を待っているサーバーの再起動はありません。"
 ],
 "no_work":[
 "Nothing is left to do: the program has no line to send, or everything is already done or switched off.",
@@ -1809,6 +1869,16 @@
 "此打印机是服务器的机床：请在机床中修改或删除。",
 "このプリンターはサーバーのマシンです。変更と削除はマシン側で行います。"
 ],
+"printer_lan_off":[
+"The orders to Klipper and OctoPrint printers are off on this server (printer3d_lan_enabled): their state is read and only pause, cancel, heaters off and the emergency stop are sent.",
+"Las órdenes a impresoras Klipper y OctoPrint están apagadas en este servidor (printer3d_lan_enabled): se lee su estado y solo se envían pausa, cancelar, apagar calentadores y la parada de emergencia.",
+"Gli ordini alle stampanti Klipper e OctoPrint sono disattivati su questo server (printer3d_lan_enabled): il loro stato viene letto e si inviano solo pausa, annullamento, spegnimento dei riscaldatori e arresto di emergenza.",
+"Befehle an Klipper- und OctoPrint-Drucker sind auf diesem Server ausgeschaltet (printer3d_lan_enabled): Ihr Zustand wird gelesen, gesendet werden nur Pause, Abbruch, Heizungen aus und Not-Halt.",
+"Les ordres aux imprimantes Klipper et OctoPrint sont désactivés sur ce serveur (printer3d_lan_enabled) : leur état est lu et seuls la pause, l'annulation, la coupure des chauffages et l'arrêt d'urgence sont envoyés.",
+"As ordens para impressoras Klipper e OctoPrint estão desligadas neste servidor (printer3d_lan_enabled): o estado delas é lido e só são enviados a pausa, o cancelamento, o desligar dos aquecedores e a paragem de emergência.",
+"此服务器已关闭向 Klipper 和 OctoPrint 打印机发送指令（printer3d_lan_enabled）：只读取其状态，仅发送暂停、取消、关闭加热器和急停。",
+"このサーバーでは Klipper と OctoPrint のプリンターへの命令がオフです（printer3d_lan_enabled）。状態の読み取りと、一時停止、キャンセル、ヒーターのオフ、非常停止の送信のみ行います。"
+],
 "printer_latched":[
 "An emergency stop or a heater fault latched the printer: nothing starts or heats until an administrator releases it.",
 "Una parada de emergencia o un fallo de un calentador bloqueó la impresora: nada arranca ni se calienta hasta que un administrador la libere.",
@@ -1948,6 +2018,16 @@
 "Outra pessoa alterou este registo. Leia-o novamente antes de guardar.",
 "其他人修改了此记录，请重新读取后再保存。",
 "ほかの人がこの記録を変更しました。保存する前に読み直してください。"
+],
+"restart_changed":[
+"What the restart would discard has changed: nothing was restarted. Look at it again.",
+"Lo que perdería el reinicio ha cambiado: no se ha reiniciado nada. Vuelve a mirarlo.",
+"Ciò che il riavvio farebbe perdere è cambiato: non è stato riavviato nulla. Guardalo di nuovo.",
+"Was der Neustart verwerfen würde, hat sich geändert: nichts wurde neu gestartet. Bitte erneut ansehen.",
+"Ce que le redémarrage ferait perdre a changé : rien n'a été redémarré. Regardez de nouveau.",
+"O que o reinício faria perder mudou: nada foi reiniciado. Veja de novo.",
+"重启会丢弃的内容已变化：未重启任何内容。请重新查看。",
+"再起動で失われる内容が変わったため、何も再起動していません。もう一度確認してください。"
 ],
 "revision_withdrawn":[
 "The file belongs to a withdrawn revision of the project: nothing new is made from it until the revision is restored.",
@@ -2198,6 +2278,16 @@
 "Demasiadas palavras-passe erradas: espere alguns minutos.",
 "错误密码次数过多：请等待几分钟。",
 "パスワードの誤りが多すぎます。数分待ってください。"
+],
+"token_needed":[
+"A new address of a node needs its token again: the saved one is not sent to another address.",
+"Una dirección nueva de un nodo necesita otra vez su token: el guardado no se envía a otra dirección.",
+"Un nuovo indirizzo di un nodo richiede di nuovo il token: quello salvato non viene inviato a un altro indirizzo.",
+"Eine neue Adresse eines Knotens braucht wieder sein Token: Das gespeicherte wird nicht an eine andere Adresse gesendet.",
+"Une nouvelle adresse de nœud exige à nouveau son jeton : celui enregistré n'est pas envoyé à une autre adresse.",
+"Um novo endereço de um nó precisa outra vez do token: o guardado não é enviado para outro endereço.",
+"节点的新地址需要重新输入令牌：已保存的令牌不会发送到其他地址。",
+"ノードの新しいアドレスにはトークンの再入力が必要です。保存済みのトークンは別のアドレスには送りません。"
 ],
 "too_big":[
 "The job is too big (more than a million lines, or more than the server takes).",

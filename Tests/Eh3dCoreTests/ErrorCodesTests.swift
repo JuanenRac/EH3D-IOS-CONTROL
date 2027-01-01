@@ -55,7 +55,7 @@ final class ErrorCodesTests: XCTestCase {
         "bad_printer", "printer_exists", "printer_is_machine", "printers_full", "printers_off", "unknown_printer",
         "cutter_does_not_fit", "paths_changed", "bad_setting", "setting_not_writable", "settings_file", "settings_write_off", "setting_not_stricter", "machine_limit_looser",
         "bad_objects",
-        "phone_file_off", "phone_file_refused", "phone_start_refused",
+        "phone_file_off", "phone_file_refused",
         "bad_update_file", "hold_required", "https_required", "station_limit", "unknown_station", "update_upload_off", "no_app_release", "voice_off", "voice_failed", "update_pending", "project_folder_off", "project_folder_unreadable",
         "motion_locked", "wrong_password",
         "totp_already_enabled", "totp_no_setup", "totp_not_enabled",
@@ -68,8 +68,10 @@ final class ErrorCodesTests: XCTestCase {
         // a revision of a lot that was withdrawn, or that the lot does not have
         "revision_withdrawn", "unknown_revision",
         // the files of a Bambu Lab printer, the records of the server and the outputs of a head: the table tells them
-        "pnp_head_outputs_off", "pnp_node_busy", "pnp_node_refused", "pnp_node_unreachable", "pnp_head_check_missing",
+        "pnp_head_outputs_off", "pnp_node_busy", "pnp_node_refused", "pnp_node_unreachable", "pnp_head_check_missing", "printer_lan_off", "bad_keepout", "no_restart_waiting", "restart_changed",
         "bad_record", "bambu_file_not_found", "bambu_file_too_large", "bambu_files_busy", "bambu_files_failed", "bambu_files_off", "record_conflict", "unknown_record",
+        "course_unknown", "token_needed",
+        "keepout_crossed", "keepout_unchecked", "laser_position_changed",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {
@@ -106,6 +108,7 @@ final class ErrorCodesTests: XCTestCase {
         XCTAssertGreaterThan(own.count, 20)
         XCTAssertEqual(own.intersection(model), [])
         XCTAssertEqual(own.intersection(showsTheMessage.union(neverAskedByThePhone).union(toldByTheTable)), [])
-        XCTAssertEqual(model.intersection(toldByTheTable), [])
+        // the model also looks at this code to read the list of the nodes again; the words still come from the table
+        XCTAssertEqual(model.intersection(toldByTheTable).subtracting(["node_certificate_changed"]), [])
     }
 }

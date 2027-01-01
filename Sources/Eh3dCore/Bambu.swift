@@ -53,6 +53,10 @@ public struct BambuOrders: Equatable, Sendable {
         return body(fields)
     }
     public static func printBody(action: String) -> String { body(["action": action]) }
+    /// The key under which an order is sent once: the stop of a print has its own, so a pause with no answer never holds it back.
+    public static func gateKey(machine: String, order: String, body: String) -> String {
+        "bambu \(machine) " + (order == "print" && body == printBody(action: "stop") ? "stop" : order)
+    }
 }
 
 /// The certificate of a Bambu printer that the server remembers (switch `bambu_remember_certificate`): the machine says `detail.access.certificate_remembered: true` only when there is one to forget.

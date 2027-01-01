@@ -225,7 +225,8 @@ struct ServerSettingsView: View {
         let editable = view.live && canWriteSetting(role: role, s, values: view.values)
         // what server.cfg already holds and the server does not run yet is what a change starts from
         let held = view.pending[s.key] ?? current
-        let busy = model.settingsBusy == s.key
+        // one change at a time: while any setting is being saved, no other control sends one (it would be dropped)
+        let busy = model.settingsBusy != nil
         let serverSecret = view.secretKeys.contains(s.key)
         let keptBack = view.hiddenKeys.contains(s.key)
         let cut = view.truncatedKeys.contains(s.key)

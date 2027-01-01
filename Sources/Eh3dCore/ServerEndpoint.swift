@@ -17,14 +17,29 @@ public struct ServerEndpoint: Equatable, Sendable {
         let host = hostOf(source)
         // only plain digits are a port (Int() also takes a sign)
         let portText = portInput.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !portText.isEmpty, portText.allSatisfy({ $0 >= "0" && $0 <= "9" }), let port = Int(portText), (1...65535).contains(port) else { return nil }
+        guard let port = portNumber(portText) else { return nil }
+        // a port written with the address has to be the one of the port field: another one is never replaced in silence
+        let after = authorityOf(source).dropFirst(host.count)
+        if !after.isEmpty && after != ":" && (after.first != ":" || portNumber(String(after.dropFirst())) != port) { return nil }
         return parse("\(scheme)://\(host):\(port)")
     }
 
-    private static func hostOf(_ source: String) -> String {
+    private static func portNumber(_ text: String) -> Int? {
+        guard !text.isEmpty, text.allSatisfy({ $0 >= "0" && $0 <= "9" }), let port = Int(text), (1...65535).contains(port) else { return nil }
+        return port
+    }
+
+    /// What is between the scheme and the first slash: the host and, when it was written, the port.
+    private static func authorityOf(_ source: String) -> String {
         var text = source
         for prefix in ["http://", "https://"] where text.lowercased().hasPrefix(prefix) { text = String(text.dropFirst(prefix.count)); break }
-        text = String(text.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
+        return String(text.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
+    }
+
+    private static func hostOf(_ source: String) -> String {
+        let text = authorityOf(source)
+        // the colons of a bracketed IPv6 address are part of it: a port comes after the closing bracket
+        if text.hasPrefix("[") { return text.firstIndex(of: "]").map { String(text[...$0]) } ?? "" }
         return String(text.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
     }
 

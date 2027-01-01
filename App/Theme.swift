@@ -31,6 +31,9 @@ enum Forge {
     static var onAccent: Color { color(theme.palette.onAccent) }
     static var onSignal: Color { color(theme.palette.onSignal) }
     static var onHeld: Color { color(theme.palette.onHeld) }
+    /// The ink of a word written large on a fill of danger, green or orange of the theme in use.
+    static func ink(on fill: UInt32) -> Color { color(readableInk(fill, theme.palette.onSignal)) }
+    static var palette: ThemePalette { theme.palette }
     static var splashGlow: Color { color(theme.palette.splashGlow) }
     static var signInGlow: Color { color(theme.palette.signInGlow) }
     /// The colours of the tools, as the programs on the computer paint them.

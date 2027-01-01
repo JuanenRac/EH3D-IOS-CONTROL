@@ -121,6 +121,7 @@ struct NodeVersionCard: View {
 private enum Pending: Equatable {
     case release
     case cancel(WorkJob)
+    case heaterOff(String)
 }
 
 /// The warnings of the travel check and of the loosened rules of a job.
@@ -176,13 +177,17 @@ struct WorkMachineCard: View {
             if !w.heaters.isEmpty {
                 Text(model.trf("Temperaturas (°C): %s", w.heaters.map { MachineSafety.heaterText($0) }.joined(separator: " · "))).font(.caption).foregroundColor(Forge.dim)
             }
+            ForEach(MachineSafety.heatersToSwitchOff(isOperator: model.canOperate, w), id: \.self) { heater in
+                // with nothing running it goes at once; in the middle of a print it is asked once, because the print is lost
+                Button { if busy { pending = .heaterOff(heater) } else { model.heaterOff(w, heater: heater) } } label: { Text(model.trf("Apagar calentador %s", heater)).frame(maxWidth: .infinity) }.buttonStyle(.bordered)
+            }
             ForEach(Array(MachineSafety.facts(w).enumerated()), id: \.offset) { _, line in
                 Text("\(line.key): \(line.value)").font(.caption).foregroundColor(Forge.dim)
             }
             if MachineSafety.stopOnlyWithAll(isOperator: model.canOperate, w) {
                 Text(model.tr("Su usuario no puede cancelar el trabajo de esta máquina: use PARAR TODAS LAS MÁQUINAS.")).font(.caption).foregroundColor(Forge.orange)
             }
-            if MachineSafety.canStop(isOperator: model.canOperate, w, unconfirmed: model.stopUnconfirmed.contains(w.id)) {
+            if MachineSafety.canStop(isOperator: model.canOperate, w) {
                 Button { model.emergencyStopWork(w) } label: { Text(model.tr("PARADA DE EMERGENCIA")).font(.headline).frame(maxWidth: .infinity).frame(height: 44) }
                     .prominent(danger: true).tint(Forge.danger)
             }
@@ -202,7 +207,8 @@ struct WorkMachineCard: View {
             // moving a CNC machine by hand or a test fire of a laser: confirmed apart, then only while a finger holds the button
             HoldBlock(model: model, w: w)
             // the adjustment of a laser job that runs, only while the server has it on and a job is active
-            if w.plugin == "laser" { LaserAdjustBlock(model: model, w: w) }
+            // the percents typed for one job are never left for the next one
+            if w.plugin == "laser" { LaserAdjustBlock(model: model, w: w).id(w.liveAdjust?.job ?? "") }
             // the settings of single objects of a laser job: an operator only; the server only checks the changes
             if w.plugin == "laser" && model.canOperate {
                 Button { model.openLaserObjects(w.id) } label: { Text(model.lo("lo_title")).frame(maxWidth: .infinity) }.buttonStyle(.bordered)
@@ -254,6 +260,9 @@ struct WorkMachineCard: View {
         }
         .confirmationDialog(askTitle(pending), isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible, presenting: pending) { ask in
             switch ask {
+            case .heaterOff(let heater):
+                Button(model.tr("APAGAR"), role: .destructive) { model.heaterOff(w, heater: heater) }
+                Button(model.tr("No apagar"), role: .cancel) {}
             case .release:
                 Button(model.tr("SOLTAR"), role: .destructive) { model.releaseWork(w) }
                 Button(model.tr("No soltar"), role: .cancel) {}
@@ -270,6 +279,7 @@ struct WorkMachineCard: View {
         switch ask {
         case .release: return model.tr("Soltar el enclavamiento")
         case .cancel: return model.tr("Cancelar")
+        case .heaterOff(let heater): return model.trf("Apagar calentador %s", heater)
         case nil: return ""
         }
     }
@@ -278,6 +288,7 @@ struct WorkMachineCard: View {
         switch ask {
         case .release: return model.tr("¿Soltar el enclavamiento de esta máquina? Compruebe antes que es seguro volver a trabajar.")
         case .cancel(let job): return model.tr("¿Cancelar este trabajo?") + "\n\n" + (job.name.isEmpty ? job.id : job.name)
+        case .heaterOff: return model.tr("¿Apagar este calentador? La máquina está trabajando y la impresión puede estropearse.")
         }
     }
 }

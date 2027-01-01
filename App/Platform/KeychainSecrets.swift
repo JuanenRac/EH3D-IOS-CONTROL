@@ -33,12 +33,13 @@ final class KeychainSecrets: SecretStore {
         }
     }
 
-    func write(_ key: String, _ value: String, tiedToUnlock: Bool) {
+    @discardableResult
+    func write(_ key: String, _ value: String, tiedToUnlock: Bool) -> Bool {
         remove(key)
         var item = base(key)
         item[kSecValueData as String] = Data(value.utf8)
         item[kSecAttrAccessible as String] = tiedToUnlock ? kSecAttrAccessibleWhenUnlockedThisDeviceOnly : kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        SecItemAdd(item as CFDictionary, nil)
+        return SecItemAdd(item as CFDictionary, nil) == errSecSuccess
     }
 
     func remove(_ key: String) { SecItemDelete(base(key) as CFDictionary) }

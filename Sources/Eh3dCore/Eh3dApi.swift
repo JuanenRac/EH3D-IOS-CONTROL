@@ -194,7 +194,7 @@ public final class Eh3dApi: @unchecked Sendable {
         }
     }
 
-    private func json(_ pairs: [String: String]) -> String {
+    private func json(_ pairs: [String: Any]) -> String {
         (try? JSONSerialization.data(withJSONObject: pairs)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
 
@@ -368,6 +368,12 @@ public final class Eh3dApi: @unchecked Sendable {
         return project
     }
 
+    /// The restart of the server that waits for a person, or nil (an administrator only; `GET /updates`).
+    public func restartWaiting() async throws -> RestartWaiting? { parseRestartWaiting(try await call("/updates")) }
+
+    /// Confirms the restart that was on the screen (`POST /updates/restart`), sent once.
+    public func confirmRestart(_ shown: RestartWaiting) async throws { _ = try await call("/updates/restart", method: "POST", body: restartBody(shown)) }
+
     /// Withdraws one revision, or brings it back (the owner of the project or an administrator). No file is deleted.
     public func setRevisionWithdrawn(_ id: String, _ number: Int, withdraw: Bool) async throws {
         _ = try await call("/projects/\(q(id))/revisions/\(number)/" + (withdraw ? "withdraw" : "restore"), method: "POST", body: "{}")
@@ -444,6 +450,10 @@ public final class Eh3dApi: @unchecked Sendable {
         let (file, response): (URL, URLResponse)
         do { (file, response) = try await urlSession.download(for: asked) }
         catch let error as ApiError { throw error }
+        // a copy that cannot be written (the storage of the phone is full) is not a server that does not answer
+        catch let error as URLError where [URLError.Code.cannotCreateFile, .cannotOpenFile, .cannotWriteToFile, .cannotCloseFile, .cannotMoveFile].contains(error.code) {
+            throw ApiError(status: 0, code: "local_write", detail: error.localizedDescription)
+        }
         catch let error as URLError { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription, neverSent: Eh3dApi.neverSent(error.code)) }
         catch { throw ApiError(status: 0, code: "unreachable", detail: error.localizedDescription) }
         defer { try? FileManager.default.removeItem(at: file) }
@@ -581,6 +591,17 @@ public final class Eh3dApi: @unchecked Sendable {
         }
     }
 
+    /// Switches one heater of a 3D printer off (a target of 0). Like a stop, one with no answer is sent once more: twice does no harm.
+    public func heaterOff(_ machine: String, heater: String) async throws {
+        let path = "/work/machines/\(q(machine))/temperatures"
+        let body = MachineSafety.heaterOffBody(heater)
+        do { _ = try await call(path, method: "PUT", body: body) }
+        catch let error as ApiError {
+            if error.status != 0 { throw error }
+            _ = try await call(path, method: "PUT", body: body)
+        }
+    }
+
     /// One order to a machine of the plugin `bambu` (`light`, `fan`, `temperature` or `print`); the bodies are those of `BambuOrders`. The POST is never sent twice once the server has answered.
     public func bambuOrder(_ machine: String, order: String, body: String) async throws {
         _ = try await call("/work/machines/\(q(machine))/bambu/\(order)", method: "POST", body: body)
@@ -634,9 +655,13 @@ public final class Eh3dApi: @unchecked Sendable {
     /// Releases the latch of an emergency stop or of a fault (an administrator); a plugin that does not latch has no such route and nothing is asked. Answers false when there was nothing to send.
     @discardableResult
     public func releaseWork(_ machine: WorkMachine) async throws -> Bool {
-        guard let route = MachineSafety.releaseRoute(machine.plugin) else { return false }
-        _ = try await call("/work/machines/\(q(machine.id))/\(route)", method: "POST", body: "{}")
-        return true
+        try await releaseWorkReply(machine) != nil
+    }
+
+    /// The same release with the text of the answer (it may say that the printer was not restarted); nil when there was nothing to send.
+    public func releaseWorkReply(_ machine: WorkMachine) async throws -> String? {
+        guard let route = MachineSafety.releaseRoute(machine.plugin) else { return nil }
+        return try await call("/work/machines/\(q(machine.id))/\(route)", method: "POST", body: "{}")
     }
 
     /// The switches of security of the server that the app explains (administrators only; any other role is refused with 403).

@@ -45,12 +45,12 @@ public struct LiveAdjust: Equatable, Sendable {
         return d.isFinite ? d : nil
     }
 
-    private static func whole(_ any: Any?) -> Int? { number(any).map { Int($0.rounded()) } }
+    private static func whole(_ any: Any?) -> Int? { number(any).map { LaserObjects.whole($0.rounded()) } }
 
     private static func bound(_ json: [String: Any]?) -> AdjustBound? {
         guard let json, let min = number(json["min"]), let max = number(json["max"]), min <= max else { return nil }
-        let low = Swift.max(Int(min.rounded(.up)), floor)
-        let high = Swift.min(Int(max.rounded(.down)), ceil)
+        let low = Swift.max(LaserObjects.whole(min.rounded(.up)), floor)
+        let high = Swift.min(LaserObjects.whole(max.rounded(.down)), ceil)
         return low > high ? nil : AdjustBound(low, high)
     }
 

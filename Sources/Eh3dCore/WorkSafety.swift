@@ -18,7 +18,8 @@ public struct Heater: Equatable, Sendable {
     public let name: String
     public let currentC: Double
     public let targetC: Double
-    public init(name: String, currentC: Double, targetC: Double) { self.name = name; self.currentC = currentC; self.targetC = targetC }
+    public let targetKnown: Bool
+    public init(name: String, currentC: Double, targetC: Double, targetKnown: Bool = true) { self.name = name; self.currentC = currentC; self.targetC = targetC; self.targetKnown = targetKnown }
 }
 
 /// The hottest each heater of a 3D printer may be asked, in degrees Celsius; 0 is a heater that the printer does not have.
@@ -154,7 +155,7 @@ public enum MachineSafety {
     static func heaters(detail: [String: Any]?) -> [Heater] {
         let list = (detail?["temperatures"] as? [Any]) ?? []
         return list.compactMap { $0 as? SafetyJson }.filter { !wordValue($0, "name").isEmpty }
-            .map { Heater(name: wordValue($0, "name"), currentC: numberValue($0["current_c"]), targetC: numberValue($0["target_c"])) }
+            .map { Heater(name: wordValue($0, "name"), currentC: numberValue($0["current_c"]), targetC: numberValue($0["target_c"]), targetKnown: $0["target_c"] is NSNumber) }
     }
 
     /// A temperature limit as a word of the screen: whole degrees, or `-` for a heater the printer does not have.
@@ -164,9 +165,21 @@ public enum MachineSafety {
     public static func heaterText(_ heater: Heater) -> String { heater.name + " " + String(format: "%.0f/%.0f", heater.currentC, heater.targetC) }
 
     /// Whether the emergency stop is offered, with no confirmation: any login may use the stop route of a plugin, as the server says; a machine whose plugin has no such route is stopped by cancelling
-    /// its job, which the server only takes from an operator. A machine held by an interlock is not offered one, unless the last stop of it was not confirmed (`unconfirmed`): it may still be moving.
-    public static func canStop(isOperator: Bool, _ machine: WorkMachine, unconfirmed: Bool = false) -> Bool {
-        (machine.interlocks.isEmpty || unconfirmed) && (stopRoute(machine.plugin) != nil || (isOperator && !machine.job.isEmpty))
+    /// its job, which the server only takes from an operator. A machine held by an interlock keeps its stop: the server latches before it talks to the machine, so it may still be moving.
+    public static func canStop(isOperator: Bool, _ machine: WorkMachine) -> Bool {
+        stopRoute(machine.plugin) != nil || (isOperator && !machine.job.isEmpty)
+    }
+
+    /// The heaters a person may switch off from the card: the ones of a 3D printer with a target over 0 or not known, for an operator. A switch-off is a stop: the server takes it with the printer orders switched off and on
+    /// a latched machine, so neither the latch nor the age of the data holds it back.
+    public static func heatersToSwitchOff(isOperator: Bool, _ machine: WorkMachine) -> [String] {
+        isOperator && machine.plugin == "printer3d" ? machine.heaters.filter { !$0.targetKnown || $0.targetC > 0 }.map { $0.name } : []
+    }
+
+    /// The body of the order that switches one heater off (`PUT /work/machines/{id}/temperatures`).
+    public static func heaterOffBody(_ heater: String) -> String {
+        let data = (try? JSONSerialization.data(withJSONObject: ["heater": heater, "target_c": 0], options: [.sortedKeys])) ?? Data()
+        return String(decoding: data, as: UTF8.self)
     }
 
     /// Whether to send a person who may not cancel to the stop of every machine: a job runs on a machine with no stop route of its own.

@@ -77,7 +77,7 @@ final class WorkSafetyTests: XCTestCase {
         for plugin in ["pnp", "pcb", "gerber", "cam", "vision", "cad"] { XCTAssertNil(MachineSafety.releaseRoute(plugin), plugin) }
     }
 
-    func testTheEmergencyStopIsForAnOperatorWithARouteOrAJobAndNotForAMachineThatIsAlreadyHeld() {
+    func testTheEmergencyStopIsForAnOperatorWithARouteOrAJobAlsoForAHeldMachine() {
         XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("printer3d")))
         XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("laser", job: "w-1")))
         XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("laser")), "a laser has a stop of its own, with a job or without one")
@@ -88,8 +88,7 @@ final class WorkSafetyTests: XCTestCase {
         XCTAssertTrue(MachineSafety.stopOnlyWithAll(isOperator: false, machine("pcb", job: "w-2")))
         XCTAssertFalse(MachineSafety.stopOnlyWithAll(isOperator: true, machine("pcb", job: "w-2")))
         XCTAssertFalse(MachineSafety.stopOnlyWithAll(isOperator: false, machine("laser", job: "w-1")))
-        XCTAssertTrue(MachineSafety.canStop(isOperator: false, machine("printer3d", detail: #"{"latched":true}"#), unconfirmed: true), "a stop that nothing confirmed keeps its button")
-        XCTAssertFalse(MachineSafety.canStop(isOperator: true, machine("printer3d", detail: #"{"latched":true}"#)), "a held machine is released, not stopped")
+        XCTAssertTrue(MachineSafety.canStop(isOperator: true, machine("printer3d", detail: #"{"latched":true}"#)), "a held machine may still be moving: its stop stays")
     }
 
     func testTheReleaseIsForAnAdministratorAndOnlyForAHeldMachineWhosePluginLatches() {
