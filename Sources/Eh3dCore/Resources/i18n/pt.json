@@ -817,6 +817,7 @@
  "Potencia (1 a 100 %)": "Potência (1 a 100 %)",
  "Comprobación del cabezal superada.": "Verificação da cabeça aprovada.",
  "Comprobación del cabezal no superada: %s": "Verificação da cabeça reprovada: %s",
+ "El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo.": "O porta-chaves não guardou a sessão: ao abrir a aplicação será preciso iniciar sessão novamente.",
  "en reposo": "em repouso",
  "dosificando": "a dosear",
  "retrayendo": "a retrair",

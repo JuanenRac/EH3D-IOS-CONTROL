@@ -817,6 +817,7 @@
  "Potencia (1 a 100 %)": "Puissance (1 à 100 %)",
  "Comprobación del cabezal superada.": "Contrôle de la tête réussi.",
  "Comprobación del cabezal no superada: %s": "Contrôle de la tête non réussi : %s",
+ "El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo.": "Le trousseau n'a pas conservé la session : il faudra se reconnecter à l'ouverture de l'application.",
  "en reposo": "au repos",
  "dosificando": "en cours de dosage",
  "retrayendo": "en rétraction",

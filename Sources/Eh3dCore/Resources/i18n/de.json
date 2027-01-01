@@ -817,6 +817,7 @@
  "Potencia (1 a 100 %)": "Leistung (1 bis 100 %)",
  "Comprobación del cabezal superada.": "Kopfprüfung bestanden.",
  "Comprobación del cabezal no superada: %s": "Kopfprüfung nicht bestanden: %s",
+ "El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo.": "Der Schlüsselbund hat die Sitzung nicht gespeichert: Beim Öffnen der App ist eine neue Anmeldung nötig.",
  "en reposo": "in Ruhe",
  "dosificando": "dosiert",
  "retrayendo": "zieht zurück",

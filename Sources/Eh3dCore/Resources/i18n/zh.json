@@ -817,6 +817,7 @@
  "Potencia (1 a 100 %)": "功率（1 至 100 %）",
  "Comprobación del cabezal superada.": "贴装头检查通过。",
  "Comprobación del cabezal no superada: %s": "贴装头检查未通过：%s",
+ "El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo.": "钥匙串未能保存会话：下次打开应用时需要重新登录。",
  "en reposo": "空闲",
  "dosificando": "正在点胶",
  "retrayendo": "正在回吸",

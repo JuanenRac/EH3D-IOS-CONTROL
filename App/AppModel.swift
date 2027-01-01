@@ -436,10 +436,11 @@ final class AppModel: ObservableObject {
         codeAsked = false
         api.token = result.token
         login = result
-        if remember { vault.saveSession(SessionCookie(name: "token", value: result.token), origin: origin) } else { vault.dropSession() }   // only the token of the session is ever kept, and only when asked
+        var kept = true
+        if remember { kept = vault.saveSession(SessionCookie(name: "token", value: result.token), origin: origin) } else { vault.dropSession() }   // only the token of the session is ever kept, and only when asked
         rememberMe = remember
         prefs.put("origin", origin)
-        message = nil
+        message = kept ? nil : tr("El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo.")
         stack = []
         if stopOrigin != origin { stopLost = [:]; stopNotes = []; stopUnconfirmed = []; stopAll = nil; stopAllFailed = false; stopOrigin = origin }
         phase = .signedIn

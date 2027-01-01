@@ -817,6 +817,7 @@
  "Potencia (1 a 100 %)": "出力（1～100 %）",
  "Comprobación del cabezal superada.": "ヘッドのチェックに合格しました。",
  "Comprobación del cabezal no superada: %s": "ヘッドのチェックに不合格です: %s",
+ "El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo.": "キーチェーンがセッションを保存できませんでした。次にアプリを開くときは再度サインインが必要です。",
  "en reposo": "待機中",
  "dosificando": "吐出中",
  "retrayendo": "引き戻し中",

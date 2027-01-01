@@ -817,6 +817,7 @@
  "Potencia (1 a 100 %)": "Power (1 to 100 %)",
  "Comprobación del cabezal superada.": "Head check passed.",
  "Comprobación del cabezal no superada: %s": "Head check not passed: %s",
+ "El llavero no ha guardado la sesión: al abrir la app habrá que entrar de nuevo.": "The keychain did not keep the session: you will have to sign in again when you open the app.",
  "en reposo": "idle",
  "dosificando": "dispensing",
  "retrayendo": "retracting",
