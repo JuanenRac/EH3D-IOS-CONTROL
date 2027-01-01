@@ -59,15 +59,6 @@ This app is a port of the Android app (EH3D-ANDROID-CONTROL): whatever one app l
 * A stop of a machine of a plugin that the server refused because the session had ended is not sent again after signing in (the stops of the drilling and routing machines are): the person is told at once that it did not arrive and to use the physical stop.
 * A live progress stream of a job: the server sends progress only in the job (`percent`, `items_done`, `holes_done`, `estimate_s`), which both apps already show.
 
-## In the iPhone app first, to be ported to Android
-
-These are not differences of the system. The check of parity lists their phrases apart (`_TO_PORT` in `tools/check_app_parity.py`) until the Android app has them.
-
-* Old data is told as old: the age of the readings of a head, the seconds without video and the list of machines of the plugins that could not be read again.
-* The notices of a job of the queue that failed and of a machine in alarm.
-* A stop with no answer after some seconds, a stop of all with no machine to ask, a print stop and a release of the latch whose effect is not certain.
-* A lost answer to a job or a setting, and a server that is not paired yet.
-
 ## Not run yet
 
 The Swift tests and the screens of the iPhone app were written without a Mac: the first run is the CI of this repository.

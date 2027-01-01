@@ -161,7 +161,7 @@
   },
   {
     "code": "bad_keepout",
-    "description": "A keep-out box of the machine does not read (name x0 y0 z0 x1 y1 z1 in mm, a box with volume), there are more than 100, or their margin is not from 0 to 100 mm.",
+    "description": "A keep-out box of the machine or of the job does not read (name x0 y0 z0 x1 y1 z1 in mm, a box with volume), there are more than 100, or their margin is not from 0 to 100 mm.",
     "status": 422
   },
   {
@@ -443,6 +443,11 @@
     "code": "confirm_required",
     "description": "The request needs its confirmation word in confirm.",
     "status": 409
+  },
+  {
+    "code": "course_unknown",
+    "description": "The machine has no configuration file that says its course, so a drilling or routing job of a real machine is not prepared.",
+    "status": 422
   },
   {
     "code": "cutter_does_not_fit",
@@ -1118,6 +1123,11 @@
     "code": "throttled",
     "description": "Too many wrong passwords, or too many tickets waiting: try again later.",
     "status": 429
+  },
+  {
+    "code": "token_needed",
+    "description": "A node was given a new address without its token: the kept token is not sent to another address.",
+    "status": 422
   },
   {
     "code": "too_big",

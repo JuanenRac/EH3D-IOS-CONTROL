@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
-- **The check of parity with the Android app lists the fixes that only the iPhone app has so far, to be ported** (nothing changes in the iPhone app).
+- **The copies of the settings contract, the job warnings and the refusals follow the server**, with the sentences of `course_unknown` and `token_needed` in the eight languages.
 - **Old data is not shown as current (this change has not been compiled or run: there is no Mac; not tried on an iPhone, a server or a machine):** the link is called old 15 seconds after the last good answer even when nothing has failed; a head node that stops answering has its readings told with their age and never says that the guard is closed; a camera whose pictures stop says for how long.
 - **A server error no longer removes the machines of the plugins:** only an answer that says there is nothing (403, 404, 501) empties their lists; after any other one the known list stays, said to be the previous one.
 - **A machine held by an interlock keeps its emergency stop:** the server latches it before it talks to the machine, so it may still be moving.
