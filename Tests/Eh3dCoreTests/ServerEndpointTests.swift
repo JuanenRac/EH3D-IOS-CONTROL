@@ -117,8 +117,9 @@ final class ServerEndpointTests: XCTestCase {
         }
     }
 
-    func testAHostTypedWithAPathOrAPortInItKeepsOnlyTheHost() {
-        XCTAssertEqual(ServerEndpoint.fromHostAndPort("http://192.168.0.5:9999/some/path", "8080")?.origin, "http://192.168.0.5:8080")
+    func testAHostTypedWithAPathOrItsOwnPortInItKeepsOnlyTheHost() {
+        XCTAssertEqual(ServerEndpoint.fromHostAndPort("http://192.168.0.5:8080/some/path", "8080")?.origin, "http://192.168.0.5:8080")
+        XCTAssertNil(ServerEndpoint.fromHostAndPort("http://192.168.0.5:9999/some/path", "8080"))
         XCTAssertEqual(ServerEndpoint.fromHostAndPort("192.168.0.5/", "8080")?.origin, "http://192.168.0.5:8080")
     }
 }
