@@ -1913,7 +1913,8 @@ final class AppModel: ObservableObject {
         let body = Prepare.fileBody(side: side, name: Prepare.jobName(st.fileName), text: st.text, tableText: st.tableText, skipTools: skipped, drillFormat: format)
         Task {
             // an answer for a choice that has changed meanwhile is thrown away
-            func stillAsked() -> Bool {
+            // a function declared inside the task does not take its actor by itself
+            @MainActor func stillAsked() -> Bool {
                 let now = prepare.side(side)
                 return format == drillFormat && Prepare.samePlanInput(st, now) && Prepare.skipTools(order: order, off: now.off, startAt: now.startAt) == skipped
             }

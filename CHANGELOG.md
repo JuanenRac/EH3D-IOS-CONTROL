@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 - **A session that the keychain does not keep is said at sign-in**, instead of asking to sign in again on the next launch without a word. In the eight languages. Not compiled or run: there is no Mac.
 - **The quality verdict says when it was made**, and a check that fails no longer leaves the verdict of an earlier one on screen. Not compiled or run: there is no Mac.
 - **What is read before sending a job is what will be done:** with tools left out, the summary and the estimated time are those of the plan without them, and the job is not sent before the server has answered. Not compiled or run: there is no Mac.
+- **The app target builds with the plan without the tools left out**: the check that throws away a late answer runs on the main actor, as the screen it reads.
 - **A port written with the address is never replaced in silence**, and a bracketed IPv6 address is kept whole.
 - **A job that ended while another one started on the same machine is told.**
 - **While a setting is being saved the other controls wait** (their change was dropped without a word); a printer file that cannot be written on the phone is not told as a server that does not answer; the word of the quality verdict is readable on its colour in every theme.
