@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **The documents describe the app again:** the settings of the server are counted as the copy of its contract has them (185 keys in 18 groups) in the eight README files and the platform notes; the sentence saying the rules build on Linux is gone (they use Apple-only libraries); the manifest no longer says that the phone confirms the step of a job, and the notes say that the app does not use the two addresses of the package.
 - **A session that the keychain does not keep is said at sign-in**, instead of asking to sign in again on the next launch without a word. In the eight languages. Not compiled or run: there is no Mac.
 - **The quality verdict says when it was made**, and a check that fails no longer leaves the verdict of an earlier one on screen. Not compiled or run: there is no Mac.
 - **What is read before sending a job is what will be done:** with tools left out, the summary and the estimated time are those of the plan without them, and the job is not sent before the server has answered. Not compiled or run: there is no Mac.
