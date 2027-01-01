@@ -211,9 +211,9 @@ struct HeadOutputsBlock: View {
                 Text(model.tr("Encender pide su contraseña cada vez y que el servidor lo permita; parar y apagar se envían al instante.")).font(.caption).foregroundColor(Forge.dim)
                 if let failure = state.error { Text(failure).font(.caption).foregroundColor(Forge.orange) }
                 if let outputs = state.outputs {
-                    Text(model.trf("Dosificador: %s", outputs.dispenserConfigured ? outputs.dispenserPhase : model.tr("sin configurar"))).font(.caption).foregroundColor(Forge.text)
+                    Text(model.trf("Dosificador: %s", outputs.dispenserConfigured ? dispenserPhaseText(outputs.dispenserPhase, model.tr) : model.tr("sin configurar"))).font(.caption).foregroundColor(Forge.text)
                     ForEach(outputs.actuators.filter { $0.configured }, id: \.id) { a in
-                        Text(model.trf("Actuador %d: %d %%", a.id, a.percent)).font(.caption).foregroundColor(a.percent > 0 ? Forge.orange : Forge.text)
+                        Text(model.trf("Actuador %d: %d %%", a.id, a.percent) + timedOutMark(a.timedOut)).font(.caption).foregroundColor(a.percent > 0 || a.timedOut ? Forge.orange : Forge.text)
                     }
                 }
                 Button(model.tr("Parar el dosificador")) { model.headDispenserStop(n.id) }.buttonStyle(.bordered)
@@ -246,7 +246,7 @@ struct HeadOutputsBlock: View {
                 }
                 if let check = state.check {
                     if check.passed { Text(model.tr("Comprobación del cabezal superada.")).font(.caption).foregroundColor(Forge.green) }
-                    else { Text(model.trf("Comprobación del cabezal no superada: %s", check.failed.joined(separator: ", "))).font(.caption).foregroundColor(Forge.orange) }
+                    else { Text(model.trf("Comprobación del cabezal no superada: %s", check.failed.map { headFailureText($0, model.tr) }.joined(separator: ", "))).font(.caption).foregroundColor(Forge.orange) }
                 }
                 Button(model.tr("Leer otra vez")) { model.headRead(n.id) }.buttonStyle(.bordered).disabled(state.loading)
             } else {
@@ -271,6 +271,8 @@ struct PrinterFilesBlock: View {
                 if state?.loading == true { Text(model.tr("Buscando…")).foregroundColor(Forge.dim) }
                 if let list = state?.files {
                     if list.files.isEmpty { Text(model.tr("La impresora no tiene archivos .3mf.")).font(.caption).foregroundColor(Forge.dim) }
+                    // files of the printer that the server left out of the list
+                    if list.skipped > 0 { Text(skippedMark(list.skipped)).font(.caption).foregroundColor(Forge.orange) }
                     ForEach(list.files, id: \.name) { file in
                         HStack {
                             VStack(alignment: .leading) {

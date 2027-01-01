@@ -131,6 +131,41 @@ public func parseHeadOutputs(_ body: String) -> HeadOutputs? {
     return HeadOutputs(actuators: actuators, dispenserConfigured: dispenser["configured"] as? Bool == true, dispenserPhase: words(dispenser, "phase"))
 }
 
+/// The phase of the dispenser of a head in words; a word that is not of the contract is shown as the head said it.
+public func dispenserPhaseText(_ phase: String, _ tr: (String) -> String) -> String {
+    switch phase {
+    case "idle": return tr("en reposo")
+    case "pulsing": return tr("dosificando")
+    case "retracting": return tr("retrayendo")
+    case "priming": return tr("cebando")
+    default: return phase
+    }
+}
+
+/// What did not pass in the check of a head, or why it did not run, in words with the code of the node after them; what is not of the contract is shown as the head said it.
+public func headFailureText(_ code: String, _ tr: (String) -> String) -> String {
+    let words: String
+    switch code {
+    case "HEAD-T01": words = tr("el sensor en reposo lee un valor erróneo")
+    case "HEAD-T02": words = tr("la válvula no hace suficiente vacío")
+    case "HEAD-T03": words = tr("el vacío no cae al cerrar la válvula")
+    case "HEAD-T04": words = tr("hay una pieza bajo la boquilla")
+    case "HEAD-T05": words = tr("las luces no obedecen")
+    case "safe_state": return tr("el cabezal está en estado seguro")
+    case "busy": return tr("una boquilla está ocupada")
+    case "fault": return tr("una boquilla está en fallo")
+    case "stopped": return tr("una parada la cortó a medias")
+    default: return code
+    }
+    return "\(words) (\(code))"
+}
+
+/// What follows an actuator that the head switched off by itself because its time ran out.
+public func timedOutMark(_ timedOut: Bool) -> String { timedOut ? " ⏱" : "" }
+
+/// How many files of a printer the list does not show.
+public func skippedMark(_ skipped: Int) -> String { "⚠ +\(skipped)" }
+
 /// The only orders a phone sends to the outputs of a head: they switch off. There is no body here that switches anything on.
 public enum HeadOff {
     public static func actuator(_ id: Int) -> String { "{\"actuator\":\(id),\"percent\":0}" }
@@ -172,7 +207,10 @@ public struct HeadCheck: Equatable, Sendable {
 public func parseHeadCheck(_ body: String) -> HeadCheck? {
     guard let root = object(body), let check = root["selftest"] as? [String: Any], let ok = check["ok"] as? Bool else { return nil }
     let ran = check["ran"] as? Bool == true
-    let failed = objects(check["checks"] as? [Any] ?? []).filter { $0["ok"] as? Bool != true }.compactMap { $0["code"] as? String }.filter { !$0.isEmpty }
+    let nozzles = objects(check["checks"] as? [Any] ?? []).filter { $0["ok"] as? Bool != true }.compactMap { $0["code"] as? String }.filter { !$0.isEmpty }
+    // the lights are not one of the nozzles: their code comes apart
+    let lights = check["lights_code"] as? String ?? ""
+    let failed = nozzles + (check["lights_ok"] as? Bool == false && !lights.isEmpty && lights != "none" ? [lights] : [])
     let passed = ok && ran && failed.isEmpty
     let why = check["why"] as? String ?? ""
     return HeadCheck(passed: passed, failed: passed || !failed.isEmpty ? failed : [why].filter { !$0.isEmpty })

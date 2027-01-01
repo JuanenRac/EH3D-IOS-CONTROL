@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **The head of the pick and place is told in words:** the phase of the dispenser and what a head check did not pass (with the code of the node), also a failure of the lights that was shown only as "failed"; an actuator cut by its time limit and the files of a printer left out of the list are marked. In the eight languages. Not compiled or run: there is no Mac.
 - **A G-code job refused by the keep-out boxes is explained** in the eight languages (`422 keepout_crossed` and `422 keepout_unchecked`), with the box and the line that the server names; the copies of the catalog of refusals and of the settings contract follow the server. Not compiled or run: there is no Mac; not tried on an iPhone or a machine.
 - **A laser head found elsewhere than where its job was analysed is explained** in the eight languages (`409 laser_position_changed`: nothing is sent and the job has to be prepared again); the copy of the catalog of refusals follows the server. Not compiled or run: there is no Mac; not tried on an iPhone or a machine.
 - **The copies of the settings contract, the job warnings and the refusals follow the server**, with the sentences of `course_unknown` and `token_needed` in the eight languages.
