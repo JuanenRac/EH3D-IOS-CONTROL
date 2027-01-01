@@ -34,6 +34,7 @@ final class ServerErrorsContractTests: XCTestCase {
         "revision_withdrawn", "unknown_revision",
         "pnp_head_check_missing", "printer_lan_off", "bad_keepout", "no_restart_waiting", "restart_changed",
         "course_unknown", "token_needed",
+        "keepout_crossed", "keepout_unchecked",
     ]
 
     override func setUpWithError() throws {
@@ -61,7 +62,7 @@ final class ServerErrorsContractTests: XCTestCase {
     func testTheCodesAddedAfterTheCopyOfTheCatalogHaveTheirEightTexts() {
         let without = addedLater.filter { code in ServerErrors.languages.contains { ServerErrors.text(code, language: $0) == nil } }
         XCTAssertEqual(without, [])
-        XCTAssertEqual(addedLater.count, 125)
+        XCTAssertEqual(addedLater.count, 127)
         XCTAssertEqual(addedLater.count, Set(addedLater).count)
     }
 

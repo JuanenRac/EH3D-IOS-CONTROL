@@ -1209,6 +1209,26 @@
 "机器上有作业正在运行或暂停：手动移动前请先停止。",
 "機械でジョブが実行中または一時停止中です。手動で動かす前に停止してください。"
 ],
+"keepout_crossed":[
+"A move of the G-code program goes through a keep-out box, so the server refuses the job. Move the work or the fixture, or correct the program; the server names the box and the line.",
+"Un movimiento del programa G-code cruza una zona prohibida, así que el servidor rechaza el trabajo. Mueve la pieza o la sujeción, o corrige el programa; el servidor indica la zona y la línea.",
+"Un movimento del programma G-code attraversa una zona vietata, quindi il server rifiuta il lavoro. Sposta il pezzo o il fissaggio, oppure correggi il programma; il server indica la zona e la riga.",
+"Eine Bewegung des G-Code-Programms kreuzt eine Sperrzone, deshalb lehnt der Server den Auftrag ab. Werkstück oder Spannmittel versetzen oder das Programm korrigieren; der Server nennt die Zone und die Zeile.",
+"Un mouvement du programme G-code traverse une zone interdite : le serveur refuse le travail. Déplacez la pièce ou le bridage, ou corrigez le programme ; le serveur indique la zone et la ligne.",
+"Um movimento do programa G-code atravessa uma zona proibida, por isso o servidor recusa o trabalho. Mude a peça ou a fixação, ou corrija o programa; o servidor indica a zona e a linha.",
+"G 代码程序的某个移动穿过禁入区域，因此服务器拒绝该作业。请移动工件或夹具，或修改程序；服务器会指出区域和行。",
+"G コードプログラムの移動が進入禁止エリアを通るため、サーバーはジョブを拒否します。ワークや治具を移すか、プログラムを直してください。サーバーがエリアと行を示します。"
+],
+"keepout_unchecked":[
+"With keep-out boxes set, a line of the G-code program cannot be checked against them, so the server refuses the job. The server names the line: change it in the program.",
+"Con zonas prohibidas definidas, una línea del programa G-code no se puede comprobar contra ellas, así que el servidor rechaza el trabajo. El servidor indica la línea: cámbiala en el programa.",
+"Con zone vietate impostate, una riga del programma G-code non può essere controllata rispetto a esse, quindi il server rifiuta il lavoro. Il server indica la riga: modificala nel programma.",
+"Bei gesetzten Sperrzonen lässt sich eine Zeile des G-Code-Programms nicht gegen sie prüfen, deshalb lehnt der Server den Auftrag ab. Der Server nennt die Zeile: Ändern Sie sie im Programm.",
+"Avec des zones interdites définies, une ligne du programme G-code ne peut pas être vérifiée par rapport à elles : le serveur refuse le travail. Le serveur indique la ligne : modifiez-la dans le programme.",
+"Com zonas proibidas definidas, uma linha do programa G-code não pode ser verificada contra elas, por isso o servidor recusa o trabalho. O servidor indica a linha: altere-a no programa.",
+"已设置禁入区域时，G 代码程序中有一行无法对照区域检查，因此服务器拒绝该作业。服务器会指出该行：请在程序中修改。",
+"進入禁止エリアがある場合、G コードプログラムの行がエリアに照らして確認できないため、サーバーはジョブを拒否します。サーバーが行を示すので、プログラムで直してください。"
+],
 "laser_adjust_limit":[
 "The adjustment asks for more power, or a slower or a faster head, than the server or the machine allows for this job.",
 "El ajuste pide más potencia, o un cabezal más lento o más rápido, de lo que el servidor o la máquina permiten para este trabajo.",

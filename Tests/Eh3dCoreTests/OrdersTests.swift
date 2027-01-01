@@ -44,6 +44,8 @@ final class OrdersTests: XCTestCase {
 
     func testARefusedProgramKeepsTheLineAndTheReasonOfTheServer() {
         XCTAssertTrue(keepsDetail("bad_gcode"))
+        XCTAssertTrue(keepsDetail("keepout_crossed"))
+        XCTAssertTrue(keepsDetail("keepout_unchecked"))
         XCTAssertFalse(keepsDetail("machine_busy"))
         XCTAssertEqual(withDetail("No", code: "bad_gcode", detail: " line 3: a canned cycle "), "No (line 3: a canned cycle)")
         XCTAssertEqual(withDetail("No", code: "bad_gcode", detail: "bad_gcode"), "No")
