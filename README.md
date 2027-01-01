@@ -39,7 +39,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.3.6` |
 | Maturity | Scaffolding |
-| Tests | 723 test methods in the Swift package, counted in the source (not compiled or run for this version) |
+| Tests | 724 test methods in the Swift package, counted in the source (not compiled or run for this version) |
 | Stack | Swift, SwiftUI |
 | On real hardware | Not yet: the app has not been run on a iPhone, against a real server or with a machine; the first thing to try is signing in to the EH3D-SERVER of the workshop. |
 

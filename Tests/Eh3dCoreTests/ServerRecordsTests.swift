@@ -101,6 +101,11 @@ final class ServerRecordsTests: XCTestCase {
         XCTAssertEqual(lights.failed, ["HEAD-T05"])
     }
 
+    func testOnlyAWholePowerFrom1To100CanBeConfirmedForAnActuator() {
+        for text in ["1", "50", " 100 "] { XCTAssertTrue(headPowerValid(text), text) }
+        for text in ["", "0", "101", "-5", "2.5", "abc"] { XCTAssertFalse(headPowerValid(text), text) }
+    }
+
     func testTheFilesOfAPrinterAreReadAndANameIsNeverAPath() throws {
         let files = try XCTUnwrap(parsePrinterFiles("{\"files\":[{\"name\":\"a.3mf\",\"bytes\":2048}],\"skipped\":0,\"max_bytes\":100}"))
         XCTAssertEqual(files.files[0].bytes, 2048)

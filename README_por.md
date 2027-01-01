@@ -39,7 +39,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.3.6` |
 | Maturidade | Estrutura inicial |
-| Testes | 723 métodos de teste no pacote Swift, contados no código (não compilados nem executados para esta versão) |
+| Testes | 724 métodos de teste no pacote Swift, contados no código (não compilados nem executados para esta versão) |
 | Tecnologias | Swift, SwiftUI |
 | Em hardware real | Ainda não: a aplicação não foi executada num iPhone, contra um servidor real nem com uma máquina; o primeiro a experimentar é entrar no EH3D-SERVER da oficina. |
 

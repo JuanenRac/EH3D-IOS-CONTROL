@@ -160,6 +160,9 @@ public func headFailureText(_ code: String, _ tr: (String) -> String) -> String 
     return "\(words) (\(code))"
 }
 
+/// Whether the power typed for an actuator of a head can be sent: a whole number from 1 to 100.
+public func headPowerValid(_ text: String) -> Bool { (1...100).contains(Int(text.trimmingCharacters(in: .whitespaces)) ?? 0) }
+
 /// What follows an actuator that the head switched off by itself because its time ran out.
 public func timedOutMark(_ timedOut: Bool) -> String { timedOut ? " ⏱" : "" }
 

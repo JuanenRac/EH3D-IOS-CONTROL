@@ -194,6 +194,12 @@ struct HeadOutputsBlock: View {
         }
     }
 
+    /// Confirming is offered only when there is something that can be sent: a button that does nothing says nothing.
+    private func powerMissing(_ order: HeadOn) -> Bool {
+        if case .actuator = order { return !headPowerValid(percent) }
+        return false
+    }
+
     private func confirm() {
         guard var order = asked, !password.isEmpty else { return }
         if case let .actuator(id, _) = order {
@@ -240,7 +246,7 @@ struct HeadOutputsBlock: View {
                     }
                     SecureField(model.tr("Contraseña"), text: $password).textFieldStyle(.roundedBorder).autocapitalization(.none).disableAutocorrection(true)
                     HStack {
-                        Button(model.tr("CONFIRMAR")) { confirm() }.buttonStyle(.borderedProminent).disabled(password.isEmpty || closed)
+                        Button(model.tr("CONFIRMAR")) { confirm() }.buttonStyle(.borderedProminent).disabled(password.isEmpty || closed || powerMissing(order))
                         Button(model.tr("Cancelar")) { forget() }.buttonStyle(.bordered)
                     }
                 }
