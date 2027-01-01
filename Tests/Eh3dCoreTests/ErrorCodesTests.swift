@@ -71,7 +71,7 @@ final class ErrorCodesTests: XCTestCase {
         "pnp_head_outputs_off", "pnp_node_busy", "pnp_node_refused", "pnp_node_unreachable", "pnp_head_check_missing", "printer_lan_off", "bad_keepout", "no_restart_waiting", "restart_changed",
         "bad_record", "bambu_file_not_found", "bambu_file_too_large", "bambu_files_busy", "bambu_files_failed", "bambu_files_off", "record_conflict", "unknown_record",
         "course_unknown", "token_needed",
-        "keepout_crossed", "keepout_unchecked",
+        "keepout_crossed", "keepout_unchecked", "laser_position_changed",
     ]
 
     func testEveryCodeOfTheCatalogHasATextOrAReason() throws {

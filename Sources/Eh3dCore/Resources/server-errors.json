@@ -1269,6 +1269,16 @@
 "程序中有一行要求的切割进给速度超过了激光器的上限。",
 "プログラムのある行が、レーザーの上限を超える切断送り速度を要求しています。"
 ],
+"laser_position_changed":[
+"The laser head is not where it was when the job was analysed. Nothing was sent; prepare the job again.",
+"El cabezal del láser no está donde estaba al analizar el trabajo. No se ha enviado nada; vuelve a preparar el trabajo.",
+"La testa laser non è dove si trovava quando il lavoro è stato analizzato. Non è stato inviato nulla; prepara di nuovo il lavoro.",
+"Der Laserkopf ist nicht dort, wo er bei der Analyse des Auftrags war. Es wurde nichts gesendet; bereiten Sie den Auftrag erneut vor.",
+"La tête laser n'est pas là où elle était lors de l'analyse de la tâche. Rien n'a été envoyé ; préparez à nouveau la tâche.",
+"A cabeça do laser não está onde estava quando o trabalho foi analisado. Nada foi enviado; prepare o trabalho novamente.",
+"激光头不在分析作业时的位置。没有发送任何内容；请重新准备作业。",
+"レーザーヘッドがジョブを解析したときの位置にありません。何も送信していません。ジョブをもう一度準備してください。"
+],
 "laser_power_limit":[
 "The job asks for more power than the limit of the laser and the machine rejects it.",
 "El trabajo pide más potencia que el límite del láser y la máquina lo rechaza.",
